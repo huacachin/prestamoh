@@ -128,10 +128,22 @@
         <div class="card-body pb-2">
             <div class="d-flex justify-content-end mb-1"><x-scroll-bottom-btn scrollable="#tabla-cliente" /></div>
                     <div id="tabla-cliente" class="table-responsive" style="max-height: 650px; overflow:auto;">
-                {{-- min-width: con 25 columnas y width:100% (table-autofit), sin un piso
+                {{-- min-width: con 27 columnas y width:100% (table-autofit), sin un piso
                      el navegador estruja las celdas en vez de activar el scroll del
-                     table-responsive. Bajo 1300px la tabla desborda y scrollea. --}}
-                <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px; min-width: 1300px;">
+                     table-responsive. Bajo 1300px la tabla desborda y scrollea.
+                     04/12 (Antony: "que el título thead no se vea descuadrado"): al sumar las columnas Mora Acum.
+                     y Exced. la tabla dejó de caber y el navegador partía títulos y números por la mitad
+                     ("Usuari/o", "35,000.0/0"). Los títulos bajan de línea solo entre palabras y las celdas van
+                     en una sola línea; si aun así no cabe, scrollea. El !important es obligado: _custom.scss
+                     define `th, td { white-space: normal !important }`. --}}
+                <style>
+                    .ficha-historial > thead th {
+                        white-space: normal !important; overflow-wrap: normal !important; word-break: normal !important;
+                        vertical-align: middle;
+                    }
+                    .ficha-historial > tbody td { white-space: nowrap !important; }
+                </style>
+                <table class="table table-bordered table-striped table-hover table-autofit ficha-historial" style="font-size: 11px; min-width: 1300px;">
                     <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                         <tr>
                             <th class="text-center">N°</th>
