@@ -25,7 +25,7 @@
             const n = tipo === 'mensual' ? v.meses : (tipo === 'semanal' ? 4 * v.meses : 4 * v.meses * 6);
             const c = tipo === 'mensual' ? v.monto : (tipo === 'semanal' ? v.semanal : v.diario);
             const adj = tipo === 'mensual' ? (n === 1 ? 'mensual' : 'mensuales') : (tipo === 'semanal' ? (n === 1 ? 'semanal' : 'semanales') : (n === 1 ? 'diaria' : 'diarias'));
-            return 'Capital S/ ' + this.fmt(v.capital) + ' · ' + n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de S/ ' + this.fmt(c);
+            return '*Capital S/ ' + this.fmt(v.capital) + '*\n' + n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de S/ ' + this.fmt(c);
         },
         async copiar(v, tipo) {
             const t = this.cuotas(v, tipo), clave = v.id + ':' + tipo;

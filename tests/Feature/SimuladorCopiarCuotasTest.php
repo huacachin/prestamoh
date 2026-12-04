@@ -80,8 +80,9 @@ class SimuladorCopiarCuotasTest extends TestCase
         $this->assertStringContainsString("'mensual' : 'mensuales'", $xdata);
         $this->assertStringContainsString("'semanal' : 'semanales'", $xdata);
         $this->assertStringContainsString("'diaria' : 'diarias'", $xdata);
-        // 04/12/2026 (Antony): el texto copiado nombra también el capital: "Capital S/ 10,000.00 · 24 Cuotas semanales de S/ 516.70".
-        $this->assertStringContainsString("return 'Capital S/ ' + this.fmt(v.capital) + ' · ' + n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de S/ ' + this.fmt(c);", $xdata);
+        // 04/12/2026 (Antony): el texto copiado es para WhatsApp: el capital en negrita (*…*) y las cuotas en la línea
+        // de abajo: "*Capital S/ 10,000.00*" ↵ "24 Cuotas semanales de S/ 516.70".
+        $this->assertStringContainsString("return '*Capital S/ ' + this.fmt(v.capital) + '*\\n' + n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de S/ ' + this.fmt(c);", $xdata);
         $this->assertStringContainsString("const c = tipo === 'mensual' ? v.monto : (tipo === 'semanal' ? v.semanal : v.diario);", $xdata, 'copia las mismas cuotas que se ven');
         $this->assertStringContainsString('navigator.clipboard.writeText(t)', $xdata);
         $this->assertStringNotContainsString('"', $xdata);
