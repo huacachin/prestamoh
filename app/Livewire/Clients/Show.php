@@ -227,7 +227,6 @@ class Show extends Component
                 'mora_s' => $mxd,                                    // S/ = newdias × intediasdias
                 'mxd' => $newdias > 0 ? $intediasdias : 0,        // MxD = intediasdias
                 'dias' => $newdias,
-                'gat' => (float) $cr->gat,
                 'asesor' => $cr->asesor ?? '',
                 'bg' => $bg,
                 'color' => $color,

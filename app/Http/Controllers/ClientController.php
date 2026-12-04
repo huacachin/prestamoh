@@ -271,7 +271,6 @@ class ClientController extends Controller
                 's' => $sCol === '' ? '' : number_format($sCol, 2),
                 'mxd' => $mxd === '' ? '' : number_format($mxd, 2),
                 'dias' => $dias,
-                'gat' => $c->gat,
                 'asesor' => $c->asesor ?? '',
                 'bg' => $bg,
                 'color' => $color,

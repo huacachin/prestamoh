@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
  *
  *  · mora            → "Mora": la que se cobró junto con la cuota (pagos documento MORA).
  *  · mora_acum       → "Mora A.": la mora acumulada PAGADA (pagos documento 'MORA ACUM.').
- *  · excedente       → "Exced.": el excedente de redondeo de la cuota cobrado.
+ *  · excedente       → "Exce.": el excedente de redondeo de la cuota cobrado.
  *  · mora_sin_cobrar → la mora acumulada pendiente, la de las cuotas que se pagaron con atraso sin cobrarles
  *                      la mora (MoraExonerada; la misma de la fila Totales del cronograma).
  *  · mora_acum_total → "Mora A." con el título en ROJO: toda la mora acumulada del préstamo, la pagada más

@@ -128,11 +128,11 @@
         <div class="card-body pb-2">
             <div class="d-flex justify-content-end mb-1"><x-scroll-bottom-btn scrollable="#tabla-cliente" /></div>
                     <div id="tabla-cliente" class="table-responsive" style="max-height: 650px; overflow:auto;">
-                {{-- min-width: con 28 columnas y width:100% (table-autofit), sin un piso
+                {{-- min-width: con 27 columnas y width:100% (table-autofit), sin un piso
                      el navegador estruja las celdas en vez de activar el scroll del
                      table-responsive. Bajo 1300px la tabla desborda y scrollea.
                      04/12 (Antony: "que el título thead no se vea descuadrado"): al sumar las columnas Mora Acum.
-                     y Exced. la tabla dejó de caber y el navegador partía títulos y números por la mitad
+                     y Exce. la tabla dejó de caber y el navegador partía títulos y números por la mitad
                      ("Usuari/o", "35,000.0/0"). Los títulos bajan de línea solo entre palabras y las celdas van
                      en una sola línea; si aun así no cabe, scrollea. El !important es obligado: _custom.scss
                      define `th, td { white-space: normal !important }`. --}}
@@ -163,14 +163,13 @@
                             <th class="text-center">Interés G.</th>
                             <th class="text-center">Mora</th>
                             <th class="text-center">Mora A.</th>
-                            <th class="text-center">Exced.</th>
+                            <th class="text-center">Exce.</th>
                             <th class="text-center">Total</th>
                             <th class="text-center">Saldo Capital</th>
                             <th class="text-center" style="color:red;">Mora A.</th>
                             <th class="text-center" style="color:red;">S/</th>
                             <th class="text-center" style="color:red;">MxD</th>
                             <th class="text-center" style="color:red;">Días</th>
-                            <th class="text-center" style="color:red;">Gat.</th>
                             <th class="text-center">Asesor</th>
                             <th class="text-center">Op.</th>
                             <th class="text-center">Pago</th>
@@ -223,7 +222,6 @@
                                 <td style="{{ $tdStyle }}" class="text-end">{{ $row['mora_s'] > 0 ? $row['mora_s'] : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ $row['mxd'] > 0 ? $row['mxd'] : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-center">{{ $row['dias'] != 0 ? $row['dias'] : '' }}</td>
-                                <td style="{{ $tdStyle }}" class="text-end">{{ $row['gat'] > 0 ? number_format($row['gat'], 2) : '' }}</td>
                                 <td style="{{ $tdStyle }}">{{ $row['asesor'] }}</td>
                                 <td style="{{ $tdStyle }}" class="text-center">
                                     <a href="{{ route('credits.schedule', $row['codigo']) }}" target="_blank" title="Ver cronograma">
@@ -240,7 +238,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="28" class="text-center text-muted" style="padding:8px;">Sin créditos registrados</td>
+                                <td colspan="27" class="text-center text-muted" style="padding:8px;">Sin créditos registrados</td>
                             </tr>
                         @endforelse
 
@@ -262,13 +260,13 @@
                                 <td class="text-end">{{ number_format($totals['saldo_capital'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['mora_acum_total'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['mora_x_dia'], 2) }}</td>
-                                <td colspan="6"></td>
+                                <td colspan="5"></td>
                             </tr>
                             {{-- Línea de crédito (informativa): 25% del capital declarado.
                                  Usado = capital de créditos Activos. Rojo si ya excedió. --}}
                             <tr style="background-color:#fff9db; font-weight:600; font-size:12px;">
                                 @if($lineaCredito !== null)
-                                    <td colspan="28" class="text-end" style="padding:8px 12px;">
+                                    <td colspan="27" class="text-end" style="padding:8px 12px;">
                                         Crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}% del capital):
                                         <b>{{ number_format($lineaCredito, 2) }}</b>
                                         &nbsp;|&nbsp; Usado (créditos Activos): <b>{{ number_format($usadoCredito, 2) }}</b>
@@ -281,7 +279,7 @@
                                         @endif
                                     </td>
                                 @else
-                                    <td colspan="28" class="text-end text-muted" style="padding:8px 12px;">
+                                    <td colspan="27" class="text-end text-muted" style="padding:8px 12px;">
                                         Sin capital registrado — edita el cliente para asignar su capital y línea de crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}%).
                                     </td>
                                 @endif

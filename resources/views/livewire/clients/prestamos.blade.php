@@ -67,7 +67,7 @@
                              pagada; la de título rojo = toda la acumulada del préstamo (pagada + pendiente). --}}
                         <th class="text-end">Mora</th>
                         <th class="text-end">Mora A.</th>
-                        <th class="text-end">Exced.</th>
+                        <th class="text-end">Exce.</th>
                         <th class="text-end">Saldo</th>
                         <th class="text-end" style="color:red;">Mora A.</th>
                         <th class="text-center">Situación</th>

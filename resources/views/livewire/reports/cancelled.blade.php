@@ -164,7 +164,7 @@
                                     <th>%</th>
                                     <th>S/</th>
                                     <th>Mora</th>
-                                    <th>Exced.</th>
+                                    <th>Exce.</th>
                                     <th>S/</th>
                                     <th>MxD</th>
                                     <th>Dias</th>

@@ -196,7 +196,7 @@ class CobrarMoraAcumuladaTest extends TestCase
         app(PermissionRegistrar::class)->forgetCachedPermissions();
         $excel = $this->get(route('exports.credits.schedule', $this->credit->id))->assertOk()->getContent();
         $this->assertSame(1, substr_count($excel, '>Mora Acum.</th>'));
-        $this->assertStringNotContainsString('>Exced.</th>', $excel);
+        $this->assertStringNotContainsString('>Exce.</th>', $excel);
         // Cuota 2: mora 0.00 y mora acumulada 4.30. Bloque Total: 5.16 y 4.30.
         $this->assertMatchesRegularExpression('~>2</th>(?:\s*<th[^>]*>[^<]*</th>){4}\s*<th[^>]*>0\.00</th>\s*<th[^>]*>4\.30</th>~', $excel);
         $this->assertMatchesRegularExpression('~<th[^>]*><b>5\.16</b></th>\s*<th[^>]*><b>4\.30</b></th>~', $excel);
@@ -246,7 +246,7 @@ class CobrarMoraAcumuladaTest extends TestCase
         // Cuotas 1 y 2 pagadas con atraso sin cobrarles mora: 6.02 de mora acumulada, nada pagado todavía.
         $antes = $ficha();
         $this->assertEquals(['mora' => 0.0, 'mora_acum' => 0.0, 'mora_acum_total' => 6.02, 'excedente' => 0.0], $fila($antes));
-        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Saldo Capital</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>\s*<th[^>]*>S/</th>~', $antes->html());
+        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exce\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Saldo Capital</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>\s*<th[^>]*>S/</th>~', $antes->html());
         $this->assertStringNotContainsString('>MAP</th>', $antes->html());
         // La "Mora A." pagada en 0.00 y la de título rojo con los 6.02, detrás del saldo: en la fila y en el Total.
         $this->assertSame(2, preg_match_all('~>0\.00</td>\s*<td[^>]*>0\.00</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>\s*[\d,.]+\s*</td>\s*<td[^>]*>6\.02</td>~', $antes->html()));
@@ -276,7 +276,7 @@ class CobrarMoraAcumuladaTest extends TestCase
             ['mora' => 5.16, 'mora_acum' => 4.30, 'excedente' => 0.40, 'mora_sin_cobrar' => 1.72, 'mora_acum_total' => 6.02],
             $pestana->viewData('mora')[$this->credit->id]
         );
-        $this->assertMatchesRegularExpression('~>Pagado</th>.*?>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Saldo</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>~s', $pestana->html());
+        $this->assertMatchesRegularExpression('~>Pagado</th>.*?>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exce\.</th>\s*<th[^>]*>Saldo</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>~s', $pestana->html());
         $this->assertMatchesRegularExpression('~>5\.16</td>\s*<td[^>]*>4\.30</td>\s*<td[^>]*>0\.40</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>6\.02</td>~', $pestana->html());
 
         // La parte pendiente solo se calcula en préstamos activos o cerrados después de la migración: en uno que

@@ -66,7 +66,6 @@
                 <th {!! $hd !!}><font color="red">S/</font></th>
                 <th {!! $hd !!}><font color="red">MxD</font></th>
                 <th {!! $hd !!}><font color="red">Dias</font></th>
-                <th {!! $hd !!}>Gat.</th>
                 <th {!! $hd !!}>Asesor</th>
             </tr>
         </thead>
@@ -100,11 +99,10 @@
                     <td {!! $rc !!}>{{ $r['s'] }}</td>
                     <td {!! $rc !!}>{{ $r['mxd'] }}</td>
                     <td {!! $rc !!}>{{ $r['dias'] }}</td>
-                    <td {!! $rc !!}>{{ $r['gat'] }}</td>
                     <td {!! $rc !!}>{{ $r['asesor'] }}</td>
                 </tr>
             @empty
-                <tr><td colspan="23" {!! $cell !!}>Sin resultados</td></tr>
+                <tr><td colspan="22" {!! $cell !!}>Sin resultados</td></tr>
             @endforelse
             <tr bgcolor="#CEE7FF">
                 <td {!! $tot !!}><b>Total</b></td>
