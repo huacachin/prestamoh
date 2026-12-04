@@ -196,6 +196,10 @@
                 Estos vehículos son de préstamos anteriores. Para volver a prendar uno, primero crea el préstamo y luego elígelo aquí.
             </div>
         @endif
+        <style>
+            /* 04/12: el vehículo vendido, en gris (queda como historial). */
+            .vehiculo-vendido > td:not(:last-child) { color: #8a8f98 !important; }
+        </style>
         <div class="table-responsive">
             <table class="table table-bordered table-striped table-hover table-autofit mb-0" style="font-size: 12px;">
                 <thead class="bg-primary">
@@ -214,11 +218,17 @@
                 </thead>
                 <tbody>
                     @foreach($listado as $v)
-                        <tr wire:key="veh-{{ $v->id }}">
-                            @php $enRuta = $ruta['vehiculos'][$v->id] ?? ['del_prestamo' => false, 'prendado' => false]; @endphp
+                        @php
+                            $enRuta = $ruta['vehiculos'][$v->id] ?? ['del_prestamo' => false, 'prendado' => false];
+                            // 04/12 (Antony, 1270): el vendido queda como historial, en gris y al final.
+                            $vendido = $v->esVendido();
+                        @endphp
+                        <tr wire:key="veh-{{ $v->id }}" @class(['vehiculo-vendido' => $vendido])>
                             <td class="text-center fw-bold">
                                 {{ $v->placa }}
-                                @if($prestamoRuta !== null && $enRuta['del_prestamo'])
+                                @if($vendido)
+                                    <div><span class="badge bg-secondary" style="font-size:9px;">Vendido{{ $v->vendido_el ? ' el '.$v->vendido_el->format('d/m/Y') : '' }}</span></div>
+                                @elseif($prestamoRuta !== null && $enRuta['del_prestamo'])
                                     <div><span class="badge bg-primary" style="font-size:9px;" title="Este vehículo garantiza el préstamo #{{ $prestamoRuta }}">préstamo #{{ $prestamoRuta }}</span></div>
                                 @endif
                             </td>
@@ -230,6 +240,21 @@
                             <td class="text-end">{{ $v->valor !== null ? number_format((float) $v->valor, 2) : '—' }}</td>
                             @if($puedeEditar)
                                 <td class="text-center" style="white-space:nowrap;">
+                                    @if($vendido)
+                                        {{-- Vendido: solo deshacer la venta (si la placa no se registró en otra ficha) o eliminar. --}}
+                                        <button type="button" class="btn btn-sm btn-outline-secondary py-0"
+                                                wire:click="deshacerVenta({{ $v->id }})"
+                                                data-confirmar="¿Deshacer la venta del vehículo {{ $v->placa }}? Volverá a quedar disponible en esta ficha."
+                                                title="Deshacer la venta">
+                                            <i class="ti ti-arrow-back-up"></i> Deshacer venta
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger py-0"
+                                                wire:click="eliminar({{ $v->id }})" @creadoEl($v)
+                                                data-confirmar="¿Eliminar el vehículo {{ $v->placa }}? Esta acción no se puede deshacer."
+                                                title="Eliminar vehículo">
+                                            <i class="ti ti-trash"></i> Eliminar
+                                        </button>
+                                    @else
                                     {{-- 20/11: prendar el mismo vehículo para el préstamo de la ruta, o deshacerlo. --}}
                                     @if($prestamoRuta !== null && ! $enRuta['del_prestamo'])
                                         <button type="button" class="btn btn-sm btn-primary py-0" wire:click="prendar({{ $v->id }})"
@@ -252,15 +277,41 @@
                                             title="{{ $coproVehiculoId === $v->id ? 'Cerrar' : 'Ver' }} los copropietarios de {{ $v->placa }}">
                                         <i class="ti {{ $coproVehiculoId === $v->id ? 'ti-chevron-up' : 'ti-users' }}"></i> Copropietarios ({{ $v->copropietarios->count() }})
                                     </button>
+                                    {{-- 04/12 (Antony, 1270): el cliente vendió el vehículo. --}}
+                                    <button type="button" class="btn btn-sm {{ $vendiendoId === $v->id ? 'btn-secondary' : 'btn-outline-secondary' }} py-0"
+                                            wire:click="abrirVenta({{ $v->id }})" title="El cliente vendió este vehículo">
+                                        <i class="ti ti-tag"></i> Vendido
+                                    </button>
                                     <button type="button" class="btn btn-sm btn-outline-danger py-0"
                                             wire:click="eliminar({{ $v->id }})" @creadoEl($v)
                                             data-confirmar="¿Eliminar el vehículo {{ $v->placa }}? Esta acción no se puede deshacer."
                                             title="Eliminar vehículo">
                                         <i class="ti ti-trash"></i> Eliminar
                                     </button>
+                                    @endif
                                 </td>
                             @endif
                         </tr>
+
+                        {{-- 04/12: formulario "Vendido": el día de la venta y confirmar. --}}
+                        @if($puedeEditar && $vendiendoId === $v->id)
+                            <tr wire:key="veh-venta-{{ $v->id }}" class="table-light">
+                                <td colspan="8" class="py-2 px-3">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 small">
+                                        <span><i class="ti ti-tag"></i> Marcar <b>{{ $v->placa }}</b> como vendido. Queda en esta ficha como historial,
+                                            ya no se puede usar en sus préstamos y la placa se podrá registrar en la ficha del comprador.</span>
+                                        <label class="mb-0 fw-semibold" for="fecha-venta-{{ $v->id }}">Día de la venta</label>
+                                        <input type="date" id="fecha-venta-{{ $v->id }}" class="form-control form-control-sm @error('fechaVenta') is-invalid @enderror"
+                                               style="width:150px;" max="{{ now()->toDateString() }}" wire:model="fechaVenta">
+                                        <button type="button" class="btn btn-sm btn-secondary py-0" wire:click="confirmarVenta">
+                                            <i class="ti ti-check"></i> Confirmar venta
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary py-0" wire:click="cancelarVenta">Cancelar</button>
+                                        @error('fechaVenta') <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
 
                         {{-- Copropietarios: habilitan el contrato de DOS deudores
                              (a.3.x) con este mismo vehículo compartido. Panel desplegable

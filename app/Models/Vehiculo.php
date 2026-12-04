@@ -50,7 +50,7 @@ class Vehiculo extends Model
         'placa', 'marca', 'modelo', 'nro_motor', 'nro_serie', 'categoria', 'anio_modelo',
         'carroceria', 'color', 'combustible', 'partida_registral', 'valor',
         'soat_vence', 'revision_tecnica_vence', 'habilitacion_atu_vence',
-        'estado', 'observaciones',
+        'estado', 'vendido_el', 'observaciones',
     ];
 
     protected $casts = [
@@ -58,6 +58,7 @@ class Vehiculo extends Model
         'soat_vence' => 'date',
         'revision_tecnica_vence' => 'date',
         'habilitacion_atu_vence' => 'date',
+        'vendido_el' => 'date',
     ];
 
     /** Etiquetas de los vencimientos documentarios (campana y pantallas) */
@@ -66,6 +67,21 @@ class Vehiculo extends Model
         'revision_tecnica_vence' => 'Revisión técnica',
         'habilitacion_atu_vence' => 'Habilitación ATU',
     ];
+
+    /**
+     * Los que no se vendieron (04/12/2026, Antony, cliente 1270). Un vehículo vendido sigue en la ficha del
+     * vendedor como historial, pero ya no se ofrece en contratos, préstamos ni GPS, y su placa queda libre
+     * para registrarla en la ficha del comprador.
+     */
+    public function scopeNoVendidos($query)
+    {
+        return $query->where('vehiculos.estado', '<>', 'vendido');
+    }
+
+    public function esVendido(): bool
+    {
+        return $this->estado === 'vendido';
+    }
 
     public function client(): BelongsTo
     {

@@ -311,7 +311,8 @@ class GeneradorSigm
         $orden = 0;
         $vehiculos = [];
         foreach ($s['bienes'] ?? [] as $b) {
-            $id = Vehiculo::where('placa', $b['placa'] ?? '')->value('id');
+            // Con la misma placa puede haber un registro vendido (del dueño anterior): manda el vigente.
+            $id = Vehiculo::where('placa', $b['placa'] ?? '')->orderByRaw("estado = 'vendido'")->orderBy('id')->value('id');
             if ($id) {
                 $vehiculos[$id] = [
                     'es_bien_futuro' => ! empty($b['esFuturo']),

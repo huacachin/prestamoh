@@ -852,7 +852,7 @@ class Documentos extends Component
         // Copropietario registrado en algún vehículo del cliente → se precarga
         // como codeudor y el selector pasa a ofrecer los modelos de DOS
         // deudores (a.3.x / b.3.x). Se puede quitar a mano en el wizard.
-        $copropietario = $client->vehiculos()
+        $copropietario = $client->vehiculos()->noVendidos()
             ->with('copropietarios')->get()
             ->flatMap(fn ($v) => $v->copropietarios)
             ->unique('id')
@@ -2035,7 +2035,7 @@ class Documentos extends Component
         $ids = array_values(array_filter(array_map('intval', $this->anexoVehiculos)));
         $vehiculo = $ids === []
             ? collect()
-            : Vehiculo::where('client_id', $this->clientId)->whereIn('id', $ids)->orderBy('id')->get();
+            : Vehiculo::where('client_id', $this->clientId)->noVendidos()->whereIn('id', $ids)->orderBy('id')->get();
 
         if ($ids !== [] && $vehiculo->count() !== count($ids)) {
             $this->dispatch('errorAlert', ['message' => 'Alguno de los vehículos seleccionados no pertenece al cliente.']);
@@ -2142,7 +2142,8 @@ class Documentos extends Component
     {
         $duenos = array_values(array_filter([$this->clientId, $this->codeudorClientId]));
 
-        return Vehiculo::where(function ($q) use ($duenos) {
+        // 04/12/2026: los vendidos no entran en contratos ni anexos.
+        return Vehiculo::noVendidos()->where(function ($q) use ($duenos) {
             $q->whereIn('client_id', $duenos)
                 ->orWhereHas('copropietarios', fn ($c) => $c->whereKey($duenos));
         })->orderBy('id')->get()->unique('id')->values();
@@ -2453,7 +2454,7 @@ class Documentos extends Component
         // Cada vehículo debe pertenecer a ALGUNO de los deudores del contrato
         // (titular o copropietario) — no solo al cliente del crédito.
         $duenos = array_values(array_filter([$this->clientId, $this->codeudorClientId]));
-        $validos = Vehiculo::whereIn('id', $ids)
+        $validos = Vehiculo::noVendidos()->whereIn('id', $ids)
             ->where(function ($q) use ($duenos) {
                 $q->whereIn('client_id', $duenos)
                     ->orWhereHas('copropietarios', fn ($c) => $c->whereKey($duenos));

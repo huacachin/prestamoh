@@ -23,7 +23,9 @@ class PlacaRegistrada
             return null;
         }
 
+        // 04/12/2026: un vehículo vendido no retiene su placa; el comprador la registra en su ficha.
         $vehiculo = Vehiculo::with('client:id,nombre,apellido_pat,apellido_mat')
+            ->noVendidos()
             ->whereRaw("REPLACE(REPLACE(UPPER(placa), '-', ''), ' ', '') = ?", [$normal])
             ->when($ignorarVehiculoId, fn ($q) => $q->whereKeyNot($ignorarVehiculoId))
             ->orderBy('id')

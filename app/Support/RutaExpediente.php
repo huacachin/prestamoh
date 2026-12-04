@@ -286,13 +286,14 @@ final class RutaExpediente
         }
         $vehiculos = [];
         $placas = [];
-        foreach (DB::table('vehiculos')->whereIn('client_id', $ids)->orderBy('id')->get(['id', 'client_id', 'placa', 'created_at']) as $vehiculo) {
+        // 04/12/2026: un vehículo vendido ya no garantiza préstamos de este cliente.
+        foreach (DB::table('vehiculos')->whereIn('client_id', $ids)->where('estado', '<>', 'vendido')->orderBy('id')->get(['id', 'client_id', 'placa', 'created_at']) as $vehiculo) {
             $vehiculos[(int) $vehiculo->client_id][(int) $vehiculo->id] = self::momento($vehiculo->created_at);
             $placas[(int) $vehiculo->id] = self::placa($vehiculo->placa);
         }
         $cuentas = [];
         foreach (DB::table('vehiculo_gps_cuentas')->join('vehiculos', 'vehiculos.id', '=', 'vehiculo_gps_cuentas.vehiculo_id')
-            ->whereIn('vehiculos.client_id', $ids)
+            ->whereIn('vehiculos.client_id', $ids)->where('vehiculos.estado', '<>', 'vendido')
             ->get(['vehiculo_gps_cuentas.vehiculo_id', 'vehiculo_gps_cuentas.created_at', 'vehiculo_gps_cuentas.updated_at']) as $cuenta) {
             $cuentas[(int) $cuenta->vehiculo_id] = [self::momento($cuenta->created_at), self::momento($cuenta->updated_at)];
         }

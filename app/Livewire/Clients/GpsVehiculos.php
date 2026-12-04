@@ -75,8 +75,9 @@ class GpsVehiculos extends Component
     /** Vehículos del cliente: propios y donde es copropietario, por placa. */
     public function vehiculos(): Collection
     {
-        return $this->client->vehiculos()->orderBy('placa')->get()
-            ->concat($this->client->vehiculosCompartidos()->orderBy('placa')->get())
+        // 04/12/2026: sin los vendidos (ya no son del cliente).
+        return $this->client->vehiculos()->noVendidos()->orderBy('placa')->get()
+            ->concat($this->client->vehiculosCompartidos()->noVendidos()->orderBy('placa')->get())
             ->unique('id')
             ->sortBy('placa')
             ->values();
@@ -257,7 +258,7 @@ class GpsVehiculos extends Component
     public function confirmarCuenta(int $vehiculoId): void
     {
         abort_unless($this->puedeEditar, 403, 'No tienes permiso para confirmar la cuenta del GPS.');
-        $vehiculo = Vehiculo::where('client_id', $this->clientId)->find($vehiculoId);
+        $vehiculo = Vehiculo::where('client_id', $this->clientId)->noVendidos()->find($vehiculoId);
         if (! $vehiculo || ! VehiculoGpsCuenta::where('vehiculo_id', $vehiculoId)->exists()) {
             $this->dispatch('errorAlert', ['message' => 'Esa placa aún no tiene cuenta GPS registrada.']);
 

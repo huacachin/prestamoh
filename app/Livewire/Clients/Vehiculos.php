@@ -3,6 +3,7 @@
 namespace App\Livewire\Clients;
 
 use App\Models\Client;
+use App\Models\Credit;
 use App\Models\CreditVehiculo;
 use App\Models\Vehiculo;
 use App\Services\Factiliza;
@@ -14,6 +15,7 @@ use App\Support\PlacaRegistrada;
 use App\Support\RutaExpediente;
 use App\Support\Ubigeo;
 use App\Support\VehiculoCatalogos;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Reactive;
@@ -131,6 +133,14 @@ class Vehiculos extends Component
     #[Reactive]
     public ?int $prestamo = null;
 
+    // ── Vehículo vendido (04/12/2026, Antony, cliente 1270) ──
+
+    /** Vehículo cuyo formulario "Vendido" está abierto (null = ninguno). */
+    public ?int $vendiendoId = null;
+
+    /** Día de la venta (por defecto, hoy). */
+    public string $fechaVenta = '';
+
     public function mount(int $id, ?int $prestamo = null): void
     {
         $this->client = Client::findOrFail($id);
@@ -201,7 +211,7 @@ class Vehiculos extends Component
     public function editar(int $id): void
     {
         $this->autorizarEdicion();
-        $v = Vehiculo::where('client_id', $this->clientId)->findOrFail($id);
+        $v = Vehiculo::where('client_id', $this->clientId)->noVendidos()->findOrFail($id);
 
         $this->editandoId = $id;
         $this->creando = false;
@@ -246,7 +256,7 @@ class Vehiculos extends Component
         ];
 
         if ($this->editandoId) {
-            $v = Vehiculo::where('client_id', $this->clientId)->findOrFail($this->editandoId);
+            $v = Vehiculo::where('client_id', $this->clientId)->noVendidos()->findOrFail($this->editandoId);
             $v->update($datos);
             $this->msg = "Vehículo {$this->placa} actualizado.";
         } else {
@@ -325,7 +335,7 @@ class Vehiculos extends Component
     public function abrirCopro(int $vehiculoId): void
     {
         $this->autorizarEdicion();
-        Vehiculo::where('client_id', $this->clientId)->findOrFail($vehiculoId);
+        Vehiculo::where('client_id', $this->clientId)->noVendidos()->findOrFail($vehiculoId);
         $this->coproVehiculoId = $this->coproVehiculoId === $vehiculoId ? null : $vehiculoId;
         $this->cancelarAgregarCopro();
     }
@@ -610,7 +620,7 @@ class Vehiculos extends Component
     public function prendar(int $vehiculoId): void
     {
         $this->autorizarEdicion();
-        $vehiculo = Vehiculo::where('client_id', $this->clientId)->findOrFail($vehiculoId);
+        $vehiculo = Vehiculo::where('client_id', $this->clientId)->noVendidos()->findOrFail($vehiculoId);
         $ruta = RutaExpediente::vehiculosDelPrestamo($this->clientId, $this->prestamo);
         if ($ruta['credito'] === null || ! $ruta['abre']) {
             $this->dispatch('errorAlert', ['message' => 'Primero crea el préstamo: el vehículo se elige para un préstamo activo.']);
@@ -641,6 +651,114 @@ class Vehiculos extends Component
         $this->msgType = 'ok';
         $this->msg = "El vehículo {$vehiculo->placa} ya no garantiza el préstamo #{$credito}.";
         $this->dispatch('expediente-actualizado');
+    }
+
+    /**
+     * Abre el formulario "Vendido" del vehículo (04/12/2026, Antony, cliente 1270: vendió su Hiace y el
+     * comprador quiere un préstamo con el mismo auto). Lo puede usar cualquiera que edite la ficha.
+     */
+    public function abrirVenta(int $vehiculoId): void
+    {
+        $this->autorizarEdicion();
+        Vehiculo::where('client_id', $this->clientId)->noVendidos()->findOrFail($vehiculoId);
+        $this->vendiendoId = $this->vendiendoId === $vehiculoId ? null : $vehiculoId;
+        $this->fechaVenta = now()->toDateString();
+        $this->resetErrorBag('fechaVenta');
+    }
+
+    public function cancelarVenta(): void
+    {
+        $this->vendiendoId = null;
+        $this->resetErrorBag('fechaVenta');
+    }
+
+    /**
+     * Marca el vehículo como vendido: queda en la ficha como historial, ya no se ofrece en contratos,
+     * préstamos ni GPS, y su placa queda libre para registrarla en la ficha del comprador. No se puede si el
+     * cliente o alguno de los copropietarios del vehículo tiene un préstamo activo: el sistema no siempre
+     * sabe qué vehículo respalda cada préstamo (los del sistema anterior no lo tienen anotado).
+     */
+    public function confirmarVenta(): void
+    {
+        $this->autorizarEdicion();
+        $vehiculo = Vehiculo::with('copropietarios')->where('client_id', $this->clientId)->noVendidos()->findOrFail((int) $this->vendiendoId);
+
+        $this->validate(
+            ['fechaVenta' => ['required', 'date', 'before_or_equal:today']],
+            [
+                'fechaVenta.required' => 'Indica el día de la venta.',
+                'fechaVenta.date' => 'El día de la venta no es una fecha válida.',
+                'fechaVenta.before_or_equal' => 'El día de la venta no puede ser posterior a hoy.',
+            ]
+        );
+
+        if ($motivo = $this->motivoParaNoVender($vehiculo)) {
+            $this->dispatch('errorAlert', ['message' => $motivo]);
+
+            return;
+        }
+
+        $vendidoEl = Carbon::parse($this->fechaVenta)->startOfDay();
+        $vehiculo->sinAuditoriaAutomatica(fn () => $vehiculo->update(['estado' => 'vendido', 'vendido_el' => $vendidoEl]));
+        Audit::log("Marcó como vendido el vehículo {$vehiculo->placa} (vendido el {$vendidoEl->format('d/m/Y')})", $vehiculo, [
+            'antes' => ['estado' => 'activo'],
+            'despues' => ['estado' => 'vendido', 'vendido_el' => $vendidoEl->toDateString()],
+        ]);
+
+        $this->vendiendoId = null;
+        $this->limpiarFormulario();
+        $this->msgType = 'ok';
+        $this->msg = "Vehículo {$vehiculo->placa} marcado como vendido. Su placa ya se puede registrar en la ficha del comprador.";
+        $this->dispatch('expediente-actualizado');
+    }
+
+    /** Deshace la venta, salvo que la placa ya se haya registrado en otra ficha. */
+    public function deshacerVenta(int $vehiculoId): void
+    {
+        $this->autorizarEdicion();
+        $vehiculo = Vehiculo::where('client_id', $this->clientId)->where('estado', 'vendido')->findOrFail($vehiculoId);
+
+        if ($registrada = PlacaRegistrada::buscar((string) $vehiculo->placa, $vehiculo->id)) {
+            $this->dispatch('errorAlert', ['message' => "No se puede deshacer: la placa {$vehiculo->placa} ya está registrada en el cliente {$registrada['cliente']}."]);
+
+            return;
+        }
+
+        $antes = $vehiculo->vendido_el?->toDateString();
+        $vehiculo->sinAuditoriaAutomatica(fn () => $vehiculo->update(['estado' => 'activo', 'vendido_el' => null]));
+        Audit::log("Deshizo la venta del vehículo {$vehiculo->placa}", $vehiculo, [
+            'antes' => ['estado' => 'vendido', 'vendido_el' => $antes],
+            'despues' => ['estado' => 'activo'],
+        ]);
+
+        $this->msgType = 'ok';
+        $this->msg = "Se deshizo la venta del vehículo {$vehiculo->placa}.";
+        $this->dispatch('expediente-actualizado');
+    }
+
+    /** Por qué el vehículo no se puede marcar como vendido; null si se puede. */
+    private function motivoParaNoVender(Vehiculo $vehiculo): ?string
+    {
+        $activo = Credit::activo()->where('client_id', $this->clientId)->orderBy('id')->value('id');
+        if ($activo !== null) {
+            return "No se puede marcar como vendido: el cliente tiene el préstamo #{$activo} activo.";
+        }
+
+        foreach ($vehiculo->copropietarios as $copropietario) {
+            $activo = Credit::activo()->where('client_id', $copropietario->id)->orderBy('id')->value('id');
+            if ($activo !== null) {
+                return "No se puede marcar como vendido: el copropietario {$copropietario->fullName()} tiene el préstamo #{$activo} activo.";
+            }
+        }
+
+        $prendado = CreditVehiculo::where('vehiculo_id', $vehiculo->id)
+            ->whereHas('credit', fn ($q) => $q->where('situacion', 'Activo'))
+            ->value('credit_id');
+        if ($prendado !== null) {
+            return "No se puede marcar como vendido: garantiza el préstamo #{$prendado}, que está activo.";
+        }
+
+        return null;
     }
 
     private function autorizarEdicion(): void
@@ -674,7 +792,9 @@ class Vehiculos extends Component
         return view('livewire.clients.vehiculos', [
             // 20/11: qué vehículos son del préstamo de la ruta (los pasos son de cada préstamo).
             'ruta' => RutaExpediente::vehiculosDelPrestamo($this->clientId, $this->prestamo),
-            'listado' => Vehiculo::with('copropietarios')->where('client_id', $this->clientId)->orderBy('id')->get(),
+            // 04/12: los vendidos al final, como historial.
+            'listado' => Vehiculo::with('copropietarios')->where('client_id', $this->clientId)
+                ->orderByRaw("estado = 'vendido'")->orderBy('id')->get(),
             'coproCandidatos' => $candidatos,
             // Sin resultados porque lo buscado es el propio titular: avisar en vez de ofrecer "crear persona".
             'coproAvisoTitular' => $this->coproVehiculoId !== null && $candidatos->isEmpty() && $this->buscaAlTitular($term)
