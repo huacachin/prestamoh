@@ -2842,6 +2842,9 @@ class Create extends Component
         // (que resta esa parte) y el tooltip de la fila Totales.
         $reparto = $this->credit ? MoraPagada::porCuota($this->credit) : [];
         $moraCelda = $this->credit ? MoraPagada::mostradaPorCuota($this->credit, $reparto) : [];
+        // 04/12 (Antony): de esa mora, la ACUMULADA va marcada en ámbar, como en /credits/{id}/schedule.
+        $recibosMoraAcum = $this->credit ? RecibosCuota::moraAcumuladaPorCuota($this->credit) : [];
+        $moraAcum = $this->credit ? MoraPagada::acumulada($this->credit, $moraCelda, $recibosMoraAcum) : ['por_cuota' => [], 'sin_cuota' => 0.0];
         $dHoy = $this->deudaCalcs();
 
         return view('livewire.payments.create', [
@@ -2855,7 +2858,8 @@ class Create extends Component
             'moraExon' => $this->credit ? MoraExonerada::porCuota($this->credit, $moraCelda) : [],
             'recibos' => $this->recibosPorCuota(),
             // 20/11 (Antony, 29404): el recibo de la mora acumulada cobrada aparte, en la fila de su cuota.
-            'recibosMoraAcum' => $this->credit ? RecibosCuota::moraAcumuladaPorCuota($this->credit) : [],
+            'recibosMoraAcum' => $recibosMoraAcum,
+            'moraAcum' => $moraAcum,
             // 17/10 (Antony): mismo desglose por abonos que /credits/{id}/schedule debajo
             // de cada cuota pagada o amortizada en varias veces (clase compartida).
             'abonos' => $this->credit ? AbonosPorCuota::porCredito($this->credit) : [],

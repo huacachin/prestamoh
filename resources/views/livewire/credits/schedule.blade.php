@@ -159,9 +159,10 @@
                                     $mPagFila = $mc['monto'] ?? 0;
                                 @endphp
                                 <td class="text-end" style="white-space:nowrap;">
-                                    @if($mPagFila > 0)
-                                        <span data-bs-toggle="tooltip" data-bs-html="true" title="{{ $mc['detalle'] }}" style="cursor:help;">{{ number_format($mPagFila, 2) }}</span>
-                                    @endif
+                                    {{-- 04/12: la parte acumulada, aparte y en ámbar. --}}
+                                    @include('livewire.payments.partials._mora-pagada', [
+                                        'pagada' => $mPagFila, 'acumulada' => $row['mora_acum'], 'detalle' => $mc['detalle'] ?? null,
+                                    ])
                                     @if($row['mora_exon'] > 0)
                                         @if($mPagFila > 0)<br>@endif
                                         <span class="text-danger" data-bs-toggle="tooltip" title="Mora exonerada" style="cursor:help;">{{ number_format($row['mora_exon'], 2) }} - D. {{ $row['mora_exon_dias'] }}</span>
@@ -242,7 +243,10 @@
                                         {{-- 17/09: mora que entró a caja por encima de lo anotado en
                                              las cuotas (p. ej. MORA ACUM. al cancelar). Misma fila que
                                              "Mora sin cuota asignada" en /payments/create. --}}
-                                        <b><span data-bs-toggle="tooltip" title="Mora sin cuota asignada: entró a caja como mora pero no está anotada en ninguna cuota" style="cursor:help;">{{ number_format($row['mora'], 2) }}</span></b>
+                                        <b>@include('livewire.payments.partials._mora-pagada', [
+                                            'pagada' => $row['mora'], 'acumulada' => $row['mora_acum'],
+                                            'detalle' => 'Mora sin cuota asignada: entró a caja como mora pero no está anotada en ninguna cuota',
+                                        ])</b>
                                     @else
                                         <b>0.00</b>
                                     @endif
@@ -304,7 +308,9 @@
                                 @endphp
                                 <td class="text-end" style="white-space:nowrap;">
                                     @if($moraGlobal > 0)
-                                        <b><span data-bs-toggle="tooltip" data-bs-html="true" title="{{ $tipMoraPagTotal }}" style="cursor:help;">{{ number_format($moraGlobal, 2) }}</span></b>
+                                        <b>@include('livewire.payments.partials._mora-pagada', [
+                                            'pagada' => $moraGlobal, 'acumulada' => $totals['mora_acum'] + $sumOtrosMoraAcum, 'detalle' => $tipMoraPagTotal,
+                                        ])</b>
                                     @endif
                                     @if($exonGlobal > 0)
                                         @if($moraGlobal > 0)<br>@endif

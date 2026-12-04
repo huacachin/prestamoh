@@ -267,6 +267,37 @@ class MoraPagada
     }
 
     /**
+     * De la mora pagada de cada cuota (mostradaPorCuota), cuánta es mora ACUMULADA: la de una cuota ya
+     * pagada, que se cobró aparte (filas 'MA' del cobro, RecibosCuota::moraAcumuladaPorCuota). Nunca más
+     * que lo que muestra la celda. 'sin_cuota' es la mora acumulada que entró a caja con el documento
+     * 'MORA ACUM.' y no está anotada en ninguna cuota (la que se cobra al cancelar).
+     *
+     * 04/12/2026 (Antony): en el cronograma la mora acumulada se distingue de la normal; antes solo se
+     * reconocía por el botón ámbar del recibo.
+     *
+     * @param  array<int, array{monto: float}>  $moraCelda  mostradaPorCuota() ya calculado
+     * @param  array<int, list<array{monto: float}>>|null  $recibos  moraAcumuladaPorCuota() ya calculado
+     * @return array{por_cuota: array<int, float>, sin_cuota: float}
+     */
+    public static function acumulada(Credit $credit, array $moraCelda, ?array $recibos = null): array
+    {
+        $recibos ??= RecibosCuota::moraAcumuladaPorCuota($credit);
+
+        $porCuota = [];
+        foreach ($recibos as $installmentId => $cobros) {
+            $monto = round(min((float) ($moraCelda[$installmentId]['monto'] ?? 0), array_sum(array_column($cobros, 'monto'))), 2);
+            if ($monto > 0) {
+                $porCuota[(int) $installmentId] = $monto;
+            }
+        }
+
+        $enCaja = (float) DB::table('payments')->where('credit_id', $credit->id)
+            ->where('tipo', 'MORA')->where('documento', 'MORA ACUM.')->sum('monto');
+
+        return ['por_cuota' => $porCuota, 'sin_cuota' => round(max(0, $enCaja - array_sum($porCuota)), 2)];
+    }
+
+    /**
      * Reparte $monto en proporción a $pesos, en CENTAVOS ENTEROS y por resto
      * mayor: ninguna parte sale negativa y la suma es exacta por construcción.
      * Antes (17/09) se redondeaba parte por parte y la última se llevaba el

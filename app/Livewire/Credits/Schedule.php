@@ -126,13 +126,16 @@ class Schedule extends Component
         // calcula una sola vez y alimenta también los tooltips de Totales.
         $reparto = MoraPagada::porCuota($this->credit);
         $moraCelda = MoraPagada::mostradaPorCuota($this->credit, $reparto);
+        // 04/12 (Antony): de esa mora, la ACUMULADA (cobrada aparte, después de pagada la cuota) va marcada.
+        $recibosMoraAcum = RecibosCuota::moraAcumuladaPorCuota($this->credit);
+        $moraAcum = MoraPagada::acumulada($this->credit, $moraCelda, $recibosMoraAcum);
 
         // Mora diaria: 5% de la cuota ÷7 semanal / ÷30 mensual (diarios: mora1
         // histórico) — regla centralizada en Credit::moraDiaria().
 
         // ─── Filas del cronograma ────────────────────────────────────────
         $rows = [];
-        $totals = ['capital' => 0, 'interes' => 0, 'excedente' => 0, 'total' => 0, 'mora' => 0, 'pagado' => 0, 'mora_exon' => 0, 'mora_exon_dias' => 0];
+        $totals = ['capital' => 0, 'interes' => 0, 'excedente' => 0, 'total' => 0, 'mora' => 0, 'mora_acum' => 0, 'pagado' => 0, 'mora_exon' => 0, 'mora_exon_dias' => 0];
         $tt = 0;
 
         foreach ($installments as $k => $ins) {
@@ -144,6 +147,8 @@ class Schedule extends Component
 
             // Mora pagada por ESTA cuota: su parte del reparto (+ la propia).
             $mora = (float) ($moraCelda[(int) $ins->id]['monto'] ?? 0);
+            // De esa mora, la acumulada (va dentro de $mora, no se suma aparte).
+            $moraAcumCuota = (float) ($moraAcum['por_cuota'][(int) $ins->id] ?? 0);
 
             $dow = $fechaPago !== '' ? Carbon::parse($fechaPago)->dayOfWeek : null;
             $color = '';
@@ -189,6 +194,7 @@ class Schedule extends Component
             $totals['excedente'] += $exc;
             $totals['total'] += $cap + $int + $exc;
             $totals['mora'] += $mora;
+            $totals['mora_acum'] += $moraAcumCuota;
             $totals['pagado'] += $pagado;
             $totals['mora_exon'] += $moraExon;
             $totals['mora_exon_dias'] += $moraExonDias;
@@ -205,6 +211,7 @@ class Schedule extends Component
                 'excedente' => $exc,
                 'total' => $cap + $int + $exc,
                 'mora' => $mora,
+                'mora_acum' => $moraAcumCuota,
                 'mora_exon' => $moraExon,
                 'mora_exon_dias' => $moraExonDias,
                 'pagado' => $pagado,
@@ -245,6 +252,7 @@ class Schedule extends Component
                 'excedente' => 0,
                 'total' => 0,
                 'mora' => 0.0,
+                'mora_acum' => 0.0,
                 'mora_exon' => 0.0,
                 'mora_exon_dias' => 0,
                 'pagado' => (float) $info['monto'],
@@ -265,9 +273,12 @@ class Schedule extends Component
         // se anota en ninguna cuota). Misma regla que /payments/create. Con
         // esto la columna cuadra: Totales = Σ celdas + esta fila.
         $moraSinCuota = round($cajaMora - $totals['mora'], 2);
+        $sumOtrosMoraAcum = 0.0;
         if ($moraSinCuota > 0.01) {
             $tt++;
             $sumOtrosMora = $moraSinCuota;
+            // La acumulada que se cobró al cancelar: no está en ninguna cuota, sale en esta fila.
+            $sumOtrosMoraAcum = round(min($moraSinCuota, $moraAcum['sin_cuota']), 2);
             $otrosRows[] = [
                 'tipo' => 'otro',
                 'n' => $tt,
@@ -277,6 +288,7 @@ class Schedule extends Component
                 'excedente' => 0,
                 'total' => 0,
                 'mora' => $moraSinCuota,
+                'mora_acum' => $sumOtrosMoraAcum,
                 'mora_exon' => 0.0,
                 'mora_exon_dias' => 0,
                 'pagado' => 0.0,
@@ -306,6 +318,7 @@ class Schedule extends Component
             'totals' => $totals,
             'sumOtros' => $sumOtros,
             'sumOtrosMora' => $sumOtrosMora,
+            'sumOtrosMoraAcum' => $sumOtrosMoraAcum,
             'sumOtrosExon' => $sumOtrosExon,
             'sumOtrosExonDias' => $sumOtrosExonDias,
             'saldo' => $saldo,
@@ -315,7 +328,7 @@ class Schedule extends Component
             // desglose de la mora pagada para los tooltips de la columna Mora
             'recibos' => RecibosCuota::porCuota($this->credit),
             // 20/11 (Antony, 29404): el recibo de la mora acumulada cobrada aparte, en la fila de su cuota.
-            'recibosMoraAcum' => RecibosCuota::moraAcumuladaPorCuota($this->credit),
+            'recibosMoraAcum' => $recibosMoraAcum,
             'moraPagadaCuotas' => $reparto,
             // 17/09: la celda de cada cuota muestra SU parte del reparto (antes
             // pintaba importe_mora, que carga todo el cobro en la primera cuota).

@@ -14,6 +14,7 @@ use App\Models\Payment;
 use App\Models\User;
 use App\Services\Printing\TicketPrinter;
 use App\Support\MoraExonerada;
+use App\Support\MoraPagada;
 use App\Support\RecibosCuota;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -160,6 +161,44 @@ class CobrarMoraAcumuladaTest extends TestCase
         $boton = "Mora acumulada de esta cuota: S/ 4.30, cobrada el 13/11/2026 (recibo #{$cobro->id})";
         $this->assertSame(1, substr_count(Livewire::test(Create::class, ['creditId' => $this->credit->id])->html(), $boton));
         $this->assertSame(1, substr_count(Livewire::test(Schedule::class, ['id' => $this->credit->id])->html(), $boton));
+    }
+
+    /**
+     * 04/12/2026 (Antony): en el cronograma la mora acumulada se distingue de la normal. Va en ámbar dentro
+     * de la celda "Mora" de su cuota y en Totales, en el cronograma y en la pantalla de cobro; en el Excel
+     * tiene su columna. Sigue contando dentro de la mora pagada: no se suma dos veces.
+     */
+    public function test_el_cronograma_distingue_la_mora_acumulada_de_la_normal(): void
+    {
+        $this->cobrarMoraDeLaCuota2(); // 4.30 de mora acumulada de la cuota 2 + la cuota 3 con su mora del día (5.16)
+
+        $celdas = MoraPagada::mostradaPorCuota($this->credit);
+        $this->assertSame(
+            ['por_cuota' => [$this->cuota(2)->id => 4.30], 'sin_cuota' => 0.0],
+            MoraPagada::acumulada($this->credit, $celdas)
+        );
+
+        $cronograma = Livewire::test(Schedule::class, ['id' => $this->credit->id]);
+        $filas = collect($cronograma->viewData('rows'))->keyBy('n');
+        $this->assertSame([4.30, 4.30], [$filas[2]['mora'], $filas[2]['mora_acum']], 'la mora de la cuota 2 es toda acumulada');
+        $this->assertSame([5.16, 0.0], [$filas[3]['mora'], $filas[3]['mora_acum']], 'la de la cuota 3 es la normal de su cobro');
+        $this->assertEqualsWithDelta(9.46, $cronograma->viewData('totals')['mora'], 0.001, 'el total de mora no cambia');
+        $this->assertEqualsWithDelta(4.30, $cronograma->viewData('totals')['mora_acum'], 0.001);
+
+        // En pantalla: la celda de la cuota 2 y la de Totales, en el cronograma y en el cobro.
+        $marca = '>4.30 acum.</span>';
+        $this->assertSame(2, substr_count($cronograma->html(), $marca));
+        $this->assertSame(2, substr_count(Livewire::test(Create::class, ['creditId' => $this->credit->id])->html(), $marca));
+
+        // En el Excel: columna propia, y "Mora" queda con la normal.
+        $this->cajero->givePermissionTo(Permission::findOrCreate('creditos', 'web'));
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $excel = $this->get(route('exports.credits.schedule', $this->credit->id))->assertOk()->getContent();
+        $this->assertSame(1, substr_count($excel, '>Mora Acum.</th>'));
+        $this->assertStringNotContainsString('>Excedente</th>', $excel);
+        // Cuota 2: mora 0.00 y mora acumulada 4.30. Bloque Total: 5.16 y 4.30.
+        $this->assertMatchesRegularExpression('~>2</th>(?:\s*<th[^>]*>[^<]*</th>){4}\s*<th[^>]*>0\.00</th>\s*<th[^>]*>4\.30</th>~', $excel);
+        $this->assertMatchesRegularExpression('~<th[^>]*><b>5\.16</b></th>\s*<th[^>]*><b>4\.30</b></th>~', $excel);
     }
 
     /**

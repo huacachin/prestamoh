@@ -34,6 +34,13 @@
     $totInt = $cuotas->sum('interes');
     $totExc = $cuotas->sum('excedente');
     $totMora = $cuotas->sum('mora');          // mora pagada anotada en cuotas
+    // 04/12/2026 (Antony): el excedente y la mora acumulada van en su propia columna, solo en los créditos
+    // que los tienen (como la columna Excedente de la pantalla). "Mora" queda con la mora normal:
+    // Mora + Mora Acum. es lo que antes decía "Mora", así que los totales del pie no cambian.
+    $tieneExc = $totExc > 0;
+    $totMoraAcum = $cuotas->sum('mora_acum');
+    $otrosMoraAcum = $sumOtrosMoraAcum ?? 0;
+    $tieneMoraAcum = ($totMoraAcum + $otrosMoraAcum) > 0;
     $totPag = $cuotas->sum('pagado');         // capital + interés (+ excedente) pagado en cuotas
     $otros = collect($otrosRows);
     $otrosPag = $sumOtros;                    // pagos fuera del cronograma
@@ -81,8 +88,14 @@
                 <th {!! $hd !!}>Periodo</th>
                 <th {!! $hd !!}>Capital</th>
                 <th {!! $hd !!}>Interes</th>
+                @if($tieneExc)
+                    <th {!! $hd !!}>Excedente</th>
+                @endif
                 <th {!! $hd !!}>Total</th>
                 <th {!! $hd !!}>Mora</th>
+                @if($tieneMoraAcum)
+                    <th {!! $hd !!}>Mora Acum.</th>
+                @endif
                 <th {!! $hd !!}>Pagado</th>
                 <th {!! $hd !!}>Fecha Pago</th>
             </tr>
@@ -95,8 +108,14 @@
                 <th {!! $c !!}>{{ $row['periodo'] }}</th>
                 <th class="num" {!! $c !!}>{{ $n2($row['capital']) }}</th>
                 <th class="num" {!! $c !!}>{{ $n2($row['interes']) }}</th>
+                @if($tieneExc)
+                    <th class="num" {!! $c !!}>{{ $n2($row['excedente']) }}</th>
+                @endif
                 <th class="num" {!! $c !!}>{{ $n2($row['capital'] + $row['interes'] + $row['excedente']) }}</th>
-                <th class="num" {!! $c !!}>{{ $n2($row['mora']) }}</th>
+                <th class="num" {!! $c !!}>{{ $n2($row['mora'] - $row['mora_acum']) }}</th>
+                @if($tieneMoraAcum)
+                    <th class="num" {!! $c !!}>{{ $n2($row['mora_acum']) }}</th>
+                @endif
                 <th class="num" {!! $c !!}>{{ $n2($row['pagado']) }}</th>
                 <th {!! $c !!}>@if($row['pagado'] >= 0.01){{ $row['fecha_pago'] }}@endif</th>
             </tr>
@@ -106,13 +125,19 @@
             <th {!! $sol !!} colspan="2" rowspan="2"><b>Total</b></th>
             <th class="num" {!! $sol !!} rowspan="2"><b>{{ $n2($totCap) }}</b></th>
             <th class="num" {!! $sol !!} rowspan="2"><b>{{ $n2($totInt) }}</b></th>
+            @if($tieneExc)
+                <th class="num" {!! $sol !!} rowspan="2"><b>{{ $n2($totExc) }}</b></th>
+            @endif
             <th class="num" {!! $sol !!} rowspan="2"><b>{{ $n2($totCap + $totInt + $totExc) }}</b></th>
-            <th class="num" {!! $sol !!}><b>{{ $n2($totMora) }}</b></th>
+            <th class="num" {!! $sol !!}><b>{{ $n2($totMora - $totMoraAcum) }}</b></th>
+            @if($tieneMoraAcum)
+                <th class="num" {!! $sol !!}><b>{{ $n2($totMoraAcum) }}</b></th>
+            @endif
             <th class="num" {!! $sol !!}><b>{{ $n2($totPag) }}</b></th>
             <th {!! $sol !!}></th>
         </tr>
         <tr>
-            <td class="num" {!! $sol !!} colspan="2"><b>{{ $n2($totMora + $totPag) }}</b></td>
+            <td class="num" {!! $sol !!} colspan="{{ $tieneMoraAcum ? 3 : 2 }}"><b>{{ $n2($totMora + $totPag) }}</b></td>
             <td {!! $sol !!}></td>
         </tr>
         {{-- Pagos fuera del cronograma (mismas filas que en la pantalla) --}}
@@ -123,28 +148,37 @@
                 <td {!! $c !!}><b>&nbsp;</b></td>
                 <td {!! $c !!}><b>0.00</b></td>
                 <td {!! $c !!}><b>0.00</b></td>
+                @if($tieneExc)
+                    <td {!! $c !!}><b>0.00</b></td>
+                @endif
                 <td {!! $c !!}><b>0.00</b></td>
-                <td class="num" {!! $c !!}><b>{{ $row['mora'] > 0 ? $n2($row['mora']) : '' }}</b></td>
+                <td class="num" {!! $c !!}><b>{{ $row['mora'] - $row['mora_acum'] > 0 ? $n2($row['mora'] - $row['mora_acum']) : '' }}</b></td>
+                @if($tieneMoraAcum)
+                    <td class="num" {!! $c !!}><b>{{ $row['mora_acum'] > 0 ? $n2($row['mora_acum']) : '' }}</b></td>
+                @endif
                 <td class="num" {!! $c !!}><b>{{ $n2($row['pagado']) }}</b></td>
                 <td {!! $c !!}><b>{{ $row['fecha_pago'] }}</b></td>
             </tr>
         @endforeach
         {{-- Pie: Totales de los pagos fuera del cronograma y Saldo, fórmulas del legacy --}}
         <tr>
-            <th {!! $sol !!} colspan="5" rowspan="3"><b>Totales</b></th>
-            <th class="num" {!! $sol !!}><b>{{ $n2($otrosMora) }}</b></th>
+            <th {!! $sol !!} colspan="{{ $tieneExc ? 6 : 5 }}" rowspan="3"><b>Totales</b></th>
+            <th class="num" {!! $sol !!}><b>{{ $n2($otrosMora - $otrosMoraAcum) }}</b></th>
+            @if($tieneMoraAcum)
+                <th class="num" {!! $sol !!}><b>{{ $n2($otrosMoraAcum) }}</b></th>
+            @endif
             <th class="num" {!! $sol !!}><b>{{ $n2($otrosPag) }}</b></th>
             <th {!! $sol !!} rowspan="3"></th>
         </tr>
         <tr>
-            <td class="num" {!! $sol !!} colspan="2"><b>{{ $n2($otrosPag + $otrosMora) }}</b></td>
+            <td class="num" {!! $sol !!} colspan="{{ $tieneMoraAcum ? 3 : 2 }}"><b>{{ $n2($otrosPag + $otrosMora) }}</b></td>
         </tr>
         <tr>
-            <td class="num" {!! $sol !!} colspan="2"><b>{{ $n2($totalPagadoMas) }}</b></td>
+            <td class="num" {!! $sol !!} colspan="{{ $tieneMoraAcum ? 3 : 2 }}"><b>{{ $n2($totalPagadoMas) }}</b></td>
         </tr>
         <tr>
-            <td {!! $sol !!} colspan="5"><font color="red"><b>Saldo</b></font></td>
-            <td class="num" {!! $sol !!} colspan="2"><font color="red"><b>{{ $n2($saldoLegacy) }}</b></font></td>
+            <td {!! $sol !!} colspan="{{ $tieneExc ? 6 : 5 }}"><font color="red"><b>Saldo</b></font></td>
+            <td class="num" {!! $sol !!} colspan="{{ $tieneMoraAcum ? 3 : 2 }}"><font color="red"><b>{{ $n2($saldoLegacy) }}</b></font></td>
             <td {!! $sol !!}></td>
         </tr>
         </tbody>

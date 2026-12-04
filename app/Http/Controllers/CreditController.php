@@ -110,6 +110,7 @@ class CreditController extends Controller
             'totals' => $d['totals'],
             'sumOtros' => $d['sumOtros'],
             'sumOtrosMora' => $d['sumOtrosMora'],
+            'sumOtrosMoraAcum' => $d['sumOtrosMoraAcum'],
             'sumOtrosExon' => $d['sumOtrosExon'],
             'sumOtrosExonDias' => $d['sumOtrosExonDias'],
             'saldo' => $d['saldo'],

@@ -2272,9 +2272,10 @@
                                     $mPag = $mc['monto'] ?? 0;
                                 @endphp
                                 <td class="text-end" style="white-space:nowrap;">
-                                    @if($mPag > 0)
-                                        <span data-bs-toggle="tooltip" data-bs-html="true" title="{{ $mc['detalle'] }}" style="cursor:help;">{{ number_format($mPag, 2) }}</span>
-                                    @endif
+                                    {{-- 04/12: la parte acumulada, aparte y en ámbar (como en /credits/{id}/schedule). --}}
+                                    @include('livewire.payments.partials._mora-pagada', [
+                                        'pagada' => $mPag, 'acumulada' => $moraAcum['por_cuota'][$inst->id] ?? 0, 'detalle' => $mc['detalle'] ?? null,
+                                    ])
                                     @if($me)
                                         @if($mPag > 0)<br>@endif
                                         <span class="text-danger" data-bs-toggle="tooltip" title="Mora exonerada" style="cursor:help;">{{ number_format($me['monto'], 2) }} - D. {{ $me['dias'] }}</span>
@@ -2390,7 +2391,9 @@
                                      informativa, no suma a los demás totales) --}}
                                 <td class="text-end" style="white-space:nowrap;">
                                     @if($tMoraPag > 0)
-                                        <span data-bs-toggle="tooltip" data-bs-html="true" title="{{ $tipMoraPagTotal }}" style="cursor:help;">{{ number_format($tMoraPag, 2) }}</span>
+                                        @include('livewire.payments.partials._mora-pagada', [
+                                            'pagada' => $tMoraPag, 'acumulada' => array_sum($moraAcum['por_cuota']), 'detalle' => $tipMoraPagTotal,
+                                        ])
                                     @endif
                                     @if($tExon > 0)
                                         @if($tMoraPag > 0)<br>@endif
@@ -2482,7 +2485,11 @@
                             @if($moraSinCuota > 0.01)
                                 <tr class="fw-bold" style="background:#f0f0f0;">
                                     <td colspan="{{ $tieneExc ? 9 : 8 }}" class="text-end">Mora sin cuota asignada</td>
-                                    <td class="text-end">{{ number_format($moraSinCuota, 2) }}</td>
+                                    <td class="text-end" style="white-space:nowrap;">
+                                        @include('livewire.payments.partials._mora-pagada', [
+                                            'pagada' => $moraSinCuota, 'acumulada' => $moraAcum['sin_cuota'], 'detalle' => null,
+                                        ])
+                                    </td>
                                     <td></td>
                                     <td></td>
                                     <td></td>

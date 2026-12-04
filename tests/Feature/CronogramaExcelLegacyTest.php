@@ -81,4 +81,56 @@ class CronogramaExcelLegacyTest extends TestCase
         $this->assertStringContainsString('<b>Totales</b>', $xls);
         $this->assertMatchesRegularExpression('~<b>Saldo</b></font></td>\s*<td[^>]*><font color="red"><b>825\.00</b></font>~', $xls);
     }
+
+    /**
+     * 04/12/2026 (Antony): el excedente y la mora acumulada tienen su columna en el Excel, solo en los
+     * créditos que los tienen (el resto conserva las 8 columnas del legacy, test de arriba). La mora
+     * acumulada que se cobró al cancelar no está en ninguna cuota: sale en la fila de fuera del cronograma.
+     */
+    public function test_el_excel_lleva_columnas_de_excedente_y_de_mora_acumulada_si_el_credito_las_tiene(): void
+    {
+        $sede = Headquarter::create(['name' => 'Sede Test', 'status' => 'active']);
+        $asesor = User::factory()->create(['username' => 'asesor-dos', 'name' => 'Asesor Dos', 'headquarter_id' => $sede->id]);
+        $this->actingAs($asesor);
+        $this->seed(PermissionCatalogSeeder::class);
+        $asesor->givePermissionTo('creditos');
+
+        $client = Client::create([
+            'expediente' => '9052', 'nombre' => 'ROSA', 'apellido_pat' => 'DIAZ', 'apellido_mat' => 'TEST',
+            'tipo_documento' => 'DNI', 'documento' => '45000002', 'sexo' => 'F',
+            'headquarter_id' => $sede->id, 'asesor_id' => $asesor->id, 'status' => 'active',
+        ]);
+        $credit = Credit::create([
+            'client_id' => $client->id, 'fecha_prestamo' => '2026-08-03', 'importe' => 1000, 'cuotas' => 4, 'tipo_planilla' => 1,
+            'interes' => 10, 'interes_total' => 100, 'situacion' => 'Activo', 'estado' => 1, 'headquarter_id' => $sede->id, 'user_id' => $asesor->id,
+        ]);
+        $ins = [];
+        foreach (['2026-08-10', '2026-08-17', '2026-08-24', '2026-08-31'] as $i => $venc) {
+            $ins[] = CreditInstallment::create([
+                'credit_id' => $credit->id, 'num_cuota' => $i + 1, 'fecha_vencimiento' => $venc,
+                'importe_cuota' => 250, 'importe_interes' => 25, 'importe_excedente' => 0.10, 'pagado' => $i === 0 ? 1 : 0,
+                'importe_aplicado' => $i === 0 ? 250 : 0, 'interes_aplicado' => $i === 0 ? 25 : 0, 'excedente_aplicado' => $i === 0 ? 0.10 : 0,
+            ]);
+        }
+        foreach ([['CAPITAL', 'CAPITAL', 250, $ins[0]->id], ['INTERES', 'INTERES', 25, $ins[0]->id], ['EXCEDENTE', 'EXCEDENTE', 0.10, $ins[0]->id], ['MORA', 'MORA ACUM.', 7.33, null]] as [$tipo, $documento, $monto, $cuota]) {
+            DB::table('payments')->insert([
+                'credit_id' => $credit->id, 'installment_id' => $cuota, 'modo' => 'CREDITO', 'tipo' => $tipo, 'documento' => $documento,
+                'fecha' => '2026-08-10', 'hora' => '10:00:00', 'monto' => $monto, 'created_at' => now(), 'updated_at' => now(),
+            ]);
+        }
+
+        $xls = $this->get(route('exports.credits.schedule', $credit->id))->assertOk()->getContent();
+
+        // Las dos columnas nuevas, cada una una vez y en su sitio.
+        $this->assertMatchesRegularExpression('~>Interes</th>\s*<th[^>]*>Excedente</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Mora</th>\s*<th[^>]*>Mora Acum\.</th>\s*<th[^>]*>Pagado</th>~', $xls);
+        // Cuota 1: capital 250, interés 25, excedente 0.10, total 275.10, mora 0, mora acumulada 0, pagado 275.10.
+        $this->assertMatchesRegularExpression('~>1</th>\s*<th[^>]*>2026-08-10</th>\s*<th[^>]*>250\.00</th>\s*<th[^>]*>25\.00</th>\s*<th[^>]*>0\.10</th>\s*<th[^>]*>275\.10</th>\s*<th[^>]*>0\.00</th>\s*<th[^>]*>0\.00</th>\s*<th[^>]*>275\.10</th>~', $xls);
+        // Bloque Total: el excedente del cronograma entero (0.40) entre el interés y el total.
+        $this->assertMatchesRegularExpression('~<b>100\.00</b></th>\s*<th[^>]*><b>0\.40</b></th>\s*<th[^>]*><b>1100\.40</b></th>~', $xls);
+        // La mora acumulada cobrada sin cuota: fuera del cronograma, en su columna (la de mora normal, vacía).
+        $this->assertMatchesRegularExpression('~<td[^>]*><b></b></td>\s*<td[^>]*><b>7\.33</b></td>~', $xls);
+        // Pie Totales: mora normal 0.00, acumulada 7.33; con las columnas nuevas el rótulo ocupa 6 y los importes 3.
+        $this->assertMatchesRegularExpression('~colspan="6" rowspan="3"><b>Totales</b></th>\s*<th[^>]*><b>0\.00</b></th>\s*<th[^>]*><b>7\.33</b></th>~', $xls);
+        $this->assertSame(4, preg_match_all('~class="num"[^>]*colspan="3"><(?:b|font)~', $xls), 'las cuatro celdas de importes del pie abarcan Mora, Mora Acum. y Pagado');
+    }
 }
