@@ -207,8 +207,8 @@
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['interes_g'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['mora'], 2) }}</td>
                                 {{-- 04/12 (Antony, 1387 y 1450): esta "Mora A." lleva solo la mora acumulada PAGADA (suma
-                                     en Total); la "Mora A." de título rojo, después del saldo, lleva TODA la acumulada
-                                     del préstamo (pagada + pendiente), sin restarle lo pagado. --}}
+                                     en Total); la "Mora A." de título rojo, después del saldo, lleva la acumulada
+                                     PENDIENTE, ya descontado lo pagado. --}}
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['mora_acum'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['excedente'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['total_pag'], 2) }}</td>
@@ -218,7 +218,9 @@
                                 <td style="{{ $tdStyle }}" class="text-end">
                                     {{ number_format($row['saldo_capital'], 2) }}
                                 </td>
-                                <td style="{{ $tdStyle }}" class="text-end">{{ $row['mora_acum_total'] > 0 ? number_format($row['mora_acum_total'], 2) : '' }}</td>
+                                {{-- 04/12 (Antony): la pendiente en la celda y, en el tooltip de Bootstrap, el total acumulado
+                                     (pagada + pendiente). Tooltip delegado en body (custom.js): sobrevive a los redibujos. --}}
+                                <td class="text-end" @if($row['mora_acum_total'] > 0) data-bs-toggle="tooltip" title="Total acumulado: S/ {{ number_format($row['mora_acum_total'], 2) }}" style="{{ $tdStyle }} cursor:help;" @else style="{{ $tdStyle }}" @endif>{{ $row['mora_sin_cobrar'] > 0 ? number_format($row['mora_sin_cobrar'], 2) : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ $row['mora_s'] > 0 ? $row['mora_s'] : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ $row['mxd'] > 0 ? $row['mxd'] : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-center">{{ $row['dias'] != 0 ? $row['dias'] : '' }}</td>
@@ -258,7 +260,7 @@
                                 <td class="text-end">{{ number_format($totals['excedente'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['total_pag'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['saldo_capital'], 2) }}</td>
-                                <td class="text-end">{{ number_format($totals['mora_acum_total'], 2) }}</td>
+                                <td class="text-end" @if($totals['mora_acum_total'] > 0) data-bs-toggle="tooltip" title="Total acumulado: S/ {{ number_format($totals['mora_acum_total'], 2) }}" style="cursor:help;" @endif>{{ number_format($totals['mora_sin_cobrar'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['mora_x_dia'], 2) }}</td>
                                 <td colspan="5"></td>
                             </tr>

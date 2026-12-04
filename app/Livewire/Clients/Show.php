@@ -122,7 +122,8 @@ class Show extends Component
             'interes_g' => 0,    // sum iminte
             'mora' => 0,    // sum resulMor (mora cobrada con la cuota)
             'mora_acum' => 0,    // mora acumulada cobrada
-            'mora_acum_total' => 0,    // toda la mora acumulada: la pagada más la pendiente (no suma a lo pagado)
+            'mora_sin_cobrar' => 0,    // mora acumulada pendiente, ya descontado lo pagado (no suma a lo pagado)
+            'mora_acum_total' => 0,    // pagada + pendiente: el tooltip de la "Mora A." roja
             'excedente' => 0,    // excedente de redondeo cobrado
             'total_pag' => 0,    // sum (rftq + iminte + mora)
             'saldo_capital' => 0,    // sum saldo2
@@ -137,6 +138,7 @@ class Show extends Component
             $apSum = (float) ($sumNoMoraByCredit[$cr->id] ?? 0); // suma pagos no-MORA
             $moraSum = $moraByCredit[$cr->id]['mora'] ?? 0.0;
             $moraAcumSum = $moraByCredit[$cr->id]['mora_acum'] ?? 0.0;
+            $moraSinCobrar = $moraByCredit[$cr->id]['mora_sin_cobrar'] ?? 0.0;
             $moraAcumTotal = $moraByCredit[$cr->id]['mora_acum_total'] ?? 0.0;
             $excedenteSum = $moraByCredit[$cr->id]['excedente'] ?? 0.0;
 
@@ -219,6 +221,7 @@ class Show extends Component
                 'interes_g' => $iminte,
                 'mora' => $moraSum,
                 'mora_acum' => $moraAcumSum,
+                'mora_sin_cobrar' => $moraSinCobrar,
                 'mora_acum_total' => $moraAcumTotal,
                 'excedente' => $excedenteSum,
                 // Todo lo que pagó: lo mismo que antes, solo que ahora cada parte va en su columna.
@@ -239,6 +242,7 @@ class Show extends Component
             $totals['interes_g'] += $iminte;
             $totals['mora'] += $moraSum;
             $totals['mora_acum'] += $moraAcumSum;
+            $totals['mora_sin_cobrar'] += $moraSinCobrar;
             $totals['mora_acum_total'] += $moraAcumTotal;
             $totals['excedente'] += $excedenteSum;
             $totals['total_pag'] += $rftq + $iminte + $moraSum + $moraAcumSum + $excedenteSum;

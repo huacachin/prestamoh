@@ -64,7 +64,7 @@
                         <th class="text-end">Total</th>
                         <th class="text-end">Pagado</th>
                         {{-- 04/12 (Antony): como en el historial de la ficha. La primera "Mora A." = mora acumulada
-                             pagada; la de título rojo = toda la acumulada del préstamo (pagada + pendiente). --}}
+                             pagada; la de título rojo = la acumulada pendiente, ya descontado lo pagado. --}}
                         <th class="text-end">Mora</th>
                         <th class="text-end">Mora A.</th>
                         <th class="text-end">Exce.</th>
@@ -116,12 +116,13 @@
                             <td class="text-center">{{ $credit->tipoPlanillaLabel() }}</td>
                             <td class="text-end">{{ number_format($total, 2) }}</td>
                             <td class="text-end">{{ number_format($pagado, 2) }}</td>
-                            @php $m = $mora[$credit->id] ?? ['mora' => 0.0, 'mora_acum' => 0.0, 'excedente' => 0.0, 'mora_acum_total' => 0.0]; @endphp
+                            @php $m = $mora[$credit->id] ?? ['mora' => 0.0, 'mora_acum' => 0.0, 'excedente' => 0.0, 'mora_sin_cobrar' => 0.0, 'mora_acum_total' => 0.0]; @endphp
                             <td class="text-end text-nowrap">{{ number_format($m['mora'], 2) }}</td>
                             <td class="text-end text-nowrap">{{ number_format($m['mora_acum'], 2) }}</td>
                             <td class="text-end text-nowrap">{{ number_format($m['excedente'], 2) }}</td>
                             <td class="text-end {{ $saldo > 0 ? 'fw-bold text-danger' : '' }}">{{ number_format($saldo, 2) }}</td>
-                            <td class="text-end text-nowrap">{{ $m['mora_acum_total'] > 0 ? number_format($m['mora_acum_total'], 2) : '' }}</td>
+                            {{-- La pendiente en la celda; el total acumulado (pagada + pendiente) en el tooltip de Bootstrap. --}}
+                            <td class="text-end text-nowrap" @if($m['mora_acum_total'] > 0) data-bs-toggle="tooltip" title="Total acumulado: S/ {{ number_format($m['mora_acum_total'], 2) }}" style="cursor:help;" @endif>{{ $m['mora_sin_cobrar'] > 0 ? number_format($m['mora_sin_cobrar'], 2) : '' }}</td>
                             <td class="text-center"><span class="badge {{ $badge }}" style="font-size:9px;">{{ $credit->situacion }}</span></td>
                             <td class="text-center">{{ $credit->asesor ?: '-' }}</td>
                             <td class="text-center">{{ $credit->user?->username ?? $credit->usuario ?? '-' }}</td>

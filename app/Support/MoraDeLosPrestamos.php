@@ -14,12 +14,13 @@ use Illuminate\Support\Facades\DB;
  *  · mora            → "Mora": la que se cobró junto con la cuota (pagos documento MORA).
  *  · mora_acum       → "Mora A.": la mora acumulada PAGADA (pagos documento 'MORA ACUM.').
  *  · excedente       → "Exce.": el excedente de redondeo de la cuota cobrado.
- *  · mora_sin_cobrar → la mora acumulada pendiente, la de las cuotas que se pagaron con atraso sin cobrarles
- *                      la mora (MoraExonerada; la misma de la fila Totales del cronograma).
- *  · mora_acum_total → "Mora A." con el título en ROJO: toda la mora acumulada del préstamo, la pagada más
- *                      la pendiente. Mismo día, Antony (ficha 1450, #29378: pagada 103.53 y pendiente 10.02):
- *                      "ya no será MAP, ambos que se llamen Mora A.; el que antes era MAP que se mantenga en
- *                      rojo y que no se reste lo pagado, sino que salga el total" (113.55).
+ *  · mora_sin_cobrar → "Mora A." con el título en ROJO: la mora acumulada PENDIENTE, la de las cuotas que
+ *                      se pagaron con atraso sin cobrarles la mora (MoraExonerada; la misma de la fila
+ *                      Totales del cronograma). Ya descontado lo pagado.
+ *  · mora_acum_total → la pagada más la pendiente. Ese mismo día Antony pidió primero que la columna roja
+ *                      mostrara este total ("que no se reste lo pagado", ficha 1450, #29378: 113.55) y al
+ *                      verlo volvió a la pendiente ("sí hay que quitarle el monto pagado", 10.02). Queda
+ *                      calculado por si lo vuelve a pedir; hoy ninguna pantalla lo muestra.
  *
  * La pendiente tiene dos límites: solo préstamos de 2 o más cuotas, la regla del resumen de la ficha
  * (25/10/2026, #29413: en los de una cuota repetía los días de su propia mora), y solo los activos o
