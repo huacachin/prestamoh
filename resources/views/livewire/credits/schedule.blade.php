@@ -165,7 +165,7 @@
                                     ])
                                     @if($row['mora_exon'] > 0)
                                         @if($mPagFila > 0)<br>@endif
-                                        <span class="text-danger" data-bs-toggle="tooltip" title="Mora exonerada" style="cursor:help;">{{ number_format($row['mora_exon'], 2) }} - D. {{ $row['mora_exon_dias'] }}</span>
+                                        @include('livewire.payments.partials._mora-sin-cobrar', ['monto' => $row['mora_exon'], 'dias' => $row['mora_exon_dias']])
                                     @endif
                                     @if($mPagFila <= 0 && $row['mora_exon'] <= 0)
                                         0.00
@@ -314,7 +314,7 @@
                                     @endif
                                     @if($exonGlobal > 0)
                                         @if($moraGlobal > 0)<br>@endif
-                                        <b><span class="text-danger" data-bs-toggle="tooltip" title="Mora exonerada" style="cursor:help;">{{ number_format($exonGlobal, 2) }}@if($exonDiasGlobal > 0) - D. {{ $exonDiasGlobal }}@endif</span></b>
+                                        <b>@include('livewire.payments.partials._mora-sin-cobrar', ['monto' => $exonGlobal, 'dias' => $exonDiasGlobal])</b>
                                     @endif
                                     @if($moraGlobal <= 0 && $exonGlobal <= 0)
                                         <b>0.00</b>
@@ -401,6 +401,7 @@
                         @endif
                     </tbody>
                 </table>
+                @include('livewire.payments.partials._mora-leyenda')
             </div>
         </div>
     </div>

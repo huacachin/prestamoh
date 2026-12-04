@@ -202,6 +202,36 @@ class CobrarMoraAcumuladaTest extends TestCase
     }
 
     /**
+     * 04/12/2026 (Antony, 28945: "no sale la mora acumulada"): la mora de las cuotas pagadas con atraso sin
+     * cobrarla es la mora acumulada sin cobrar. Salía en rojo y solo el tooltip decía "Mora exonerada"; ahora
+     * lleva el rótulo "acum." y hay una leyenda de colores bajo la tabla. Al cobrarla pasa a ámbar.
+     */
+    public function test_la_mora_acumulada_sin_cobrar_va_en_rojo_con_su_rotulo(): void
+    {
+        $enRojo = function (string $html): array {
+            preg_match_all('~class="text-danger mora-sin-cobrar"[^>]*>(.*?)</span>~s', $html, $m);
+
+            // Livewire mete marcas de bloque (comentarios) dentro del texto: se quitan.
+            return array_map(fn (string $texto): string => trim((string) preg_replace('/\s+/', ' ', strip_tags($texto))), $m[1]);
+        };
+
+        // Cuotas 1 y 2 pagadas con 2 y 5 días de atraso sin cobrarles mora: sus celdas y la de Totales.
+        $esperado = ['1.72 acum. - D. 2', '4.30 acum. - D. 5', '6.02 acum. - D. 7'];
+        $cronograma = Livewire::test(Schedule::class, ['id' => $this->credit->id])->html();
+        $this->assertSame($esperado, $enRojo($cronograma));
+        $this->assertSame($esperado, $enRojo(Livewire::test(Create::class, ['creditId' => $this->credit->id])->html()));
+        $this->assertStringContainsString('title="Mora acumulada sin cobrar: la cuota se pagó con atraso y esta mora no se cobró"', $cronograma);
+        $this->assertStringNotContainsString('title="Mora exonerada"', $cronograma);
+        $this->assertSame(1, substr_count($cronograma, 'mora-leyenda'), 'la leyenda de colores, una vez bajo la tabla');
+
+        // Cobrada la de la cuota 2, esa pasa a ámbar; la de la cuota 1 sigue en rojo.
+        $this->cobrarMoraDeLaCuota2();
+        $despues = Livewire::test(Schedule::class, ['id' => $this->credit->id])->html();
+        $this->assertSame(['1.72 acum. - D. 2', '1.72 acum. - D. 2'], $enRojo($despues));
+        $this->assertSame(2, substr_count($despues, '>4.30 acum.</span>'));
+    }
+
+    /**
      * 27/11/2026 (Antony, 29397): el recibo del botón ámbar se abría entero, con las cuotas y moras que ese
      * cobro pagó, en la fila de una cuota pagada semanas antes: "es como si el pago se hubiese realizado en
      * esas fechas". Ahí sale solo la mora acumulada de esa cuota; el recibo completo sigue donde estaba.
