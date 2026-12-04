@@ -4,9 +4,14 @@ namespace Tests\Feature;
 
 use App\Livewire\Reports\CashGeneral2;
 use App\Models\CashOpening;
+use App\Models\Client;
+use App\Models\Credit;
 use App\Models\Expense;
+use App\Models\Headquarter;
 use App\Models\Income;
+use App\Models\Payment;
 use App\Models\User;
+use App\Services\CajaDailyService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -120,5 +125,43 @@ class CajaGeneral2SaldoTest extends TestCase
             );
             $saldoAyer = $d['saldo'];
         }
+    }
+
+    /**
+     * 04/12/2026 (Antony: "no cuadra con Caja General 1 y parece que no se está sumando el excedente"): el
+     * ingreso por créditos del día lleva también el excedente de redondeo de la cuota, y es el mismo total
+     * del día de Caja General 1 (capital + interés + excedente + mora).
+     */
+    public function test_el_ingreso_por_creditos_suma_el_excedente_y_cuadra_con_caja_general_1(): void
+    {
+        $this->travelTo('2026-09-18');
+        $sede = Headquarter::create(['name' => 'Sede Caja 2', 'status' => 'active']);
+        $this->actingAs(User::factory()->create(['username' => 'caja-g2-exc', 'headquarter_id' => $sede->id]));
+        $client = Client::create([
+            'expediente' => '9997', 'nombre' => 'CAJA', 'apellido_pat' => 'DOS',
+            'tipo_documento' => 'DNI', 'documento' => '49000003', 'sexo' => 'M',
+            'headquarter_id' => $sede->id, 'status' => 'active',
+        ]);
+        $credit = Credit::create([
+            'client_id' => $client->id, 'fecha_prestamo' => '2026-07-01',
+            'importe' => 1000, 'cuotas' => 4, 'tipo_planilla' => 1, 'interes' => 10,
+            'situacion' => 'Activo', 'estado' => 1, 'headquarter_id' => $sede->id,
+        ]);
+        foreach ([['CAPITAL', 100], ['INTERES', 20], ['EXCEDENTE', 0.38], ['MORA', 5]] as [$tipo, $monto]) {
+            Payment::create([
+                'credit_id' => $credit->id, 'fecha' => '2026-08-15', 'tipo' => $tipo,
+                'documento' => $tipo, 'monto' => $monto, 'detalle' => 'Pago : X Cuota: 1/4',
+                'user_id' => auth()->id(), 'headquarter_id' => $sede->id,
+            ]);
+        }
+
+        $dia = collect($this->dias())->firstWhere('date', '2026-08-15');
+        $porCreditos = collect($dia['items'])->first(fn (array $item): bool => $item['detalle'] === 'CREDITO' && $item['ingreso'] > 0);
+
+        $this->assertEqualsWithDelta(125.38, $porCreditos['ingreso'], 0.001, 'capital + interés + excedente + mora');
+
+        $totalCaja1 = collect(app(CajaDailyService::class)->ingresosPorDia(2026, 8, null, '2026-08-31')['2026-08-15'])
+            ->sum(fn (array $ingreso): float => $ingreso['total'] + $ingreso['excedente'] + $ingreso['mora']);
+        $this->assertEqualsWithDelta($totalCaja1, $porCreditos['ingreso'], 0.001, 'el mismo total del día de Caja General 1');
     }
 }

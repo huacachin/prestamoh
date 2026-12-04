@@ -236,6 +236,10 @@ class CashGeneral2 extends Component
     /**
      * Calcula el ingreso crédito del día replicando la lógica del legacy CashGeneral1.
      * Equivale a sum por crédito de (montotX + mora), que se guardaba en huaca_totalesmor.
+     *
+     * 04/12/2026 (Antony: "no cuadra con Caja General 1 y parece que no se está sumando el excedente"): suma
+     * también los cobros de tipo EXCEDENTE, que existen desde el 11/09/2026 y Caja General 1 ya contaba. La
+     * diferencia entre los dos reportes era, día por día, exactamente ese excedente.
      */
     private function calcularTotalIngresoCredito($dayPayments, string $date, array $pagosPreviosPorCredito): float
     {
@@ -253,6 +257,9 @@ class CashGeneral2 extends Component
             $fechaCan = $credit->fecha_cancelacion?->format('Y-m-d');
             $totalSinMora = (float) $pays->whereIn('tipo', ['CAPITAL', 'INTERES'])->sum('monto');
             $mora = (float) $pays->where('tipo', 'MORA')->sum('monto');
+            // Excedente de redondeo de la cuota uniforme: efectivo que entra a caja aparte del capital, el
+            // interés y la mora. Caja General 1 lo suma en su propia columna.
+            $excedente = (float) $pays->where('tipo', 'EXCEDENTE')->sum('monto');
 
             if ($isRefi && $fechaCan === $date) {
                 // RAMA REFI cancelado este día
@@ -269,7 +276,7 @@ class CashGeneral2 extends Component
                 $montotX = $totalSinMora;
             }
 
-            $totalConMora += $montotX + $mora;
+            $totalConMora += $montotX + $excedente + $mora;
         }
 
         return $totalConMora;
