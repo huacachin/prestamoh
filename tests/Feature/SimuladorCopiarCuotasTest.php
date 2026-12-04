@@ -44,7 +44,9 @@ class SimuladorCopiarCuotasTest extends TestCase
         $this->assertStringContainsString('x-data="ventanaLibre({ x: v.x, y: v.y, w: 440 })" class="card shadow sim-ventana"', $html);
         $this->assertStringContainsString('x-on:pointerdown="iniciarArrastre($event)" x-on:pointermove="arrastrar($event)"', $html, 'se arrastra desde la cabecera');
         $this->assertStringContainsString(':style="{ zIndex: v.z }" x-on:pointerdown="alFrente(v)"', $html, 'la que se toca pasa al frente');
-        $this->assertStringContainsString('Detalle de Pago · Mes <span x-text="v.meses"></span>', $html);
+        // 04/12/2026 (Antony): el título destaca el capital simulado y el plazo, en vez de "Detalle de Pago".
+        $this->assertStringContainsString('Capital <span style="font-size:15px;">S/ <span x-text="fmt(v.capital)"></span></span> · <span x-text="v.meses"></span>', $html);
+        $this->assertStringNotContainsString('Detalle de Pago', $html);
         $this->assertStringContainsString('x-on:click.prevent="cerrar(v.id)"', $html);
         $this->assertStringContainsString('x-on:keydown.escape.window="cerrarUltima()"', $html);
         $this->assertStringContainsString('x-on:simulacion-nueva.window="cerrarTodas()"', $html, 'Procesar cierra las de la simulación anterior');
@@ -78,7 +80,8 @@ class SimuladorCopiarCuotasTest extends TestCase
         $this->assertStringContainsString("'mensual' : 'mensuales'", $xdata);
         $this->assertStringContainsString("'semanal' : 'semanales'", $xdata);
         $this->assertStringContainsString("'diaria' : 'diarias'", $xdata);
-        $this->assertStringContainsString("(n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de ' + this.fmt(c)", $xdata);
+        // 04/12/2026 (Antony): el texto copiado nombra también el capital: "Capital S/ 10,000.00 · 24 Cuotas semanales de S/ 516.70".
+        $this->assertStringContainsString("return 'Capital S/ ' + this.fmt(v.capital) + ' · ' + n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de S/ ' + this.fmt(c);", $xdata);
         $this->assertStringContainsString("const c = tipo === 'mensual' ? v.monto : (tipo === 'semanal' ? v.semanal : v.diario);", $xdata, 'copia las mismas cuotas que se ven');
         $this->assertStringContainsString('navigator.clipboard.writeText(t)', $xdata);
         $this->assertStringNotContainsString('"', $xdata);
@@ -102,7 +105,7 @@ class SimuladorCopiarCuotasTest extends TestCase
         $this->assertSame(516.7, $simulador->viewData('semanal')[6]['pagar'], 'la misma semanal de la tabla');
 
         $html = $simulador->html();
-        $this->assertStringContainsString('@click.prevent="abrir(2066.7, 6, 516.7, 86.2)"', $html);
+        $this->assertStringContainsString('@click.prevent="abrir(2066.7, 6, 516.7, 86.2, 10000)"', $html, 'con el capital simulado');
         $this->assertStringContainsString('<b x-text="fmt(v.semanal)"></b>', $html);
         $this->assertStringContainsString('<b x-text="fmt(v.semanal*(4*v.meses))"></b>', $html);
         $this->assertStringContainsString('<b x-text="fmt(v.diario*(4*v.meses*6))"></b>', $html);

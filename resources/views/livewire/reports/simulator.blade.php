@@ -9,12 +9,12 @@
      (assets/js/ventanas-flotantes.js). --}}
 <div class="container-fluid" x-data="{
         ventanas: [], seq: 0, topZ: 1080, copiado: '',
-        abrir(m, n, s, d) {
-            const monto = parseFloat(m) || 0, meses = parseInt(n) || 0, semanal = parseFloat(s) || 0, diario = parseFloat(d) || 0;
+        abrir(m, n, s, d, c) {
+            const monto = parseFloat(m) || 0, meses = parseInt(n) || 0, semanal = parseFloat(s) || 0, diario = parseFloat(d) || 0, capital = parseFloat(c) || 0;
             const ya = this.ventanas.find(v => v.meses === meses);
             if (ya) { this.alFrente(ya); return; }
             const k = this.ventanas.length % 8;
-            this.ventanas.push({ id: ++this.seq, monto: monto, semanal: semanal, diario: diario, meses: meses, x: 90 + k * 30, y: 90 + k * 30, z: ++this.topZ });
+            this.ventanas.push({ id: ++this.seq, capital: capital, monto: monto, semanal: semanal, diario: diario, meses: meses, x: 90 + k * 30, y: 90 + k * 30, z: ++this.topZ });
         },
         cerrar(id) { this.ventanas = this.ventanas.filter(v => v.id !== id); },
         cerrarTodas() { this.ventanas = []; },
@@ -25,7 +25,7 @@
             const n = tipo === 'mensual' ? v.meses : (tipo === 'semanal' ? 4 * v.meses : 4 * v.meses * 6);
             const c = tipo === 'mensual' ? v.monto : (tipo === 'semanal' ? v.semanal : v.diario);
             const adj = tipo === 'mensual' ? (n === 1 ? 'mensual' : 'mensuales') : (tipo === 'semanal' ? (n === 1 ? 'semanal' : 'semanales') : (n === 1 ? 'diaria' : 'diarias'));
-            return n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de ' + this.fmt(c);
+            return 'Capital S/ ' + this.fmt(v.capital) + ' · ' + n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de S/ ' + this.fmt(c);
         },
         async copiar(v, tipo) {
             const t = this.cuotas(v, tipo), clave = v.id + ':' + tipo;
@@ -142,7 +142,7 @@
                                             @for($i = $from; $i <= $to; $i++)
                                                 <td class="text-end">
                                                     <a href="#" class="text-primary fw-semibold text-decoration-underline"
-                                                       @click.prevent="abrir({{ $mensual[$i]['pagar'] }}, {{ $i }}, {{ $mensual[$i]['semanal'] }}, {{ $mensual[$i]['diario'] }})"
+                                                       @click.prevent="abrir({{ $mensual[$i]['pagar'] }}, {{ $i }}, {{ $mensual[$i]['semanal'] }}, {{ $mensual[$i]['diario'] }}, {{ (float) $capital }})"
                                                        title="Ver detalle (se abre en una ventanita; puedes abrir varias)">{{ number_format($mensual[$i]['pagar'], 2) }}</a>
                                                 </td>
                                                 <td class="text-end" style="color:red;">{{ number_format($mensual[$i]['mora'], 2) }}</td>
@@ -204,7 +204,8 @@
                          style="background:#009bdc; color:#fff;"
                          x-on:pointerdown="iniciarArrastre($event)" x-on:pointermove="arrastrar($event)"
                          x-on:pointerup="soltar($event)" x-on:pointercancel="soltar($event)">
-                        <b style="font-size:13px;">Detalle de Pago · Mes <span x-text="v.meses"></span> · S/ <span x-text="fmt(v.monto)"></span></b>
+                        {{-- 04/12 (Antony): el título destaca el capital simulado y el plazo. --}}
+                        <b style="font-size:13px;">Capital <span style="font-size:15px;">S/ <span x-text="fmt(v.capital)"></span></span> · <span x-text="v.meses"></span> <span x-text="v.meses === 1 ? 'mes' : 'meses'"></span></b>
                         <a href="#" x-on:click.prevent="cerrar(v.id)" title="Cerrar (Esc cierra la de arriba)" style="color:#fff; text-decoration:none; font-size:20px; line-height:1;">&times;</a>
                     </div>
                     <div class="card-body p-2">
