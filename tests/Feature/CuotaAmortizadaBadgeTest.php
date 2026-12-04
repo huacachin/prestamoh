@@ -63,4 +63,44 @@ class CuotaAmortizadaBadgeTest extends TestCase
             $this->assertMatchesRegularExpression('/>Vencida<\/span>(?:\s|<!--.*?-->)*<span class="badge bg-info text-dark"[^>]*>Amortizada<\/span>/s', $html, $pantalla);
         }
     }
+
+    /**
+     * 04/12/2026 (Antony, #29331): al cambiar el monto a pagar (o cualquier otra acción) el cronograma de la pantalla
+     * de cobro cambiaba de orden: Livewire recarga las cuotas sin el orden con que se cargaron al entrar.
+     */
+    public function test_el_cronograma_del_cobro_no_cambia_de_orden_al_hacer_una_accion(): void
+    {
+        DB::table('headquarters')->insertOrIgnore([
+            'id' => 1, 'name' => 'Principal', 'empresa' => 'Huacachin', 'status' => 'active', 'sort_order' => 1,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $this->actingAs(User::factory()->create(['username' => 'tester-orden', 'headquarter_id' => 1]));
+
+        $client = Client::create(['nombre' => 'Cliente Orden']);
+        $credit = Credit::create([
+            'client_id' => $client->id, 'fecha_prestamo' => now()->format('Y-m-d'),
+            'importe' => 1000, 'cuotas' => 4, 'tipo_planilla' => 1, 'interes' => 10,
+            'interes_total' => 100, 'situacion' => 'Activo', 'estado' => 1,
+        ]);
+        // Guardadas en otro orden que el de las cuotas (como queda un cronograma rehecho): sin ORDER BY salen 4, 3, 2, 1.
+        foreach ([4, 3, 2, 1] as $n) {
+            CreditInstallment::create([
+                'credit_id' => $credit->id, 'num_cuota' => $n,
+                'fecha_vencimiento' => now()->addWeeks($n)->format('Y-m-d'),
+                'importe_cuota' => 250, 'importe_interes' => 25, 'importe_aplicado' => 0, 'interes_aplicado' => 0, 'pagado' => 0,
+            ]);
+        }
+        $orden = function ($componente): array {
+            preg_match_all('~wire:key="cuota-(\d+)"~', $componente->html(), $m);
+
+            return CreditInstallment::whereKey($m[1])->get()->sortBy(fn ($i) => array_search((string) $i->id, $m[1], true))->pluck('num_cuota')->values()->all();
+        };
+
+        $cobro = Livewire::test(Create::class, ['creditId' => $credit->id]);
+        $this->assertSame([1, 2, 3, 4], $orden($cobro), 'al entrar');
+
+        $cobro->set('monto', 100);
+        $this->assertSame([1, 2, 3, 4], $orden($cobro), 'después de cambiar el monto a pagar');
+        $this->assertSame([1, 2, 3, 4], $cobro->instance()->credit->installments->pluck('num_cuota')->all());
+    }
 }

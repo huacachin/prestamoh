@@ -2811,8 +2811,33 @@ class Create extends Component
         $this->dispatch('monto-usado', monto: $this->monto);
     }
 
+    /**
+     * 04/12/2026 (Antony, #29331: "si cambio el monto a pagar o hago otra acción, el cronograma cambia su orden"):
+     * en cada acción Livewire vuelve a cargar el crédito sin sus cuotas, y al pedirlas se cargaban SIN el orden con
+     * que se cargaron al entrar: MySQL las devuelve como le conviene (en el 29331, de la 15 a la 48 y después de la 1
+     * a la 14). Además de la tabla, eso movía el first()/last() de deudaCalcs(). Se cargan (u ordenan, si ya están)
+     * por número de cuota al despertar el componente y antes de pintar.
+     */
+    public function hydrate(): void
+    {
+        $this->ordenarCuotas();
+    }
+
+    private function ordenarCuotas(): void
+    {
+        if ($this->credit === null) {
+            return;
+        }
+
+        $this->credit->setRelation('installments', $this->credit->relationLoaded('installments')
+            ? $this->credit->installments->sortBy([['num_cuota', 'asc'], ['id', 'asc']])->values()
+            : $this->credit->installments()->orderBy('num_cuota')->orderBy('id')->get());
+    }
+
     public function render()
     {
+        $this->ordenarCuotas();
+
         // Límite inferior del simulador: la fecha del último pago registrado.
         // Desde ahí los aplicados de las cuotas no han cambiado, así que el
         // cálculo hacia atrás es exacto; antes de esa fecha mezclaría el
