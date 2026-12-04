@@ -195,7 +195,7 @@ class CobrarMoraAcumuladaTest extends TestCase
         app(PermissionRegistrar::class)->forgetCachedPermissions();
         $excel = $this->get(route('exports.credits.schedule', $this->credit->id))->assertOk()->getContent();
         $this->assertSame(1, substr_count($excel, '>Mora Acum.</th>'));
-        $this->assertStringNotContainsString('>Excedente</th>', $excel);
+        $this->assertStringNotContainsString('>Exced.</th>', $excel);
         // Cuota 2: mora 0.00 y mora acumulada 4.30. Bloque Total: 5.16 y 4.30.
         $this->assertMatchesRegularExpression('~>2</th>(?:\s*<th[^>]*>[^<]*</th>){4}\s*<th[^>]*>0\.00</th>\s*<th[^>]*>4\.30</th>~', $excel);
         $this->assertMatchesRegularExpression('~<th[^>]*><b>5\.16</b></th>\s*<th[^>]*><b>4\.30</b></th>~', $excel);

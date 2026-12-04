@@ -89,7 +89,7 @@
                 <th {!! $hd !!}>Capital</th>
                 <th {!! $hd !!}>Interes</th>
                 @if($tieneExc)
-                    <th {!! $hd !!}>Excedente</th>
+                    <th {!! $hd !!}>Exced.</th>
                 @endif
                 <th {!! $hd !!}>Total</th>
                 <th {!! $hd !!}>Mora</th>

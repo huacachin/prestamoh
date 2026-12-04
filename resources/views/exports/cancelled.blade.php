@@ -33,7 +33,7 @@
                 <th {!! $hd !!} width="50">%</th>
                 <th {!! $hd !!} width="100">S/</th>
                 <th {!! $hd !!} width="80">Mora</th>
-                <th {!! $hd !!} width="80">Excedente</th>
+                <th {!! $hd !!} width="80">Exced.</th>
                 <th {!! $hd !!} width="80">S/</th>
                 <th {!! $hd !!} width="50">MxD</th>
                 <th {!! $hd !!} width="50">Dias</th>

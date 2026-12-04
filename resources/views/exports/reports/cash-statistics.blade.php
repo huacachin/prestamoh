@@ -55,7 +55,7 @@
                 <th {!! $hd !!} colspan="3">Mensual</th>
                 <th {!! $hd !!} colspan="3">Semanal</th>
                 <th {!! $hd !!} colspan="3">Diario</th>
-                <th {!! $hd !!} rowspan="2">Excedente</th>
+                <th {!! $hd !!} rowspan="2">Exced.</th>
                 <th {!! $hd !!} rowspan="2">Total</th>
                 <th {!! $hd !!} rowspan="2">Fijos</th>
                 <th {!! $hd !!} rowspan="2">Otros</th>
@@ -154,7 +154,7 @@
                 <th {!! $hd !!} colspan="3">Mensual</th>
                 <th {!! $hd !!} colspan="3">Semanal</th>
                 <th {!! $hd !!} colspan="3">Diario</th>
-                <th {!! $hd !!} rowspan="2">Excedente</th>
+                <th {!! $hd !!} rowspan="2">Exced.</th>
                 <th {!! $hd !!} rowspan="2">Total</th>
                 <th {!! $hd !!} rowspan="2">Fijos</th>
                 <th {!! $hd !!} rowspan="2">Otros</th>
@@ -278,7 +278,7 @@
                 <th {!! $hd !!} colspan="3">Mensual</th>
                 <th {!! $hd !!} colspan="3">Semanal</th>
                 <th {!! $hd !!} colspan="3">Diario</th>
-                <th {!! $hd !!} rowspan="2">Excedente</th>
+                <th {!! $hd !!} rowspan="2">Exced.</th>
                 <th {!! $hd !!} rowspan="2">Total</th>
                 <th {!! $hd !!} rowspan="2">Fijos</th>
                 <th {!! $hd !!} rowspan="2">Otros</th>

@@ -92,7 +92,7 @@
                                         <th colspan="3">Mensual</th>
                                         <th colspan="3">Semanal</th>
                                         <th colspan="3">Diario</th>
-                                        <th rowspan="2" class="align-middle">Excedente</th>
+                                        <th rowspan="2" class="align-middle">Exced.</th>
                                         <th rowspan="2" class="align-middle">Total</th>
                                         <th rowspan="2" class="align-middle">Fijos</th>
                                         <th rowspan="2" class="align-middle">Otros</th>
@@ -204,7 +204,7 @@
                                         <th colspan="3">Mensual</th>
                                         <th colspan="3">Semanal</th>
                                         <th colspan="3">Diario</th>
-                                        <th rowspan="2" class="align-middle">Excedente</th>
+                                        <th rowspan="2" class="align-middle">Exced.</th>
                                         <th rowspan="2" class="align-middle">Total</th>
                                         <th rowspan="2" class="align-middle">Fijos</th>
                                         <th rowspan="2" class="align-middle">Otros</th>
@@ -338,7 +338,7 @@
                                         <th colspan="3">Mensual</th>
                                         <th colspan="3">Semanal</th>
                                         <th colspan="3">Diario</th>
-                                        <th rowspan="2" class="align-middle">Excedente</th>
+                                        <th rowspan="2" class="align-middle">Exced.</th>
                                         <th rowspan="2" class="align-middle">Total</th>
                                         <th rowspan="2" class="align-middle">Fijos</th>
                                         <th rowspan="2" class="align-middle">Otros</th>

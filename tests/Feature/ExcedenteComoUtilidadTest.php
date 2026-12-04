@@ -113,7 +113,7 @@ class ExcedenteComoUtilidadTest extends TestCase
         $this->assertEqualsWithDelta(0.38, $anio['excedente'], 0.001);
         $this->assertEqualsWithDelta(35.38, $anio['total'], 0.001);
 
-        $this->assertSame(3, substr_count($estadistica->html(), '>Excedente</th>'), 'la columna va en las tres tablas');
+        $this->assertSame(3, substr_count($estadistica->html(), '>Exced.</th>'), 'la columna va en las tres tablas');
     }
 
     public function test_los_excel_de_caja_general_3_y_de_la_estadistica_llevan_el_excedente(): void
@@ -124,7 +124,7 @@ class ExcedenteComoUtilidadTest extends TestCase
         $this->assertStringContainsString('>35.38<', $caja3);
 
         $estadistica = $this->get(route('exports.reports.cash-statistics', ['month' => 9, 'year' => 2026]))->assertOk()->getContent();
-        $this->assertSame(3, substr_count($estadistica, '>Excedente</th>'));
+        $this->assertSame(3, substr_count($estadistica, '>Exced.</th>'));
         $this->assertStringContainsString('>0.38<', $estadistica);
         $this->assertStringContainsString('>25.38<', $estadistica);
     }

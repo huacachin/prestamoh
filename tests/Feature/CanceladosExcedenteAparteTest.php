@@ -95,7 +95,7 @@ class CanceladosExcedenteAparteTest extends TestCase
         // La base de la utilidad no cambia: interés 200 + mora 5 + excedente 0.80 (antes los 0.80 iban dentro de la mora).
         $this->assertEqualsWithDelta(205.80, $totales['distribution_base'], 0.001);
 
-        $reporte->assertSeeHtml('<th>Excedente</th>');
+        $reporte->assertSeeHtml('<th>Exced.</th>');
     }
 
     public function test_el_excel_lleva_la_columna_de_excedente(): void
@@ -105,7 +105,7 @@ class CanceladosExcedenteAparteTest extends TestCase
         $excel = $this->get(route('exports.reports.cancelled', ['selemes' => '11', 'selecano' => '2026']))->assertOk()->getContent();
 
         // Mora, Excedente y Total de la fila, en ese orden; y en el pie, mora 5.00, excedente 0.40 y la base 105.40.
-        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th[^>]*>Excedente</th>~', $excel);
+        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th[^>]*>Exced\.</th>~', $excel);
         $this->assertMatchesRegularExpression('~<td[^>]*>5</td>\s*<td[^>]*>0\.4</td>\s*<td[^>]*>1100\.00</td>~', $excel);
         $this->assertMatchesRegularExpression('~>5\.00</td>\s*<td[^>]*>0\.40</td>~', $excel);
         $this->assertStringContainsString('>105.40</td>', $excel);

@@ -122,7 +122,7 @@ class CronogramaExcelLegacyTest extends TestCase
         $xls = $this->get(route('exports.credits.schedule', $credit->id))->assertOk()->getContent();
 
         // Las dos columnas nuevas, cada una una vez y en su sitio.
-        $this->assertMatchesRegularExpression('~>Interes</th>\s*<th[^>]*>Excedente</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Mora</th>\s*<th[^>]*>Mora Acum\.</th>\s*<th[^>]*>Pagado</th>~', $xls);
+        $this->assertMatchesRegularExpression('~>Interes</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Mora</th>\s*<th[^>]*>Mora Acum\.</th>\s*<th[^>]*>Pagado</th>~', $xls);
         // Cuota 1: capital 250, interés 25, excedente 0.10, total 275.10, mora 0, mora acumulada 0, pagado 275.10.
         $this->assertMatchesRegularExpression('~>1</th>\s*<th[^>]*>2026-08-10</th>\s*<th[^>]*>250\.00</th>\s*<th[^>]*>25\.00</th>\s*<th[^>]*>0\.10</th>\s*<th[^>]*>275\.10</th>\s*<th[^>]*>0\.00</th>\s*<th[^>]*>0\.00</th>\s*<th[^>]*>275\.10</th>~', $xls);
         // Bloque Total: el excedente del cronograma entero (0.40) entre el interés y el total.
