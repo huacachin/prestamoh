@@ -6,6 +6,7 @@ use App\Models\Client;
 use App\Models\Credit;
 use App\Models\CreditInstallment;
 use App\Support\EdicionCredito;
+use App\Support\MoraDeLosPrestamos;
 use App\Support\RutaExpediente;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\On;
@@ -110,6 +111,9 @@ class Prestamos extends Component
             'client' => $client,
             'credits' => $credits,
             'resumen' => $resumen,
+            // 04/12 (Antony): mora, mora acumulada pagada, excedente y mora acumulada pendiente de cada préstamo,
+            // las mismas columnas del historial de la ficha.
+            'mora' => MoraDeLosPrestamos::porCredito($credits),
             'edicion' => $edicion,
             'prestamoDeLaRuta' => RutaExpediente::de($client, $this->prestamo)['credito'],
             'conteo' => $credits->count().($activos > 0 ? ' · '.$activos.($activos === 1 ? ' activo' : ' activos') : ''),

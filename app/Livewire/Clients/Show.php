@@ -4,7 +4,7 @@ namespace App\Livewire\Clients;
 
 use App\Models\Client;
 use App\Models\Credit;
-use App\Support\MoraExonerada;
+use App\Support\MoraDeLosPrestamos;
 use App\Support\ResumenDeudaCredito;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -60,7 +60,7 @@ class Show extends Component
         // cronograma está saldado, no hay deuda real.
         $cronAgg = empty($creditIds) ? collect() : DB::table('credit_installments')
             ->whereIn('credit_id', $creditIds)
-            ->selectRaw('credit_id, SUM(importe_cuota + importe_interes - importe_aplicado - interes_aplicado) s, SUM(importe_interes) int_cron, COUNT(*) n_cuotas')
+            ->selectRaw('credit_id, SUM(importe_cuota + importe_interes - importe_aplicado - interes_aplicado) s, SUM(importe_interes) int_cron')
             ->groupBy('credit_id')
             ->get()
             ->keyBy('credit_id');
@@ -73,12 +73,11 @@ class Show extends Component
         // Pre-cargar pagos relevantes (no-Gat) por crédito
         $sumNoMoraByCredit = []; // ap = sum(totalgeneral) WHERE NOT MORA y NOT Gat
         $sumInteresByCredit = []; // interés realmente pagado (pagos documento=INTERES)
-        $sumMoraByCredit = [];   // mora cobrada con la cuota (sin la acumulada)
         // 04/12/2026 (Antony, cliente 1387: "debe haber una columna de mora, otra de mora acumulada y otra de
-        // excedente"): cada una en su columna. Antes la acumulada cobrada iba dentro de "Mora" y el excedente
-        // dentro de "Capital R." (por eso un préstamo pagado mostraba un saldo de capital negativo).
-        $sumMoraAcumByCredit = []; // mora acumulada cobrada (documento 'MORA ACUM.')
-        $sumExcedenteByCredit = []; // excedente de redondeo de la cuota
+        // excedente"): cada una en su columna (MoraDeLosPrestamos, compartido con la pestaña Préstamos). Antes
+        // la acumulada cobrada iba dentro de "Mora" y el excedente dentro de "Capital R." (por eso un préstamo
+        // pagado mostraba un saldo de capital negativo).
+        $moraByCredit = MoraDeLosPrestamos::porCredito($credits);
         $maxFechaByCredit = [];  // max fecha de pago (no Gat)
         $idcanRefSet = [];       // ids que han sido referenciados como idcan (para "verSt")
 
@@ -90,14 +89,9 @@ class Show extends Component
                 ->get();
 
             foreach ($allPays as $p) {
+                // La mora y el excedente no entran en capital ni interés: van en sus columnas ($moraByCredit).
                 $isMora = (strtoupper(substr($p->documento ?? '', 0, 4)) === 'MORA');
-                if ($isMora && strtoupper(trim((string) $p->documento)) === 'MORA ACUM.') {
-                    $sumMoraAcumByCredit[$p->credit_id] = ($sumMoraAcumByCredit[$p->credit_id] ?? 0) + (float) $p->monto;
-                } elseif ($isMora) {
-                    $sumMoraByCredit[$p->credit_id] = ($sumMoraByCredit[$p->credit_id] ?? 0) + (float) $p->monto;
-                } elseif ($p->tipo === 'EXCEDENTE') {
-                    $sumExcedenteByCredit[$p->credit_id] = ($sumExcedenteByCredit[$p->credit_id] ?? 0) + (float) $p->monto;
-                } else {
+                if (! $isMora && $p->tipo !== 'EXCEDENTE') {
                     $sumNoMoraByCredit[$p->credit_id] = ($sumNoMoraByCredit[$p->credit_id] ?? 0) + (float) $p->monto;
                     if (strtoupper($p->documento ?? '') === 'INTERES') {
                         $sumInteresByCredit[$p->credit_id] = ($sumInteresByCredit[$p->credit_id] ?? 0) + (float) $p->monto;
@@ -116,21 +110,6 @@ class Show extends Component
                 ->whereIn('idcan', $creditIds)
                 ->pluck('idcan')->unique()->all();
             $idcanRefSet = array_flip($refs);
-        }
-
-        // Mora acumulada SIN COBRAR por crédito (la de las cuotas que se pagaron con atraso sin cobrarles la
-        // mora): la misma de la fila Totales de su cronograma. Dos límites:
-        //  · solo préstamos de 2 o más cuotas, la regla del resumen de esta misma ficha (25/10, #29413);
-        //  · solo los activos y los cerrados después de la migración: los que cerró el sistema anterior
-        //    llevaban otra mora, y calcularla para todos haría lenta la ficha de quien tiene cientos.
-        $migradoHasta = substr((string) config('expediente.migrado_hasta', '1970-01-01'), 0, 10);
-        $idsConSinCobrar = $credits
-            ->filter(fn ($c) => (int) ($cronAgg[$c->id]->n_cuotas ?? 0) >= 2
-                && ($c->situacion === 'Activo' || ($c->fecha_cancelacion && substr((string) $c->fecha_cancelacion, 0, 10) > $migradoHasta)))
-            ->pluck('id')->all();
-        $moraSinCobrarByCredit = [];
-        foreach (Credit::whereKey($idsConSinCobrar)->get() as $credit) {
-            $moraSinCobrarByCredit[$credit->id] = round(array_sum(array_column(MoraExonerada::porCuota($credit), 'monto')), 2);
         }
 
         // Procesar cada crédito
@@ -156,10 +135,10 @@ class Show extends Component
             $importe = (float) $cr->importe;
             $interesPct = (float) $cr->interes;
             $apSum = (float) ($sumNoMoraByCredit[$cr->id] ?? 0); // suma pagos no-MORA
-            $moraSum = (float) ($sumMoraByCredit[$cr->id] ?? 0);
-            $moraAcumSum = (float) ($sumMoraAcumByCredit[$cr->id] ?? 0);
-            $moraSinCobrar = (float) ($moraSinCobrarByCredit[$cr->id] ?? 0);
-            $excedenteSum = (float) ($sumExcedenteByCredit[$cr->id] ?? 0);
+            $moraSum = $moraByCredit[$cr->id]['mora'] ?? 0.0;
+            $moraAcumSum = $moraByCredit[$cr->id]['mora_acum'] ?? 0.0;
+            $moraSinCobrar = $moraByCredit[$cr->id]['mora_sin_cobrar'] ?? 0.0;
+            $excedenteSum = $moraByCredit[$cr->id]['excedente'] ?? 0.0;
 
             // Interés a mostrar/usar en el saldo: el devengado real del
             // cronograma (condona lo no devengado en cancelaciones anticipadas,

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Clients\Prestamos;
 use App\Livewire\Credits\MassDeleteEdit;
 use App\Livewire\Credits\Schedule;
 use App\Livewire\Credits\Show;
@@ -266,6 +267,15 @@ class CobrarMoraAcumuladaTest extends TestCase
         $this->assertEqualsWithDelta($pagado['capital_r'], $conExcedente['capital_r'], 0.001);
         $this->assertEqualsWithDelta($pagado['saldo_capital'], $conExcedente['saldo_capital'], 0.001);
         $this->assertEqualsWithDelta($pagado['total_pag'] + 0.40, $conExcedente['total_pag'], 0.001);
+
+        // La pestaña Préstamos del expediente lleva las mismas columnas, con los mismos números.
+        $pestana = Livewire::test(Prestamos::class, ['id' => $this->credit->client_id]);
+        $this->assertEquals(
+            ['mora' => 5.16, 'mora_acum' => 4.30, 'excedente' => 0.40, 'mora_sin_cobrar' => 1.72],
+            $pestana->viewData('mora')[$this->credit->id]
+        );
+        $this->assertMatchesRegularExpression('~>Pagado</th>.*?>Mora</th>\s*<th[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Saldo</th>\s*<th[^>]*style="color:red;"[^>]*>MAP</th>~s', $pestana->html());
+        $this->assertMatchesRegularExpression('~>5\.16</td>\s*<td[^>]*>4\.30</td>\s*<td[^>]*>0\.40</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>1\.72</td>~', $pestana->html());
 
         // La que quedó sin cobrar solo se calcula en préstamos activos o cerrados después de la migración…
         $this->credit->update(['situacion' => 'Cancelado', 'fecha_cancelacion' => '2026-08-15']);

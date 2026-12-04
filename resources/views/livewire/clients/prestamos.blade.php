@@ -63,7 +63,13 @@
                         <th class="text-center">T.C.</th>
                         <th class="text-end">Total</th>
                         <th class="text-end">Pagado</th>
+                        {{-- 04/12 (Antony): como en el historial de la ficha. "Mora A." = mora acumulada pagada;
+                             "MAP" (en rojo) = mora acumulada que quedó sin cobrar. --}}
+                        <th class="text-end">Mora</th>
+                        <th class="text-end" title="Mora acumulada pagada">Mora A.</th>
+                        <th class="text-end">Exced.</th>
                         <th class="text-end">Saldo</th>
+                        <th class="text-end" style="color:red;" title="Mora acumulada pendiente: la de las cuotas pagadas con atraso a las que no se les cobró la mora">MAP</th>
                         <th class="text-center">Situación</th>
                         <th class="text-center">Asesor</th>
                         <th class="text-center">Usuario</th>
@@ -110,7 +116,12 @@
                             <td class="text-center">{{ $credit->tipoPlanillaLabel() }}</td>
                             <td class="text-end">{{ number_format($total, 2) }}</td>
                             <td class="text-end">{{ number_format($pagado, 2) }}</td>
+                            @php $m = $mora[$credit->id] ?? ['mora' => 0.0, 'mora_acum' => 0.0, 'excedente' => 0.0, 'mora_sin_cobrar' => 0.0]; @endphp
+                            <td class="text-end text-nowrap">{{ number_format($m['mora'], 2) }}</td>
+                            <td class="text-end text-nowrap">{{ number_format($m['mora_acum'], 2) }}</td>
+                            <td class="text-end text-nowrap">{{ number_format($m['excedente'], 2) }}</td>
                             <td class="text-end {{ $saldo > 0 ? 'fw-bold text-danger' : '' }}">{{ number_format($saldo, 2) }}</td>
+                            <td class="text-end text-nowrap">{{ $m['mora_sin_cobrar'] > 0 ? number_format($m['mora_sin_cobrar'], 2) : '' }}</td>
                             <td class="text-center"><span class="badge {{ $badge }}" style="font-size:9px;">{{ $credit->situacion }}</span></td>
                             <td class="text-center">{{ $credit->asesor ?: '-' }}</td>
                             <td class="text-center">{{ $credit->user?->username ?? $credit->usuario ?? '-' }}</td>
