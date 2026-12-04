@@ -162,11 +162,11 @@
                             <th class="text-center">Capital R.</th>
                             <th class="text-center">Interés G.</th>
                             <th class="text-center">Mora</th>
-                            <th class="text-center" title="Mora acumulada pagada">Mora A.</th>
+                            <th class="text-center">Mora A.</th>
                             <th class="text-center">Exced.</th>
                             <th class="text-center">Total</th>
                             <th class="text-center">Saldo Capital</th>
-                            <th class="text-center" style="color:red;" title="Mora acumulada pendiente: la de las cuotas pagadas con atraso a las que no se les cobró la mora">MAP</th>
+                            <th class="text-center" style="color:red;">Mora A.</th>
                             <th class="text-center" style="color:red;">S/</th>
                             <th class="text-center" style="color:red;">MxD</th>
                             <th class="text-center" style="color:red;">Días</th>
@@ -207,8 +207,9 @@
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['capital_r'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['interes_g'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['mora'], 2) }}</td>
-                                {{-- 04/12 (Antony, 1387): "Mora A." lleva solo la mora acumulada PAGADA (suma en Total); la
-                                     que quedó sin cobrar va en "MAP", con los títulos en rojo de después del saldo. --}}
+                                {{-- 04/12 (Antony, 1387 y 1450): esta "Mora A." lleva solo la mora acumulada PAGADA (suma
+                                     en Total); la "Mora A." de título rojo, después del saldo, lleva TODA la acumulada
+                                     del préstamo (pagada + pendiente), sin restarle lo pagado. --}}
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['mora_acum'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['excedente'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['total_pag'], 2) }}</td>
@@ -218,7 +219,7 @@
                                 <td style="{{ $tdStyle }}" class="text-end">
                                     {{ number_format($row['saldo_capital'], 2) }}
                                 </td>
-                                <td style="{{ $tdStyle }}" class="text-end">{{ $row['mora_sin_cobrar'] > 0 ? number_format($row['mora_sin_cobrar'], 2) : '' }}</td>
+                                <td style="{{ $tdStyle }}" class="text-end">{{ $row['mora_acum_total'] > 0 ? number_format($row['mora_acum_total'], 2) : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ $row['mora_s'] > 0 ? $row['mora_s'] : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ $row['mxd'] > 0 ? $row['mxd'] : '' }}</td>
                                 <td style="{{ $tdStyle }}" class="text-center">{{ $row['dias'] != 0 ? $row['dias'] : '' }}</td>
@@ -259,7 +260,7 @@
                                 <td class="text-end">{{ number_format($totals['excedente'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['total_pag'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['saldo_capital'], 2) }}</td>
-                                <td class="text-end">{{ number_format($totals['mora_sin_cobrar'], 2) }}</td>
+                                <td class="text-end">{{ number_format($totals['mora_acum_total'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['mora_x_dia'], 2) }}</td>
                                 <td colspan="6"></td>
                             </tr>

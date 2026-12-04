@@ -233,29 +233,31 @@ class CobrarMoraAcumuladaTest extends TestCase
     }
 
     /**
-     * 04/12/2026 (Antony, cliente 1387: "debe haber una columna de mora, otra de mora acumulada y otra de
-     * excedente"): en la ficha del cliente cada una va en su columna. "Mora A." lleva solo la acumulada
-     * PAGADA y, con los títulos en rojo de después del saldo, "MAP" la que quedó sin cobrar. La pagada y el
-     * excedente suman en Total; la pendiente no. Lo pagado en total no cambia.
+     * 04/12/2026 (Antony, clientes 1387 y 1450): en la ficha del cliente y en la pestaña Préstamos cada cosa
+     * va en su columna. La primera "Mora A." lleva solo la mora acumulada PAGADA; la "Mora A." de título
+     * rojo, después del saldo, lleva TODA la acumulada del préstamo (pagada + pendiente): "que no se reste lo
+     * pagado, sino que salga el total". La pagada y el excedente suman en Total; lo pagado en total no cambia.
      */
     public function test_la_ficha_del_cliente_lleva_columnas_de_mora_mora_acumulada_y_excedente(): void
     {
         $ficha = fn () => Livewire::test(\App\Livewire\Clients\Show::class, ['id' => $this->credit->client_id]);
-        $fila = fn ($componente): array => array_intersect_key($componente->viewData('rows')[0], array_flip(['mora', 'mora_acum', 'mora_sin_cobrar', 'excedente']));
+        $fila = fn ($componente): array => array_intersect_key($componente->viewData('rows')[0], array_flip(['mora', 'mora_acum', 'mora_acum_total', 'excedente']));
 
-        // Cuotas 1 y 2 pagadas con atraso sin cobrarles mora: 6.02 de mora acumulada sin cobrar.
+        // Cuotas 1 y 2 pagadas con atraso sin cobrarles mora: 6.02 de mora acumulada, nada pagado todavía.
         $antes = $ficha();
-        $this->assertEquals(['mora' => 0.0, 'mora_acum' => 0.0, 'mora_sin_cobrar' => 6.02, 'excedente' => 0.0], $fila($antes));
-        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Saldo Capital</th>\s*<th[^>]*style="color:red;"[^>]*>MAP</th>\s*<th[^>]*>S/</th>~', $antes->html());
-        // "Mora A." en 0.00 (nada pagado aún) y "MAP" con los 6.02, detrás del saldo: en la fila y en el Total.
+        $this->assertEquals(['mora' => 0.0, 'mora_acum' => 0.0, 'mora_acum_total' => 6.02, 'excedente' => 0.0], $fila($antes));
+        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Saldo Capital</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>\s*<th[^>]*>S/</th>~', $antes->html());
+        $this->assertStringNotContainsString('>MAP</th>', $antes->html());
+        // La "Mora A." pagada en 0.00 y la de título rojo con los 6.02, detrás del saldo: en la fila y en el Total.
         $this->assertSame(2, preg_match_all('~>0\.00</td>\s*<td[^>]*>0\.00</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>\s*[\d,.]+\s*</td>\s*<td[^>]*>6\.02</td>~', $antes->html()));
 
-        // Cobrada la acumulada de la cuota 2 (4.30) junto con la cuota 3 y su mora del día (5.16): cada una en su columna.
+        // Cobrada la acumulada de la cuota 2 (4.30) junto con la cuota 3 y su mora del día (5.16): la pagada sube
+        // a 4.30 y la de título rojo NO baja: sigue en 6.02 (4.30 pagados + 1.72 pendientes).
         $this->cobrarMoraDeLaCuota2();
         $despues = $ficha();
-        $this->assertEquals(['mora' => 5.16, 'mora_acum' => 4.30, 'mora_sin_cobrar' => 1.72, 'excedente' => 0.0], $fila($despues));
+        $this->assertEquals(['mora' => 5.16, 'mora_acum' => 4.30, 'mora_acum_total' => 6.02, 'excedente' => 0.0], $fila($despues));
         $pagado = $despues->viewData('rows')[0];
-        $this->assertEqualsWithDelta(9.46, $pagado['total_pag'] - $pagado['capital_r'] - $pagado['interes_g'], 0.001, 'Total suma la mora y la acumulada cobrada, no la que quedó sin cobrar');
+        $this->assertEqualsWithDelta(9.46, $pagado['total_pag'] - $pagado['capital_r'] - $pagado['interes_g'], 0.001, 'Total suma la mora y la acumulada pagada, no la de título rojo');
 
         // El excedente va en su columna: ya no engorda "Capital R." ni deja el saldo de capital por debajo.
         DB::table('payments')->insert([
@@ -271,20 +273,21 @@ class CobrarMoraAcumuladaTest extends TestCase
         // La pestaña Préstamos del expediente lleva las mismas columnas, con los mismos números.
         $pestana = Livewire::test(Prestamos::class, ['id' => $this->credit->client_id]);
         $this->assertEquals(
-            ['mora' => 5.16, 'mora_acum' => 4.30, 'excedente' => 0.40, 'mora_sin_cobrar' => 1.72],
+            ['mora' => 5.16, 'mora_acum' => 4.30, 'excedente' => 0.40, 'mora_sin_cobrar' => 1.72, 'mora_acum_total' => 6.02],
             $pestana->viewData('mora')[$this->credit->id]
         );
-        $this->assertMatchesRegularExpression('~>Pagado</th>.*?>Mora</th>\s*<th[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Saldo</th>\s*<th[^>]*style="color:red;"[^>]*>MAP</th>~s', $pestana->html());
-        $this->assertMatchesRegularExpression('~>5\.16</td>\s*<td[^>]*>4\.30</td>\s*<td[^>]*>0\.40</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>1\.72</td>~', $pestana->html());
+        $this->assertMatchesRegularExpression('~>Pagado</th>.*?>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Saldo</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>~s', $pestana->html());
+        $this->assertMatchesRegularExpression('~>5\.16</td>\s*<td[^>]*>4\.30</td>\s*<td[^>]*>0\.40</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>6\.02</td>~', $pestana->html());
 
-        // La que quedó sin cobrar solo se calcula en préstamos activos o cerrados después de la migración…
+        // La parte pendiente solo se calcula en préstamos activos o cerrados después de la migración: en uno que
+        // cerró el sistema anterior, la de título rojo muestra solo lo pagado…
         $this->credit->update(['situacion' => 'Cancelado', 'fecha_cancelacion' => '2026-08-15']);
-        $this->assertEquals(['mora' => 5.16, 'mora_acum' => 4.30, 'mora_sin_cobrar' => 0.0, 'excedente' => 0.40], $fila($ficha()));
+        $this->assertEquals(['mora' => 5.16, 'mora_acum' => 4.30, 'mora_acum_total' => 4.30, 'excedente' => 0.40], $fila($ficha()));
         $this->credit->update(['fecha_cancelacion' => '2026-11-13']);
-        $this->assertEqualsWithDelta(1.72, $fila($ficha())['mora_sin_cobrar'], 0.001);
+        $this->assertEqualsWithDelta(6.02, $fila($ficha())['mora_acum_total'], 0.001);
         // …y de 2 o más cuotas, como en el resumen de la ficha.
         CreditInstallment::where('credit_id', $this->credit->id)->where('num_cuota', '>', 1)->delete();
-        $this->assertEqualsWithDelta(0.0, $fila($ficha())['mora_sin_cobrar'], 0.001);
+        $this->assertEqualsWithDelta(4.30, $fila($ficha())['mora_acum_total'], 0.001);
     }
 
     /**

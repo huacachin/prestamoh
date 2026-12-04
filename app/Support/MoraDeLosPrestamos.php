@@ -14,8 +14,12 @@ use Illuminate\Support\Facades\DB;
  *  · mora            → "Mora": la que se cobró junto con la cuota (pagos documento MORA).
  *  · mora_acum       → "Mora A.": la mora acumulada PAGADA (pagos documento 'MORA ACUM.').
  *  · excedente       → "Exced.": el excedente de redondeo de la cuota cobrado.
- *  · mora_sin_cobrar → "MAP": la mora acumulada pendiente, la de las cuotas que se pagaron con atraso sin
- *                      cobrarles la mora (MoraExonerada; la misma de la fila Totales del cronograma).
+ *  · mora_sin_cobrar → la mora acumulada pendiente, la de las cuotas que se pagaron con atraso sin cobrarles
+ *                      la mora (MoraExonerada; la misma de la fila Totales del cronograma).
+ *  · mora_acum_total → "Mora A." con el título en ROJO: toda la mora acumulada del préstamo, la pagada más
+ *                      la pendiente. Mismo día, Antony (ficha 1450, #29378: pagada 103.53 y pendiente 10.02):
+ *                      "ya no será MAP, ambos que se llamen Mora A.; el que antes era MAP que se mantenga en
+ *                      rojo y que no se reste lo pagado, sino que salga el total" (113.55).
  *
  * La pendiente tiene dos límites: solo préstamos de 2 o más cuotas, la regla del resumen de la ficha
  * (25/10/2026, #29413: en los de una cuota repetía los días de su propia mora), y solo los activos o
@@ -26,7 +30,7 @@ class MoraDeLosPrestamos
 {
     /**
      * @param  iterable<object>  $credits  créditos (modelo o fila) con id, situacion y fecha_cancelacion
-     * @return array<int, array{mora: float, mora_acum: float, excedente: float, mora_sin_cobrar: float}> por id de crédito
+     * @return array<int, array{mora: float, mora_acum: float, excedente: float, mora_sin_cobrar: float, mora_acum_total: float}> por id de crédito
      */
     public static function porCredito(iterable $credits): array
     {
@@ -38,7 +42,7 @@ class MoraDeLosPrestamos
             return [];
         }
 
-        $salida = array_fill_keys(array_keys($porId), ['mora' => 0.0, 'mora_acum' => 0.0, 'excedente' => 0.0, 'mora_sin_cobrar' => 0.0]);
+        $salida = array_fill_keys(array_keys($porId), ['mora' => 0.0, 'mora_acum' => 0.0, 'excedente' => 0.0, 'mora_sin_cobrar' => 0.0, 'mora_acum_total' => 0.0]);
 
         $cobrado = DB::table('payments')
             ->whereIn('credit_id', array_keys($porId))
@@ -55,11 +59,16 @@ class MoraDeLosPrestamos
                 'mora_acum' => round((float) $fila->mora_acum, 2),
                 'excedente' => round((float) $fila->excedente, 2),
                 'mora_sin_cobrar' => 0.0,
+                'mora_acum_total' => 0.0,
             ];
         }
 
         foreach (Credit::whereKey(self::conPendienteCalculable($porId))->get() as $credit) {
             $salida[(int) $credit->id]['mora_sin_cobrar'] = round(array_sum(array_column(MoraExonerada::porCuota($credit), 'monto')), 2);
+        }
+
+        foreach ($salida as $id => $fila) {
+            $salida[$id]['mora_acum_total'] = round($fila['mora_acum'] + $fila['mora_sin_cobrar'], 2);
         }
 
         return $salida;
