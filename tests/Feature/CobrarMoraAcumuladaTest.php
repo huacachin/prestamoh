@@ -233,8 +233,9 @@ class CobrarMoraAcumuladaTest extends TestCase
 
     /**
      * 04/12/2026 (Antony, cliente 1387: "debe haber una columna de mora, otra de mora acumulada y otra de
-     * excedente"): en la ficha del cliente cada una va en su columna. La acumulada cobrada (ámbar) y el
-     * excedente suman en Total; la acumulada sin cobrar (rojo) no. Lo pagado en total no cambia.
+     * excedente"): en la ficha del cliente cada una va en su columna. "Mora A." lleva solo la acumulada
+     * PAGADA y, con los títulos en rojo de después del saldo, "MAP" la que quedó sin cobrar. La pagada y el
+     * excedente suman en Total; la pendiente no. Lo pagado en total no cambia.
      */
     public function test_la_ficha_del_cliente_lleva_columnas_de_mora_mora_acumulada_y_excedente(): void
     {
@@ -244,9 +245,9 @@ class CobrarMoraAcumuladaTest extends TestCase
         // Cuotas 1 y 2 pagadas con atraso sin cobrarles mora: 6.02 de mora acumulada sin cobrar.
         $antes = $ficha();
         $this->assertEquals(['mora' => 0.0, 'mora_acum' => 0.0, 'mora_sin_cobrar' => 6.02, 'excedente' => 0.0], $fila($antes));
-        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th[^>]*>Mora Acum\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Total</th>~', $antes->html());
-        $this->assertSame(2, substr_count($antes->html(), '>6.02 sin cobrar</span>'), 'en la fila del préstamo y en el Total');
-        $this->assertSame(1, substr_count($antes->html(), 'mora-acum-leyenda'));
+        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th[^>]*>Mora A\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Saldo Capital</th>\s*<th[^>]*style="color:red;"[^>]*>MAP</th>\s*<th[^>]*>S/</th>~', $antes->html());
+        // "Mora A." en 0.00 (nada pagado aún) y "MAP" con los 6.02, detrás del saldo: en la fila y en el Total.
+        $this->assertSame(2, preg_match_all('~>0\.00</td>\s*<td[^>]*>0\.00</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>\s*[\d,.]+\s*</td>\s*<td[^>]*>6\.02</td>~', $antes->html()));
 
         // Cobrada la acumulada de la cuota 2 (4.30) junto con la cuota 3 y su mora del día (5.16): cada una en su columna.
         $this->cobrarMoraDeLaCuota2();
