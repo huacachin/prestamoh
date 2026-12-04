@@ -3,11 +3,16 @@
 namespace Tests\Feature;
 
 use App\Livewire\Reports\CashGeneral3;
+use App\Models\Client;
+use App\Models\Credit;
 use App\Models\Expense;
+use App\Models\Headquarter;
 use App\Models\Income;
+use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 /**
@@ -109,5 +114,42 @@ class CajaGeneral3SaldoTest extends TestCase
             );
             $saldoAyer = $d['saldo'];
         }
+    }
+
+    /**
+     * 04/12/2026: el resumen del Excel no tenía la fila "MORA ACUMULADA" que sí tiene la pantalla, y su
+     * subtotal de interés y mora no la contaba (el Total General sí).
+     */
+    public function test_el_resumen_del_excel_lleva_la_mora_acumulada_como_la_pantalla(): void
+    {
+        $this->travelTo('2026-09-18');
+        $sede = Headquarter::create(['name' => 'Sede Caja 3', 'status' => 'active']);
+        $user = User::factory()->create(['username' => 'caja-g3-excel', 'headquarter_id' => $sede->id]);
+        $user->givePermissionTo(Permission::findOrCreate('reportes.caja-general-3', 'web'));
+        $this->actingAs($user);
+        $client = Client::create([
+            'expediente' => '9993', 'nombre' => 'CAJA', 'apellido_pat' => 'TRES',
+            'tipo_documento' => 'DNI', 'documento' => '49000005', 'sexo' => 'M',
+            'headquarter_id' => $sede->id, 'status' => 'active',
+        ]);
+        $credit = Credit::create([
+            'client_id' => $client->id, 'fecha_prestamo' => '2026-07-01',
+            'importe' => 1000, 'cuotas' => 4, 'tipo_planilla' => 1, 'interes' => 10,
+            'situacion' => 'Activo', 'estado' => 1, 'headquarter_id' => $sede->id,
+        ]);
+        foreach ([['INTERES', 'INTERES', 20], ['MORA', 'MORA', 5], ['MORA', 'MORA ACUM.', 3]] as [$tipo, $documento, $monto]) {
+            Payment::create([
+                'credit_id' => $credit->id, 'fecha' => '2026-08-15', 'tipo' => $tipo,
+                'documento' => $documento, 'monto' => $monto, 'detalle' => 'Pago : X Cuota: 1/4',
+                'user_id' => $user->id, 'headquarter_id' => $sede->id,
+            ]);
+        }
+
+        $excel = $this->get(route('exports.reports.cash-general-3', ['month' => 8, 'year' => 2026]))->assertOk()->getContent();
+
+        $this->assertSame(2, substr_count($excel, 'MORA ACUMULADA'), 'la fila del día y la del resumen');
+        $this->assertStringContainsString('<font color="#b8860b">3.00</font>', $excel);
+        // Interés 20 + mora 5 + mora acumulada 3: el subtotal del grupo ya la cuenta, como el Total General.
+        $this->assertStringContainsString('rowspan="4">28.00</td>', $excel);
     }
 }

@@ -324,7 +324,8 @@ final class RutaExpediente
             $credito = $par['credito'];
             if ($credito === null) {
                 // Sin préstamo activo: lo que se registre ahora es del próximo (clave 0).
-                $suyos[0] = max(strtotime('today') - $previos, $ultimoCreado[$cliente] ?? PHP_INT_MIN);
+                // now() y no strtotime('today'): es el mismo instante en producción, pero respeta el reloj de los tests.
+                $suyos[0] = max(now()->startOfDay()->getTimestamp() - $previos, $ultimoCreado[$cliente] ?? PHP_INT_MIN);
                 $credito = 0;
             }
             // Un préstamo que no abre expediente (refinanciación) no tiene nada propio.
