@@ -232,6 +232,51 @@ class CobrarMoraAcumuladaTest extends TestCase
     }
 
     /**
+     * 04/12/2026 (Antony, cliente 1387: "debe haber una columna de mora, otra de mora acumulada y otra de
+     * excedente"): en la ficha del cliente cada una va en su columna. La acumulada cobrada (ámbar) y el
+     * excedente suman en Total; la acumulada sin cobrar (rojo) no. Lo pagado en total no cambia.
+     */
+    public function test_la_ficha_del_cliente_lleva_columnas_de_mora_mora_acumulada_y_excedente(): void
+    {
+        $ficha = fn () => Livewire::test(\App\Livewire\Clients\Show::class, ['id' => $this->credit->client_id]);
+        $fila = fn ($componente): array => array_intersect_key($componente->viewData('rows')[0], array_flip(['mora', 'mora_acum', 'mora_sin_cobrar', 'excedente']));
+
+        // Cuotas 1 y 2 pagadas con atraso sin cobrarles mora: 6.02 de mora acumulada sin cobrar.
+        $antes = $ficha();
+        $this->assertEquals(['mora' => 0.0, 'mora_acum' => 0.0, 'mora_sin_cobrar' => 6.02, 'excedente' => 0.0], $fila($antes));
+        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th[^>]*>Mora Acum\.</th>\s*<th[^>]*>Exced\.</th>\s*<th[^>]*>Total</th>~', $antes->html());
+        $this->assertSame(2, substr_count($antes->html(), '>6.02 sin cobrar</span>'), 'en la fila del préstamo y en el Total');
+        $this->assertSame(1, substr_count($antes->html(), 'mora-acum-leyenda'));
+
+        // Cobrada la acumulada de la cuota 2 (4.30) junto con la cuota 3 y su mora del día (5.16): cada una en su columna.
+        $this->cobrarMoraDeLaCuota2();
+        $despues = $ficha();
+        $this->assertEquals(['mora' => 5.16, 'mora_acum' => 4.30, 'mora_sin_cobrar' => 1.72, 'excedente' => 0.0], $fila($despues));
+        $pagado = $despues->viewData('rows')[0];
+        $this->assertEqualsWithDelta(9.46, $pagado['total_pag'] - $pagado['capital_r'] - $pagado['interes_g'], 0.001, 'Total suma la mora y la acumulada cobrada, no la que quedó sin cobrar');
+
+        // El excedente va en su columna: ya no engorda "Capital R." ni deja el saldo de capital por debajo.
+        DB::table('payments')->insert([
+            'credit_id' => $this->credit->id, 'monto' => 0.40, 'tipo' => 'EXCEDENTE', 'documento' => 'EXCEDENTE',
+            'fecha' => '2026-11-13', 'hora' => '10:05:00', 'headquarter_id' => 1, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $conExcedente = $ficha()->viewData('rows')[0];
+        $this->assertEqualsWithDelta(0.40, $conExcedente['excedente'], 0.001);
+        $this->assertEqualsWithDelta($pagado['capital_r'], $conExcedente['capital_r'], 0.001);
+        $this->assertEqualsWithDelta($pagado['saldo_capital'], $conExcedente['saldo_capital'], 0.001);
+        $this->assertEqualsWithDelta($pagado['total_pag'] + 0.40, $conExcedente['total_pag'], 0.001);
+
+        // La que quedó sin cobrar solo se calcula en préstamos activos o cerrados después de la migración…
+        $this->credit->update(['situacion' => 'Cancelado', 'fecha_cancelacion' => '2026-08-15']);
+        $this->assertEquals(['mora' => 5.16, 'mora_acum' => 4.30, 'mora_sin_cobrar' => 0.0, 'excedente' => 0.40], $fila($ficha()));
+        $this->credit->update(['fecha_cancelacion' => '2026-11-13']);
+        $this->assertEqualsWithDelta(1.72, $fila($ficha())['mora_sin_cobrar'], 0.001);
+        // …y de 2 o más cuotas, como en el resumen de la ficha.
+        CreditInstallment::where('credit_id', $this->credit->id)->where('num_cuota', '>', 1)->delete();
+        $this->assertEqualsWithDelta(0.0, $fila($ficha())['mora_sin_cobrar'], 0.001);
+    }
+
+    /**
      * 27/11/2026 (Antony, 29397): el recibo del botón ámbar se abría entero, con las cuotas y moras que ese
      * cobro pagó, en la fila de una cuota pagada semanas antes: "es como si el pago se hubiese realizado en
      * esas fechas". Ahí sale solo la mora acumulada de esa cuota; el recibo completo sigue donde estaba.

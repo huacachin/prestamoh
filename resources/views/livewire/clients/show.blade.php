@@ -150,6 +150,8 @@
                             <th class="text-center">Capital R.</th>
                             <th class="text-center">Interés G.</th>
                             <th class="text-center">Mora</th>
+                            <th class="text-center">Mora Acum.</th>
+                            <th class="text-center">Exced.</th>
                             <th class="text-center">Total</th>
                             <th class="text-center">Saldo Capital</th>
                             <th class="text-center" style="color:red;">S/</th>
@@ -192,6 +194,22 @@
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['capital_r'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['interes_g'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['mora'], 2) }}</td>
+                                {{-- 04/12 (Antony, 1387): mora acumulada en su columna. En ámbar la que se cobró (suma en
+                                     Total) y en rojo la que quedó sin cobrar (no suma). Con fondo blanco porque estas filas
+                                     llevan color. --}}
+                                <td style="{{ $tdStyle }} white-space:nowrap;" class="text-end">
+                                    @if($row['mora_acum'] > 0)
+                                        <span class="mora-acum-cobrada" data-bs-toggle="tooltip" title="Mora acumulada cobrada" style="cursor:help; color:#b8860b; background:#fff; padding:0 4px; border-radius:3px;">{{ number_format($row['mora_acum'], 2) }}</span>
+                                    @endif
+                                    @if($row['mora_sin_cobrar'] > 0)
+                                        @if($row['mora_acum'] > 0)<br>@endif
+                                        <span class="text-danger mora-acum-sin-cobrar" data-bs-toggle="tooltip" title="Mora acumulada sin cobrar: cuotas pagadas con atraso a las que no se les cobró la mora" style="cursor:help; background:#fff; padding:0 4px; border-radius:3px;">{{ number_format($row['mora_sin_cobrar'], 2) }} sin cobrar</span>
+                                    @endif
+                                    @if($row['mora_acum'] <= 0 && $row['mora_sin_cobrar'] <= 0)
+                                        0.00
+                                    @endif
+                                </td>
+                                <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['excedente'], 2) }}</td>
                                 <td style="{{ $tdStyle }}" class="text-end">{{ number_format($row['total_pag'], 2) }}</td>
                                 {{-- Se muestra siempre, tambien cuando es 0: un blanco no
                                      distingue "sin deuda" de "sin dato". El export a Excel
@@ -219,7 +237,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="25" class="text-center text-muted" style="padding:8px;">Sin créditos registrados</td>
+                                <td colspan="27" class="text-center text-muted" style="padding:8px;">Sin créditos registrados</td>
                             </tr>
                         @endforelse
 
@@ -235,6 +253,19 @@
                                 <td class="text-end">{{ number_format($totals['capital_r'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['interes_g'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['mora'], 2) }}</td>
+                                <td class="text-end" style="white-space:nowrap;">
+                                    @if($totals['mora_acum'] > 0)
+                                        <span style="color:#b8860b;">{{ number_format($totals['mora_acum'], 2) }}</span>
+                                    @endif
+                                    @if($totals['mora_sin_cobrar'] > 0)
+                                        @if($totals['mora_acum'] > 0)<br>@endif
+                                        <span class="text-danger">{{ number_format($totals['mora_sin_cobrar'], 2) }} sin cobrar</span>
+                                    @endif
+                                    @if($totals['mora_acum'] <= 0 && $totals['mora_sin_cobrar'] <= 0)
+                                        0.00
+                                    @endif
+                                </td>
+                                <td class="text-end">{{ number_format($totals['excedente'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['total_pag'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['saldo_capital'], 2) }}</td>
                                 <td class="text-end">{{ number_format($totals['mora_x_dia'], 2) }}</td>
@@ -244,7 +275,7 @@
                                  Usado = capital de créditos Activos. Rojo si ya excedió. --}}
                             <tr style="background-color:#fff9db; font-weight:600; font-size:12px;">
                                 @if($lineaCredito !== null)
-                                    <td colspan="25" class="text-end" style="padding:8px 12px;">
+                                    <td colspan="27" class="text-end" style="padding:8px 12px;">
                                         Crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}% del capital):
                                         <b>{{ number_format($lineaCredito, 2) }}</b>
                                         &nbsp;|&nbsp; Usado (créditos Activos): <b>{{ number_format($usadoCredito, 2) }}</b>
@@ -257,7 +288,7 @@
                                         @endif
                                     </td>
                                 @else
-                                    <td colspan="25" class="text-end text-muted" style="padding:8px 12px;">
+                                    <td colspan="27" class="text-end text-muted" style="padding:8px 12px;">
                                         Sin capital registrado — edita el cliente para asignar su capital y línea de crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}%).
                                     </td>
                                 @endif
@@ -265,6 +296,13 @@
                         @endif
                     </tbody>
                 </table>
+                {{-- Solo si algún préstamo tiene mora acumulada: qué significa cada color de esa columna. --}}
+                @if($totals['mora_acum'] > 0 || $totals['mora_sin_cobrar'] > 0)
+                    <div class="small text-muted mt-1 mora-acum-leyenda">
+                        Columna <b>Mora Acum.</b>: <span style="color:#b8860b;">en ámbar</span>, la que se cobró (va sumada en Total) ·
+                        <span class="text-danger">en rojo</span>, la que quedó sin cobrar (no suma).
+                    </div>
+                @endif
             </div>
         </div>
     </div>
