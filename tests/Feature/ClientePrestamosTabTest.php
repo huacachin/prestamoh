@@ -227,6 +227,13 @@ class ClientePrestamosTabTest extends TestCase
             $porOtroLado->assertDontSeeHtml('<a href="'.e($ficha).'"');
         }
 
+        // 04/12/2026 (Antony: "en el enlace de cobrar también debería haber un regresar porque se pierde"): en el
+        // cobro, "Regresar" también va arriba, al lado de la ruta de la página, y lleva al mismo sitio que el de abajo.
+        $cobro = Livewire::withQueryParams(['desde' => 'expediente'])->test(Cobro::class, ['creditId' => 29001])->html();
+        $this->assertMatchesRegularExpression('~<a href="'.preg_quote(e($ficha), '~').'" class="btn btn-sm btn-danger regresar-arriba">~', $cobro);
+        $this->assertSame(2, substr_count($cobro, '<a href="'.e($ficha).'"'), 'arriba y abajo');
+        $this->assertLessThan(strpos($cobro, 'Datos del Crédito'), strpos($cobro, 'regresar-arriba'), 'el de arriba, antes de los datos del crédito');
+
         // Quien no puede entrar a la ficha del cliente vuelve a la consulta aunque el enlace diga que vino de ahí.
         $this->user->revokePermissionTo('clientes');
         app(PermissionRegistrar::class)->forgetCachedPermissions();

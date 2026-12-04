@@ -5,8 +5,16 @@
         <div class="col-sm-6">
             <h4 class="main-title title-modules" style="color:red;">PAGO DE CRÉDITO MASIVO</h4>
         </div>
-        <div class="col-sm-6 mt-sm-2">
-            <ul class="breadcrumb breadcrumb-start float-sm-end">
+        {{-- 04/12 (Antony, pestaña Préstamos: "en el enlace de cobrar también debería haber un regresar porque se
+             pierde"): "Regresar" también arriba, a la vista al entrar, como en el cronograma. Va al mismo sitio que
+             el de abajo (RegresaAlExpediente: a la pestaña Préstamos si se vino de ahí). --}}
+        <div class="col-sm-6 mt-sm-2 mb-3 d-flex justify-content-sm-end align-items-center gap-3 flex-wrap">
+            @if($credit)
+                <a href="{{ $this->urlDeRegreso() }}" class="btn btn-sm btn-danger regresar-arriba">
+                    <i class="ti ti-arrow-back"></i> Regresar
+                </a>
+            @endif
+            <ul class="breadcrumb breadcrumb-start mb-0">
                 <li class="d-flex">
                     <i class="ti ti-cash f-s-16"></i>
                     <a href="{{ route('payments.index') }}" class="f-s-14 d-flex gap-2">
