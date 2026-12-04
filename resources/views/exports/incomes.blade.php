@@ -41,7 +41,7 @@
             @endforelse
 
             <tr bgcolor="#CEE7FF">
-                <th colspan="4" rowspan="6"><b>Total</b></th>
+                <th colspan="4" rowspan="{{ $toexce > 0 ? 7 : 6 }}"><b>Total</b></th>
                 <td></td>
                 <td></td>
                 <td class="num" align="right" style="{!! $num !!}"><b>{{ $n($total) }}</b></td>
@@ -50,6 +50,10 @@
             <tr bgcolor="#CEE7FF"><td align="center"><font color="red"><b>Otros</b></font></td><td class="num" align="center" style="{!! $num !!}"><b>{{ $n($totros) }}</b></td><td></td></tr>
             <tr bgcolor="#CEE7FF"><td align="center"><b>Capital</b></td><td class="num" align="center" style="{!! $num !!}"><b>{{ $n($tocapi) }}</b></td><td></td></tr>
             <tr bgcolor="#CEE7FF"><td align="center"><b>Interes</b></td><td class="num" align="center" style="{!! $num !!}"><b>{{ $n($totinte) }}</b></td><td></td></tr>
+            {{-- Excedente de redondeo de la cuota: solo si hubo, como en la pantalla (04/12/2026). --}}
+            @if($toexce > 0)
+                <tr bgcolor="#CEE7FF"><td align="center"><b>Excedente</b></td><td class="num" align="center" style="{!! $num !!}"><b>{{ $n($toexce) }}</b></td><td></td></tr>
+            @endif
             <tr bgcolor="#CEE7FF"><td align="center"><b>Mora</b></td><td class="num" align="center" style="{!! $num !!}"><b>{{ $n($totmora) }}</b></td><td></td></tr>
         </tbody>
     </table>

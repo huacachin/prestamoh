@@ -159,7 +159,7 @@ class CashController extends Controller
 
         $rows = $rows->sortBy('id')->values();
 
-        $total = $tofijo = $totros = $tocapi = $totinte = $totmora = 0.0;
+        $total = $tofijo = $totros = $tocapi = $totinte = $toexce = $totmora = 0.0;
         foreach ($rows as $r) {
             $t = (float) $r->total;
             $total += $t;
@@ -173,6 +173,9 @@ class CashController extends Controller
                 $tocapi += $t;
             } elseif ($doc === 'INTERES') {
                 $totinte += $t;
+            } elseif ($doc === 'EXCEDENTE') {
+                // 04/12/2026: como en la pantalla; sin esta línea el desglose no sumaba el total.
+                $toexce += $t;
             } elseif (str_contains($doc, 'MORA')) {
                 $totmora += $t;
             }
@@ -185,6 +188,7 @@ class CashController extends Controller
             'totros' => $totros,
             'tocapi' => $tocapi,
             'totinte' => $totinte,
+            'toexce' => $toexce,
             'totmora' => $totmora,
         ], 'Ingresos.xls');
     }

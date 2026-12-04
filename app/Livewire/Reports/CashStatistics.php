@@ -33,6 +33,13 @@ class CashStatistics extends Component
     public function search(): void {}
 
     /**
+     * Versión de lo que guardan las caches del mes. Súbela cuando cambie qué se guarda o cómo se calcula:
+     * las huellas anteriores dejan de valer y cada mes se reconstruye al abrirlo.
+     * 2 (04/12/2026, Antony): el excedente de redondeo de la cuota cuenta como utilidad.
+     */
+    private const VERSION_CACHES = 2;
+
+    /**
      * Reconstruye, desde datos vivos, las caches diarias del mes que este reporte
      * consume: cache_capital_cobrado (totcaj1a), cache_credit_totals (totcaj3) y
      * capital_neto (capineto). En el legacy estas las escribe reporte1a / un cron;
@@ -69,7 +76,8 @@ class CashStatistics extends Component
 
         // endLimit dentro de la huella: al cruzar la medianoche cambia el
         // límite de días a materializar y toca reconstruir.
-        return md5(json_encode($fp).'|'.$endLimit);
+        // Y la versión de lo que se guarda: al cambiarla, cada mes se reconstruye la próxima vez que se abre.
+        return md5(json_encode($fp).'|'.$endLimit.'|v'.self::VERSION_CACHES);
     }
 
     private function rebuildCajaCaches(int $year, int $month, string $endLimit): void
@@ -91,11 +99,13 @@ class CashStatistics extends Component
             $capitalCobrado = 0.0;
             $interesTotalDia = 0.0;
             $moraTotalDia = 0.0;
+            $excedenteDia = 0.0;
             $byType = [1 => ['s' => 0.0, 'n' => 0], 3 => ['s' => 0.0, 'n' => 0], 4 => ['s' => 0.0, 'n' => 0]];
             foreach ($ings as $i) {
                 $capitalCobrado += $i['capital'];
                 $interesTotalDia += $i['interes'];
                 $moraTotalDia += $i['mora'];
+                $excedenteDia += $i['excedente'];
                 $tp = $i['tipo_planilla'];
                 if (isset($byType[$tp])) {
                     $byType[$tp]['s'] += $i['interes'];
@@ -114,6 +124,7 @@ class CashStatistics extends Component
                 [
                     'interes' => round($interesTotalDia, 2),
                     'mora' => round($moraTotalDia, 2),
+                    'excedente' => round($excedenteDia, 2),
                     'mensual' => round($byType[3]['s'], 2), 'n_mensual' => $byType[3]['n'],
                     'semanal' => round($byType[1]['s'], 2), 'n_semanal' => $byType[1]['n'],
                     'diario' => round($byType[4]['s'], 2), 'n_diario' => $byType[4]['n'],
@@ -152,7 +163,8 @@ class CashStatistics extends Component
             ->selectRaw('
                 COALESCE(SUM(n_mensual),0) n1, COALESCE(SUM(mensual),0) ms,
                 COALESCE(SUM(n_semanal),0) n2, COALESCE(SUM(semanal),0) ss,
-                COALESCE(SUM(n_diario),0)  n3, COALESCE(SUM(diario),0)  ds
+                COALESCE(SUM(n_diario),0)  n3, COALESCE(SUM(diario),0)  ds,
+                COALESCE(SUM(excedente),0) exc
             ')->first();
 
         // mora por tipo planilla (legacy: $tipo11/$tipo33/$tipo44, viene de
@@ -169,10 +181,14 @@ class CashStatistics extends Component
         $mora3 = (float) ($moras[3] ?? 0); // mensual
         $mora4 = (float) ($moras[4] ?? 0); // diario
 
+        // Excedente de redondeo de la cuota cobrado en el mes (04/12/2026, Antony: cuenta como utilidad).
+        // El legacy no lo tenía; existe desde el 11/09/2026.
+        $excedente = (float) $cct->exc;
+
         // total = mora del legacy. En el legacy ambos campos son lo mismo:
         // $tottoddG = $totalImporteG3 = sum por día de (mensual+semanal+diario+moras)
         $totalCredito = (float) $cct->ms + (float) $cct->ss + (float) $cct->ds
-                      + $mora1 + $mora3 + $mora4;
+                      + $mora1 + $mora3 + $mora4 + $excedente;
 
         // caja 1 ingresos / egresos por modo (legacy: huaca_ingreso/huaca_entrada modo)
         $fijoi = (float) DB::table('incomes')->where('caja', 1)->where('modo', 'Fijos')
@@ -222,6 +238,7 @@ class CashStatistics extends Component
                 'mensual' => (float) $cct->ms,
                 'semanal' => (float) $cct->ss,
                 'diario' => (float) $cct->ds,
+                'excedente' => $excedente,
                 'mora1' => $mora1,
                 'mora3' => $mora3,
                 'mora4' => $mora4,
@@ -352,7 +369,8 @@ class CashStatistics extends Component
             'mensual_n' => 0, 'mensual_s' => 0, 'mensual_mora' => 0,
             'semanal_n' => 0, 'semanal_s' => 0, 'semanal_mora' => 0,
             'diario_n' => 0, 'diario_s' => 0, 'diario_mora' => 0,
-            'total_credito' => 0, // sum interés + mora todos
+            'excedente' => 0, // excedente de redondeo de la cuota
+            'total_credito' => 0, // sum interés + mora + excedente
             'otros_ing' => 0, // ingreso3
             'otros_egr' => 0, // entrada3
             'utilidad_caja3' => 0,
@@ -389,7 +407,10 @@ class CashStatistics extends Component
             $semanalMora = (float) ($moraDay->get(1)->total ?? 0);
             $diarioMora = (float) ($moraDay->get(4)->total ?? 0);
 
-            $totalCredito = $mensualS + $mensualMora + $semanalS + $semanalMora + $diarioS + $diarioMora;
+            // Excedente de redondeo de la cuota (04/12/2026): utilidad, junto al interés y la mora.
+            $excedente = (float) ($cache3->excedente ?? 0);
+
+            $totalCredito = $mensualS + $mensualMora + $semanalS + $semanalMora + $diarioS + $diarioMora + $excedente;
 
             // Otros movimientos
             $otrosIng = (float) ($incomes3[$date] ?? 0);
@@ -421,6 +442,7 @@ class CashStatistics extends Component
                 'diario_n' => $diarioN,
                 'diario_s' => $diarioS,
                 'diario_mora' => $diarioMora,
+                'excedente' => $excedente,
                 'total_credito' => $totalCredito,
                 'otros_ing' => $otrosIng,
                 'otros_egr' => $otrosEgr,
@@ -474,6 +496,7 @@ class CashStatistics extends Component
         $monthTotals = [
             'capital' => 0, 'recucapi' => 0, 'n1' => 0, 'mensual' => 0, 'mora3' => 0,
             'n2' => 0, 'semanal' => 0, 'mora1' => 0, 'n3' => 0, 'diario' => 0, 'mora4' => 0,
+            'excedente' => 0,
             'total' => 0, 'otros2' => 0, 'egresov' => 0, 'utilidad2' => 0,
             'fijoi' => 0, 'otrosi' => 0, 'fijoe' => 0, 'otrose' => 0,
         ];
@@ -493,6 +516,7 @@ class CashStatistics extends Component
                 'n3' => (int) $r->n3,
                 'diario' => (float) $r->diario,
                 'mora4' => (float) $r->mora4,
+                'excedente' => (float) $r->excedente,
                 'total' => (float) $r->total,
                 'otros2' => (float) $r->otros2,
                 'egresov' => (float) $r->egresov,
@@ -505,7 +529,7 @@ class CashStatistics extends Component
                 'egrT' => (float) ($r->fijoe + $r->otrose),
             ];
             $monthRowsData[] = $row;
-            foreach (['capital', 'recucapi', 'n1', 'mensual', 'mora3', 'n2', 'semanal', 'mora1', 'n3', 'diario', 'mora4', 'total', 'otros2', 'egresov', 'utilidad2', 'fijoi', 'otrosi', 'fijoe', 'otrose'] as $k) {
+            foreach (['capital', 'recucapi', 'n1', 'mensual', 'mora3', 'n2', 'semanal', 'mora1', 'n3', 'diario', 'mora4', 'excedente', 'total', 'otros2', 'egresov', 'utilidad2', 'fijoi', 'otrosi', 'fijoe', 'otrose'] as $k) {
                 $monthTotals[$k] += $row[$k] ?? 0;
             }
         }
@@ -520,6 +544,7 @@ class CashStatistics extends Component
                 DB::raw('SUM(n1) as n1'), DB::raw('SUM(mensual) as mensual'), DB::raw('SUM(mora3) as mora3'),
                 DB::raw('SUM(n2) as n2'), DB::raw('SUM(semanal) as semanal'), DB::raw('SUM(mora1) as mora1'),
                 DB::raw('SUM(n3) as n3'), DB::raw('SUM(diario) as diario'), DB::raw('SUM(mora4) as mora4'),
+                DB::raw('SUM(excedente) as excedente'),
                 DB::raw('SUM(total) as total'),
                 DB::raw('SUM(otros2) as otros2'), DB::raw('SUM(egresov) as egresov'), DB::raw('SUM(utilidad2) as utilidad2'),
                 DB::raw('SUM(fijoi) as fijoi'), DB::raw('SUM(otrosi) as otrosi'),
@@ -535,6 +560,7 @@ class CashStatistics extends Component
         $yearTotals = [
             'capineto' => 0, 'capital' => 0, 'n1' => 0, 'mensual' => 0, 'mora3' => 0,
             'n2' => 0, 'semanal' => 0, 'mora1' => 0, 'n3' => 0, 'diario' => 0, 'mora4' => 0,
+            'excedente' => 0,
             'total' => 0, 'otros2' => 0, 'egresov' => 0, 'utilidad2' => 0,
             'fijoi' => 0, 'otrosi' => 0, 'fijoe' => 0, 'otrose' => 0,
         ];
@@ -552,6 +578,7 @@ class CashStatistics extends Component
                 'n3' => (int) $r->n3,
                 'diario' => (float) $r->diario,
                 'mora4' => (float) $r->mora4,
+                'excedente' => (float) $r->excedente,
                 'total' => (float) $r->total,
                 'otros2' => (float) $r->otros2,
                 'egresov' => (float) $r->egresov,

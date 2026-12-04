@@ -85,13 +85,19 @@
                     <td {!! $cell !!}><b>INTERES</b></td>
                     <td {!! $cellr !!}><font color="#0000FF">0.00</font></td>
                     <td class="num" {!! $cellr !!}><font color="#0000FF">{{ number_format($report['total_interes'], 2, '.', '') }}</font></td>
-                    <td class="num" {!! $cellr !!} rowspan="2">{{ number_format($report['total_interes'] + $report['total_mora'], 2, '.', '') }}</td>
+                    <td class="num" {!! $cellr !!} rowspan="3">{{ number_format($report['total_interes'] + $report['total_mora'] + $report['total_excedente'], 2, '.', '') }}</td>
                 </tr>
                 <tr>
                     <td {!! $cellc !!}><b>{{ ++$sCount }}</b></td>
                     <td {!! $cell !!}><b>MORA</b></td>
                     <td {!! $cellr !!}><font color="#0000FF">0.00</font></td>
                     <td class="num" {!! $cellr !!}><font color="#0000FF">{{ number_format($report['total_mora'], 2, '.', '') }}</font></td>
+                </tr>
+                <tr>
+                    <td {!! $cellc !!}><b>{{ ++$sCount }}</b></td>
+                    <td {!! $cell !!}><b>EXCEDENTE</b></td>
+                    <td {!! $cellr !!}><font color="#0000FF">0.00</font></td>
+                    <td class="num" {!! $cellr !!}><font color="#0000FF">{{ number_format($report['total_excedente'], 2, '.', '') }}</font></td>
                 </tr>
                 @foreach($report['by_advisor'] as $row)
                     @php $advisorIdx++; @endphp

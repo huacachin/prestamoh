@@ -50,13 +50,14 @@ class CashStatisticsExcelTest extends TestCase
         $html = $respuesta->getContent();
         $this->assertSame(4, substr_count($html, '#ffe5e5'),
             'Los domingos deben pintar SOLO su celda Fecha');
-        $this->assertSame(22, substr_count($html, '#f0f0f0'),
-            'La fila Promedio debe pintar sus 22 celdas de gris');
+        // 04/12: 23 celdas desde que existe la columna Excedente.
+        $this->assertSame(23, substr_count($html, '#f0f0f0'),
+            'La fila Promedio debe pintar sus 23 celdas de gris');
         $respuesta->assertSee('Promedio', false);
 
         // 26/09: las filas Total van en celeste #CEE7FF celda por celda, como el
-        // Excel legacy (caja-estadisticae2.php): 3 tablas × 22 celdas.
-        $this->assertGreaterThanOrEqual(66, substr_count($html, 'bgcolor="#CEE7FF"'), 'las filas Total deben ir en celeste');
+        // Excel legacy (caja-estadisticae2.php): 3 tablas × 23 celdas (22 del legacy + Excedente).
+        $this->assertGreaterThanOrEqual(69, substr_count($html, 'bgcolor="#CEE7FF"'), 'las filas Total deben ir en celeste');
         // Cabecera multinivel en las 3 tablas grandes (diaria, mensual, anual).
         $this->assertSame(3, substr_count($html, '>CREDITO<'));
     }

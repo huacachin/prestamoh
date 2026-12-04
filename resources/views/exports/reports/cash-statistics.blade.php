@@ -36,17 +36,17 @@
             <tr>
                 <th {!! $hd !!} rowspan="5">Fecha</th>
                 <th {!! $hd !!} rowspan="5">Capital T.</th>
-                <th {!! $hd !!} colspan="14">CREDITO</th>
+                <th {!! $hd !!} colspan="15">CREDITO</th>
                 <th {!! $hd !!} colspan="6" rowspan="2">OTROS MOVIMIENTOS</th>
             </tr>
             <tr>
-                <th {!! $hd !!} colspan="12">Ingreso - Caja</th>
+                <th {!! $hd !!} colspan="13">Ingreso - Caja</th>
                 <th {!! $hd !!} rowspan="4">Egreso</th>
                 <th {!! $hd !!} rowspan="4">Utilidad Caja 3</th>
             </tr>
             <tr>
                 <th {!! $hd !!} rowspan="3">Capital2</th>
-                <th {!! $hd !!} colspan="10">Interes</th>
+                <th {!! $hd !!} colspan="11">Interes</th>
                 <th {!! $hd !!} rowspan="3">Otros</th>
                 <th {!! $hd !!} colspan="3">Ingreso</th>
                 <th {!! $hd !!} colspan="3">Egreso</th>
@@ -55,6 +55,7 @@
                 <th {!! $hd !!} colspan="3">Mensual</th>
                 <th {!! $hd !!} colspan="3">Semanal</th>
                 <th {!! $hd !!} colspan="3">Diario</th>
+                <th {!! $hd !!} rowspan="2">Excedente</th>
                 <th {!! $hd !!} rowspan="2">Total</th>
                 <th {!! $hd !!} rowspan="2">Fijos</th>
                 <th {!! $hd !!} rowspan="2">Otros</th>
@@ -84,6 +85,7 @@
                 <td {!! $cellc !!}>{{ $r['diario_n'] ?: '' }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['diario_s'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['diario_mora'], 2, '.', '') }}</td>
+                <td class="num" {!! $celln !!}>{{ number_format($r['excedente'], 2, '.', '') }}</td>
                 <td class="num" {!! $red !!}>{{ number_format($r['total_credito'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['otros_ing'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['otros_egr'], 2, '.', '') }}</td>
@@ -109,6 +111,7 @@
                 <td {!! $totc !!}><b>{{ $totals['diario_n'] }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($totals['diario_s'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($totals['diario_mora'], 2, '.', '') }}</b></td>
+                <td class="num" {!! $tot !!}><b>{{ number_format($totals['excedente'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $totr !!}><b>{{ number_format($totals['total_credito'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($totals['otros_ing'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($totals['otros_egr'], 2, '.', '') }}</b></td>
@@ -132,17 +135,17 @@
             <tr>
                 <th {!! $hd !!} rowspan="5">Mes</th>
                 <th {!! $hd !!} rowspan="5">Capital T.</th>
-                <th {!! $hd !!} colspan="14">CREDITO</th>
+                <th {!! $hd !!} colspan="15">CREDITO</th>
                 <th {!! $hd !!} colspan="6" rowspan="2">OTROS MOVIMIENTOS</th>
             </tr>
             <tr>
-                <th {!! $hd !!} colspan="12">Ingreso - Caja</th>
+                <th {!! $hd !!} colspan="13">Ingreso - Caja</th>
                 <th {!! $hd !!} rowspan="4">Egreso</th>
                 <th {!! $hd !!} rowspan="4">Utilidad Caja 3</th>
             </tr>
             <tr>
                 <th {!! $hd !!} rowspan="3">Capital</th>
-                <th {!! $hd !!} colspan="10">Interes</th>
+                <th {!! $hd !!} colspan="11">Interes</th>
                 <th {!! $hd !!} rowspan="3">Otros</th>
                 <th {!! $hd !!} colspan="3">Ingreso</th>
                 <th {!! $hd !!} colspan="3">Egreso</th>
@@ -151,6 +154,7 @@
                 <th {!! $hd !!} colspan="3">Mensual</th>
                 <th {!! $hd !!} colspan="3">Semanal</th>
                 <th {!! $hd !!} colspan="3">Diario</th>
+                <th {!! $hd !!} rowspan="2">Excedente</th>
                 <th {!! $hd !!} rowspan="2">Total</th>
                 <th {!! $hd !!} rowspan="2">Fijos</th>
                 <th {!! $hd !!} rowspan="2">Otros</th>
@@ -180,6 +184,7 @@
                 <td {!! $cellc !!}>{{ $r['n3'] ?: '' }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['diario'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['mora4'], 2, '.', '') }}</td>
+                <td class="num" {!! $celln !!}>{{ number_format($r['excedente'], 2, '.', '') }}</td>
                 <td class="num" {!! $red !!}>{{ number_format($r['total'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['otros2'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['egresov'], 2, '.', '') }}</td>
@@ -205,6 +210,7 @@
                 <td {!! $totc !!}><b>{{ $monthTotals['n3'] }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($monthTotals['diario'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($monthTotals['mora4'], 2, '.', '') }}</b></td>
+                <td class="num" {!! $tot !!}><b>{{ number_format($monthTotals['excedente'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $totr !!}><b>{{ number_format($monthTotals['total'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($monthTotals['otros2'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($monthTotals['egresov'], 2, '.', '') }}</b></td>
@@ -229,6 +235,7 @@
                 <td {!! $grisc !!}>{{ number_format($monthTotals['n3'] / $monthsCount, 0) }}</td>
                 <td class="num" {!! $gris !!}>{{ number_format($monthTotals['diario'] / $monthsCount, 2, '.', '') }}</td>
                 <td class="num" {!! $gris !!}>{{ number_format($monthTotals['mora4'] / $monthsCount, 2, '.', '') }}</td>
+                <td class="num" {!! $gris !!}>{{ number_format($monthTotals['excedente'] / $monthsCount, 2, '.', '') }}</td>
                 <td class="num" {!! $grisr !!}>{{ number_format($monthTotals['total'] / $monthsCount, 2, '.', '') }}</td>
                 <td class="num" {!! $gris !!}>{{ number_format($monthTotals['otros2'] / $monthsCount, 2, '.', '') }}</td>
                 <td class="num" {!! $gris !!}>{{ number_format($monthTotals['egresov'] / $monthsCount, 2, '.', '') }}</td>
@@ -252,17 +259,17 @@
             <tr>
                 <th {!! $hd !!} rowspan="5">A&ntilde;o</th>
                 <th {!! $hd !!} rowspan="5">Capital T.</th>
-                <th {!! $hd !!} colspan="14">CREDITO</th>
+                <th {!! $hd !!} colspan="15">CREDITO</th>
                 <th {!! $hd !!} colspan="6" rowspan="2">OTROS MOVIMIENTOS</th>
             </tr>
             <tr>
-                <th {!! $hd !!} colspan="12">Ingreso - Caja</th>
+                <th {!! $hd !!} colspan="13">Ingreso - Caja</th>
                 <th {!! $hd !!} rowspan="4">Egreso</th>
                 <th {!! $hd !!} rowspan="4">Utilidad Caja 3</th>
             </tr>
             <tr>
                 <th {!! $hd !!} rowspan="3">Capital</th>
-                <th {!! $hd !!} colspan="10">Interes</th>
+                <th {!! $hd !!} colspan="11">Interes</th>
                 <th {!! $hd !!} rowspan="3">Otros</th>
                 <th {!! $hd !!} colspan="3">Ingreso</th>
                 <th {!! $hd !!} colspan="3">Egreso</th>
@@ -271,6 +278,7 @@
                 <th {!! $hd !!} colspan="3">Mensual</th>
                 <th {!! $hd !!} colspan="3">Semanal</th>
                 <th {!! $hd !!} colspan="3">Diario</th>
+                <th {!! $hd !!} rowspan="2">Excedente</th>
                 <th {!! $hd !!} rowspan="2">Total</th>
                 <th {!! $hd !!} rowspan="2">Fijos</th>
                 <th {!! $hd !!} rowspan="2">Otros</th>
@@ -300,6 +308,7 @@
                 <td {!! $cellc !!}>{{ $r['n3'] ?: '' }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['diario'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['mora4'], 2, '.', '') }}</td>
+                <td class="num" {!! $celln !!}>{{ number_format($r['excedente'], 2, '.', '') }}</td>
                 <td class="num" {!! $red !!}>{{ number_format($r['total'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['otros2'], 2, '.', '') }}</td>
                 <td class="num" {!! $celln !!}>{{ number_format($r['egresov'], 2, '.', '') }}</td>
@@ -325,6 +334,7 @@
                 <td {!! $totc !!}><b>{{ $yearTotals['n3'] }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($yearTotals['diario'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($yearTotals['mora4'], 2, '.', '') }}</b></td>
+                <td class="num" {!! $tot !!}><b>{{ number_format($yearTotals['excedente'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $totr !!}><b>{{ number_format($yearTotals['total'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($yearTotals['otros2'], 2, '.', '') }}</b></td>
                 <td class="num" {!! $tot !!}><b>{{ number_format($yearTotals['egresov'], 2, '.', '') }}</b></td>

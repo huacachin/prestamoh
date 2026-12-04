@@ -166,8 +166,8 @@
                                                     <td><strong>INTERES</strong></td>
                                                     <td class="text-end" style="color:#0000FF;">0.00</td>
                                                     <td class="text-end" style="color:#0000FF;">{{ number_format($report['total_interes'], 2) }}</td>
-                                                    <td class="text-end align-middle" rowspan="3">
-                                                        {{ number_format($report['total_interes'] + $report['total_mora'] + $report['total_mora_acum'], 2) }}
+                                                    <td class="text-end align-middle" rowspan="4">
+                                                        {{ number_format($report['total_interes'] + $report['total_mora'] + $report['total_mora_acum'] + $report['total_excedente'], 2) }}
                                                     </td>
                                                 </tr>
                                                 {{-- Mora (vigente) --}}
@@ -185,6 +185,14 @@
                                                     <td><strong>MORA ACUMULADA</strong></td>
                                                     <td class="text-end" style="color:#b8860b;">0.00</td>
                                                     <td class="text-end" style="color:#b8860b;">{{ number_format($report['total_mora_acum'], 2) }}</td>
+                                                </tr>
+                                                {{-- Excedente de redondeo de la cuota (04/12/2026: cuenta como utilidad) --}}
+                                                @php $sCount++; @endphp
+                                                <tr>
+                                                    <td><strong>{{ $sCount }}</strong></td>
+                                                    <td><strong>EXCEDENTE</strong></td>
+                                                    <td class="text-end" style="color:#0000FF;">0.00</td>
+                                                    <td class="text-end" style="color:#0000FF;">{{ number_format($report['total_excedente'], 2) }}</td>
                                                 </tr>
                                                 {{-- Por asesor (huaca_ingreso3) --}}
                                                 @php

@@ -44,10 +44,12 @@ class CashGeneral3 extends Component
         // INTERES y MORA por día (legacy: huaca_totcaj3.interes y .mora).
         // La mora acumulada (documento 'MORA ACUM.', cobrada al cancelar) se
         // desglosa de la vigente.
+        // 04/12/2026 (Antony): el EXCEDENTE de redondeo de la cuota también cuenta como utilidad. El legacy
+        // no lo tenía; existe desde el 11/09/2026.
         $payTotalsByDate = Payment::query()
             ->where('fecha', '>=', $startMonth)
             ->where('fecha', '<=', $endLimit)
-            ->whereIn('tipo', ['INTERES', 'MORA'])
+            ->whereIn('tipo', ['INTERES', 'MORA', 'EXCEDENTE'])
             ->selectRaw("DATE(fecha) as f, tipo, SUM(monto) as total,
                          SUM(CASE WHEN documento = 'MORA ACUM.' THEN monto ELSE 0 END) as acum")
             ->groupBy('f', 'tipo')
@@ -98,8 +100,9 @@ class CashGeneral3 extends Component
             $moraFila = $payTotals->where('tipo', 'MORA')->first();
             $moraAcum = (float) ($moraFila->acum ?? 0);
             $mora = (float) ($moraFila->total ?? 0) - $moraAcum; // vigente
+            $excedente = (float) ($payTotals->where('tipo', 'EXCEDENTE')->first()->total ?? 0);
 
-            if ($interes > 0 || $mora > 0 || $moraAcum > 0) {
+            if ($interes > 0 || $mora > 0 || $moraAcum > 0 || $excedente > 0) {
                 $cont++;
                 $items[] = [
                     'n' => $cont, 'fecha' => $date,
@@ -130,6 +133,18 @@ class CashGeneral3 extends Component
                     $sumIngresoDay += $moraAcum;
                     $cuacaj22 += $moraAcum;
                     $balanceAcumulado += $moraAcum;
+                }
+
+                if ($excedente > 0) {
+                    $cont++;
+                    $items[] = [
+                        'n' => $cont, 'fecha' => $date,
+                        'cliente' => 'CLIENTE', 'detalle' => 'EXCEDENTE',
+                        'ingreso' => $excedente, 'egreso' => 0,
+                    ];
+                    $sumIngresoDay += $excedente;
+                    $cuacaj22 += $excedente;
+                    $balanceAcumulado += $excedente;
                 }
             }
 
@@ -199,6 +214,10 @@ class CashGeneral3 extends Component
             ->where('fecha', '<=', $endLimit)
             ->where('tipo', 'MORA')->sum('monto') - $totalMoraAcumMes; // vigente
 
+        $totalExcedenteMes = (float) Payment::where('fecha', '>=', $startMonth)
+            ->where('fecha', '<=', $endLimit)
+            ->where('tipo', 'EXCEDENTE')->sum('monto');
+
         // Por asesor: agrupar incomes Caja 3 por (reason, asesor)
         $byAdvisorRaw = Income::query()
             ->where('caja', 3)
@@ -211,7 +230,7 @@ class CashGeneral3 extends Component
 
         // Sumar totalGm para totalGeneral del resumen
         $totGm = (float) $byAdvisorRaw->sum('gm');
-        $newMonto = $totalInteresMes + $totalMoraMes + $totalMoraAcumMes + $totGm;
+        $newMonto = $totalInteresMes + $totalMoraMes + $totalMoraAcumMes + $totalExcedenteMes + $totGm;
 
         return view('livewire.reports.cash-general-3', [
             'report' => [
@@ -222,6 +241,7 @@ class CashGeneral3 extends Component
                 'total_interes' => $totalInteresMes,
                 'total_mora' => $totalMoraMes,
                 'total_mora_acum' => $totalMoraAcumMes,
+                'total_excedente' => $totalExcedenteMes,
                 'by_advisor' => $byAdvisorRaw,
                 'total_advisor' => $totGm,
                 'total_resumen' => $newMonto,
