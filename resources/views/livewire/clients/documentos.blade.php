@@ -29,6 +29,12 @@
         .credito-vigente { background-color: #fff3cd; }
         .credito-contratado { font-weight: 700; color: #000; } /* 06/11 (tarjeta 7): negrita negra */
         .credito-anterior { color: #c0392b; }
+        /* Trello #145 (27/11, Área Legal): en la lista de créditos del contrato, negrita negra los registrados
+           hoy y rojo los anteriores. El cuadro cerrado lleva el color del elegido; la opción vacía, el normal.
+           En Mac y en el celular la lista la dibuja el sistema y sale sin colores. */
+        .contrato-credito-hoy { font-weight: 700; color: #000; }
+        .contrato-credito-anterior { font-weight: 400; color: #ff0000; }
+        .contrato-credito-ninguno { font-weight: 400; color: #212529; }
         /* 30/10 (Antony, Trello "1. Colores en los botones de documentos"): opción 1 "Azul corporativo".
            Con las variables de Bootstrap (--bs-btn-*): el :hover de .btn pinta var(--bs-btn-hover-bg) y, sin ellas,
            el botón quedaba blanco al pasar el mouse. Al pasar el mouse, un tono más oscuro. */
@@ -903,11 +909,12 @@
                                 <div class="row g-2">
                                     <div class="col-md-6">
                                         <label class="form-label small fw-semibold mb-1">Crédito *</label>
-                                        <select class="form-select form-select-sm campo-elegir @error('contratoCreditoId') is-invalid @enderror"
+                                        <select class="form-select form-select-sm campo-elegir {{ $claseCreditoContrato }} @error('contratoCreditoId') is-invalid @enderror"
                                                 wire:model.live="contratoCreditoId">
-                                            <option value="">— Selecciona el crédito —</option>
-                                            @foreach($creditosActivos as $c)
-                                                <option value="{{ $c->id }}">
+                                            <option value="" class="contrato-credito-ninguno">— Selecciona el crédito —</option>
+                                            @foreach($creditosDelContrato as $item)
+                                                @php $c = $item['credit']; @endphp
+                                                <option value="{{ $c->id }}" class="{{ $item['clase'] }}">
                                                     #{{ $c->id }} — S/ {{ number_format((float) $c->importe, 2) }} — {{ $c->cuotas }} cuotas ({{ $c->tipoPlanillaLabel() }})
                                                 </option>
                                             @endforeach

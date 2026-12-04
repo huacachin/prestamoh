@@ -126,6 +126,43 @@ class ObservacionesLegalBloqueBTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/credito-vigente"[^>]*wire:key/', $c2->html());
     }
 
+    /**
+     * Trello #145 (27/11/2026, Área Legal): en el contrato, la lista de créditos va en negrita negra para los
+     * registrados hoy y en rojo para los anteriores. Decide solo el día de registro: no es la regla de los
+     * anexos, donde la negrita es "ya tiene contrato".
+     */
+    public function test_el_contrato_lista_en_negrita_los_creditos_del_dia_y_en_rojo_los_anteriores(): void
+    {
+        $anterior = $this->credito('2026-06-01');            // de antes, sin contrato → rojo
+        $anteriorConContrato = $this->credito('2026-08-01'); // de antes, con contrato → rojo (en los anexos, negrita)
+        $hoy = $this->credito('2026-10-01');                 // registrado hoy, sin contrato → negrita (en los anexos, amarillo)
+        $hoyConContrato = $this->credito('2026-10-02');      // registrado hoy, ya con contrato → negrita
+        Credit::whereKey([$anterior->id, $anteriorConContrato->id])->update(['created_at' => now()->subDay()]);
+        $this->contratoEmitido($anteriorConContrato);
+        $this->contratoEmitido($hoyConContrato);
+
+        $wizard = $this->wizard();
+
+        $html = $wizard->html();
+        foreach ([$hoy, $hoyConContrato] as $credit) {
+            $this->assertStringContainsString('<option value="'.$credit->id.'" class="contrato-credito-hoy">', $html);
+        }
+        foreach ([$anterior, $anteriorConContrato] as $credit) {
+            $this->assertStringContainsString('<option value="'.$credit->id.'" class="contrato-credito-anterior">', $html);
+        }
+
+        // El cuadro cerrado lleva el color del crédito elegido; sin elegir, ninguno.
+        $cuadro = fn (string $clase): string => '/<select class="[^"]*'.$clase.'[^"]*"\s+wire:model\.live="contratoCreditoId"/';
+        $this->assertNull($wizard->get('contratoCreditoId'));
+        $this->assertDoesNotMatchRegularExpression($cuadro('contrato-credito-(hoy|anterior)'), $html);
+
+        $wizard->set('contratoCreditoId', $anterior->id);
+        $this->assertMatchesRegularExpression($cuadro('contrato-credito-anterior'), $wizard->html());
+
+        $wizard->set('contratoCreditoId', $hoy->id);
+        $this->assertMatchesRegularExpression($cuadro('contrato-credito-hoy'), $wizard->html());
+    }
+
     // ── 2.3 · Deudores sin edición ──────────────────────────────────────
 
     public function test_los_deudores_salen_de_la_ficha_sin_edicion_y_se_avisa_lo_que_falta(): void

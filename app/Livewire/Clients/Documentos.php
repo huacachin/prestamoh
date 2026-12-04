@@ -2114,6 +2114,25 @@ class Documentos extends Component
     }
 
     /**
+     * Créditos activos para la lista del contrato, con su color (Trello #145, 27/11/2026, Área Legal): en
+     * negrita negra los registrados hoy — a los que se les hace el contrato — y en rojo los anteriores, que
+     * ya salieron con el suyo. Decide solo el día en que se registró (created_at), como en
+     * creditosConEstado(); no mira si el sistema tiene el contrato: los migrados lo tienen en papel. Es otra
+     * regla que la de los anexos, donde la negrita es "ya tiene contrato".
+     *
+     * @return list<array{credit: Credit, clase: string}>
+     */
+    private function creditosDelContrato(): array
+    {
+        return $this->creditosActivos()
+            ->map(fn (Credit $credit): array => [
+                'credit' => $credit,
+                'clase' => $credit->created_at?->isToday() ? 'contrato-credito-hoy' : 'contrato-credito-anterior',
+            ])
+            ->all();
+    }
+
+    /**
      * Vehículos elegibles para el contrato: los del titular, los que comparte
      * como copropietario y — con codeudor anexado — también los del codeudor.
      * Es lo que permite emitir a.3.x con el vehículo a nombre del codeudor,
@@ -2891,6 +2910,8 @@ class Documentos extends Component
             : [];
         $formato2Ok = $this->anexo2DosVouchers && BancosVoucher::esComboValido($this->anexo2Banco2, $this->anexo2Modalidad2);
 
+        $creditosDelContrato = $this->creditosDelContrato();
+
         return view('livewire.clients.documentos', [
             'client' => $client,
             'documentos' => $documentos,
@@ -2899,6 +2920,10 @@ class Documentos extends Component
             'documentosAnulados' => $anulados,
             'creditosActivos' => $this->creditosActivos(),
             'creditosConEstado' => $this->creditosConEstado(),
+            // Trello #145: la lista de créditos del contrato, en negrita los del día y en rojo los anteriores.
+            'creditosDelContrato' => $creditosDelContrato,
+            'claseCreditoContrato' => collect($creditosDelContrato)
+                ->first(fn (array $item): bool => (int) $item['credit']->id === (int) $this->contratoCreditoId)['clase'] ?? '',
             // 30/10: declaraciones juradas (créditos con contrato y placas de ese contrato).
             'creditosConContrato' => $this->creditosConContrato(),
             'placasDeclaracion' => $this->placasDeclaracion(),
