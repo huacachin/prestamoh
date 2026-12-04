@@ -164,7 +164,11 @@ class ContratoTramoBTest extends TestCase
             ->set('ocupacion', 'independiente')
             ->set('estado_civil', 'casado')
             ->call('update')
-            ->assertHasNoErrors();
+            ->assertHasNoErrors()
+            // 04/12/2026 (Antony, ficha 35): guardar ya no lleva a la lista de clientes; se queda en la ficha y avisa.
+            ->assertNoRedirect()
+            ->assertDispatched('successAlert', ['message' => 'Cliente actualizado correctamente.'])
+            ->assertDispatched('expediente-actualizado');
 
         $c->refresh();
         $this->assertSame('ATE', $c->distrito);

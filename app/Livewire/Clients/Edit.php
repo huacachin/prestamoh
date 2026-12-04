@@ -231,7 +231,7 @@ class Edit extends Component
         $this->asesor_id = $c->asesor_id;
     }
 
-    public function update()
+    public function update(): void
     {
         if (! $this->puedeGuardar) {
             $this->dispatch('errorAlert', ['message' => 'No tienes permiso para guardar.']);
@@ -292,9 +292,10 @@ class Edit extends Component
 
         $this->client->update($data);
 
-        session()->flash('client_success', 'Cliente actualizado correctamente.');
-
-        return redirect()->route('clients.index');
+        // 04/12/2026 (Antony, ficha 35: "al editar te redirige a la lista de clientes; se debería quedar ahí con una
+        // notificación de que se guardó"): se queda en la ficha y avisa. La ruta del expediente se recalcula.
+        $this->dispatch('successAlert', ['message' => 'Cliente actualizado correctamente.']);
+        $this->dispatch('expediente-actualizado');
     }
 
     public function questionDelete(int $id): void
