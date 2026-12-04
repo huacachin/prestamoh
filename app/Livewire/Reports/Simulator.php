@@ -63,6 +63,14 @@ class Simulator extends Component
                     'pagar' => round($cuotaSem, 2),
                     'mora' => round($moraSem, 2),
                 ];
+
+                // 04/12/2026 (Antony: el simulador decía 12,400.20 y al cajero le salía 12,400.32): la ventanita de
+                // detalle sacaba la cuota semanal dividiendo la mensual entre 4 (2,066.70 / 4 = 516.675, que se veía
+                // 516.68 y daba 516.68 x 24 = 12,400.32), distinta de la real (516.70) y de la que copiaba. Ahora la
+                // ventanita usa la cuota semanal real y la diaria con el mismo redondeo que ya copiaba: la mensual
+                // entre 24 días, hacia arriba a 0.10. Así coinciden lo que se ve, lo que se copia y cada total.
+                $mensual[$i]['semanal'] = $semanal[$i]['pagar'];
+                $mensual[$i]['diario'] = round(ceil(round(($cuotaMens / 24) / 0.10, 6)) * 0.10, 2);
             }
         }
 

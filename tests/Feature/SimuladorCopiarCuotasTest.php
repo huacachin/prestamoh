@@ -75,12 +75,37 @@ class SimuladorCopiarCuotasTest extends TestCase
         $xdata = $raiz->getAttribute('x-data');
         $this->assertStringContainsString('const ya = this.ventanas.find(v => v.meses === meses);', $xdata, 'el mismo mes no se duplica: viene al frente');
         $this->assertStringContainsString('x: 90 + k * 30, y: 90 + k * 30, z: ++this.topZ', $xdata, 'en cascada');
-        $this->assertStringContainsString('redondear(v) { return Math.ceil(Math.round(v / 0.10 * 1000000) / 1000000) * 0.10; }', $xdata, 'hacia arriba a 0.10');
         $this->assertStringContainsString("'mensual' : 'mensuales'", $xdata);
         $this->assertStringContainsString("'semanal' : 'semanales'", $xdata);
         $this->assertStringContainsString("'diaria' : 'diarias'", $xdata);
-        $this->assertStringContainsString("(n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de ' + this.fmt(this.redondear(c))", $xdata);
+        $this->assertStringContainsString("(n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de ' + this.fmt(c)", $xdata);
+        $this->assertStringContainsString("const c = tipo === 'mensual' ? v.monto : (tipo === 'semanal' ? v.semanal : v.diario);", $xdata, 'copia las mismas cuotas que se ven');
         $this->assertStringContainsString('navigator.clipboard.writeText(t)', $xdata);
         $this->assertStringNotContainsString('"', $xdata);
+    }
+
+    /**
+     * 04/12/2026 (Antony: con 10,000 al 4 % en 6 meses el simulador decía 12,400.20 y al cajero le salía 12,400.32):
+     * la ventanita calculaba la cuota semanal como la mensual entre 4 (516.675, que se veía 516.68: x 24 = 12,400.32).
+     * Ahora usa la semanal real (la de la tabla y la del préstamo: 516.70) y la diaria con el redondeo que ya copiaba
+     * (la mensual entre 24, hacia arriba a 0.10: 86.20); cada total es la cuota por el número de cuotas.
+     */
+    public function test_la_ventanita_usa_las_cuotas_reales_y_cada_total_es_la_cuota_por_las_cuotas(): void
+    {
+        $this->actingAs(User::factory()->create(['username' => 'sim-cajero']));
+        $simulador = Livewire::test(Simulator::class)->set('capital', 10000)->set('interes', 4)->call('simulate');
+
+        $this->assertSame(
+            ['pagar' => 2066.7, 'mora' => 5.51, 'semanal' => 516.7, 'diario' => 86.2],
+            $simulador->viewData('mensual')[6]
+        );
+        $this->assertSame(516.7, $simulador->viewData('semanal')[6]['pagar'], 'la misma semanal de la tabla');
+
+        $html = $simulador->html();
+        $this->assertStringContainsString('@click.prevent="abrir(2066.7, 6, 516.7, 86.2)"', $html);
+        $this->assertStringContainsString('<b x-text="fmt(v.semanal)"></b>', $html);
+        $this->assertStringContainsString('<b x-text="fmt(v.semanal*(4*v.meses))"></b>', $html);
+        $this->assertStringContainsString('<b x-text="fmt(v.diario*(4*v.meses*6))"></b>', $html);
+        $this->assertStringNotContainsString('v.monto/4', $html);
     }
 }

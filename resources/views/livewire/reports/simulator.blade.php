@@ -9,24 +9,23 @@
      (assets/js/ventanas-flotantes.js). --}}
 <div class="container-fluid" x-data="{
         ventanas: [], seq: 0, topZ: 1080, copiado: '',
-        abrir(m, n) {
-            const monto = parseFloat(m) || 0, meses = parseInt(n) || 0;
+        abrir(m, n, s, d) {
+            const monto = parseFloat(m) || 0, meses = parseInt(n) || 0, semanal = parseFloat(s) || 0, diario = parseFloat(d) || 0;
             const ya = this.ventanas.find(v => v.meses === meses);
             if (ya) { this.alFrente(ya); return; }
             const k = this.ventanas.length % 8;
-            this.ventanas.push({ id: ++this.seq, monto: monto, meses: meses, x: 90 + k * 30, y: 90 + k * 30, z: ++this.topZ });
+            this.ventanas.push({ id: ++this.seq, monto: monto, semanal: semanal, diario: diario, meses: meses, x: 90 + k * 30, y: 90 + k * 30, z: ++this.topZ });
         },
         cerrar(id) { this.ventanas = this.ventanas.filter(v => v.id !== id); },
         cerrarTodas() { this.ventanas = []; },
         cerrarUltima() { if (!this.ventanas.length) return; const top = this.ventanas.reduce((a, b) => a.z >= b.z ? a : b); this.cerrar(top.id); },
         alFrente(v) { if (v.z !== this.topZ) v.z = ++this.topZ; },
         fmt(v) { return Number(v).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
-        redondear(v) { return Math.ceil(Math.round(v / 0.10 * 1000000) / 1000000) * 0.10; },
         cuotas(v, tipo) {
             const n = tipo === 'mensual' ? v.meses : (tipo === 'semanal' ? 4 * v.meses : 4 * v.meses * 6);
-            const c = tipo === 'mensual' ? v.monto : (tipo === 'semanal' ? v.monto / 4 : v.monto / 4 / 6);
+            const c = tipo === 'mensual' ? v.monto : (tipo === 'semanal' ? v.semanal : v.diario);
             const adj = tipo === 'mensual' ? (n === 1 ? 'mensual' : 'mensuales') : (tipo === 'semanal' ? (n === 1 ? 'semanal' : 'semanales') : (n === 1 ? 'diaria' : 'diarias'));
-            return n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de ' + this.fmt(this.redondear(c));
+            return n + ' ' + (n === 1 ? 'Cuota' : 'Cuotas') + ' ' + adj + ' de ' + this.fmt(c);
         },
         async copiar(v, tipo) {
             const t = this.cuotas(v, tipo), clave = v.id + ':' + tipo;
@@ -143,7 +142,7 @@
                                             @for($i = $from; $i <= $to; $i++)
                                                 <td class="text-end">
                                                     <a href="#" class="text-primary fw-semibold text-decoration-underline"
-                                                       @click.prevent="abrir({{ $mensual[$i]['pagar'] }}, {{ $i }})"
+                                                       @click.prevent="abrir({{ $mensual[$i]['pagar'] }}, {{ $i }}, {{ $mensual[$i]['semanal'] }}, {{ $mensual[$i]['diario'] }})"
                                                        title="Ver detalle (se abre en una ventanita; puedes abrir varias)">{{ number_format($mensual[$i]['pagar'], 2) }}</a>
                                                 </td>
                                                 <td class="text-end" style="color:red;">{{ number_format($mensual[$i]['mora'], 2) }}</td>
@@ -227,14 +226,15 @@
                                     <td><b style="color:red;" x-text="v.meses"></b></td>
                                     <td><b x-text="fmt(v.monto)"></b></td>
                                     <td><b style="color:red;" x-text="4*v.meses"></b></td>
-                                    <td><b x-text="fmt(v.monto/4)"></b></td>
+                                    <td><b x-text="fmt(v.semanal)"></b></td>
                                     <td><b style="color:red;" x-text="4*v.meses*6"></b></td>
-                                    <td><b x-text="fmt(v.monto/4/6)"></b></td>
+                                    <td><b x-text="fmt(v.diario)"></b></td>
                                 </tr>
+                                {{-- 04/12: cada total es la cuota que se ve por el número de cuotas (lo que cobra el cajero). --}}
                                 <tr>
                                     <td colspan="2"><b x-text="fmt(v.monto*v.meses)"></b></td>
-                                    <td colspan="2"><b x-text="fmt((v.monto/4)*(4*v.meses))"></b></td>
-                                    <td colspan="2"><b x-text="fmt((v.monto/4/6)*(4*v.meses*6))"></b></td>
+                                    <td colspan="2"><b x-text="fmt(v.semanal*(4*v.meses))"></b></td>
+                                    <td colspan="2"><b x-text="fmt(v.diario*(4*v.meses*6))"></b></td>
                                 </tr>
                                 {{-- Copiar "N Cuotas … de S/" al portapapeles, una por columna --}}
                                 <tr>
