@@ -15,6 +15,14 @@
             background-color: #fff3cd !important;
             border-color: #ffd54f !important;
         }
+        /* CCI del tercero (20 dígitos, se copia del voucher) en letra grande: le gana al
+           "input { font-size: 10px !important }" del tema (_custom.scss) por ser una clase. */
+        .campo-cci {
+            font-size: 15px !important;
+            font-weight: 600;
+            letter-spacing: .02em;
+            font-variant-numeric: tabular-nums;
+        }
         /* Toggle "Bien futuro": rojo apagado, verde encendido (obs. 2.2). */
         .switch-futuro {
             background-color: #dc3545 !important;
@@ -1395,7 +1403,7 @@
                                                          exigía y nunca llegaba al contrato: pedía el banco dos veces. --}}
                                                     <div class="col-md-3">
                                                         <label class="form-label small mb-1">N° de cuenta o CCI</label>
-                                                        <input type="text" class="form-control form-control-sm campo-elegir" wire:model.blur="tercero.cuenta">
+                                                        <input type="text" class="form-control form-control-sm campo-elegir campo-cci" wire:model.blur="tercero.cuenta">
                                                     </div>
                                                 </div>
                                             </div>
