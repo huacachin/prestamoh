@@ -92,19 +92,25 @@ class Cancelled extends Component
         $credits = $topeFilas ? collect() : $query->orderBy('fecha_cancelacion')->orderBy('id')->orderBy('client_id')->get();
 
         // Pre-cargar sums de payments por crédito (excluyendo Gat.)
+        // 04/12/2026 (Antony: "hay que separarlo"): el excedente de redondeo de la cuota va aparte, en su
+        // columna. La lógica del legacy llama mora a todo lo pagado por encima de capital e interés, así que
+        // el excedente salía dentro de "Mora" (el 29406, sin un día de atraso, mostraba "Mora 1.60"). Se quita
+        // de lo cobrado ANTES de esa lógica y se suma al final a la base de la utilidad, que queda igual.
         $creditIds = $credits->pluck('id')->toArray();
         $sumIngresoMap = [];
+        $excedenteMap = [];
         if (! empty($creditIds)) {
             $sumRows = DB::table('payments')
                 ->whereIn('credit_id', $creditIds)
                 ->where(function ($q) {
                     $q->whereNull('detalle')->orWhere('detalle', 'NOT LIKE', 'Gat.%');
                 })
-                ->selectRaw('credit_id, SUM(monto) as total')
+                ->selectRaw("credit_id, SUM(monto) as total, SUM(CASE WHEN tipo = 'EXCEDENTE' THEN monto ELSE 0 END) as excedente")
                 ->groupBy('credit_id')
                 ->get();
             foreach ($sumRows as $r) {
-                $sumIngresoMap[$r->credit_id] = (float) $r->total;
+                $excedenteMap[$r->credit_id] = round((float) $r->excedente, 2);
+                $sumIngresoMap[$r->credit_id] = round((float) $r->total - (float) $r->excedente, 2);
             }
         }
 
@@ -135,6 +141,7 @@ class Cancelled extends Component
             'todf1' => 0, // sum saldo_capit (capital pendiente)
             'canceinte' => 0, // sum new_interez
             'cancemora' => 0, // sum mora_real
+            'canceexce' => 0, // sum excedente de redondeo cobrado
             'totGP' => 0, // sum (saldo_importe + saldo_capit + new_interez)
             'montomorxdia' => 0, // sum MxD
             'total_gat' => 0, // sum gat
@@ -150,6 +157,7 @@ class Cancelled extends Component
             $importe = (float) $c->importe;
             $interesPct = (float) $c->interes;
             $sumIngreso = $sumIngresoMap[$c->id] ?? 0;
+            $excedente = $excedenteMap[$c->id] ?? 0.0;
             $fechaCan = $c->fecha_cancelacion?->format('Y-m-d');
 
             // Counter por día
@@ -250,6 +258,7 @@ class Cancelled extends Component
                 'interes_pct' => $interesPct,
                 'interes_s' => $newInterez,
                 'mora' => round($moraReal, 2),
+                'excedente' => $excedente,
                 'total' => $saldoImporte + $saldoCapit + $newInterez,
                 'mora_s' => $newdias > 0 ? round($intediasdias, 2) : 0,
                 'mxd' => $mxd,
@@ -267,6 +276,7 @@ class Cancelled extends Component
             $totals['canceinteg'] += $saldoImporte;
             $totals['canceinte'] += $newInterez;
             $totals['cancemora'] += $moraReal;
+            $totals['canceexce'] += $excedente;
             $totals['todf1'] += $saldoCapit;
             $totals['totGP'] += round($saldoImporte + $saldoCapit + $newInterez, 2);
             $totals['montomorxdia'] += $mxd;
@@ -274,7 +284,7 @@ class Cancelled extends Component
         }
 
         // ─── DISTRIBUCIÓN ──────────────────────────────────────────────
-        $base = $totals['canceinte'] + $totals['cancemora'] + $totals['total_gat'];
+        $base = $totals['canceinte'] + $totals['cancemora'] + $totals['canceexce'] + $totals['total_gat'];
 
         $datos1 = $base / 2;          // Utilidad 50%
         $datos1a = $datos1 / 3;        // 16.67%

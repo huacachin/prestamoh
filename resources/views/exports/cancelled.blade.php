@@ -16,7 +16,7 @@
                 <th {!! $hd !!} rowspan="2" width="90">Dni</th>
                 <th {!! $hd !!} rowspan="2" width="280">Nombre</th>
                 <th {!! $hd !!} colspan="3" width="140">Capital</th>
-                <th {!! $hd !!} colspan="4" width="40">Interes Ganado</th>
+                <th {!! $hd !!} colspan="5" width="40">Interes Ganado</th>
                 <th {!! $hd !!} rowspan="2" width="100">Total</th>
                 <th {!! $hd !!} colspan="3" width="80">Mora x Cob.</th>
                 <th {!! $hd !!} rowspan="2">Fec/Cred</th>
@@ -33,6 +33,7 @@
                 <th {!! $hd !!} width="50">%</th>
                 <th {!! $hd !!} width="100">S/</th>
                 <th {!! $hd !!} width="80">Mora</th>
+                <th {!! $hd !!} width="80">Excedente</th>
                 <th {!! $hd !!} width="80">S/</th>
                 <th {!! $hd !!} width="50">MxD</th>
                 <th {!! $hd !!} width="50">Dias</th>
@@ -58,6 +59,7 @@
                     <td {!! $cell !!}>{{ $r['interes_pct'] }}</td>
                     <td {!! $cell !!}>{{ $r['interes_s'] }}</td>
                     <td {!! $cell !!}>{{ round($r['mora'], 2) }}</td>
+                    <td {!! $cell !!}>{{ ($r['excedente'] ?? 0) > 0 ? round($r['excedente'], 2) : '' }}</td>
                     <td class="num" {!! $cell !!}>{{ number_format($r['total'], 2, '.', '') }}</td>
                     <td {!! $cell !!}>{{ $r['mxd'] > 0 ? $r['mxd'] : '' }}</td>
                     <td {!! $cell !!}>{{ $r['mora_s'] > 0 ? $r['mora_s'] : '' }}</td>
@@ -69,7 +71,7 @@
                     <td {!! $cell !!}>{{ $r['asesor'] }}</td>
                 </tr>
             @empty
-                <tr><td colspan="22" {!! $cell !!}>--</td></tr>
+                <tr><td colspan="23" {!! $cell !!}>--</td></tr>
             @endforelse
 
             {{-- Total General (2 filas) --}}
@@ -81,12 +83,13 @@
                 <td rowspan="2" colspan="2" style="vertical-align:middle;"></td>
                 <td class="num" align="center" style="vertical-align:middle;">{{ number_format($totals['canceinte'] ?? 0, 2, '.', '') }}</td>
                 <td class="num" align="center" style="vertical-align:middle;">{{ number_format($totals['cancemora'] ?? 0, 2, '.', '') }}</td>
+                <td class="num" align="center" style="vertical-align:middle;">{{ number_format($totals['canceexce'] ?? 0, 2, '.', '') }}</td>
                 <td class="num" align="center" rowspan="2" style="vertical-align:middle;">{{ number_format($totals['totGP'] ?? 0, 2, '.', '') }}</td>
                 <td class="num-izq" rowspan="2" style="vertical-align:middle;">{{ number_format($totals['montomorxdia'] ?? 0, 2, '.', '') }}</td>
                 <td rowspan="2" colspan="7" style="vertical-align:middle;"></td>
             </tr>
             <tr bgcolor="#f0f0f0">
-                <td class="num" colspan="3" align="center" style="vertical-align:middle;">{{ number_format(($totals['canceinte'] ?? 0) + ($totals['cancemora'] ?? 0) + ($totals['total_gat'] ?? 0), 2, '.', '') }}</td>
+                <td class="num" colspan="3" align="center" style="vertical-align:middle;">{{ number_format(($totals['canceinte'] ?? 0) + ($totals['cancemora'] ?? 0) + ($totals['canceexce'] ?? 0) + ($totals['total_gat'] ?? 0), 2, '.', '') }}</td>
             </tr>
 
             {{-- 02/10 (Antony): fuera también aquí el cuadro "Detalle / % / S/" de

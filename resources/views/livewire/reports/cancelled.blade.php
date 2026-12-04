@@ -147,7 +147,7 @@
                                     <th rowspan="2">Dni</th>
                                     <th rowspan="2" style="min-width: 200px;">Nombre</th>
                                     <th colspan="3" class="text-center">Capital</th>
-                                    <th colspan="4" class="text-center">Interes Ganado</th>
+                                    <th colspan="5" class="text-center">Interes Ganado</th>
                                     <th rowspan="2" class="text-center">Total</th>
                                     <th colspan="3" class="text-center">Mora x Cob.</th>
                                     <th rowspan="2">Fec/Cred</th>
@@ -164,6 +164,7 @@
                                     <th>%</th>
                                     <th>S/</th>
                                     <th>Mora</th>
+                                    <th>Excedente</th>
                                     <th>S/</th>
                                     <th>MxD</th>
                                     <th>Dias</th>
@@ -204,6 +205,7 @@
                                         </td>
                                         <td class="text-end">{{ $row['interes_s'] }}</td>
                                         <td class="text-end">{{ $row['mora'] }}</td>
+                                        <td class="text-end">{{ $row['excedente'] > 0 ? number_format($row['excedente'], 2) : '' }}</td>
                                         <td class="text-end">{{ number_format($row['total'], 2) }}</td>
                                         <td class="text-end">{{ $row['mxd'] > 0 ? $row['mxd'] : '' }}</td>
                                         <td class="text-end">{{ $row['mora_s'] > 0 ? $row['mora_s'] : '' }}</td>
@@ -216,7 +218,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="22" class="text-center py-4 text-muted">
+                                        <td colspan="23" class="text-center py-4 text-muted">
                                             No se encontraron creditos cancelados para el periodo seleccionado
                                         </td>
                                     </tr>
@@ -232,13 +234,14 @@
                                     <td colspan="2"></td>
                                     <td class="text-end">{{ number_format($totals['canceinte'], 2) }}</td>
                                     <td class="text-end">{{ number_format($totals['cancemora'], 2) }}</td>
+                                    <td class="text-end">{{ number_format($totals['canceexce'], 2) }}</td>
                                     <td class="text-end">{{ number_format($totals['totGP'], 2) }}</td>
                                     <td class="text-end">{{ number_format($totals['montomorxdia'], 2) }}</td>
                                     <td colspan="7"></td>
                                 </tr>
                                 <tr style="background-color: #f0f0f0; font-weight:500;">
                                     <td colspan="5"></td>
-                                    <td colspan="2" class="text-end">{{ number_format($totals['distribution_base'], 2) }}</td>
+                                    <td colspan="3" class="text-end">{{ number_format($totals['distribution_base'], 2) }}</td>
                                     <td colspan="10"></td>
                                 </tr>
 
