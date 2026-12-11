@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules" style="color:red;">REPORTE DE ASESORES DE CREDITO</h4>
@@ -22,7 +22,8 @@
                     <div class="row my-2">
                         <div class="col-12">
                             <div class="d-flex flex-wrap align-items-end gap-2 py-1">
-                                <div class="flex-shrink-0" style="width: 220px;">
+                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 220px;">
                                     <label class="form-label mb-0 small">Asesor</label>
                                     <select class="form-select form-select-sm" wire:model="ejecutivo">
                                         <option value="Todos">Todos</option>
@@ -31,7 +32,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 140px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 140px;">
                                     <label class="form-label mb-0 small">Mes</label>
                                     <select class="form-select form-select-sm" wire:model="selemes">
                                         @foreach($months as $key => $nombre)
@@ -39,7 +40,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 110px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
                                     <label class="form-label mb-0 small">Año</label>
                                     <select class="form-select form-select-sm" wire:model="selecano">
                                         @for($y = 2015; $y <= 2028; $y++)
@@ -63,9 +64,11 @@
                         </div>
                     </div>
 
-                    {{-- TABLA DIARIA --}}
+                    {{-- TABLA DIARIA. 11/12 (responsive), en las dos tablas: el N° queda fijo al desplazar
+                         (tabla-fija-1); no lo hacen la 2.ª fila de la cabecera ni la de promedios, que empiezan en otra
+                         columna por los rowspan (fila-sin-fija). --}}
                     <div id="tabla-diaria" class="table-responsive" style="max-height: 650px; overflow:auto;">
-                        <table class="table table-bordered table-striped table-hover table-nowrap">
+                        <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th rowspan="2" class="align-middle text-center">N°</th>
@@ -75,7 +78,7 @@
                                     <th colspan="2" class="text-center">COBRADOS</th>
                                     <th colspan="2" class="text-center">NO COBRADOS</th>
                                 </tr>
-                                <tr>
+                                <tr class="fila-sin-fija">
                                     <th class="text-center">NUEVO</th>
                                     <th class="text-center">REN./REF.</th>
                                     <th class="text-center">CANC.</th>
@@ -120,7 +123,7 @@
                                     <td class="text-end">{{ number_format($tot['noc_cnt'], 2) }}</td>
                                     <td class="text-end">{{ number_format($tot['noc_imp'], 2) }}</td>
                                 </tr>
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
                                     <td class="text-end">{{ number_format($avg['nuevo'], 2) }}</td>
                                     <td class="text-end">{{ number_format($avg['renov'], 2) }}</td>
                                     <td class="text-end">{{ number_format($avg['canc'], 2) }}</td>
@@ -140,7 +143,7 @@
 
                     {{-- TABLA MENSUAL DEL AÑO --}}
                     <div class="table-responsive" style="max-height: 650px; overflow:auto;">
-                        <table class="table table-bordered table-striped table-hover table-nowrap">
+                        <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th rowspan="2" class="align-middle text-center">N°</th>
@@ -150,7 +153,7 @@
                                     <th colspan="2" class="text-center">COBRADOS</th>
                                     <th colspan="2" class="text-center">NO COBRADOS</th>
                                 </tr>
-                                <tr>
+                                <tr class="fila-sin-fija">
                                     <th class="text-center">X.C.N.</th>
                                     <th class="text-center">X.R.C.</th>
                                     <th class="text-center">CANC.</th>
@@ -194,7 +197,7 @@
                                     <td class="text-end">{{ number_format($monthlyHistory['tot']['noc_cnt'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['tot']['noc_imp'], 2) }}</td>
                                 </tr>
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
                                     <td class="text-end">{{ number_format($monthlyHistory['avg']['nuevo'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['avg']['renov'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['avg']['canc'], 2) }}</td>
