@@ -18,7 +18,7 @@
     {{-- Acciones --}}
     <div class="row my-2">
         <div class="col-12">
-            <div class="d-flex gap-2 py-1">
+            <div class="d-flex flex-wrap gap-2 py-1">
                 <a href="{{ route('clients.edit', $client->id) }}" class="btn btn-sm btn-outline-success">
                     <i class="ti ti-edit"></i> Editar
                 </a>
@@ -71,7 +71,7 @@
             {{-- Responsive: en pantallas angostas la tabla scrollea dentro de su
                  contenedor en vez de estrujar las celdas hasta hacerlas ilegibles. --}}
             <div class="table-responsive">
-            <table class="table table-bordered mb-0" style="font-size: 13px; min-width: 640px;">
+            <table class="table table-bordered mb-0 ficha-personal" style="font-size: 13px; min-width: 640px;">
                 <tr>
                     <td colspan="4" class="bg-primary text-white" style="font-weight:500; padding:6px 12px;">Ficha Personal</td>
                 </tr>
@@ -79,28 +79,28 @@
                     <td colspan="4" style="background-color:#e9ecef; font-weight:500; padding:6px 12px;">Datos Personales</td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0; width:15%;">Nombres :</td>
-                    <td style="width:35%;">{{ $client->fullName() }}</td>
-                    <td style="background-color:#f0f0f0; width:15%;">Fecha Nacimiento</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0; width:15%;">Nombres :</td>
+                    <td class="celda-texto" style="width:35%;">{{ $client->fullName() }}</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0; width:15%;">Fecha Nacimiento</td>
                     <td>{{ $client->fecha_nacimiento ? $client->fecha_nacimiento->format('d/m/Y') : '' }}</td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0;">N° Expediente</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;">N° Expediente</td>
                     {{-- 26/09: ya no enlaza a los adjuntos; para eso está el botón "Imágenes" --}}
                     <td>{{ $client->expediente }}</td>
-                    <td style="background-color:#f0f0f0;">Nacionalidad</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;">Nacionalidad</td>
                     <td>Peruano</td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0;">Dirección</td>
-                    <td>{{ $client->direccion }}</td>
-                    <td style="background-color:#f0f0f0;">Móvil</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;">Dirección</td>
+                    <td class="celda-texto">{{ $client->direccion }}</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;">Móvil</td>
                     <td>{{ $client->celular1 }} {{ $client->celular2 }}</td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0;">Registrado el</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;">Registrado el</td>
                     <td>{{ $client->fecha_registro ? $client->fecha_registro->format('d/m/Y') : '' }}</td>
-                    <td style="background-color:#f0f0f0;">DNI</td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;">DNI</td>
                     <td>
                         <a href="{{ route('credits.create', $client->id) }}"
                            title="Crear nuevo crédito"
@@ -110,9 +110,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0;"><b>Capital</b></td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;"><b>Capital</b></td>
                     <td style="background-color:#fff9db; font-weight:600;">{{ $client->capital !== null ? number_format($client->capital, 2) : '—' }}</td>
-                    <td style="background-color:#f0f0f0;"><b>Crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}%)</b></td>
+                    <td class="fp-etq" style="background-color:#f0f0f0;"><b>Crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}%)</b></td>
                     <td style="background-color:#fff9db; font-weight:600;">{{ $lineaCredito !== null ? number_format($lineaCredito, 2) : '—' }}</td>
                 </tr>
                 <tr>
@@ -325,6 +325,16 @@
     </div>
     <style>
         .resumen-credito { font-family: 'Poppins', sans-serif; font-size: 13px; line-height: 1.5; white-space: pre-wrap; color: #15264b; background: #f5f6fa; border-radius: 10px; padding: 12px 14px; }
+        /* 11/12 (responsive): en el teléfono la ficha personal no se desplaza de lado; cada dato va en su
+           renglón «etiqueta | valor», en el mismo orden. Desde 768 px, y al imprimir, sigue la tabla de 4 columnas. */
+        @media screen and (max-width: 767.98px) {
+            .ficha-personal { min-width: 0 !important; }
+            .ficha-personal, .ficha-personal > tbody { display: block; }
+            .ficha-personal > tbody > tr { display: flex; flex-wrap: wrap; border-width: 0; }
+            .ficha-personal > tbody > tr > td { flex: 1 1 58%; border-width: 0 1px 1px 1px; white-space: normal; }
+            .ficha-personal > tbody > tr > td.fp-etq { flex: 0 0 42%; }
+            .ficha-personal > tbody > tr > td[colspan] { flex: 1 1 100%; }
+        }
     </style>
     <script>
         function resumenCredito() {
