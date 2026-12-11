@@ -43,6 +43,14 @@ class CashGeneral2 extends Component
         $today = Carbon::today()->format('Y-m-d');
         $endLimit = min($endMonth, $today);
 
+        // 11/12/2026 (Antony: "que el usuario sepa que está jalando esa info del mes anterior"): Caja 2 es un
+        // saldo que se arrastra. La apertura es el total general con que cerró el mes anterior y el total
+        // general de este mes es la apertura del siguiente; el reporte lo dice con el nombre de cada mes.
+        $mesAnterior = Carbon::create($year, $month, 1)->subMonthNoOverflow();
+        $mesSiguiente = Carbon::create($year, $month, 1)->addMonthNoOverflow();
+        $nombreMesAnterior = $mesAnterior->locale('es')->translatedFormat('F Y');
+        $nombreMesSiguiente = $mesSiguiente->locale('es')->translatedFormat('F Y');
+
         // ─── PRECARGAS DEL MES (1 query c/u) ───────────────────────────
         $allPayments = Payment::query()
             ->where('fecha', '>=', $startMonth)
@@ -130,7 +138,8 @@ class CashGeneral2 extends Component
                 $items[] = [
                     'n' => $cont, 'fecha' => $date,
                     'cliente' => 'APERTURA DE MES',
-                    'detalle' => 'SALDO MES ANTERIOR',
+                    'detalle' => 'SALDO FINAL DE '.mb_strtoupper($nombreMesAnterior).' (total general de Caja 2 de ese mes)',
+                    'ver_mes' => ['mes' => $mesAnterior->month, 'anio' => $mesAnterior->year, 'nombre' => $mesAnterior->locale('es')->translatedFormat('F')],
                     'ingreso' => $monto, 'egreso' => 0,
                 ];
                 $sumIngresoDay += $monto;
@@ -229,6 +238,10 @@ class CashGeneral2 extends Component
             'report' => [
                 'days' => $rows,
                 'balance_general' => $balanceAcumulado, // legacy: $totalImporte0 final
+                // Con el mes ya cerrado el total es definitivo; con el mes en curso todavía se mueve.
+                'nota_cierre' => $endMonth < $today
+                    ? "Este saldo pasa como apertura de {$nombreMesSiguiente}."
+                    : "Al cerrar el mes, este saldo pasa como apertura de {$nombreMesSiguiente}.",
             ],
         ]);
     }

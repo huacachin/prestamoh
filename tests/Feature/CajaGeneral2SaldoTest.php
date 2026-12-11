@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Services\CajaDailyService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 /**
@@ -163,5 +164,64 @@ class CajaGeneral2SaldoTest extends TestCase
         $totalCaja1 = collect(app(CajaDailyService::class)->ingresosPorDia(2026, 8, null, '2026-08-31')['2026-08-15'])
             ->sum(fn (array $ingreso): float => $ingreso['total'] + $ingreso['excedente'] + $ingreso['mora']);
         $this->assertEqualsWithDelta($totalCaja1, $porCreditos['ingreso'], 0.001, 'el mismo total del día de Caja General 1');
+    }
+
+    /**
+     * 11/12/2026 (Antony: "que el usuario sepa que está jalando esa info del mes anterior"): la fila de
+     * apertura nombra el mes del que viene el saldo y lleva a Caja General 2 de ese mes.
+     */
+    public function test_la_apertura_dice_de_que_mes_viene_el_saldo_y_enlaza_a_ese_mes(): void
+    {
+        $this->mundo();
+
+        Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
+            ->assertSee('SALDO FINAL DE JULIO 2026 (total general de Caja 2 de ese mes)')
+            ->assertDontSee('SALDO MES ANTERIOR')
+            ->assertSeeHtml('href="'.e(route('reports.cash-general-2', ['mes' => 7, 'anio' => 2026])).'"')
+            ->assertSee('ver julio');
+    }
+
+    public function test_la_apertura_de_enero_viene_de_diciembre_del_anio_anterior(): void
+    {
+        $this->actingAs(User::factory()->create(['username' => 'caja-g2-enero']));
+        CashOpening::create(['fecha' => '2026-01-02', 'saldo_inicial' => 1000]);
+
+        Livewire::test(CashGeneral2::class)->set('month', 1)->set('year', 2026)
+            ->assertSee('SALDO FINAL DE DICIEMBRE 2025')
+            ->assertSeeHtml('href="'.e(route('reports.cash-general-2', ['mes' => 12, 'anio' => 2025])).'"');
+    }
+
+    /** El total general de un mes cerrado es definitivo: es la apertura del mes siguiente. */
+    public function test_el_total_general_de_un_mes_cerrado_avisa_que_pasa_como_apertura_del_mes_siguiente(): void
+    {
+        $this->travelTo('2026-09-10');
+        $this->mundo();
+
+        Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
+            ->assertSee('Este saldo pasa como apertura de septiembre 2026.')
+            ->assertDontSee('Al cerrar el mes');
+    }
+
+    /** Con el mes en curso (también su último día) el total todavía se mueve. */
+    public function test_con_el_mes_en_curso_el_aviso_dice_que_pasara_al_cerrar_el_mes(): void
+    {
+        $this->travelTo('2026-08-31');
+        $this->mundo();
+
+        Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
+            ->assertSee('Al cerrar el mes, este saldo pasa como apertura de septiembre 2026.');
+    }
+
+    public function test_el_excel_lleva_el_mes_de_la_apertura_y_el_aviso_del_total_general(): void
+    {
+        $this->travelTo('2026-09-10');
+        $this->mundo();
+        auth()->user()->givePermissionTo(Permission::findOrCreate('reportes.caja-general-2', 'web'));
+
+        $excel = $this->get(route('exports.reports.cash-general-2', ['month' => 8, 'year' => 2026]))->assertOk()->getContent();
+
+        $this->assertStringContainsString('SALDO FINAL DE JULIO 2026 (total general de Caja 2 de ese mes)', $excel);
+        $this->assertStringContainsString('<i>Este saldo pasa como apertura de septiembre 2026.</i>', $excel);
+        $this->assertStringNotContainsString('ver julio', $excel, 'el enlace es solo de la pantalla');
     }
 }

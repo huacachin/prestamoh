@@ -59,6 +59,12 @@
                 <td colspan="4" style="border-style:dotted solid dotted solid;text-align:center;"><b><font size="2">REPORTE GENERAL </font><font color="red" size="2">CAJA 2 - </font><font size="2">TOTAL</font> <font color="red" size="2">GENERAL</font></b></td>
                 <td class="num" colspan="2" style="border-style:dotted solid dotted solid;text-align: center;"><b><font size="2" color="blue">{{ number_format($report['balance_general'] ?? 0, 2, '.', '') }}</font></b></td>
             </tr>
+            {{-- 11/12 (Antony): este total es la apertura del mes siguiente; lo mismo que dice la pantalla. --}}
+            @if(count($days) > 0 && ! empty($report['nota_cierre']))
+                <tr>
+                    <td colspan="6" style="border-style:dotted solid dotted solid;text-align:center;"><i>{{ $report['nota_cierre'] }}</i></td>
+                </tr>
+            @endif
         </tbody>
     </table>
     </div>
