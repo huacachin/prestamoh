@@ -59,7 +59,7 @@
                             <textarea class="form-control form-control-sm @error('texto') is-invalid @enderror"
                                       rows="4" wire:model="texto"></textarea>
                             @error('texto') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                            <div class="d-flex gap-2 mt-2">
+                            <div class="d-flex flex-wrap gap-2 mt-2">
                                 <button type="button" class="btn btn-sm btn-success"
                                         wire:click="enviarNotif" wire:loading.attr="disabled" wire:target="enviarNotif">
                                     <i class="ti ti-brand-whatsapp"></i>
@@ -81,7 +81,7 @@
                         <p class="text-muted small mb-0">Aún no se han enviado notificaciones a este cliente.</p>
                     @else
                         <div class="table-responsive">
-                            <table class="table table-sm table-bordered align-middle" style="font-size:12px;">
+                            <table class="table table-sm table-bordered align-middle tabla-apilable" style="font-size:12px;">
                                 <thead class="bg-primary">
                                     <tr>
                                         <th class="text-center" style="width:34px;">#</th>
@@ -94,14 +94,14 @@
                                 <tbody>
                                 @foreach($notifs as $n)
                                     <tr>
-                                        <td class="text-center fw-bold">
+                                        <td class="text-center fw-bold" data-label="#">
                                             {{ $n->numero }}
                                             <span class="badge bg-secondary d-block mx-auto mt-1" style="font-size:9px; width:fit-content;"
                                                   title="Crédito de la notificación">
                                                 {{ $n->credit_id ? '#'.$n->credit_id : 'General' }}
                                             </span>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" data-label="Enviada">
                                             {{ \Carbon\Carbon::parse($n->created_at)->format('d/m/Y H:i') }}
                                             @if($n->cuotas_vencidas !== null)
                                                 <span class="badge {{ $n->cuotas_vencidas >= 3 ? 'bg-danger' : 'bg-warning text-dark' }} d-block mx-auto mt-1"
@@ -111,7 +111,7 @@
                                                 </span>
                                             @endif
                                         </td>
-                                        <td style="max-width: 320px;">
+                                        <td class="celda-texto" data-label="Mensaje" style="max-width: 320px;">
                                             @if(mb_strlen($n->mensaje) > 50)
                                                 <span data-bs-toggle="tooltip" data-bs-placement="top"
                                                       data-bs-custom-class="notif-tooltip"
@@ -122,8 +122,8 @@
                                                 {{ $n->mensaje }}
                                             @endif
                                         </td>
-                                        <td class="text-center">{{ $n->usuario ?? $n->usuario_name ?? '—' }}</td>
-                                        <td>
+                                        <td class="text-center" data-label="Usuario">{{ $n->usuario ?? $n->usuario_name ?? '—' }}</td>
+                                        <td class="celda-texto" data-label="Compromiso de pago">
                                             {{-- Compromisos MÚLTIPLES por notificación (ej. "25/08
                                                  paga 2 cuotas" + "30/08 paga 3"), todos editables --}}
                                             @foreach($compromisos[$n->id] ?? [] as $comp)
@@ -228,6 +228,16 @@
             white-space: pre-line;
             text-align: left;
             max-width: 340px;
+        }
+        /* 11/12 (responsive): de 576 a 991 px Bootstrap deja el modal-lg en 500 px y el historial
+           se desplazaba de lado (Compromiso de pago quedaba fuera); ahí ocupa el ancho disponible. */
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            #notifModal .modal-dialog.modal-lg { max-width: calc(100vw - 2rem); }
+        }
+        /* En el teléfono cada notificación es una tarjeta: el crédito y las cuotas vencidas van al
+           lado de su dato, no centrados en un renglón aparte. */
+        @media (max-width: 575.98px) {
+            #notifModal .tabla-apilable .badge.d-block { display: inline-block !important; margin: 0 0 0 .25rem !important; }
         }
     </style>
 </div>
