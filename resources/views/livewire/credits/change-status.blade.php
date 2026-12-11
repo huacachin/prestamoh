@@ -20,7 +20,7 @@
                 <div class="card-body">
                     <div class="row g-3 align-items-end">
                         {{-- Tipo --}}
-                        <div class="col-md-2">
+                        <div class="col-6 col-md-4 col-lg-2">
                             <label class="form-label"><b>Tipo</b></label>
                             <select class="form-select" wire:model="tipoe">
                                 <option value="Credito" selected>Credito</option>
@@ -28,13 +28,13 @@
                         </div>
 
                         {{-- Fecha de Pago --}}
-                        <div class="col-md-2">
+                        <div class="col-6 col-md-4 col-lg-2">
                             <label class="form-label"><b>Fecha de Pago</b></label>
                             <input type="text" name="fecha" autocomplete="off" class="form-control dates" wire:model.live.debounce.500ms="fecha">
                         </div>
 
                         {{-- Código - búsqueda con dropdown --}}
-                        <div class="col-md-4 position-relative">
+                        <div class="col-12 col-md-4 position-relative">
                             <label class="form-label"><b>Codigo</b></label>
                             <input type="text" name="search" class="form-control"
                                    wire:model.live.debounce.300ms="search"
@@ -81,7 +81,7 @@
                         </div>
 
                         {{-- Situación (legacy estado.php solo deja "Cancelado" activo) --}}
-                        <div class="col-md-2">
+                        <div class="col-6 col-md-4 col-lg-2">
                             <label class="form-label"><b>Situacion</b></label>
                             <select class="form-select" disabled>
                                 <option value="Cancelado" selected>Cancelado</option>
@@ -89,7 +89,7 @@
                         </div>
 
                         {{-- Botón --}}
-                        <div class="col-md-2">
+                        <div class="col-6 col-md-4 col-lg-2">
                             @php $bloqueado = !$selectedId || $saldoSel > 0.01; @endphp
                             <button class="btn btn-primary w-100 {{ $bloqueado ? 'disabled' : '' }}"
                                     @if($bloqueado) disabled @endif

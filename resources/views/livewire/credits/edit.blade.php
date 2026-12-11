@@ -33,22 +33,22 @@
             @endif
 
             <div class="row g-3">
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Fecha Préstamo</label>
                     <input type="text" name="fecha_prestamo" autocomplete="off" class="form-control form-control-sm dates" wire:model.defer="fecha_prestamo"
                            @if($hasPayments) disabled style="opacity:.6" @endif>
                 </div>
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Importe</label>
                     <input type="number" name="importe" autocomplete="off" step="0.01" class="form-control form-control-sm" wire:model.defer="importe"
                            @if($hasPayments) disabled style="opacity:.6" @endif>
                 </div>
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Cuotas</label>
                     <input type="number" name="cuotas" autocomplete="off" class="form-control form-control-sm" wire:model.defer="cuotas"
                            @if($hasPayments) disabled style="opacity:.6" @endif>
                 </div>
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Tipo Planilla</label>
                     <select class="form-select form-select-sm" wire:model.defer="tipo_planilla"
                             @if($hasPayments) disabled style="opacity:.6" @endif>
@@ -57,19 +57,19 @@
                         <option value="4">Diario</option>
                     </select>
                 </div>
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Interés %</label>
                     <input type="number" name="interes" autocomplete="off" step="0.01" class="form-control form-control-sm" wire:model.defer="interes"
                            @if($hasPayments) disabled style="opacity:.6" @endif>
                 </div>
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Moneda</label>
                     <select class="form-select form-select-sm" wire:model.defer="moneda">
                         <option value="PEN">Soles</option>
                         <option value="USD">Dólares</option>
                     </select>
                 </div>
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Documento</label>
                     <input type="text" name="documento" autocomplete="off" class="form-control form-control-sm" wire:model.defer="documento">
                 </div>
@@ -77,7 +77,7 @@
                     <label class="form-label">Glosa</label>
                     <input type="text" name="glosa" autocomplete="on" class="form-control form-control-sm" wire:model.defer="glosa">
                 </div>
-                <div class="col-auto">
+                <div class="col-6 col-md-auto">
                     <label class="form-label">Situación</label>
                     <select class="form-select form-select-sm" wire:model.defer="situacion">
                         <option value="Activo">Activo</option>
@@ -88,7 +88,7 @@
                 </div>
             </div>
 
-            <div class="mt-3 d-flex gap-2">
+            <div class="mt-3 d-flex flex-wrap gap-2">
                 <button class="btn btn-sm btn-primary" x-on:click="$captura('update')">Guardar cambios</button>
                 <button class="btn btn-sm btn-danger" wire:click="questionDelete({{ $creditId }})" @creadoEl($credit)>Eliminar</button>
                 <a href="{{ $this->urlDeRegreso() }}" class="btn btn-sm btn-secondary">Volver</a>
