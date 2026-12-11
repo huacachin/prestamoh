@@ -106,11 +106,14 @@ th.celda-texto {
 // filas rojas/amarillas/verdes/grises en línea, hover): solo se le da posición
 // fija y una raya a la derecha, porque con border-collapse los bordes de la
 // celda fija no viajan con ella.
+// Una primera celda con colspan («Total» que abarca 8 columnas, filas de resumen
+// del cronograma, el pie de caja) NO se fija: fijada, pasaría por encima de los
+// importes de su propia fila al desplazar. Esas filas se desplazan con la tabla.
 .tabla-fija-1 {
     > thead,
     > tbody,
     > tfoot {
-        > tr > :first-child {
+        > tr > :first-child:not([colspan]) {
             position: sticky;
             // −1 px: con border-collapse la mitad del borde izquierdo queda fuera
             // de la celda y por esa raya asomaba el texto que pasa por debajo.
@@ -132,7 +135,7 @@ th.celda-texto {
 
     // La esquina queda por encima de las celdas fijas del cuerpo. Las cabeceras
     // pegajosas de las vistas (thead con z-index 2 en línea) ya quedan encima.
-    > thead > tr > :first-child {
+    > thead > tr > :first-child:not([colspan]) {
         z-index: 3;
     }
 
@@ -150,18 +153,18 @@ th.celda-texto {
     //    blanco si el thead no tiene color.
     background-color: #fff;
 
-    > tbody > tr:not([class*="table-"]) > :first-child {
+    > tbody > tr:not([class*="table-"]) > :first-child:not([colspan]) {
         --bs-table-bg: #fff;
     }
 
-    &:not(.table-striped) > tbody > tr[style*="background"] > :first-child,
-    &.table-striped > tbody > tr:nth-of-type(even)[style*="background"] > :first-child {
+    &:not(.table-striped) > tbody > tr[style*="background"] > :first-child:not([colspan]),
+    &.table-striped > tbody > tr:nth-of-type(even)[style*="background"] > :first-child:not([colspan]) {
         background-color: inherit;
     }
 
     > thead,
     > thead > tr,
-    > thead > tr > :first-child {
+    > thead > tr > :first-child:not([colspan]) {
         background-color: inherit;
     }
 }

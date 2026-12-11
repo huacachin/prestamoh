@@ -110,7 +110,8 @@
 //    La celda fija conserva su propio fondo (rayado, filas de color en línea,
 //    clases table-*) y lleva una raya a la derecha. No la uses si la primera columna
 //    tiene rowspan: las filas siguientes no tienen esa celda y fijarían otra.
-//    Una fila de totales con colspan en la primera celda se fija entera.
+//    Una primera celda con colspan (fila de totales, pie) no se fija: se
+//    desplaza con la tabla, para no tapar los importes de su propia fila.
 //
 // 4) Listado corto que en celular conviene como tarjetas (cobro, listas de
 //    pocas columnas). Un solo marcado; por debajo de 576 px cada fila es una
