@@ -68,7 +68,8 @@
                             <div class="col-auto" style="width: 70px;">
                                 <h5 class="mb-0 fw-bold">S/</h5>
                             </div>
-                            <div class="col-md-3">
+                            {{-- 11/12 (responsive): en celular S/ y el importe van en la misma fila y los botones debajo. --}}
+                            <div class="col col-md-3">
                                 @if($currentMonth && !$puedeEditar)
                                     <h5 class="mb-0">: {{ number_format($currentMonth->saldo_inicial, 2) }}</h5>
                                 @else
@@ -79,7 +80,7 @@
                                            wire:model="solesm">
                                 @endif
                             </div>
-                            <div class="col">
+                            <div class="col-12 col-md">
                                 @if(!$currentMonth || $puedeEditar)
                                     <button type="submit" class="btn btn-sm btn-primary">
                                         <i class="ti ti-device-floppy f-s-12"></i> Guardar
@@ -96,7 +97,7 @@
                                 <div class="col-auto" style="width: 70px;">
                                     <b>Usuario</b>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col col-md-3">
                                     : {{ $currentMonth->user?->username ?? $currentMonth->user?->name ?? '-' }}
                                 </div>
                             </div>
