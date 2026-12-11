@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules" style="color:red;">PENDIENTES POR COBRAR</h4>
@@ -18,10 +18,11 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (responsive): en el celular van de a dos por fila (col-6) y, por debajo de 1200, los
+                         botones bajan de renglón en vez de salirse de su columna. --}}
                     <form wire:submit.prevent="search">
                         <div class="row g-2 mb-2">
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">Mes</label>
                                 <select class="form-select form-select-sm" wire:model="selemes0">
                                     <option value="">Seleccione</option>
@@ -39,7 +40,7 @@
                                     <option value="12">Diciembre</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">Año</label>
                                 <select class="form-select form-select-sm" wire:model="selecano0">
                                     <option value="">Seleccione</option>
@@ -48,7 +49,7 @@
                                     @endfor
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">Tipo</label>
                                 <select class="form-select form-select-sm" wire:model="seletipl0">
                                     <option value="">Seleccione</option>
@@ -57,46 +58,46 @@
                                     <option value="4">Diario</option>
                                 </select>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-6 col-md-1">
                                 <label class="form-label mb-0 small">Exp</label>
                                 <input type="text" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp"
        list="hist_delinquent_exp" data-search-history="delinquent_exp">
 <datalist id="hist_delinquent_exp" wire:ignore></datalist>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-6 col-md-1">
                                 <label class="form-label mb-0 small">Código</label>
                                 <input type="text" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo"
        list="hist_delinquent_codigo" data-search-history="delinquent_codigo">
 <datalist id="hist_delinquent_codigo" wire:ignore></datalist>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">DNI</label>
                                 <input type="text" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni"
        list="hist_delinquent_cdni" data-search-history="delinquent_cdni">
 <datalist id="hist_delinquent_cdni" wire:ignore></datalist>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">Nombre</label>
                                 <input type="text" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre"
        list="hist_delinquent_cnombre" data-search-history="delinquent_cnombre">
 <datalist id="hist_delinquent_cnombre" wire:ignore></datalist>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">Asesor</label>
                                 <input type="text" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor"
        list="hist_delinquent_casesor" data-search-history="delinquent_casesor">
 <datalist id="hist_delinquent_casesor" wire:ignore></datalist>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">Fecha I</label>
                                 <input type="text" name="fechai" autocomplete="off" class="form-control form-control-sm dates" wire:model="fechai">
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small">Fecha F</label>
                                 <input type="text" name="fechaf" autocomplete="off" class="form-control form-control-sm dates" wire:model="fechaf">
                             </div>
                             {{-- col-md-3: con 2 no cabian los tres botones y el ultimo se salia 19px. --}}
-                            <div class="col-md-3 d-flex align-items-end gap-2">
+                            <div class="col-12 col-md-3 d-flex flex-wrap flex-xl-nowrap align-items-end gap-2">
                                 <button type="submit" class="btn btn-sm btn-primary text-nowrap">
                                     <i class="ti ti-search f-s-12"></i> Buscar
                                 </button>
@@ -127,7 +128,9 @@
                                 --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
                             }
                         </style>
-                        <table class="table table-bordered table-striped table-hover table-nowrap morosos-detalle">
+                        {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo hacen la 2.ª fila de la
+                             cabecera ni los totales con colspan (fila-sin-fija). --}}
+                        <table class="table table-bordered table-striped table-hover table-nowrap morosos-detalle tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th rowspan="2" class="text-center align-middle" width="40">N°</th>
@@ -149,7 +152,7 @@
                                     <th rowspan="2" class="text-center align-middle" width="70">Asesor</th>
                                     <th rowspan="2" class="text-center align-middle" width="60">Op.</th>
                                 </tr>
-                                <tr>
+                                <tr class="fila-sin-fija">
                                     <th class="text-center" width="35">TC</th>
                                     <th class="text-center" width="35">%</th>
                                     <th class="text-center" width="60">S/</th>
@@ -215,7 +218,7 @@
                             </tbody>
                             @if(count($rows) > 0)
                                 <tfoot>
-                                    <tr style="background-color:#ffffff;">
+                                    <tr class="fila-sin-fija" style="background-color:#ffffff;">
                                         <td colspan="5" class="text-end" style="color:#000;"><b>Total Soles</b></td>
                                         <td></td>
                                         <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['cuota'], 2) }}</b></td>
@@ -227,7 +230,7 @@
                                         <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['saldo'], 2) }}</b></td>
                                         <td colspan="7"></td>
                                     </tr>
-                                    <tr style="background-color:#ffffff;">
+                                    <tr class="fila-sin-fija" style="background-color:#ffffff;">
                                         <td colspan="5" class="text-end" style="color:#000;"><b>Total Dólares</b></td>
                                         <td></td>
                                         <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['cuota'] / $tc, 2) }}</b></td>
