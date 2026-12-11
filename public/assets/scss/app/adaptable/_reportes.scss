@@ -12,17 +12,13 @@
 // pegajosa donde ya existía. En escritorio no cambia la densidad (12 px).
 // ============================================================================
 
-// 1. Filas que NO fijan su primera celda (.fila-sin-fija en el <tr>).
-// .tabla-fija-1 fija la primera celda de cada fila (salvo las que tienen
-// colspan, eso ya lo hace la base). En los reportes hay además filas cuya
-// primera celda no es la de la primera columna:
-//   · cabeceras de varias filas: la 2.ª, 3.ª… fila empieza en otra columna
-//     porque la primera celda de la fila 1 baja con rowspan;
-//   · la fila que sigue a un rowspan del cuerpo (promedios bajo «Total» en el
-//     reporte de asesor).
-// Fijadas, esas celdas se montarían sobre la primera columna. Se desplazan con
-// la tabla, como antes, y con su fondo de siempre.
-.reporte-adaptable .tabla-fija-1 > :is(thead, tbody, tfoot) > tr.fila-sin-fija > :first-child {
+// 1. Filas del CUERPO que NO fijan su primera celda (.fila-sin-fija en el <tr>).
+// La base ya no fija las celdas con colspan ni las filas 2.ª en adelante de
+// thead y tfoot. Queda un caso: la fila que sigue a un rowspan del cuerpo
+// (promedios bajo «Total» en el reporte de asesor) empieza en otra columna;
+// fijada, se montaría sobre la primera columna. Se desplaza con la tabla, como
+// antes, y con su fondo de siempre.
+.reporte-adaptable .tabla-fija-1 > tbody > tr.fila-sin-fija > :first-child {
     position: static;
     --bs-table-bg: inherit;
 
@@ -35,7 +31,8 @@
 // La base no fija una primera celda con colspan (son totales). En Cancelados la
 // esquina «N°» de la cabecera abarca las dos columnas de numeración: sin fijar,
 // se iba con la cabecera y sobre la columna fija del cuerpo quedaba el título
-// de otra columna. Mismas reglas que la esquina de la base.
+// de otra columna. Mismas reglas que la esquina de la base (raya opaca, el azul
+// del thead oscurecido).
 .reporte-adaptable .tabla-fija-1 > thead > tr > th.esquina-fija:first-child {
     position: sticky;
     left: -1px;
@@ -49,7 +46,7 @@
         right: -1px;
         bottom: 0;
         width: 1px;
-        background: rgba(0, 0, 0, 0.18);
+        background: #007fb4;
         pointer-events: none;
     }
 }
@@ -114,11 +111,10 @@
     white-space: nowrap;
 }
 
-// 5. Reporte de pagos en tarjetas (celular, < 768 px; .tabla-tarjetas de la base).
+// 5. Reporte de pagos en tarjetas (celular, < 768 px; .tabla-tarjetas de la base,
+// que pone el título, el índice, celda-monto y los botones de celda-acciones).
 // Desde 768 px nada de esto aplica: la tabla es la de siempre. Solo en pantalla,
-// por lo mismo que el punto 3. Todo lo de aquí es inofensivo si la tabla se ve
-// como tabla (order, flex y ::before sin contenido no hacen nada en una celda):
-// así no estorba mientras los estilos de tarjeta de la base no estén.
+// por lo mismo que el punto 3.
 @media screen and (max-width: 767.98px) {
     // Fecha, hora, usuario y asesor: «Etiqueta: valor» sin partirse (a 360 px la
     // fecha quedaba «2026-10-» / «06»). Cada uno mide lo que su texto; si dos no
@@ -128,31 +124,34 @@
         white-space: nowrap !important;
     }
 
-    // El monto, solo en su renglón: es lo que se busca.
-    .reporte-adaptable table.tabla-tarjetas.tabla-tarjetas > tbody > tr > .pago-monto {
-        flex-basis: 100%;
-        white-space: nowrap !important;
-    }
-
-    // Foto, recibos y mapa: juntos en el último renglón, de a tercio, con la
-    // etiqueta arriba y los íconos debajo.
-    .reporte-adaptable table.tabla-tarjetas.tabla-tarjetas > tbody > tr > .pago-accion {
-        order: 90;
-        flex: 1 1 calc(33.333% - 8px);
-
-        &[data-label]::before {
-            display: block;
-            margin-bottom: 2px;
-        }
-    }
-
-    // Tarjeta con las fotos abiertas (verde) o con recibos abiertos (amarillo):
-    // el mismo color que la fila en la tabla, en toda la tarjeta.
+    // Tarjeta con las fotos abiertas (verde, .fila-sel) o con recibos abiertos
+    // (amarillo, .fila-recibo): la vista pinta las CELDAS con !important; sin
+    // esto la tarjeta quedaba blanca con parches de color. Toda la tarjeta lleva
+    // el color y la franja izquierda el tono oscuro de las tarjetas de color.
     .reporte-adaptable #tabla-pagos-rep table.tabla-tarjetas > tbody > tr.fila-recibo {
         background-color: #ffff00;
+        border-left-color: rgba(0, 0, 0, 0.28);
     }
 
     .reporte-adaptable #tabla-pagos-rep table.tabla-tarjetas > tbody > tr.fila-sel {
         background-color: #ccff66;
+    }
+}
+
+// 6. Impresión: la tabla como en main. La base deja las celdas en una línea
+// (en pantalla la tabla se desplaza dentro de su caja), pero en papel no hay
+// desplazamiento: las columnas de la derecha (S/., Recibo y Map en Pagos)
+// quedaban fuera de la hoja. Al imprimir, las celdas vuelven a envolver como
+// en main (las tres reglas que main tenía en _custom.scss para toda celda) y
+// la tabla entra en el ancho de la hoja (sin el ancho mínimo de
+// .celda-texto, que en papel aplastaba las demás columnas). Las tablas
+// .table-nowrap (Cartera, Morosos, Cancelados…) siguen en una línea, como en
+// main: su regla pesa más que esta.
+@media print {
+    .reporte-adaptable :is(th, td) {
+        min-width: 0 !important;
+        white-space: normal !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
     }
 }

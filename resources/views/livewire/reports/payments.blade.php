@@ -170,12 +170,14 @@
                     </style>
                     {{-- 11/12 (responsive): tabla-fija-1 deja el Nº a la vista al desplazar; el nombre (A) y el
                          motivo envuelven entre palabras (celda-texto) para que en escritorio la tabla siga cabiendo.
-                         Las filas de totales llevan fila-sin-fija: su primera celda abarca seis columnas.
+                         Las filas de totales se desplazan con la tabla (su primera celda abarca seis columnas).
                          En el celular (< 768 px) cada pago es una tarjeta (tabla-tarjetas, pedido de Antony «como en
-                         TaxiVan»): el nombre arriba con el Nº al lado, el motivo a todo el ancho, el monto destacado,
-                         fecha, hora, usuario y asesor sin partirse, y foto, recibos y mapa juntos en el último
-                         renglón (pago-dato, pago-monto y pago-accion, en adaptable/_reportes.scss). Los totales van en el <tfoot> para quedar al final como
-                         resumen; desde 768 px la tabla es la misma de siempre. --}}
+                         TaxiVan»): el nombre arriba con el Nº al lado, el monto destacado debajo (celda-monto), fecha,
+                         hora, usuario y asesor sin partirse (pago-dato, en adaptable/_reportes.scss), el motivo a todo
+                         el ancho y foto, recibos y mapa como botones al final (celda-acciones). Sin foto o sin ubicación,
+                         esa celda queda como «Foto:» / «Map:» con el ícono tachado, igual que en la tabla (Antony, 23/10:
+                         que se note cuál no tiene). Los totales van en el <tfoot> para quedar al final como resumen;
+                         desde 768 px la tabla es la misma de siempre. --}}
                     <div id="tabla-pagos-rep" class="table-responsive" style="max-height: 650px; overflow:auto;">
                         <table class="table table-bordered table-striped table-hover table-autofit tabla-fija-1 tabla-tarjetas">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
@@ -205,7 +207,7 @@
                                 @forelse($rows as $row)
                                     <tr :class="{ 'fila-sel': selectedId === {{ $row['n'] }}, 'fila-recibo': conRecibo({{ $row['n'] }}) }">
                                         <td class="text-center celda-indice">{{ $row['n'] }}</td>
-                                        <td class="text-center pago-accion" style="white-space:nowrap;" data-label="Foto">
+                                        <td class="text-center {{ $row['vouchers'] ? 'celda-acciones' : '' }}" style="white-space:nowrap;" data-label="Foto">
                                             @if($row['vouchers'])
                                                 {{-- Misma cámara que ingresos/egresos, con el número al costado (Antony,
                                                      23/10). Los items van inline para que Livewire los regenere en cada
@@ -250,8 +252,8 @@
                                                 </small>
                                             @endif
                                         </td>
-                                        <td class="text-end pago-monto" data-label="S/.">{{ number_format($row['monto'], 2) }}</td>
-                                        <td class="text-center pago-accion" style="white-space:nowrap;" data-label="Recibo">
+                                        <td class="text-end celda-monto" data-label="S/.">{{ number_format($row['monto'], 2) }}</td>
+                                        <td class="text-center celda-acciones" style="white-space:nowrap;" data-label="Recibo">
                                             {{-- Un recibo por lote del día; con varios, cada ícono lleva su hora.
                                                  Cada clic abre una ventanita más (pueden verse varios a la vez). --}}
                                             @foreach($row['recibos'] as $rec)
@@ -263,7 +265,7 @@
                                             @endforeach
                                         </td>
                                         @if($isAdmin)
-                                            <td class="text-center pago-accion" style="white-space:nowrap;" data-label="Map">
+                                            <td class="text-center {{ $row['latitud'] && $row['longitud'] ? 'celda-acciones' : '' }}" style="white-space:nowrap;" data-label="Map">
                                                 {{-- 22/10 (Antony): Map = SOLO desde dónde se registró el pago (latitud/longitud
                                                      del navegador de quien cobró, obligatoria desde hoy), como en el legacy. --}}
                                                 @if($row['latitud'] && $row['longitud'])
@@ -280,7 +282,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="{{ $isAdmin ? 11 : 10 }}" class="text-center py-4 text-muted">
+                                        <td colspan="{{ $isAdmin ? 11 : 10 }}" class="text-center py-4 text-muted celda-vacia">
                                             No se encontraron pagos en el rango seleccionado
                                         </td>
                                     </tr>
@@ -288,7 +290,7 @@
                             </tbody>
                             {{-- Totales (11/12: en el tfoot, para que en las tarjetas del celular queden al final como resumen) --}}
                             <tfoot>
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr style="background-color:#f0f0f0; font-weight:500;">
                                     <td colspan="6" rowspan="{{ $totals['excedente'] > 0 ? 7 : 6 }}" class="text-center">Total</td>
                                     <td></td>
                                     <td></td>
@@ -296,28 +298,28 @@
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr style="background-color:#f0f0f0; font-weight:500;">
                                     <td class="text-center">Fijos</td>
                                     <td class="text-end">{{ number_format($totals['fijos'], 2) }}</td>
                                     <td></td>
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr style="background-color:#f0f0f0; font-weight:500;">
                                     <td class="text-center" style="color:red;">Otros</td>
                                     <td class="text-end">{{ number_format($totals['otros'], 2) }}</td>
                                     <td></td>
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr style="background-color:#f0f0f0; font-weight:500;">
                                     <td class="text-center">Capital</td>
                                     <td class="text-end">{{ number_format($totals['capital'], 2) }}</td>
                                     <td></td>
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr style="background-color:#f0f0f0; font-weight:500;">
                                     <td class="text-center">Interes</td>
                                     <td class="text-end">{{ number_format($totals['interes'], 2) }}</td>
                                     <td></td>
@@ -325,7 +327,7 @@
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
                                 @if($totals['excedente'] > 0)
-                                    <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                    <tr style="background-color:#f0f0f0; font-weight:500;">
                                         <td class="text-center">Excedente</td>
                                         <td class="text-end">{{ number_format($totals['excedente'], 2) }}</td>
                                         <td></td>
@@ -333,7 +335,7 @@
                                         @if($isAdmin)<td></td>@endif
                                     </tr>
                                 @endif
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr style="background-color:#f0f0f0; font-weight:500;">
                                     <td class="text-center">Mora</td>
                                     <td class="text-end">{{ number_format($totals['mora'], 2) }}</td>
                                     <td></td>
