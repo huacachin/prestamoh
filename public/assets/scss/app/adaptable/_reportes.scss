@@ -4,4 +4,110 @@
 // Estilos adaptables propios de los reportes y del simulador.
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
+//
+// Pantallas de resources/views/livewire/reports/**. Cada una lleva la clase
+// .reporte-adaptable en su raíz: todo lo de aquí cuelga de ella y no toca otras
+// pantallas. Los reportes se quedan como tabla (decisión de Antony): caja con
+// desplazamiento, primera columna fija (.tabla-fija-1 de la base) y cabecera
+// pegajosa donde ya existía. En escritorio no cambia la densidad (12 px).
 // ============================================================================
+
+// 1. Filas que NO fijan su primera celda (.fila-sin-fija en el <tr>).
+// .tabla-fija-1 fija la primera celda de cada fila (salvo las que tienen
+// colspan, eso ya lo hace la base). En los reportes hay además filas cuya
+// primera celda no es la de la primera columna:
+//   · cabeceras de varias filas: la 2.ª, 3.ª… fila empieza en otra columna
+//     porque la primera celda de la fila 1 baja con rowspan;
+//   · la fila que sigue a un rowspan del cuerpo (promedios bajo «Total» en el
+//     reporte de asesor).
+// Fijadas, esas celdas se montarían sobre la primera columna. Se desplazan con
+// la tabla, como antes, y con su fondo de siempre.
+.reporte-adaptable .tabla-fija-1 > :is(thead, tbody, tfoot) > tr.fila-sin-fija > :first-child {
+    position: static;
+    --bs-table-bg: inherit;
+
+    &::after {
+        content: none;
+    }
+}
+
+// 1.1 Esquina con colspan que sí se fija (.esquina-fija en el <th>).
+// La base no fija una primera celda con colspan (son totales). En Cancelados la
+// esquina «N°» de la cabecera abarca las dos columnas de numeración: sin fijar,
+// se iba con la cabecera y sobre la columna fija del cuerpo quedaba el título
+// de otra columna. Mismas reglas que la esquina de la base.
+.reporte-adaptable .tabla-fija-1 > thead > tr > th.esquina-fija:first-child {
+    position: sticky;
+    left: -1px;
+    z-index: 3;
+    background-color: inherit;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -1px;
+        bottom: 0;
+        width: 1px;
+        background: rgba(0, 0, 0, 0.18);
+        pointer-events: none;
+    }
+}
+
+// 2. Pista de que la tabla sigue a la derecha (celular y tableta).
+// Una caja que se desplaza de lado se ve cortada en seco y no se nota que hay
+// más columnas. Mientras quede tabla por la derecha, su borde derecho se
+// desvanece (2 rem); al llegar al final, se ve nítido. Sin JavaScript: una
+// línea de tiempo de desplazamiento propia de la caja. Si la caja no se
+// desplaza de lado (la tabla cabe), la línea de tiempo queda inactiva y no
+// pasa nada. Solo en pantallas táctiles: allí las barras de desplazamiento
+// flotan; con mouse, el desvanecido se comería la barra vertical de la caja.
+// Navegadores sin animation-timeline: sin pista (como hasta ahora).
+// .resumen-tabla son las cajas con desplazamiento de los resúmenes de Cartera.
+@media (hover: none) and (pointer: coarse) {
+    @supports (animation-timeline: scroll()) {
+        .reporte-adaptable .table-responsive,
+        .reporte-adaptable .resumen-tabla {
+            scroll-timeline: --rep-x inline;
+            animation: rep-desliza linear both;
+            animation-timeline: --rep-x;
+        }
+    }
+}
+
+@keyframes rep-desliza {
+    from,
+    96% {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    }
+
+    to {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+// 3. Caja General 1, vista Detalle: el rótulo del día («Lunes 05 de octubre…»)
+// y «SIN MOVIMIENTOS» van en una celda de 21 columnas, centrados: en la tabla de
+// 1 400 px quedaban a 700 px, fuera de la pantalla del celular y de la tableta.
+// Por debajo de 1200 px van a la izquierda y se quedan a la vista al desplazar.
+@media (max-width: 1199.98px) {
+    .reporte-adaptable #tabla-caja-1 > table > tbody > tr > td[colspan="21"] {
+        text-align: left !important;
+
+        > * {
+            display: inline-block;
+            position: sticky;
+            left: 0.5rem;
+            padding-left: 0.5rem;
+        }
+    }
+}
+
+// 4. Reporte de pagos, columna Motivo: «Atraso N días» (o «Adelantado…») es una
+// sola idea; el Motivo envuelve entre palabras (celda-texto) pero ese trozo baja
+// entero al renglón siguiente en vez de partirse.
+.reporte-adaptable .motivo-situacion {
+    white-space: nowrap;
+}

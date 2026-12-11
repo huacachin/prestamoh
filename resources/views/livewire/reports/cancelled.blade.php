@@ -140,11 +140,13 @@
                              totales imponen su background-color inline gracias al CSS de más
                              abajo, que anula el acento de zebra/hover en ellas. --}}
                         {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1). No lo hacen la 2.ª fila de
-                             la cabecera ni la 2.ª fila del Total General (empiezan en otra columna por los rowspan). --}}
+                             la cabecera ni la 2.ª fila del Total General (empiezan en otra columna por los rowspan).
+                             El N° de la cabecera abarca las dos columnas de numeración (colspan): esquina-fija lo fija
+                             igual, para que no se vaya con el resto de la cabecera (adaptable/_reportes.scss). --}}
                         <table class="table table-striped table-bordered table-hover table-nowrap tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
-                                    <th rowspan="2" colspan="2" class="text-center">N°</th>
+                                    <th rowspan="2" colspan="2" class="text-center esquina-fija">N°</th>
                                     <th rowspan="2" class="text-center">Exp</th>
                                     <th rowspan="2">Codigo</th>
                                     <th rowspan="2">Dni</th>
