@@ -121,6 +121,19 @@
                                             </td>
                                             <td></td>
                                         </tr>
+                                        {{-- 11/12/2026 (Antony): el saldo de arriba es acumulado; esta es la utilidad solo de
+                                             ese día (lo que entró menos lo que salió) y coincide con la «Utilidad Caja 3»
+                                             de ese día en la estadística de caja. --}}
+                                        <tr class="fila-utilidad-dia">
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td><strong>UTILIDAD <span style="color:#FF0000;">DEL DÍA</span></strong></td>
+                                            <td class="text-end" style="color:{{ $day['utilidad_dia'] < 0 ? '#FF0000' : '#0000FF' }};">
+                                                <strong>{{ number_format($day['utilidad_dia'], 2) }}</strong>
+                                            </td>
+                                            <td></td>
+                                        </tr>
                                     @empty
                                         <tr>
                                             <td colspan="6" class="py-3 text-muted text-center">Sin movimientos para el periodo seleccionado</td>
@@ -249,6 +262,12 @@
        selector por especifico que sea. */
     .caja3-legacy th, .caja3-legacy td {
         white-space: nowrap !important;
+    }
+    /* La fila «UTILIDAD DEL DÍA» va siempre en verde claro: sin esto, el rayado de la tabla (table-striped)
+       la deja gris un día sí y otro no, y deja de distinguirse del saldo acumulado. */
+    .caja3-legacy > tbody > tr.fila-utilidad-dia > td {
+        background-color: #E2F5E9 !important;
+        --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
     }
     /* width:100% sobre una sola columna es el modo de que absorba el sobrante:
        las demas van en nowrap y no pueden encogerse por debajo de su texto.

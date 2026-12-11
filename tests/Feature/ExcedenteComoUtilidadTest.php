@@ -114,6 +114,14 @@ class ExcedenteComoUtilidadTest extends TestCase
         // La "Utilidad Caja 3" del mes sigue dando lo mismo que Caja General 3.
         $this->assertEqualsWithDelta($this->cajaGeneral3()['balance_general'], $mes['utilidad2'], 0.001);
 
+        // 11/12/2026 (Antony): y la de cada día, lo mismo que la fila «UTILIDAD DEL DÍA» de Caja General 3.
+        $utilidadPorDia = collect($this->cajaGeneral3()['days'])->pluck('utilidad_dia', 'date');
+        $this->assertEqualsWithDelta(25.38, $utilidadPorDia['2026-09-15'], 0.001);
+        $this->assertEqualsWithDelta(10.0, $utilidadPorDia['2026-09-16'], 0.001, 'solo lo del día: el saldo acumulado va en 35.38');
+        foreach ($utilidadPorDia as $fecha => $utilidad) {
+            $this->assertEqualsWithDelta(collect($estadistica->viewData('rows'))->firstWhere('fecha', $fecha)['utilidad_caja3'], $utilidad, 0.001, "el {$fecha}");
+        }
+
         $anio = collect($estadistica->viewData('yearRowsData'))->firstWhere('idano', 2026);
         $this->assertEqualsWithDelta(0.38, $anio['excedente'], 0.001);
         $this->assertEqualsWithDelta(35.38, $anio['total'], 0.001);

@@ -199,6 +199,9 @@ class CashGeneral3 extends Component
                 'total_ingreso' => $ingresoAcumulado,
                 'total_egreso' => $sumEgresoDay,
                 'saldo' => $saldoDia,
+                // 11/12/2026 (Antony): el saldo es acumulado; esta es la utilidad solo de ese día (lo que
+                // entró menos lo que salió): la «Utilidad Caja 3» de ese día en la estadística de caja.
+                'utilidad_dia' => $sumIngresoDay - $sumEgresoDay,
             ];
         }
 

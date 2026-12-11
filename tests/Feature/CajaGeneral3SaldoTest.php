@@ -51,7 +51,7 @@ class CajaGeneral3SaldoTest extends TestCase
         }
     }
 
-    /** @return list<array{date:string,total_ingreso:float,total_egreso:float,saldo:float}> */
+    /** @return list<array{date:string,total_ingreso:float,total_egreso:float,saldo:float,utilidad_dia:float}> */
     private function dias(): array
     {
         // month/year son propiedades #[Url]; mount() no las recibe por
@@ -76,6 +76,32 @@ class CajaGeneral3SaldoTest extends TestCase
             ['2026-08-01' => 1300.0, '2026-08-02' => 1500.0, '2026-08-03' => 1100.0],
             array_combine(array_column($dias, 'date'), array_map(fn ($d) => round($d['saldo'], 2), $dias))
         );
+    }
+
+    /**
+     * 11/12/2026 (Antony): el saldo es acumulado; cada día lleva además su utilidad sola, lo que entró
+     * menos lo que salió ese día (puede ser negativa).
+     */
+    public function test_cada_dia_lleva_su_utilidad_sin_acumular(): void
+    {
+        $this->travelTo('2026-09-18');
+        $this->mundo();
+
+        $dias = $this->dias();
+
+        $this->assertSame(
+            ['2026-08-01' => 1300.0, '2026-08-02' => 200.0, '2026-08-03' => -400.0],
+            array_combine(array_column($dias, 'date'), array_map(fn ($d) => round($d['utilidad_dia'], 2), $dias))
+        );
+
+        $pantalla = Livewire::test(CashGeneral3::class)->set('month', 8)->set('year', 2026)->html();
+        $this->assertSame(3, substr_count($pantalla, 'DEL DÍA</span>'), 'una fila de utilidad por día');
+        $this->assertStringContainsString('-400.00', $pantalla);
+
+        auth()->user()->givePermissionTo(Permission::findOrCreate('reportes.caja-general-3', 'web'));
+        $excel = $this->get(route('exports.reports.cash-general-3', ['month' => 8, 'year' => 2026]))->assertOk()->getContent();
+        $this->assertSame(3, substr_count($excel, 'DEL DÍA</font>'), 'una fila de utilidad por día');
+        $this->assertStringContainsString('>-400.00<', $excel);
     }
 
     /**

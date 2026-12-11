@@ -53,6 +53,13 @@
                     <td class="num-izq" {!! $solr !!}><b><font color="#0000FF">{{ number_format($day['saldo'], 2, '.', '') }}</font></b></td>
                     <td {!! $sol !!}></td>
                 </tr>
+                {{-- La utilidad solo de ese día, como en la pantalla (11/12/2026); el saldo de arriba es acumulado. --}}
+                <tr bgcolor="#E2F5E9">
+                    <td {!! $sol !!}></td><td {!! $sol !!}></td><td {!! $sol !!}></td>
+                    <td {!! $sol !!}><b>UTILIDAD <font color="#FF0000">DEL DÍA</font></b></td>
+                    <td class="num-izq" {!! $solr !!}><b><font color="{{ $day['utilidad_dia'] < 0 ? '#FF0000' : '#0000FF' }}">{{ number_format($day['utilidad_dia'], 2, '.', '') }}</font></b></td>
+                    <td {!! $sol !!}></td>
+                </tr>
             @empty
                 <tr><td colspan="6" {!! $cellc !!}>Sin movimientos para el periodo seleccionado</td></tr>
             @endforelse
