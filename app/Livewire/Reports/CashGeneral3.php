@@ -113,6 +113,19 @@ class CashGeneral3 extends Component
                 $cuacaj22 += $interes;
                 $balanceAcumulado += $interes;
 
+                // 11/12/2026 (Antony): el excedente va en segundo lugar, después del interés.
+                if ($excedente > 0) {
+                    $cont++;
+                    $items[] = [
+                        'n' => $cont, 'fecha' => $date,
+                        'cliente' => 'CLIENTE', 'detalle' => 'EXCEDENTE',
+                        'ingreso' => $excedente, 'egreso' => 0,
+                    ];
+                    $sumIngresoDay += $excedente;
+                    $cuacaj22 += $excedente;
+                    $balanceAcumulado += $excedente;
+                }
+
                 $cont++;
                 $items[] = [
                     'n' => $cont, 'fecha' => $date,
@@ -133,18 +146,6 @@ class CashGeneral3 extends Component
                     $sumIngresoDay += $moraAcum;
                     $cuacaj22 += $moraAcum;
                     $balanceAcumulado += $moraAcum;
-                }
-
-                if ($excedente > 0) {
-                    $cont++;
-                    $items[] = [
-                        'n' => $cont, 'fecha' => $date,
-                        'cliente' => 'CLIENTE', 'detalle' => 'EXCEDENTE',
-                        'ingreso' => $excedente, 'egreso' => 0,
-                    ];
-                    $sumIngresoDay += $excedente;
-                    $cuacaj22 += $excedente;
-                    $balanceAcumulado += $excedente;
                 }
             }
 
