@@ -27,8 +27,10 @@
                 <div class="card-body pb-2">
                     <div class="row my-2">
                         <div class="col-12">
-                            <div class="d-flex flex-nowrap align-items-end gap-2 overflow-auto py-1">
-                                <div class="flex-shrink-0" style="width: 260px;">
+                            {{-- 11/12/2026 (responsive): la barra envuelve en vez de desplazarse de
+                                 lado (en el celular el select quedaba cortado); mismos anchos en escritorio. --}}
+                            <div class="d-flex flex-wrap align-items-end gap-2 py-1">
+                                <div style="flex: 1 1 200px; max-width: 260px;">
                                     <input type="search" class="form-control form-control-sm"
                                            placeholder="Buscar..." wire:model="search" name="search" autocomplete="off"
        list="hist_users" data-search-history="users">

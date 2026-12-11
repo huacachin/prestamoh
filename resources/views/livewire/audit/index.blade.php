@@ -97,21 +97,24 @@
                     {{-- 02/10 (Antony): responsive. Con la tabla al 100 % del ancho, en pantallas
                          angostas las columnas se aplastaban y el texto se apilaba letra a letra;
                          con un ancho mínimo la tabla conserva sus columnas y el contenedor
-                         (.table-responsive) da scroll horizontal. --}}
+                         (.table-responsive) da scroll horizontal.
+                         11/12/2026 (responsive): sin el ancho mínimo de 1100 px; Usuario y
+                         Descripción envuelven entre palabras sin bajar de 10rem (.celda-texto),
+                         así la tabla entra entera a 1280 px. En celular, tarjetas (.tabla-tarjetas). --}}
                     <div class="table-responsive tableFixHead">
-                        <table class="table table-bordered table-striped table-hover table-sm" style="min-width:1100px;">
+                        <table class="table table-bordered table-striped table-hover table-sm tabla-tarjetas">
                             <thead class="bg-primary">
                                 {{-- Mismas columnas que el listado de newtaxivan (26/09): la acción va en
                                      su propia columna como badge, separada de la descripción. --}}
                                 <tr>
                                     <th style="width:50px;" class="text-center">Nº</th>
                                     <th style="width:140px;">Fecha / Hora</th>
-                                    <th style="width:170px;">Usuario</th>
+                                    <th style="width:260px;" class="celda-texto">Usuario</th>
                                     <th style="width:100px;">Rol</th>
                                     <th style="width:105px;" class="text-center">Acción</th>
                                     <th style="width:130px;">Módulo</th>
                                     <th style="width:90px;">Registro</th>
-                                    <th>Descripción</th>
+                                    <th class="celda-texto">Descripción</th>
                                     <th style="width:90px;" class="text-center">Ver</th>
                                 </tr>
                             </thead>
@@ -124,9 +127,9 @@
                                     $conCambios = $log->attribute_changes?->isNotEmpty();
                                 @endphp
                                 <tr>
-                                    <td class="text-center text-muted">{{ $logs->firstItem() + $loop->index }}</td>
-                                    <td class="text-nowrap">{{ $log->created_at?->format('d/m/Y H:i') }}</td>
-                                    <td class="text-nowrap">
+                                    <td class="text-center text-muted celda-indice">{{ $logs->firstItem() + $loop->index }}</td>
+                                    <td class="text-nowrap" data-label="Fecha / Hora">{{ $log->created_at?->format('d/m/Y H:i') }}</td>
+                                    <td class="celda-texto celda-ancha" data-label="Usuario">
                                         @if($log->causer)
                                             {{ $log->causer->name }}
                                             <small class="text-muted">({{ $log->causer->username }})</small>
@@ -138,25 +141,25 @@
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
-                                    <td class="text-nowrap">
+                                    <td class="text-nowrap" data-label="Rol">
                                         @php $rol = $log->user_role ?? ($log->causer && method_exists($log->causer, 'getRoleNames') ? $log->causer->getRoleNames()->first() : null); @endphp
                                         @if($rol)<span class="badge bg-light text-dark border">{{ $rol }}</span>@else<span class="text-muted">—</span>@endif
                                     </td>
-                                    <td class="text-center text-nowrap">
+                                    <td class="text-center text-nowrap" data-label="Acción">
                                         @if($tipoAccion)
                                             <span class="badge bg-{{ \App\Livewire\Audit\Index::ACCIONES[$tipoAccion]['badge'] }}">
                                                 {{ \App\Livewire\Audit\Index::ACCIONES[$tipoAccion]['label'] }}
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="text-nowrap">
+                                    <td class="text-nowrap" data-label="Módulo">
                                         @if($log->subject_type)
                                             {{ $log->module ?? $this->etiquetaModulo($log->subject_type) }}
                                         @else
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
-                                    <td class="text-nowrap">
+                                    <td class="text-nowrap" data-label="Registro">
                                         @if($log->subject_id)
                                             @if($urlFicha)
                                                 <a href="{{ $urlFicha }}" target="_blank" rel="noopener" title="Abrir ficha en pestaña nueva">
@@ -169,13 +172,13 @@
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
-                                    <td>
+                                    <td class="celda-texto celda-titulo">
                                         {{ $log->description }}
                                         @if($conCambios)
                                             <i class="ti ti-list-details text-primary ms-1" title="Tiene detalle de campos (antes / después)"></i>
                                         @endif
                                     </td>
-                                    <td class="text-center" style="white-space:nowrap;">
+                                    <td class="text-center celda-acciones" style="white-space:nowrap;">
                                         <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2"
                                                 wire:click="ver({{ $log->id }})" wire:loading.attr="disabled" wire:target="ver"
                                                 title="Ver detalle del registro">
@@ -193,7 +196,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="9" class="py-4 text-center text-muted">No hay registros de auditoría para el filtro seleccionado</td>
+                                    <td colspan="9" class="py-4 text-center text-muted celda-vacia">No hay registros de auditoría para el filtro seleccionado</td>
                                 </tr>
                             @endforelse
                             </tbody>

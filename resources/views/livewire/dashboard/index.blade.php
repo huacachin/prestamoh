@@ -66,9 +66,15 @@
         .dashx-meter .seg-mora  { background: linear-gradient(180deg, #db4848, #d03b3b); }
 
         .dashx-head {
-            display: flex; align-items: center; gap: 8px; margin: 1.6rem 0 .7rem;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 1.6rem 0 .7rem;
         }
         .dashx-head .rule { flex: 1; height: 1px; background: #e4e2dd; }
+        .dashx-head h6, .dashx-head .btn { white-space: nowrap; }
+        /* 11/12/2026 (responsive): en el teléfono el título y el botón van en la
+           primera línea y la nota debajo; antes los tres se apretaban en una. */
+        @media (max-width: 575.98px) {
+            .dashx-head > .dashx-sub { order: 5; flex-basis: 100%; }
+        }
 
         .dashx-share { height: 6px; border-radius: 3px; background: #eceae6; overflow: hidden; margin-top: 6px; }
         .dashx-share > div { height: 100%; border-radius: 3px; }
@@ -317,8 +323,10 @@
         </a>
     </div>
 
+    {{-- 11/12/2026 (responsive): tres en fila solo desde 992 px; en la tableta el
+         «S/» quedaba en un renglón y el importe en otro. --}}
     <div class="row g-3">
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-lg-4">
             <div class="card dashx-tile h-100">
                 <div class="card-body py-3 d-flex align-items-center gap-3">
                     <div class="dashx-ico" style="background:rgba(42,120,214,.12); color:#2a78d6;">
@@ -334,7 +342,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-lg-4">
             <div class="card dashx-tile h-100">
                 <div class="card-body py-3 d-flex align-items-center gap-3">
                     <div class="dashx-ico" style="background:rgba(12,163,12,.12); color:#0ca30c;">
@@ -350,7 +358,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-lg-4">
             <div class="card dashx-tile h-100">
                 <div class="card-body py-3 d-flex align-items-center gap-3">
                     <div class="dashx-ico" style="background:rgba(208,59,59,.12); color:#d03b3b;">

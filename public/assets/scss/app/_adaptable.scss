@@ -160,7 +160,12 @@
 //      </table>
 //
 //    · data-label en cada <td>: «Etiqueta: valor», dos celdas por renglón. Una
-//      celda vacía (<td></td>) no se muestra.
+//      celda vacía (<td></td>) no se muestra. El valor NO se parte (fechas,
+//      montos, códigos): si no cabe junto a la etiqueta baja entero al renglón
+//      siguiente, y si es más ancho que media tarjeta toma el renglón entero.
+//      Texto largo (nombre, glosa, motivo): celda-titulo, celda-ancha o
+//      celda-texto, que sí envuelven; si no, se sale de la tarjeta.
+//    · Los botones de la tarjeta llegan a 32 px de alto aunque lleven py-0.
 //    · celda-titulo: cabecera de la tarjeta (grande, negrita, sin etiqueta).
 //      Puede ir con celda-texto. Sin título la tarjeta también se ve bien.
 //    · celda-indice: el N.° como insignia junto al título.

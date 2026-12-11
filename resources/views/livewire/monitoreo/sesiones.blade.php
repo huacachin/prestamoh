@@ -36,9 +36,9 @@
         .monitoreo-sesiones .mon-cuerpo { display: grid; grid-template-columns: 1fr; gap: 0; }
         .monitoreo-sesiones .mon-col { padding: 12px 16px; min-width: 0; }
         .monitoreo-sesiones .mon-col + .mon-col { border-top: 1px solid var(--mon-borde); }
-        .monitoreo-sesiones .mon-sesiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px; }
+        .monitoreo-sesiones .mon-sesiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 8px; }
         .monitoreo-sesiones .mon-ip { display: inline-flex; align-items: center; gap: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--ip-bg); border: 1px solid var(--ip-bd); color: var(--ip-tx); white-space: nowrap; }
-        .monitoreo-sesiones .mon-inicios-lista { max-height: 230px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 4px 14px; padding: 8px 10px; border: 1px solid var(--mon-borde); border-radius: 10px; background: #fafbfc; }
+        .monitoreo-sesiones .mon-inicios-lista { max-height: 230px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 4px 14px; padding: 8px 10px; border: 1px solid var(--mon-borde); border-radius: 10px; background: #fafbfc; }
         .monitoreo-sesiones .mon-inicio { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #374151; min-width: 0; padding: 2px 0; }
         .monitoreo-sesiones .mon-inicio .mon-fecha { font-weight: 600; color: #1b2430; white-space: nowrap; }
         .monitoreo-sesiones .mon-inicio .mon-dato { color: #6b7280; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
