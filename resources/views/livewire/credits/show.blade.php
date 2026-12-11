@@ -140,7 +140,7 @@
             <h6>CRONOGRAMA DE CUOTAS</h6>
             @php $tieneExc = $credit->installments->sum('importe_excedente') > 0; @endphp
             <div class="table-responsive tableFixHead">
-                <table class="table table-bordered table-striped table-hover tabla-cuotas-credito">
+                <table class="table table-bordered table-striped table-hover tabla-fija-1 tabla-cuotas-credito">
                     <thead class="bg-primary">
                     <tr>
                         <th>Cuota</th>

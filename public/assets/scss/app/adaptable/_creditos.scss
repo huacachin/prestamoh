@@ -6,3 +6,16 @@
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
 // ============================================================================
+
+// Ficha del crédito (/credits/{id}) · «Pagos realizados»: la columna Cuotas
+// trae la lista de cuotas del cobro con <wbr> tras cada coma. Envuelve entre
+// cuotas y no baja de 9rem: en una tabla que se desplaza (celular, tablet) un
+// cobro de 60 cuotas no queda en una columna de tres cifras por renglón, y en
+// escritorio no ensancha la tabla con una sola línea de 300 caracteres.
+// El <td> no lleva clase propia (CobrarMoraAcumuladaTest busca «<td>3 · mora
+// acum. 2</td>» literal); por eso se apunta por posición, solo en el cuerpo
+// (en el pie la tercera celda es otra columna).
+.tabla-pagos-credito > tbody > tr > td:nth-child(3) {
+    white-space: normal;
+    min-width: 9rem;
+}

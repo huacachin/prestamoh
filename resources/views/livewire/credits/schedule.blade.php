@@ -99,7 +99,7 @@
         <div class="card-body pb-2">
             <div class="table-responsive" style="max-height: 650px; overflow:auto;">
                 @php $tieneExc = ($totals['excedente'] ?? 0) > 0; @endphp
-                <table class="table table-bordered table-hover cronograma-credito" style="font-size: 11px;">
+                <table class="table table-bordered table-hover tabla-fija-1 cronograma-credito" style="font-size: 11px;">
                     <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                         {{-- Columnas homologadas con /payments/create --}}
                         <tr>
