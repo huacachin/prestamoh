@@ -70,10 +70,10 @@
                         $puedeEditarHistorico = auth()->user()->can('caja.editar-historico');
                     @endphp
 
-                    {{-- Tabla Desktop --}}
+                    {{-- Una sola tabla: por debajo de 768 px cada fila es una tarjeta (tabla-tarjetas, estilos de la base) --}}
                     @include('livewire.partials._tope-filas')
-                    <div class="table-responsive d-none d-md-block">
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px;">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas" style="font-size: 11px;">
                             <thead class="bg-primary">
                                 <tr>
                                     <th class="text-center" width="50">Op</th>
@@ -94,27 +94,22 @@
                                 @endphp
                                 <tr onmouseover="this.style.backgroundColor='#CCFF66'"
                                     onmouseout="this.style.backgroundColor=''">
-                                    <td class="text-center">
-                                        @if($canEdit)
-                                            <a href="{{ route('credits.mass-delete.edit', $record->id) }}" title="Ver detalle y modificar">
-                                                <i class="ti ti-edit f-s-16 text-primary"></i>
-                                            </a>
-                                        @endif
-                                    </td>
-                                    <td class="text-center">{{ $loop->iteration }}</td>
-                                    <td class="text-center">{{ $record->date?->format('d/m/Y') }}</td>
-                                    <td class="text-center">{{ $record->time }}</td>
-                                    <td>{{ \App\Support\Usernames::de($record->performed_by ?? $record->user) }}</td>
-                                    <td>{{ \App\Support\Usernames::de($record->advisor) }}</td>
-                                    <td class="celda-texto">{{ trim($record->credit?->client?->apellido_pat . ' ' . $record->credit?->client?->apellido_mat . ' ' . $record->credit?->client?->nombre) }}</td>
-                                    <td class="text-center">
+                                    {{-- Sin permiso de editar la celda queda vacía del todo (:empty), sin un renglón de acciones en blanco en la tarjeta --}}
+                                    <td class="text-center celda-acciones" data-label="Op">@if($canEdit)<a href="{{ route('credits.mass-delete.edit', $record->id) }}" title="Ver detalle y modificar"><i class="ti ti-edit f-s-16 text-primary"></i></a>@endif</td>
+                                    <td class="text-center celda-indice" data-label="N°">{{ $loop->iteration }}</td>
+                                    <td class="text-center" data-label="Fecha">{{ $record->date?->format('d/m/Y') }}</td>
+                                    <td class="text-center" data-label="Hora">{{ $record->time }}</td>
+                                    <td data-label="Usuario">{{ \App\Support\Usernames::de($record->performed_by ?? $record->user) }}</td>
+                                    <td data-label="Asesor">{{ \App\Support\Usernames::de($record->advisor) }}</td>
+                                    <td class="celda-texto celda-titulo" data-label="Cliente">{{ trim($record->credit?->client?->apellido_pat . ' ' . $record->credit?->client?->apellido_mat . ' ' . $record->credit?->client?->nombre) }}</td>
+                                    <td class="text-center" data-label="Código">
                                         @if($record->credit_id)
                                             <a href="{{ route('credits.show', $record->credit_id) }}">
                                                 #{{ $record->credit_id }}
                                             </a>
                                         @endif
                                     </td>
-                                    <td class="text-end fw-bold">{{ number_format($record->amount, 2) }}</td>
+                                    <td class="text-end fw-bold" data-label="Total">{{ number_format($record->amount, 2) }}</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -129,48 +124,6 @@
                                 </tr>
                             </tfoot>
                         </table>
-                    </div>
-
-                    {{-- Cards Mobile --}}
-                    <div class="d-md-none">
-                        @forelse($records as $record)
-                            @php
-                                $canEdit = $puedeEditarHistorico || ($record->date && $record->date->format('Y-m-d') === $hoy);
-                            @endphp
-                            <div class="card mb-2 shadow-sm">
-                                <div class="card-body p-3">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
-                                        <h6 class="mb-0">
-                                            {{ trim($record->credit?->client?->apellido_pat . ' ' . $record->credit?->client?->apellido_mat . ' ' . $record->credit?->client?->nombre) }}
-                                        </h6>
-                                        <span class="badge bg-primary">S/ {{ number_format($record->amount, 2) }}</span>
-                                    </div>
-                                    <div class="row g-1" style="font-size: 12px;">
-                                        <div class="col-6"><b>Código:</b>
-                                            @if($record->credit_id)
-                                                <a href="{{ route('credits.show', $record->credit_id) }}">#{{ $record->credit_id }}</a>
-                                            @endif
-                                        </div>
-                                        <div class="col-6"><b>Fecha:</b> {{ $record->date?->format('d/m/Y') }}</div>
-                                        <div class="col-6"><b>Hora:</b> {{ $record->time }}</div>
-                                        <div class="col-6"><b>Usuario:</b> {{ \App\Support\Usernames::de($record->performed_by ?? $record->user) }}</div>
-                                        <div class="col-12"><b>Asesor:</b> {{ \App\Support\Usernames::de($record->advisor) }}</div>
-                                    </div>
-                                    @if($canEdit)
-                                        <div class="mt-2">
-                                            <a href="{{ route('credits.mass-delete.edit', $record->id) }}" class="btn btn-xs btn-outline-primary" style="padding: 2px 8px; font-size: 10px;">
-                                                <i class="ti ti-edit"></i> Editar
-                                            </a>
-                                        </div>
-                                    @endif
-                                </div>
-                            </div>
-                        @empty
-                            <div class="text-center text-muted py-4">No se encontraron resultados</div>
-                        @endforelse
-                        <div class="text-center mt-2">
-                            <span class="badge bg-primary">Total: S/ {{ number_format($totalSum, 2) }}</span>
-                        </div>
                     </div>
                 </div>
             </div>
