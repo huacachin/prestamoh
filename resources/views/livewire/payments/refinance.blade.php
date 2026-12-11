@@ -30,43 +30,43 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h6 style="color:red;">Información del Préstamo</h6>
-                <div class="row g-2">
-                    <div class="col-md-4">
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-md-4">
                         <label class="form-label mb-0 small fw-semibold">Cliente</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $credit->id }} - {{ $credit->client?->fullName() }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">DNI</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $credit->client?->documento }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Moneda</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $credit->moneda }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Capital</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($credit->importe, 2) }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Mora Interés</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($credit->mora2, 2) }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Pago x día atrasado</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($credit->mora1, 2) }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Interés %</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ round($credit->interes, 2) }}" readonly>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-12 col-md-4">
                         <label class="form-label mb-0 small fw-semibold">Asesor</label>
                         <select class="form-select form-select-sm @error('nomasesores') is-invalid @enderror"
                                 wire:model="nomasesores"
@@ -123,26 +123,26 @@
         {{-- Datos del NUEVO crédito (todos readonly excepto el asesor de arriba) --}}
         <div class="card shadow-sm mt-2">
             <div class="card-body">
-                <div class="row g-2">
-                    <div class="col-md-2">
+                <div class="row g-2 align-items-end">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Capital</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($impopres, 2) }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Fecha Registro</label>
                         <input type="text" name="fechar" autocomplete="off" class="form-control form-control-sm bg-light dates" wire:model="fechar" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Fecha Préstamo</label>
                         <input type="text" name="fechad" autocomplete="off" class="form-control form-control-sm bg-light dates" wire:model="fechad" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Cuotas</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $cuot }}" readonly>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-12 col-sm-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Interés</label>
                         <div class="d-flex gap-1">
                             <input type="text" class="form-control form-control-sm bg-light" style="max-width:80px;"
@@ -152,28 +152,28 @@
                         </div>
                     </div>
 
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Tipo</label>
                         <input type="text" class="form-control form-control-sm bg-light" value="Mensual" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Código</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $codpre_ }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Mora Interés</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($moracc, 2) }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Pago x día atrasado</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($moraii, 2) }}" readonly>
                     </div>
                 </div>
 
-                <div class="d-flex gap-2 mt-3 justify-content-center">
+                <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center">
                     @if($bloqueoCliente)
                         {{-- 06/11 (Antony): a un cliente cesado no se le presta; primero hay que darlo de alta. --}}
                         <div class="alert alert-danger mb-0" style="font-size: 12px; padding: 6px 12px;">
