@@ -275,3 +275,92 @@
         }
     }
 }
+
+// ---------------------------------------------------------------------------
+// 3. Listados de cobranza diaria, semanal y mensual (.tabla-cobranza)
+// ---------------------------------------------------------------------------
+// Son matrices de cuotas: se quedan como tabla con desplazamiento y columna N.
+// fija (tabla-fija-1 de la base). En celular y tableta (< 1200 px) también se
+// fija CLIENTE, para saber de quién es la fila al ver las cuotas: N. lleva un
+// ancho fijo y CLIENTE se pega justo a su derecha cuando las columnas del medio
+// (fechas, expediente, código, DNI) pasan por debajo. El orden de columnas no
+// cambia y en escritorio (≥ 1200 px) todo queda como estaba.
+$cobranza-ancho-n: 2rem;
+$cobranza-raya-cuerpo: #bdbdbd;
+$cobranza-raya-cabecera: #007fb4; // el azul del thead con el 18 % de negro de la raya de la base
+
+// La raya de la celda fija (base) es translúcida y cae 1 px fuera de la celda,
+// encima de lo que pasa por debajo: por ella asomaban puntitos del texto de las
+// columnas desplazadas. Aquí va opaca (gris en el cuerpo, azul oscuro en la
+// cabecera azul). Pedido a la base para todas las tablas.
+.tabla-cobranza.tabla-fija-1 {
+    > tbody > tr > td:first-child:not([colspan])::after {
+        background: $cobranza-raya-cuerpo;
+    }
+
+    > thead > tr > th:first-child:not([colspan])::after {
+        background: $cobranza-raya-cabecera;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .tabla-cobranza.tabla-fija-1 {
+        > thead > tr > th:first-child,
+        > tbody > tr > td:first-child:not([colspan]) {
+            width: $cobranza-ancho-n !important;
+            min-width: $cobranza-ancho-n;
+            max-width: $cobranza-ancho-n;
+        }
+
+        > thead > tr > th.celda-texto,
+        > tbody > tr > td.celda-texto {
+            position: sticky;
+            left: calc(#{$cobranza-ancho-n} - 1px);
+            z-index: 1;
+            // Cada fila ya ocupa dos renglones (fecha y monto de las cuotas): el
+            // nombre puede partirse en dos sin agrandarla.
+            --celda-texto-min: 7rem;
+            width: 7rem !important;
+
+            // Raya a la derecha, como la de la celda fija de la base (con
+            // border-collapse el borde no viaja con la celda), opaca.
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: -1px;
+                bottom: 0;
+                width: 1px;
+                background: $cobranza-raya-cuerpo;
+                pointer-events: none;
+            }
+        }
+
+        > thead > tr > th.celda-texto::after {
+            background: $cobranza-raya-cabecera;
+        }
+
+        // Fondo opaco: blanco en el cuerpo (la cebra del tema sigue mandando en
+        // las filas impares) y el azul del thead en la cabecera.
+        > tbody > tr > td.celda-texto {
+            --bs-table-bg: #fff;
+        }
+
+        > thead > tr > th.celda-texto {
+            z-index: 3;
+            background-color: inherit;
+        }
+    }
+}
+
+// Filtros en el celular: Ejecutivo a todo el ancho, Estado y Código lado a lado.
+@media (max-width: $adaptable-sm) {
+    .filtros-cobranza > div {
+        width: auto !important;
+        flex: 1 1 40%;
+    }
+
+    .filtros-cobranza > div:first-child {
+        flex-basis: 100%;
+    }
+}
