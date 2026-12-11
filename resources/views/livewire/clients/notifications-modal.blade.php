@@ -229,15 +229,5 @@
             text-align: left;
             max-width: 340px;
         }
-        /* 11/12 (responsive): de 576 a 991 px Bootstrap deja el modal-lg en 500 px y el historial
-           se desplazaba de lado (Compromiso de pago quedaba fuera); ahí ocupa el ancho disponible. */
-        @media (min-width: 576px) and (max-width: 991.98px) {
-            #notifModal .modal-dialog.modal-lg { max-width: calc(100vw - 2rem); }
-        }
-        /* En el teléfono cada notificación es una tarjeta: el crédito y las cuotas vencidas van al
-           lado de su dato, no centrados en un renglón aparte. */
-        @media (max-width: 575.98px) {
-            #notifModal .tabla-apilable .badge.d-block { display: inline-block !important; margin: 0 0 0 .25rem !important; }
-        }
     </style>
 </div>

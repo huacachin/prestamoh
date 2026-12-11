@@ -325,16 +325,6 @@
     </div>
     <style>
         .resumen-credito { font-family: 'Poppins', sans-serif; font-size: 13px; line-height: 1.5; white-space: pre-wrap; color: #15264b; background: #f5f6fa; border-radius: 10px; padding: 12px 14px; }
-        /* 11/12 (responsive): en el teléfono la ficha personal no se desplaza de lado; cada dato va en su
-           renglón «etiqueta | valor», en el mismo orden. Desde 768 px, y al imprimir, sigue la tabla de 4 columnas. */
-        @media screen and (max-width: 767.98px) {
-            .ficha-personal { min-width: 0 !important; }
-            .ficha-personal, .ficha-personal > tbody { display: block; }
-            .ficha-personal > tbody > tr { display: flex; flex-wrap: wrap; border-width: 0; }
-            .ficha-personal > tbody > tr > td { flex: 1 1 58%; border-width: 0 1px 1px 1px; white-space: normal; }
-            .ficha-personal > tbody > tr > td.fp-etq { flex: 0 0 42%; }
-            .ficha-personal > tbody > tr > td[colspan] { flex: 1 1 100%; }
-        }
     </style>
     <script>
         function resumenCredito() {

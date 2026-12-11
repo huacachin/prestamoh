@@ -7,3 +7,152 @@
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
 // ============================================================================
+
+// ---------------------------------------------------------------------------
+// Listados de clientes y cesados (livewire/clients/index, ceased)
+// ---------------------------------------------------------------------------
+
+// El T.Crédito es una nota libre («Demandado Veh. Insc.-Cajon A3U763»). Con el
+// reparto normal la línea se llena hasta el guion y lo corta ahí; equilibrado,
+// corta por el espacio («Demandado Veh. / Insc.-Cajon A3U763»). Va con la clase
+// de celda para ganarle al text-wrap: pretty de td.celda-texto.
+td.celda-texto.texto-balanceado {
+    text-wrap: balance;
+}
+
+// ---------------------------------------------------------------------------
+// Alta de cliente (livewire/clients/create)
+// ---------------------------------------------------------------------------
+
+// Correo en partes (usuario @ dominio [otro]). Con la letra de 16 px del teléfono
+// el desplegable de 150 px (en línea) cortaba «— dominio —» y «@HOTMAIL.COM», y
+// ensancharlo dejaba al usuario sin sitio. En el teléfono el dominio (y el
+// dominio escrito a mano) bajan a su propio renglón a todo el ancho. Desde 576
+// px queda como estaba. (.input-group en el selector: tiene que ganarle a
+// `.input-group > .form-select { flex: 1 1 auto }` de Bootstrap.)
+@media (max-width: 575.98px) {
+    .input-group.correo-partes > .input-group-text {
+        border-top-right-radius: var(--bs-border-radius-sm) !important;
+        border-bottom-right-radius: var(--bs-border-radius-sm) !important;
+    }
+
+    .input-group.correo-partes > select,
+    .input-group.correo-partes > input[name="email_dominio_otro"] {
+        flex: 1 1 100%;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-top: 4px;
+        border-radius: var(--bs-border-radius-sm) !important;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Ficha del cliente (livewire/clients/show)
+// ---------------------------------------------------------------------------
+
+// En el teléfono la ficha personal no se desplaza de lado: cada dato va en su
+// renglón «etiqueta | valor», en el mismo orden. Desde 768 px, y al imprimir,
+// sigue la tabla de 4 columnas (min-width 640 px en línea).
+@media screen and (max-width: 767.98px) {
+    .ficha-personal {
+        min-width: 0 !important;
+    }
+
+    .ficha-personal,
+    .ficha-personal > tbody {
+        display: block;
+    }
+
+    .ficha-personal > tbody > tr {
+        display: flex;
+        flex-wrap: wrap;
+        border-width: 0;
+    }
+
+    .ficha-personal > tbody > tr > td {
+        flex: 1 1 58%;
+        border-width: 0 1px 1px 1px;
+        white-space: normal;
+    }
+
+    .ficha-personal > tbody > tr > td.fp-etq {
+        flex: 0 0 42%;
+    }
+
+    .ficha-personal > tbody > tr > td[colspan] {
+        flex: 1 1 100%;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Seguimiento de expedientes (livewire/clients/seguimiento)
+// ---------------------------------------------------------------------------
+
+// En tableta (576 a 991 px) la tabla no cabe y el avance y el botón del paso que
+// sigue quedaban fuera de la caja: cada préstamo va como tarjeta, de a dos por
+// renglón. Por debajo de 576 px la apila la .tabla-apilable común (una por
+// renglón); desde 992 px es la tabla de siempre.
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .seg-tabla {
+        display: block;
+
+        thead {
+            display: none;
+        }
+
+        > tbody {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        > tbody > tr {
+            display: block;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 4px 8px;
+            background: #fff;
+        }
+
+        > tbody > tr > td {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            border: 0 !important;
+            padding: 2px 0 !important;
+            text-align: left !important;
+            white-space: normal !important;
+        }
+
+        > tbody > tr > td[data-label]::before {
+            content: attr(data-label) ": ";
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        > tbody > tr > td.celda-acciones {
+            text-align: right !important;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Ventana de notificaciones WhatsApp (livewire/clients/notifications-modal)
+// ---------------------------------------------------------------------------
+
+// De 576 a 991 px Bootstrap deja el .modal-lg en 500 px y el historial se
+// desplazaba de lado (el compromiso de pago quedaba fuera): ocupa el ancho.
+@media (min-width: 576px) and (max-width: 991.98px) {
+    #notifModal .modal-dialog.modal-lg {
+        max-width: calc(100vw - 2rem);
+    }
+}
+
+// En el teléfono cada notificación es una tarjeta (.tabla-apilable): el crédito
+// y las cuotas vencidas van al lado de su dato, no centrados en un renglón aparte.
+@media (max-width: 575.98px) {
+    #notifModal .tabla-apilable .badge.d-block {
+        display: inline-block !important;
+        margin: 0 0 0 0.25rem !important;
+    }
+}

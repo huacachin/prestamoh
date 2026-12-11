@@ -176,7 +176,7 @@
                         <div class="col-md-6 col-lg-4">
                             <label class="form-label mb-0 small fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
                             {{-- 16/10 (Antony): solo el usuario del correo; el dominio se elige (Gmail / Hotmail / otro). --}}
-                            <div class="input-group input-group-sm">
+                            <div class="input-group input-group-sm correo-partes">
                                 <input type="text" class="form-control campo-obligatorio @error('emailUsuario') is-invalid @enderror @error('email') is-invalid @enderror"
                                        wire:model.defer="emailUsuario" name="email_usuario" autocomplete="off" placeholder="usuario" maxlength="100">
                                 <span class="input-group-text">@</span>
