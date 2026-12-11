@@ -35,7 +35,7 @@
                 <div class="row g-2">
 
                     {{-- ─── Cliente ─── --}}
-                    <div class="col-md-2">
+                    <div class="col-12 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">DNI</label>
                         @if($embebido)
                             <input type="text" class="form-control form-control-sm bg-light" value="{{ $codigoc }}" readonly>
@@ -45,7 +45,7 @@
                                    style="background-color:yellow;" maxlength="11" required>
                         @endif
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-12 col-md-4">
                         <label class="form-label mb-0 small fw-semibold">Nombre del Cliente</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $nombreb }}" readonly>
@@ -57,16 +57,16 @@
                             </span>
                         @endif
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Código Préstamo <span class="text-muted fw-normal">(automático)</span></label>
                         {{-- 16/10 (Antony): no se edita; lo asigna el sistema (correlativo) y en gris. --}}
                         <input type="number" name="codpre_" autocomplete="off" class="form-control form-control-sm bg-light @error('codpre_') is-invalid @enderror"
                                wire:model.defer="codpre_" readonly tabindex="-1" title="Lo asigna el sistema">
                         @error('codpre_') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2 d-flex flex-column d-md-block">
                         <label class="form-label mb-0 small fw-semibold">Moneda</label>
-                        <input type="text" class="form-control form-control-sm bg-light" value="Soles" readonly>
+                        <input type="text" class="form-control form-control-sm bg-light mt-auto" value="Soles" readonly>
                     </div>
 
                     {{-- 06/11 (Antony): "no te debe permitir ir al siguiente correlativo si hay un hueco en el día".
@@ -88,17 +88,17 @@
                     @endif
 
                     {{-- ─── Capital y Periodo ─── --}}
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Capital</label>
                         <input type="number" name="impopres" autocomplete="off" class="form-control form-control-sm @error('impopres') is-invalid @enderror"
                                wire:model.live.debounce.500ms="impopres"
                                style="background-color:yellow;" min="0" step="0.01" required>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Periodo</label>
                         <input type="text" name="selecano" autocomplete="off" class="form-control form-control-sm bg-light" wire:model="selecano" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Mes</label>
                         <select class="form-select form-select-sm bg-light" wire:model="selecmes">
                             @foreach(['01'=>'Enero','02'=>'Febrero','03'=>'Marzo','04'=>'Abril','05'=>'Mayo','06'=>'Junio','07'=>'Julio','08'=>'Agosto','09'=>'Septiembre','10'=>'Octubre','11'=>'Noviembre','12'=>'Diciembre'] as $k => $v)
@@ -106,7 +106,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Tipo</label>
                         <select class="form-select form-select-sm @error('seletipl') is-invalid @enderror"
                                 wire:model.live="seletipl"
@@ -117,14 +117,14 @@
                             <option value="4">Diario</option>
                         </select>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Cuotas</label>
                         <input type="number" name="cuot" autocomplete="off" class="form-control form-control-sm @error('cuot') is-invalid @enderror"
                                wire:model.live.debounce.500ms="cuot"
                                style="background-color:yellow;" min="1" required
                                @if($seletipl === '4') readonly @endif>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Interés</label>
                         <input type="number" name="inte" autocomplete="off" class="form-control form-control-sm @error('inte') is-invalid @enderror"
                                wire:model.live.debounce.500ms="inte"
@@ -132,25 +132,25 @@
                     </div>
 
                     {{-- ─── Mora calculada y fechas ─── --}}
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Mora Capital</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($moracc, 2) }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Mora Interés</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ number_format($moraii, 2) }}" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Fecha Registro</label>
                         <input type="text" name="fechar" autocomplete="off" class="form-control form-control-sm bg-light dates" wire:model="fechar" readonly>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Fecha Préstamo</label>
                         <input type="text" name="fechad" autocomplete="off" class="form-control form-control-sm bg-light dates" wire:model="fechad" readonly>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-12 col-md-4">
                         <label class="form-label mb-0 small fw-semibold">Asesor</label>
                         <select class="form-select form-select-sm @error('nomasesores') is-invalid @enderror"
                                 wire:model="nomasesores"
@@ -164,7 +164,7 @@
 
                 </div>
 
-                <div class="d-flex gap-2 mt-3 justify-content-center">
+                <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center">
                     <button type="submit" class="btn btn-sm btn-dark"
                             wire:loading.attr="disabled" wire:target="save">
                         <i class="ti ti-check"></i>

@@ -109,17 +109,25 @@ th.celda-texto {
 // Una primera celda con colspan («Total» que abarca 8 columnas, filas de resumen
 // del cronograma, el pie de caja) NO se fija: fijada, pasaría por encima de los
 // importes de su propia fila al desplazar. Esas filas se desplazan con la tabla.
+// En thead y tfoot solo se fija la PRIMERA fila: en las siguientes la primera
+// columna suele estar ocupada por un rowspan de arriba (cabecera agrupada de
+// Cartera, «Total» del pie de ingresos) y su primera celda es otra columna. En
+// el cuerpo se fijan todas las filas: no sirve si el cuerpo usa rowspan en la
+// primera columna.
 .tabla-fija-1 {
-    > thead,
-    > tbody,
-    > tfoot {
-        > tr > :first-child:not([colspan]) {
+    > thead > tr:first-child,
+    > tbody > tr,
+    > tfoot > tr:first-child {
+        > :first-child:not([colspan]) {
             position: sticky;
             // −1 px: con border-collapse la mitad del borde izquierdo queda fuera
             // de la celda y por esa raya asomaba el texto que pasa por debajo.
             left: -1px;
             z-index: 1;
 
+            // Raya OPACA (cae 1 px fuera de la celda, sobre lo que pasa por
+            // debajo): translúcida dejaba asomar puntitos del texto que se
+            // desplaza (medido en Cobranza semanal).
             &::after {
                 content: "";
                 position: absolute;
@@ -127,7 +135,7 @@ th.celda-texto {
                 right: -1px;
                 bottom: 0;
                 width: 1px;
-                background: rgba(0, 0, 0, 0.18);
+                background: #bdbdbd;
                 pointer-events: none;
             }
         }
@@ -135,8 +143,13 @@ th.celda-texto {
 
     // La esquina queda por encima de las celdas fijas del cuerpo. Las cabeceras
     // pegajosas de las vistas (thead con z-index 2 en línea) ya quedan encima.
-    > thead > tr > :first-child:not([colspan]) {
+    // Su raya es el azul del thead (.bg-primary) oscurecido, también opaca.
+    > thead > tr:first-child > :first-child:not([colspan]) {
         z-index: 3;
+
+        &::after {
+            background: #007fb4;
+        }
     }
 
     // Fondos. En el tema las celdas son transparentes (--bs-table-bg:
@@ -164,7 +177,7 @@ th.celda-texto {
 
     > thead,
     > thead > tr,
-    > thead > tr > :first-child:not([colspan]) {
+    > thead > tr:first-child > :first-child:not([colspan]) {
         background-color: inherit;
     }
 }
@@ -226,6 +239,501 @@ th.celda-texto {
     overflow-x: auto;
 }
 
+// 2.6 Tabla en tarjetas (.tabla-tarjetas en la <table>): por debajo de 768 px
+// cada fila del tbody es una tarjeta con el aspecto de .list-card de TaxiVan
+// (borde izquierdo de color, radio 14 px, sombra suave, índice + título). Sale
+// de la MISMA tabla, solo con CSS: nada de marcado duplicado para celular.
+// Desde 768 px no hace nada. Contrato de celdas en la cabecera de
+// _adaptable.scss (data-label, celda-titulo, celda-indice, celda-monto,
+// celda-ancha, celda-acciones; d-none d-md-table-cell para esconder).
+//
+// La clase va doble (.tabla-tarjetas.tabla-tarjetas) para ganar, sin
+// !important, al rayado del tema (.table-striped > tbody > tr:nth-of-type(odd)
+// > *, 0,2,2) y a .table-section (td con max-width y nowrap, 0,2,3): así un
+// color en línea de la vista, o una clase con !important (.text-danger,
+// .d-none), sigue mandando dentro de la tarjeta. Llevan !important solo lo que
+// _custom.scss y los <style> de las vistas fuerzan con !important en th/td
+// (relleno, letra, alineación, nowrap): en la tarjeta todo va a la izquierda y
+// envuelve entre palabras.
+//
+// Orden visual (order): índice −3, título −2, monto −1, el resto 0 en su orden
+// del DOM, separador 98, acciones 99. Da igual dónde esté cada celda en el DOM.
+@media (max-width: $adaptable-movil) {
+    // La lista sigue el desplazamiento de la página: el contenedor directo de
+    // la tabla suelta el alto tope y el scroll (.table-responsive con
+    // max-height en línea para la cabecera pegajosa, .tableFixHead, cajas con
+    // max-height: 70vh). La cabecera no existe en tarjetas.
+    :has(> table.tabla-tarjetas) {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    table.tabla-tarjetas.tabla-tarjetas {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-bottom: 0;
+        border: 0;
+        background: transparent;
+
+        > thead {
+            display: none;
+        }
+
+        > tbody {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        // La tarjeta. Las celdas normales van de a dos por renglón.
+        > tbody > tr {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px 12px;
+            background-color: #fff;
+            color: #0f172a;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-left: 4px solid #009bdc;
+            border-radius: 14px;
+            padding: 14px 16px 12px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        // Filas con color de negocio: la tarjeta entera lleva ese color (el
+        // style en línea del <tr> ya la pinta; las clases table-* dan su
+        // variable) y el borde izquierdo es el mismo tono, más oscuro.
+        > tbody > tr[class*="table-"] {
+            background-color: var(--bs-table-bg);
+            color: var(--bs-table-color, inherit);
+        }
+
+        > tbody > tr[style*="background"],
+        > tbody > tr[class*="table-"] {
+            border-left-color: rgba(0, 0, 0, 0.28);
+        }
+
+        // Lo que NO es color de negocio y en la tarjeta no se pinta:
+        //  · la cebra escrita en línea (#ffffff / #F2F2EC alternados de caja;
+        //    el mouseout la repone ya convertida a rgb());
+        //  · el resaltado de paso del ratón (onmouseover → #CCFF66): en táctil
+        //    el toque lo dispara y se quedaba pegado hasta tocar otra cosa.
+        // .fila-sel (fila marcada por estado, p. ej. la de las fotos abiertas
+        // en caja) sí se respeta: conserva el fondo que le dé la vista.
+        > tbody > tr:not(.fila-sel):is([style*="#ffffff" i], [style*="#fff;" i], [style*="#fff " i], [style*="#f2f2ec" i], [style*="rgb(255, 255, 255)"], [style*="rgb(242, 242, 236)"], [style*="#ccff66" i], [style*="rgb(204, 255, 102)"]) {
+            background-color: #fff !important;
+            border-left-color: #009bdc;
+        }
+
+        > tbody > tr.fila-sel {
+            border-left-color: rgba(0, 0, 0, 0.28);
+        }
+
+        // Variantes de TaxiVan (list-card--danger / --support) para marcar una
+        // tarjeta sin pintar la fila en escritorio: borde de color y un tinte
+        // arriba. En la tabla (≥ 768 px) estas clases no hacen nada.
+        > tbody > tr.tarjeta-peligro {
+            border-left-color: #dc2626;
+            background-image: linear-gradient(180deg, rgba(220, 38, 38, 0.05) 0%, transparent 18px);
+        }
+
+        > tbody > tr.tarjeta-aviso {
+            border-left-color: #d97706;
+            background-image: linear-gradient(180deg, rgba(217, 119, 6, 0.05) 0%, transparent 18px);
+        }
+
+        > tbody > tr.tarjeta-ok {
+            border-left-color: #16a34a;
+            background-image: linear-gradient(180deg, rgba(22, 163, 74, 0.05) 0%, transparent 18px);
+        }
+
+        > tbody > tr > td,
+        > tbody > tr > th {
+            display: block;
+            flex: 0 0 calc(50% - 6px);
+            position: static;
+            min-width: 0;
+            max-width: none;
+            padding: 0 !important;
+            border: 0;
+            box-shadow: none;
+            color: inherit;
+            font-size: 0.82rem !important;
+            font-weight: 600;
+            line-height: 1.35;
+            text-align: left !important;
+            white-space: normal !important;
+            overflow-wrap: break-word;
+
+            // Sin valor, sin línea (en vez de «Etiqueta:» suelta).
+            &:empty {
+                display: none;
+            }
+        }
+
+        // Fuera el fondo de cada celda (rayado, hover): manda el de la tarjeta.
+        // Una celda con fondo en línea lo conserva.
+        > tbody > tr > :not([style*="background"]) {
+            background-color: transparent;
+        }
+
+        // Con .tabla-fija-1 a la vez (caja usa las dos): en la tarjeta no hay
+        // columna fija (su selector pesa 0,3,2; este, 0,3,3).
+        &.tabla-fija-1 > tbody > tr > *,
+        &.tabla-fija-1 > tfoot > tr > * {
+            position: static;
+            left: auto;
+            z-index: auto;
+
+            &::after {
+                content: none;
+            }
+        }
+
+        // «Etiqueta: valor». Atenuada con opacidad, no con un gris fijo, para
+        // que se lea igual sobre una tarjeta roja, amarilla o verde.
+        > tbody > tr > [data-label]::before {
+            content: attr(data-label) ": ";
+            font-weight: 500;
+            opacity: 0.65;
+        }
+
+        // Cabecera de la tarjeta: arriba, a todo el ancho, más grande. Si
+        // además es .celda-texto, su ancho mínimo no estorba (min-width: 0).
+        > tbody > tr > .celda-titulo {
+            order: -2;
+            flex: 1 1 calc(100% - 40px);
+            margin-bottom: 2px;
+            font-size: 1.05rem !important;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        // Índice (N.°) a la izquierda del título, como el de TaxiVan.
+        > tbody > tr > .celda-indice {
+            order: -3;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            padding: 0 6px !important;
+            border-radius: 8px;
+            background-color: rgba(0, 155, 220, 0.12);
+            color: #0369a1;
+            font-size: 11px !important;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        > tbody > tr:is([style*="background"], [class*="table-"], .fila-sel) > .celda-indice {
+            background-color: rgba(0, 0, 0, 0.1);
+            color: inherit;
+        }
+
+        > tbody > tr:not(.fila-sel):is([style*="#ffffff" i], [style*="#fff;" i], [style*="#fff " i], [style*="#f2f2ec" i], [style*="rgb(255, 255, 255)"], [style*="rgb(242, 242, 236)"], [style*="#ccff66" i], [style*="rgb(204, 255, 102)"]) > .celda-indice {
+            background-color: rgba(0, 155, 220, 0.12);
+            color: #0369a1;
+        }
+
+        > tbody > tr.tarjeta-peligro > .celda-indice {
+            background-color: rgba(220, 38, 38, 0.14);
+            color: #991b1b;
+        }
+
+        > tbody > tr.tarjeta-aviso > .celda-indice {
+            background-color: rgba(217, 119, 6, 0.18);
+            color: #92400e;
+        }
+
+        > tbody > tr.tarjeta-ok > .celda-indice {
+            background-color: rgba(22, 163, 74, 0.14);
+            color: #166534;
+        }
+
+        // Importe destacado: su propia línea, bajo el título, en negrita y más
+        // grande. Sin color fijo (un rojo en línea o .text-danger sigue).
+        > tbody > tr > .celda-monto {
+            order: -1;
+            flex-basis: 100%;
+            font-size: 1rem !important;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        // Texto largo: a todo el ancho, etiqueta arriba y valor debajo.
+        > tbody > tr > .celda-ancha {
+            flex-basis: 100%;
+
+            &[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: 1px;
+            }
+        }
+
+        // Acciones: último renglón, tras una raya punteada, a la derecha. Si la
+        // fila tiene varias celdas de acciones (editar y cámara de caja), van
+        // lado a lado en ese mismo renglón.
+        > tbody > tr > .celda-acciones {
+            order: 99;
+            flex: 0 1 auto;
+            max-width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+
+            &::before {
+                content: none;
+            }
+
+            // Sin nada que tocar (el usuario no puede editar, sin fotos…): fuera.
+            &:not(:has(a, button, input, select)) {
+                display: none;
+            }
+        }
+
+        > tbody > tr > .celda-acciones:not(.celda-acciones ~ .celda-acciones) {
+            margin-left: auto;
+        }
+
+        // El separador es un elemento de la propia fila (::after, order 98, a
+        // todo el ancho): obliga a las acciones a bajar al último renglón.
+        > tbody > tr:has(> .celda-acciones :is(a, button, input, select))::after {
+            content: "";
+            order: 98;
+            flex: 0 0 100%;
+            height: 0;
+            margin-top: 2px;
+            border-top: 1px dashed rgba(15, 23, 42, 0.12);
+        }
+
+        // Una sola acción en toda la fila (una única celda de acciones con un
+        // único <a>, <button> o .btn): va arriba a la derecha, en la cabecera,
+        // como el lápiz de TaxiVan. Sale del flujo y el título le deja sitio.
+        > tbody > tr:not(:has(> .celda-acciones ~ .celda-acciones)) {
+            &:has(> .celda-acciones > :is(a, button, .btn):only-child) {
+                &::after {
+                    content: none;
+                }
+
+                > .celda-acciones {
+                    position: absolute;
+                    top: 10px;
+                    right: 12px;
+                    margin: 0;
+                }
+
+                > .celda-titulo {
+                    padding-right: 44px !important;
+                }
+
+                &:not(:has(> .celda-titulo)) {
+                    padding-right: 56px;
+                }
+            }
+        }
+
+        // Un ícono o enlace sin .btn como acción toma el botón cuadrado de 36 px
+        // de TaxiVan (list-card__edit): ese y los que van lado a lado.
+        > tbody > tr > .celda-acciones > :is(a, button):not(.btn) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 8px;
+            border: 0;
+            border-radius: 10px;
+            background-color: rgba(0, 155, 220, 0.08);
+            color: #0369a1;
+            text-decoration: none;
+
+            > i {
+                font-size: 18px !important;
+            }
+        }
+
+        // Una fila de una sola celda con colspan (panel que se abre dentro de la
+        // tabla, «sin registros»): a todo el ancho.
+        > tbody > tr > td[colspan]:only-child {
+            flex-basis: 100%;
+        }
+
+        // «Sin registros»: como list-cards__empty. Explícito con td.celda-vacia;
+        // sin la clase, solo si la celda única con colspan es solo texto (sin
+        // elementos adentro), para no atrapar las filas-panel con formulario
+        // (Vendido / Copropietarios en Vehículos).
+        > tbody > tr:is(:has(> td.celda-vacia), :has(> td[colspan]:only-child:not(:has(*)))) {
+            justify-content: center;
+            padding: 24px 16px;
+            background-color: #fff;
+            border: 1px dashed rgba(var(--secondary), 0.3);
+            box-shadow: none;
+
+            > td {
+                flex: 1 1 100%;
+                color: rgba(var(--secondary), 1);
+                font-size: 14px !important;
+                font-weight: 400;
+                text-align: center !important;
+
+                &::before {
+                    content: none;
+                }
+            }
+        }
+
+        // Totales: un bloque de resumen al final, «etiqueta … importe» por fila.
+        // Las celdas vacías de relleno (colspan, rowspan) desaparecen. Si el
+        // tfoot trae color (bg-primary) lo conserva.
+        > tfoot {
+            display: block;
+            margin-top: 12px;
+            overflow: hidden;
+            background-color: #f1f5f9;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 14px;
+
+            > tr {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 4px 16px;
+                padding: 8px 16px;
+            }
+
+            > tr + tr {
+                border-top: 1px solid rgba(15, 23, 42, 0.08);
+            }
+
+            > tr > td,
+            > tr > th {
+                display: block;
+                position: static;
+                max-width: none;
+                padding: 0 !important;
+                border: 0;
+                box-shadow: none;
+                background-color: transparent;
+                font-size: 0.85rem !important;
+                text-align: left !important;
+                white-space: normal !important;
+
+                &:empty {
+                    display: none;
+                }
+
+                &::after {
+                    content: none;
+                }
+            }
+
+            > tr > [data-label]::before {
+                content: attr(data-label) ": ";
+                font-weight: 500;
+                opacity: 0.75;
+            }
+        }
+    }
+}
+
+// 2.7 Lista de tarjetas hechas con <div> (.lista-tarjetas en el contenedor):
+// el mismo aspecto que .tabla-tarjetas para los listados que ya tienen su
+// bloque propio de celular (clientes, cesados, préstamos, pagos) y no se
+// rehacen. Llega por selector descendiente desde el contenedor: las .card
+// hijas no cambian su marcado (hay tests que buscan el literal
+// `<div class="card mb-2 shadow-sm" data-captura>`). Se esperan tarjetas
+// .card > .card-body con cabecera (h6) y una grilla .row > .col-* con
+// «<b>Etiqueta:</b> valor». Los colores de negocio se respetan: texto en rojo
+// (en línea o .text-danger), fondo en línea y border-danger/-warning/-success,
+// que pasan a la franja izquierda como las variantes de TaxiVan.
+.lista-tarjetas {
+    > .card {
+        margin-bottom: 12px !important; // .mb-2
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-left: 4px solid #009bdc;
+        border-radius: 14px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important; // .shadow-sm
+
+        > .card-body {
+            padding: 14px 16px 12px !important; // .p-3
+        }
+
+        h6 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        // Grilla de datos: valor en negrita, etiqueta (el <b> inicial) atenuada.
+        // Sin color fijo: el rojo de la tarjeta o de .text-danger sigue.
+        .row > [class*="col"] {
+            font-weight: 600;
+            line-height: 1.35;
+
+            > b:first-child,
+            > strong:first-child {
+                font-weight: 500;
+                opacity: 0.65;
+            }
+        }
+    }
+
+    > .card[style*="background"] {
+        border-left-color: rgba(0, 0, 0, 0.28);
+    }
+
+    // border-danger & cía. ponen el color en los cuatro lados con !important:
+    // aquí vuelven al borde fino y el color queda en la franja, con un tinte.
+    > .card.border-danger {
+        border-color: rgba(15, 23, 42, 0.08) !important;
+        border-left-color: #dc2626 !important;
+        background-image: linear-gradient(180deg, rgba(220, 38, 38, 0.05) 0%, transparent 18px);
+    }
+
+    > .card.border-warning {
+        border-color: rgba(15, 23, 42, 0.08) !important;
+        border-left-color: #d97706 !important;
+        background-image: linear-gradient(180deg, rgba(217, 119, 6, 0.05) 0%, transparent 18px);
+    }
+
+    > .card.border-success {
+        border-color: rgba(15, 23, 42, 0.08) !important;
+        border-left-color: #16a34a !important;
+        background-image: linear-gradient(180deg, rgba(22, 163, 74, 0.05) 0%, transparent 18px);
+    }
+
+    // «No se encontraron resultados» suelto en el contenedor: como
+    // list-cards__empty.
+    > .text-muted:not(.card) {
+        padding: 24px 16px !important;
+        background: #fff;
+        border: 1px dashed rgba(var(--secondary), 0.3);
+        border-radius: 12px;
+        color: rgba(var(--secondary), 1) !important;
+        font-size: 14px;
+        text-align: center;
+    }
+}
+
 // ---------------------------------------------------------------------------
 // 3. Celular y táctil
 // ---------------------------------------------------------------------------
@@ -270,6 +778,17 @@ th.celda-texto {
         padding-bottom: max(var(--bs-btn-padding-y, 0.25rem), calc((2rem - 1.5em - 2px) / 2));
     }
 
+    // .btn-xs también llega a 32 px (pedido de créditos). Casi todos llevan
+    // style="padding: 2px 8px; font-size: 10px" en línea para la densidad de
+    // escritorio, así que aquí el relleno vertical va con !important: solo en
+    // táctil y solo el vertical (el lateral en línea se respeta). 1.5em sale de
+    // la letra del propio botón (10 px en línea → 7.5 px arriba y abajo).
+    .btn-xs,
+    .btn-group-xs > .btn {
+        padding-top: max(2px, calc((2rem - 1.5em - 2px) / 2)) !important;
+        padding-bottom: max(2px, calc((2rem - 1.5em - 2px) / 2)) !important;
+    }
+
     .form-control:not(textarea),
     .form-select {
         min-height: 2.25rem;
@@ -308,5 +827,30 @@ th.celda-texto {
     .lw-pager .lw-page {
         min-width: 32px;
         min-height: 32px;
+    }
+}
+
+// 3.5 Modales en el teléfono (< 576 px): si son más altos que la pantalla se
+// desplaza el CUERPO y no el modal entero, como .modal-dialog-scrollable de
+// Bootstrap (mismas tres reglas). Así el título con la X y el pie con los
+// botones de acción («Usar en Monto a Pagar», «Cerrar») siguen a la vista.
+// Todos los modales del sistema son .modal-content > header / body / footer
+// directos (sin <form> en medio; el cobro mete además un ul.nav-tabs), que es
+// lo que este patrón necesita: un modal sin .modal-body directo no se toca,
+// porque su contenido no podría encogerse y quedaría recortado. Las ventanas
+// flotantes (.modal-flotante) solo existen desde 768 px y aquí se excluyen
+// igual. Los que ya traen la clase no cambian.
+@media (max-width: $adaptable-sm) {
+    .modal:not(.modal-flotante) > .modal-dialog:not(.modal-dialog-scrollable, [class*="modal-fullscreen"]):has(> .modal-content > .modal-body) {
+        height: calc(100% - var(--bs-modal-margin) * 2);
+
+        > .modal-content {
+            max-height: 100%;
+            overflow: hidden;
+
+            > .modal-body {
+                overflow-y: auto;
+            }
+        }
     }
 }

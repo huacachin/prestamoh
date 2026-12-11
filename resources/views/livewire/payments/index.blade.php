@@ -21,23 +21,23 @@
                     {{-- Filtros --}}
                     <form wire:submit.prevent="$refresh">
                         <div class="row g-2 align-items-end mb-2">
-                            <div class="col-md-3">
+                            <div class="col-12 col-sm-4 col-md-3">
                                 <label class="form-label mb-0 small"><b>DNI</b></label>
                                 <input type="text" name="nombre" autocomplete="off" class="form-control form-control-sm"
                                        wire:model.live.debounce.500ms="nombre" placeholder="DNI">
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-12 col-sm-4 col-md-3">
                                 <label class="form-label mb-0 small"><b>Nombre</b></label>
                                 <input type="text" name="nombre1" autocomplete="off" class="form-control form-control-sm"
                                        wire:model.live.debounce.500ms="nombre1" placeholder="Nombre">
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-12 col-sm-4 col-md-3">
                                 <label class="form-label mb-0 small"><b>Código</b></label>
                                 <input type="text" name="codigo1" autocomplete="off" class="form-control form-control-sm"
                                        wire:model.live.debounce.500ms="codigo1" placeholder="Código">
                             </div>
                         </div>
-                        <div class="d-flex gap-2 mb-2">
+                        <div class="d-flex flex-wrap gap-2 mb-2">
                             <button type="submit" class="btn btn-sm btn-primary">
                                 <i class="ti ti-search f-s-12"></i> Buscar
                             </button>
@@ -68,7 +68,7 @@
                                     <th class="text-center" width="40">N°</th>
                                     <th class="text-center" width="60">Exp.</th>
                                     <th class="text-center" width="80">Código</th>
-                                    <th>Nombre</th>
+                                    <th class="celda-texto">Nombre</th>
                                     <th class="text-center" width="80">Moneda</th>
                                     <th class="text-end" width="100">Capital</th>
                                     <th class="text-center" width="50">%</th>
@@ -94,7 +94,7 @@
                                             {{ $credit->id }}
                                         </a>
                                     </td>
-                                    <td>{{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}</td>
+                                    <td class="celda-texto">{{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}</td>
                                     <td class="text-center">{{ $credit->moneda }}</td>
                                     <td class="text-end">{{ number_format($credit->importe, 2) }}</td>
                                     <td class="text-center">{{ round($credit->interes, 0) }}</td>
@@ -135,7 +135,7 @@
                         @forelse($credits as $credit)
                             <div class="card mb-2 shadow-sm">
                                 <div class="card-body p-3">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h6 class="mb-0">
                                             <a href="{{ route('credits.show', $credit->id) }}" style="color: black;">
                                                 #{{ $credit->id }} - {{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}
@@ -149,14 +149,15 @@
                                         <div class="col-6"><b>%:</b> {{ round($credit->interes, 0) }}</div>
                                         <div class="col-6"><b>Cuotas:</b> {{ $credit->cuotas }}</div>
                                     </div>
-                                    <div class="d-flex gap-1 mt-2">
+                                    {{-- En la tarjeta del celular los botones van del tamaño táctil (btn-sm, sin el padding chico en línea). --}}
+                                    <div class="d-flex flex-wrap gap-2 mt-2">
                                         <a href="{{ route('payments.create', $credit->id) }}" target="_blank" rel="noopener"
-                                           class="btn btn-xs btn-danger" style="padding: 2px 8px; font-size: 10px;">
+                                           class="btn btn-sm btn-danger">
                                             Masivo
                                         </a>
                                         @if($credit->tipo_planilla == 3 && $credit->cuotas == 1)
                                             <a href="{{ route('payments.refinance', $credit->id) }}" target="_blank" rel="noopener"
-                                               class="btn btn-xs btn-danger" style="padding: 2px 8px; font-size: 10px;">
+                                               class="btn btn-sm btn-danger">
                                                 Refinanciar
                                             </a>
                                         @endif
