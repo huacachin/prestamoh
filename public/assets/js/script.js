@@ -131,9 +131,13 @@ function copyvalue() {
 
 
 // >>-- 03 sidebar toggle js --<<
+// 11/12/2026 (responsive): la misma consulta que el CSS del menú (cajón hasta
+// 1199 px). Antes medía $(window).width() < 1199: sin la barra de desplazamiento
+// y con un píxel de diferencia, así que en una PC con barra visible y ventana de
+// 1200 a ~1216 px el botón escondía el menú y dejaba el hueco vacío, y a 1199 px
+// justos no abría el cajón.
 $(document).on('click', '.header-toggle', function () {
-    var $window = $(window);
-    if ($window.width() < 1199) {
+    if (window.matchMedia('(max-width: 1199px)').matches) {
         $("#sidebar-nav").toggleClass("semi-nav");
 
     } else {

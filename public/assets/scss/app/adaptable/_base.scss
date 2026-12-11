@@ -63,6 +63,15 @@ header.header-main > .container-fluid > .row .card {
     }
 }
 
+// 1.4 Menú lateral a 1199 px justos: el tema esconde el menú hasta 1199 px
+// (cajón) pero oculta el cajón abierto (.semi-nav) desde 1199 px; en ese píxel
+// el botón no abría nada. script.js decide con la misma consulta (≤ 1199 px).
+@media (min-width: 1199px) and (max-width: 1199px) {
+    .app-wrapper nav.semi-nav {
+        display: block;
+    }
+}
+
 // ---------------------------------------------------------------------------
 // 2. Tablas
 // ---------------------------------------------------------------------------
