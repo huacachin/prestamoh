@@ -76,12 +76,16 @@
     "src": "public/assets/images/slick/8.jpg"
   },
   "public/assets/scss/style.scss": {
-    "file": "assets/style-CFqqZZUC.css",
+    "file": "assets/style-CCXHOjrG.css",
     "src": "public/assets/scss/style.scss",
     "isEntry": true
   },
+  "public/assets/vendor/jquery-ui/calen.png": {
+    "file": "assets/calen-BbK1Sd81.png",
+    "src": "public/assets/vendor/jquery-ui/calen.png"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-Dcv_hw7e.css",
+    "file": "assets/app-D7-QLdcw.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
