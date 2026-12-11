@@ -76,7 +76,7 @@
                     @endif
                     @unless($movil)
                     <div class="table-responsive d-none d-md-block">
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px; --celda-texto-min: 9rem;">
+                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px; --celda-texto-min: 8.5rem;">
                             <thead class="bg-primary">
                                 <tr>
                                     <th class="text-center">N&deg;</th>
@@ -118,7 +118,7 @@
                                         </a>
                                     </td>
                                     <td style="color: inherit;">{{ $client->celular1 }}</td>
-                                    <td class="text-center celda-texto" style="color: inherit;">{{ $client->zona }}</td>
+                                    <td class="text-center celda-texto texto-balanceado" style="color: inherit;">{{ $client->zona }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->giro }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->asesor?->username ?? $client->asesor?->name }}</td>
                                     <td class="text-center text-nowrap">

@@ -228,7 +228,7 @@
                                         </a>
                                     </td>
                                     <td>{{ $client->celular1 }}</td>
-                                    <td class="text-center celda-texto">{{ $client->zona }}</td>
+                                    <td class="text-center celda-texto texto-balanceado">{{ $client->zona }}</td>
                                     @php $placas = $client->textoVehiculos(); @endphp
                                     {{-- 10/10: al pasar el mouse por el giro, todas las placas de sus vehículos --}}
                                     <td class="text-center" @if($placas) data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-custom-class="tip-copro" title="{{ $placas }}" style="cursor: help;" @endif>{{ $client->giro }}</td>
