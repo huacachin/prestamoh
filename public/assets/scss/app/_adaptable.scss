@@ -56,7 +56,8 @@
 //   (iOS no hace zoom al enfocar); los campos de fecha (.dates*, .hasDatepicker,
 //   type=date) no bajan del ancho de «aaaa-mm-dd» + ícono aunque la vista les
 //   ponga un width en línea más chico. Táctil (hover: none y pointer: coarse,
-//   teléfono y tableta): .btn de al menos 36 px de alto (.btn-sm 32 px),
+//   teléfono y tableta): .btn de al menos 36 px de alto (.btn-sm y .btn-xs
+//   32 px; en .btn-xs gana incluso al relleno vertical en línea),
 //   .form-control/.form-select 36 px (-sm 32 px), pastillas de .lw-pager 32 px.
 //   Con mouse no cambia nada. No hace falta tocar las vistas para esto.
 //
@@ -67,10 +68,14 @@
 //   ul.breadcrumb.float-sm-end): ya se apilan por debajo de 576 px. No cambies
 //   ese marcado.
 //
-// · Modales de Bootstrap: por debajo de 576 px Bootstrap ya los deja a todo el
-//   ancho con 8 px de margen (la base no añade reglas). Si la vista les pone un
-//   ancho en línea, que sea max-width, nunca width. Las ventanas flotantes
-//   (.modal-flotante, ≥ 768 px, ventanas-flotantes.js) no se tocan.
+// · Modales de Bootstrap: por debajo de 576 px ocupan el ancho (8 px de margen,
+//   lo da Bootstrap) y, si son más altos que la pantalla, se desplaza el CUERPO
+//   y no el modal entero (como .modal-dialog-scrollable): título con la X y pie
+//   con los botones siempre a la vista. Requiere .modal-content > .modal-header
+//   / .modal-body / .modal-footer directos (sin <form> en medio); sin
+//   .modal-body directo no se toca. Si la vista les pone un ancho en línea, que
+//   sea max-width, nunca width. Las ventanas flotantes (.modal-flotante,
+//   ≥ 768 px, ventanas-flotantes.js) no se tocan.
 //
 // ----------------------------------------------------------------------------
 // PATRONES PARA LAS VISTAS (clases que pone la vista)
@@ -108,10 +113,12 @@
 //          <table class="table … tabla-fija-1">
 //
 //    La celda fija conserva su propio fondo (rayado, filas de color en línea,
-//    clases table-*) y lleva una raya a la derecha. No la uses si la primera columna
-//    tiene rowspan: las filas siguientes no tienen esa celda y fijarían otra.
-//    Una primera celda con colspan (fila de totales, pie) no se fija: se
-//    desplaza con la tabla, para no tapar los importes de su propia fila.
+//    clases table-*) y lleva una raya opaca a la derecha. NO sirve si la primera
+//    columna del CUERPO usa rowspan: las filas siguientes no tienen esa celda y
+//    fijarían otra. Una primera celda con colspan (fila de totales, pie) no se
+//    fija: se desplaza con la tabla, para no tapar los importes de su propia
+//    fila. En thead y tfoot solo se fija la primera fila (en las siguientes la
+//    primera columna la ocupa un rowspan de arriba).
 //
 // 4) Listado corto que en celular conviene como tarjetas (cobro, listas de
 //    pocas columnas). Un solo marcado; por debajo de 576 px cada fila es una
@@ -128,6 +135,71 @@
 //    Los reportes anchos NO se apilan: se quedan como tabla con desplazamiento.
 //    Es la misma regla que tenía livewire/clients/gps.blade.php en su <style>
 //    (copiada tal cual); esa copia local ya sobra y la puede quitar el agente del expediente.
+//
+// 4b) LISTADO DE REGISTROS EN TARJETAS (aspecto de .list-card de TaxiVan),
+//    desde la MISMA tabla: nada de bloque aparte d-md-none (ese doble marcado ya
+//    se desvió de la tabla y estuvo meses oculto en caja). Para listados de
+//    registros (una fila = un registro, pocas columnas, acciones); NO para
+//    reportes anchos, matrices de cuotas ni cronogramas. Por debajo de 768 px
+//    cada fila del tbody es una tarjeta; desde 768 px no hace NADA.
+//
+//      <table class="table … tabla-tarjetas">
+//          <thead> … </thead>                       ← se oculta en tarjetas
+//          <tr>                                     ← color en línea o table-*: tarjeta de ese color
+//              <td class="celda-acciones"> <a …><i class="ti ti-edit"></i></a> </td>
+//              <td class="celda-indice">{{ $loop->iteration }}</td>
+//              <td class="celda-titulo">{{ $cliente }}</td>
+//              <td class="celda-monto" data-label="Total">925.00</td>
+//              <td data-label="Fecha">20/11/2026</td>
+//              <td data-label="Asesor">Licet</td>
+//              <td class="celda-ancha" data-label="Motivo">texto largo…</td>
+//              <td class="d-none d-md-table-cell">solo en la tabla</td>
+//          </tr>
+//          <tr><td colspan="9" class="celda-vacia">No se encontraron resultados</td></tr>
+//          <tfoot><tr><td colspan="8">TOTAL:</td><td>3,769.02</td></tr></tfoot>
+//      </table>
+//
+//    · data-label en cada <td>: «Etiqueta: valor», dos celdas por renglón. Una
+//      celda vacía (<td></td>) no se muestra.
+//    · celda-titulo: cabecera de la tarjeta (grande, negrita, sin etiqueta).
+//      Puede ir con celda-texto. Sin título la tarjeta también se ve bien.
+//    · celda-indice: el N.° como insignia junto al título.
+//    · celda-monto: importe en su propia línea, bajo el título, en negrita.
+//    · celda-ancha: a todo el ancho, etiqueta arriba y valor debajo.
+//    · celda-acciones: botones al final, tras una raya punteada, a la derecha;
+//      da igual en qué lugar del DOM esté. Varias celdas de acciones van lado
+//      a lado. UNA sola acción en la fila (un único <a>/<button>/.btn) va
+//      arriba a la derecha, en la cabecera. Un ícono o enlace sin .btn toma el
+//      botón cuadrado de 36 px de TaxiVan. Sin <a>/<button> adentro, se oculta.
+//    · Esconder una columna en la tarjeta: d-none d-md-table-cell (en td y th).
+//    · Fila vacía: td.celda-vacia (o una celda única con colspan que sea solo
+//      texto) → recuadro punteado como list-cards__empty. Una fila de una sola
+//      celda con colspan y contenido (panel con formulario) va a todo el ancho
+//      como tarjeta normal.
+//    · Color de negocio en el <tr> (style="background…" o table-*): la tarjeta
+//      entera lleva ese color y la franja izquierda el mismo tono oscurecido.
+//      La cebra en línea (#ffffff / #F2F2EC) y el resaltado de paso del ratón
+//      (#CCFF66 en onmouseover) NO pasan a la tarjeta; tr.fila-sel (fila marcada
+//      por estado) sí. Variantes sin pintar la fila en escritorio: tr.tarjeta-
+//      peligro (rojo), .tarjeta-aviso (ámbar), .tarjeta-ok (verde).
+//    · tfoot: bloque de resumen «etiqueta … importe» por fila; las celdas
+//      vacías de relleno desaparecen; conserva su color (bg-primary).
+//    · La caja de la tabla suelta su alto tope y su scroll: la lista sigue el
+//      desplazamiento de la página. Compatible con tabla-fija-1 (en tarjetas no
+//      hay columna fija). Probado en Usuarios, Sedes y Conceptos.
+//
+// 4c) Tarjetas ya hechas con <div> que no se rehacen (clientes, cesados,
+//    préstamos, pagos): .lista-tarjetas en el CONTENEDOR y las .card hijas
+//    toman el mismo marco (franja de 4 px, radio 14 px, sombra suave, sin el
+//    borde punteado del tema), h6 como título y «<b>Etiqueta:</b> valor» con la
+//    etiqueta atenuada y el valor en negrita. No hay que tocar las .card (llega
+//    por selector descendiente). border-danger/-warning/-success pasan a la
+//    franja; los textos rojos y fondos en línea se respetan.
+//
+//      <div class="d-md-none lista-tarjetas">
+//          <div class="card mb-2 shadow-sm" data-captura> <div class="card-body p-3"> … </div> </div>
+//          <div class="text-center text-muted py-4">No se encontraron resultados</div>
+//      </div>
 //
 // 5) Barra de filtros: grilla que envuelve, sin anchos fijos en px.
 //
