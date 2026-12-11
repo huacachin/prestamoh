@@ -137,21 +137,3 @@
         background-color: #ccff66;
     }
 }
-
-// 6. Impresión: la tabla como en main. La base deja las celdas en una línea
-// (en pantalla la tabla se desplaza dentro de su caja), pero en papel no hay
-// desplazamiento: las columnas de la derecha (S/., Recibo y Map en Pagos)
-// quedaban fuera de la hoja. Al imprimir, las celdas vuelven a envolver como
-// en main (las tres reglas que main tenía en _custom.scss para toda celda) y
-// la tabla entra en el ancho de la hoja (sin el ancho mínimo de
-// .celda-texto, que en papel aplastaba las demás columnas). Las tablas
-// .table-nowrap (Cartera, Morosos, Cancelados…) siguen en una línea, como en
-// main: su regla pesa más que esta.
-@media print {
-    .reporte-adaptable :is(th, td) {
-        min-width: 0 !important;
-        white-space: normal !important;
-        word-break: break-word;
-        overflow-wrap: anywhere;
-    }
-}
