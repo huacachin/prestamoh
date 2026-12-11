@@ -140,7 +140,7 @@
                             @error('nacionalidad') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="col-6 col-md-4 col-lg-2">
+                        <div class="col-sm-6 col-md-4 col-lg-2">
                             <label class="form-label mb-0 small fw-semibold">Sexo <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm campo-obligatorio @error('sexo') is-invalid @enderror" wire:model.defer="sexo">
                                 <option value="">— Seleccione —</option>
@@ -149,7 +149,7 @@
                             </select>
                             @error('sexo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="col-6 col-md-4 col-lg-2">
+                        <div class="col-sm-6 col-md-4 col-lg-2">
                             <label class="form-label mb-0 small fw-semibold">Nacimiento <span class="text-danger">*</span></label>
                             <input type="text" autocomplete="off" name="fecha_nacimiento" class="form-control form-control-sm dates campo-obligatorio @error('fecha_nacimiento') is-invalid @enderror @if(in_array('fecha_nacimiento', $autoCliente)) campo-api @endif" wire:model.defer="fecha_nacimiento">
                             @error('fecha_nacimiento') <div class="invalid-feedback">{{ $message }}</div> @enderror
@@ -251,7 +251,7 @@
                                        wire:model.blur="representante.nombre">
                                 @error('representante.nombre') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
-                            <div class="col-6 col-md-4 col-lg-2">
+                            <div class="col-sm-6 col-md-4 col-lg-2">
                                 <label class="form-label mb-0 small fw-semibold">Sexo *</label>
                                 <select class="form-select form-select-sm campo-obligatorio @error('representante.sexo') is-invalid @enderror @if(in_array('sexo', $autoRep)) campo-api @endif" wire:model.defer="representante.sexo">
                                     <option value="">— Seleccione —</option>
@@ -260,7 +260,7 @@
                                 </select>
                                 @error('representante.sexo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
-                            <div class="col-6 col-md-4 col-lg-2">
+                            <div class="col-sm-6 col-md-4 col-lg-2">
                                 <label class="form-label mb-0 small fw-semibold">Nacionalidad *</label>
                                 <select class="form-select form-select-sm campo-obligatorio @error('representante.nacionalidad') is-invalid @enderror @if(in_array('nacionalidad', $autoRep)) campo-api @endif" wire:model.defer="representante.nacionalidad">
                                     <option value="">— Seleccione —</option>
