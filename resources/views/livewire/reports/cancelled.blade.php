@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules" style="color:red;">RESUMEN DE CANCELADOS</h4>
@@ -22,7 +22,8 @@
                     <div class="row my-2">
                         <div class="col-12">
                             <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                <div class="flex-shrink-0" style="width: 140px;">
+                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 140px;">
                                     <label class="form-label mb-0 small">Mes</label>
                                     <select class="form-select form-select-sm" wire:model="selemes">
                                         <option value="00">Seleccione</option>
@@ -31,7 +32,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 110px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
                                     <label class="form-label mb-0 small">Año</label>
                                     <select class="form-select form-select-sm" wire:model="selecano">
                                         <option value="0000">Seleccione</option>
@@ -40,7 +41,7 @@
                                         @endfor
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 130px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
                                     <label class="form-label mb-0 small">Tipo</label>
                                     <select class="form-select form-select-sm" wire:model="seletipl">
                                         <option value="">Seleccione</option>
@@ -49,7 +50,7 @@
                                         <option value="4">Diario</option>
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 130px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
                                     <label class="form-label mb-0 small">Intereses %</label>
                                     <select class="form-select form-select-sm" wire:model="intereses">
                                         <option value="">Seleccione</option>
@@ -97,31 +98,31 @@
                     <div class="row my-2">
                         <div class="col-12">
                             <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                <div class="flex-shrink-0" style="width: 110px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
                                     <label class="form-label mb-0 small">Exp</label>
                                     <input type="text" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp" wire:keydown.enter="search"
        list="hist_cancelled_exp" data-search-history="cancelled_exp">
 <datalist id="hist_cancelled_exp" wire:ignore></datalist>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 110px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
                                     <label class="form-label mb-0 small">Codigo</label>
                                     <input type="text" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo" wire:keydown.enter="search"
        list="hist_cancelled_codigo" data-search-history="cancelled_codigo">
 <datalist id="hist_cancelled_codigo" wire:ignore></datalist>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 130px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
                                     <label class="form-label mb-0 small">Dni</label>
                                     <input type="text" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni" wire:keydown.enter="search"
        list="hist_cancelled_cdni" data-search-history="cancelled_cdni">
 <datalist id="hist_cancelled_cdni" wire:ignore></datalist>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 220px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 220px;">
                                     <label class="form-label mb-0 small">Nombre</label>
                                     <input type="text" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre" wire:keydown.enter="search"
        list="hist_cancelled_cnombre" data-search-history="cancelled_cnombre">
 <datalist id="hist_cancelled_cnombre" wire:ignore></datalist>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 180px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 180px;">
                                     <label class="form-label mb-0 small">Asesor</label>
                                     <input type="text" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor" wire:keydown.enter="search"
        list="hist_cancelled_casesor" data-search-history="cancelled_casesor">
@@ -138,10 +139,14 @@
                              refinanciado / amarillo pendiente / rojo capital pendiente) y los
                              totales imponen su background-color inline gracias al CSS de más
                              abajo, que anula el acento de zebra/hover en ellas. --}}
-                        <table class="table table-striped table-bordered table-hover table-nowrap">
+                        {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1). No lo hacen la 2.ª fila de
+                             la cabecera ni la 2.ª fila del Total General (empiezan en otra columna por los rowspan).
+                             El N° de la cabecera abarca las dos columnas de numeración (colspan): esquina-fija lo fija
+                             igual, para que no se vaya con el resto de la cabecera (adaptable/_reportes.scss). --}}
+                        <table class="table table-striped table-bordered table-hover table-nowrap tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
-                                    <th rowspan="2" colspan="2" class="text-center">N°</th>
+                                    <th rowspan="2" colspan="2" class="text-center esquina-fija">N°</th>
                                     <th rowspan="2" class="text-center">Exp</th>
                                     <th rowspan="2">Codigo</th>
                                     <th rowspan="2">Dni</th>

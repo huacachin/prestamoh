@@ -4,4 +4,154 @@
 // Estilos adaptables propios de los reportes y del simulador.
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
+//
+// Pantallas de resources/views/livewire/reports/**. Cada una lleva la clase
+// .reporte-adaptable en su raíz: todo lo de aquí cuelga de ella y no toca otras
+// pantallas. Los reportes se quedan como tabla (decisión de Antony): caja con
+// desplazamiento, primera columna fija (.tabla-fija-1 de la base) y cabecera
+// pegajosa donde ya existía. En escritorio no cambia la densidad (12 px).
 // ============================================================================
+
+// 1. Filas del CUERPO que NO fijan su primera celda (.fila-sin-fija en el <tr>).
+// La base ya no fija las celdas con colspan ni las filas 2.ª en adelante de
+// thead y tfoot. Queda un caso: la fila que sigue a un rowspan del cuerpo
+// (promedios bajo «Total» en el reporte de asesor) empieza en otra columna;
+// fijada, se montaría sobre la primera columna. Se desplaza con la tabla, como
+// antes, y con su fondo de siempre.
+.reporte-adaptable .tabla-fija-1 > tbody > tr.fila-sin-fija > :first-child {
+    position: static;
+    --bs-table-bg: inherit;
+
+    &::after {
+        content: none;
+    }
+}
+
+// 1.1 Esquina con colspan que sí se fija (.esquina-fija en el <th>).
+// La base no fija una primera celda con colspan (son totales). En Cancelados la
+// esquina «N°» de la cabecera abarca las dos columnas de numeración: sin fijar,
+// se iba con la cabecera y sobre la columna fija del cuerpo quedaba el título
+// de otra columna. Mismas reglas que la esquina de la base (raya opaca, el azul
+// del thead oscurecido).
+.reporte-adaptable .tabla-fija-1 > thead > tr > th.esquina-fija:first-child {
+    position: sticky;
+    left: -1px;
+    z-index: 3;
+    background-color: inherit;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -1px;
+        bottom: 0;
+        width: 1px;
+        background: #007fb4;
+        pointer-events: none;
+    }
+}
+
+// 2. Pista de que la tabla sigue a la derecha (celular y tableta).
+// Una caja que se desplaza de lado se ve cortada en seco y no se nota que hay
+// más columnas. Mientras quede tabla por la derecha, su borde derecho se
+// desvanece (2 rem); al llegar al final, se ve nítido. Sin JavaScript: una
+// línea de tiempo de desplazamiento propia de la caja. Si la caja no se
+// desplaza de lado (la tabla cabe), la línea de tiempo queda inactiva y no
+// pasa nada. Solo en pantallas táctiles: allí las barras de desplazamiento
+// flotan; con mouse, el desvanecido se comería la barra vertical de la caja.
+// Navegadores sin animation-timeline: sin pista (como hasta ahora).
+// .resumen-tabla son las cajas con desplazamiento de los resúmenes de Cartera.
+@media (hover: none) and (pointer: coarse) {
+    @supports (animation-timeline: scroll()) {
+        .reporte-adaptable .table-responsive,
+        .reporte-adaptable .resumen-tabla {
+            scroll-timeline: --rep-x inline;
+            animation: rep-desliza linear both;
+            animation-timeline: --rep-x;
+        }
+    }
+}
+
+@keyframes rep-desliza {
+    from,
+    96% {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    }
+
+    to {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+// 3. Caja General 1, vista Detalle: el rótulo del día («Lunes 05 de octubre…»)
+// y «SIN MOVIMIENTOS» van en una celda de 21 columnas, centrados: en la tabla de
+// 1 400 px quedaban a 700 px, fuera de la pantalla del celular y de la tableta.
+// Por debajo de 1200 px van a la izquierda y se quedan a la vista al desplazar.
+// Solo en pantalla: al imprimir, el ancho de la hoja (A4 ≈ 720 px) también es
+// «menos de 1200» y el reporte impreso debe salir como siempre.
+@media screen and (max-width: 1199.98px) {
+    .reporte-adaptable #tabla-caja-1 > table > tbody > tr > td[colspan="21"] {
+        text-align: left !important;
+
+        > * {
+            display: inline-block;
+            position: sticky;
+            left: 0.5rem;
+            padding-left: 0.5rem;
+        }
+    }
+}
+
+// 4. Reporte de pagos, columna Motivo: «Atraso N días» (o «Adelantado…») es una
+// sola idea; el Motivo envuelve entre palabras (celda-texto) pero ese trozo baja
+// entero al renglón siguiente en vez de partirse.
+.reporte-adaptable .motivo-situacion {
+    white-space: nowrap;
+}
+
+// 5. Reporte de pagos en tarjetas (celular, < 768 px; .tabla-tarjetas de la base,
+// que pone el título, el índice, celda-monto y los botones de celda-acciones).
+// Desde 768 px nada de esto aplica: la tabla es la de siempre. Solo en pantalla,
+// por lo mismo que el punto 3.
+@media screen and (max-width: 767.98px) {
+    // Fecha, hora, usuario y asesor: «Etiqueta: valor» sin partirse (a 360 px la
+    // fecha quedaba «2026-10-» / «06»). Cada uno mide lo que su texto; si dos no
+    // caben en un renglón, el segundo baja entero.
+    .reporte-adaptable table.tabla-tarjetas.tabla-tarjetas > tbody > tr > .pago-dato {
+        flex: 1 1 auto;
+        white-space: nowrap !important;
+    }
+
+    // Tarjeta con las fotos abiertas (verde, .fila-sel) o con recibos abiertos
+    // (amarillo, .fila-recibo): la vista pinta las CELDAS con !important; sin
+    // esto la tarjeta quedaba blanca con parches de color. Toda la tarjeta lleva
+    // el color y la franja izquierda el tono oscuro de las tarjetas de color.
+    .reporte-adaptable #tabla-pagos-rep table.tabla-tarjetas > tbody > tr.fila-recibo {
+        background-color: #ffff00;
+        border-left-color: rgba(0, 0, 0, 0.28);
+    }
+
+    .reporte-adaptable #tabla-pagos-rep table.tabla-tarjetas > tbody > tr.fila-sel {
+        background-color: #ccff66;
+    }
+}
+
+// 6. Impresión: la tabla como en main. La base deja las celdas en una línea
+// (en pantalla la tabla se desplaza dentro de su caja), pero en papel no hay
+// desplazamiento: las columnas de la derecha (S/., Recibo y Map en Pagos)
+// quedaban fuera de la hoja. Al imprimir, las celdas vuelven a envolver como
+// en main (las tres reglas que main tenía en _custom.scss para toda celda) y
+// la tabla entra en el ancho de la hoja (sin el ancho mínimo de
+// .celda-texto, que en papel aplastaba las demás columnas). Las tablas
+// .table-nowrap (Cartera, Morosos, Cancelados…) siguen en una línea, como en
+// main: su regla pesa más que esta.
+@media print {
+    .reporte-adaptable :is(th, td) {
+        min-width: 0 !important;
+        white-space: normal !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+}

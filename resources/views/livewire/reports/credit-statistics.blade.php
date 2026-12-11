@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules" style="color:red;">REPORTE ESTADISTICO DE CREDITO MENSUAL - SEMANAL - DIARIO - DEL MES SIGUIENTE</h4>
@@ -22,7 +22,8 @@
                     <div class="row my-2">
                         <div class="col-12">
                             <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                <div class="flex-shrink-0" style="width: 140px;">
+                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 140px;">
                                     <label class="form-label mb-0 small">Mes</label>
                                     <select class="form-select form-select-sm" wire:model.live="selemes">
                                         <option value="0000">Seleccione</option>
@@ -40,7 +41,7 @@
                                         <option value="12">Diciembre</option>
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 110px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
                                     <label class="form-label mb-0 small">Año</label>
                                     <select class="form-select form-select-sm" wire:model.live="selecano">
                                         <option value="0000">Seleccione</option>
@@ -49,7 +50,7 @@
                                         @endfor
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 130px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
                                     <label class="form-label mb-0 small">Tipo</label>
                                     <select class="form-select form-select-sm" wire:model.live="seletipl">
                                         <option value="0000">Todos</option>
@@ -58,7 +59,7 @@
                                         <option value="4">Diario</option>
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 200px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 200px;">
                                     <label class="form-label mb-0 small">Asesor</label>
                                     <select class="form-select form-select-sm" wire:model.live="nomasesores">
                                         <option value="Todos">Todos</option>
@@ -82,9 +83,10 @@
                         </div>
                     </div>
 
-                    {{-- TABLA DIARIA del mes seleccionado --}}
+                    {{-- TABLA DIARIA del mes seleccionado. 11/12 (responsive), en las dos tablas: la Fecha queda fija al
+                         desplazar (tabla-fija-1); la 2.ª fila de la cabecera (Cap./Int.) no se fija. --}}
                     <div id="tabla-cred-1" class="table-responsive" style="max-height: 650px; overflow:auto;">
-                        <table class="table table-bordered table-striped table-hover table-nowrap">
+                        <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th rowspan="2" class="text-center align-middle">Fecha</th>
@@ -143,7 +145,7 @@
 
                     {{-- TABLA MENSUAL del año --}}
                     <div class="table-responsive" style="max-height: 650px; overflow:auto;">
-                        <table class="table table-bordered table-striped table-hover table-nowrap">
+                        <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th rowspan="2" class="text-center align-middle">Fecha</th>

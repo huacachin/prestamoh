@@ -1,7 +1,7 @@
 {{-- 22/10 (Antony): la raíz lleva el visor flotante de las fotos del depósito (partial _lightbox,
      contrato open / idx / items / close / next / prev, la misma cámara de ingresos/egresos con la
      fila 'congelada' mientras se miran las fotos) y las ventanitas de recibos. --}}
-<div class="container-fluid"
+<div class="container-fluid reporte-adaptable"
      x-data="{
         open: false, idx: 0, items: [], selectedId: null,
         verVouchers(items, rowId = null) {
@@ -93,7 +93,9 @@
                     <div class="row my-2">
                         <div class="col-12">
                             <div class="d-flex flex-wrap align-items-end gap-2 py-1">
-                                <div class="flex-grow-1" style="min-width: 250px; max-width:400px;">
+                                {{-- 11/12 (responsive): en el celular el texto ocupa la fila y las dos fechas van
+                                     lado a lado (cada una la mitad, hasta sus 150 px de siempre). --}}
+                                <div class="flex-grow-1" style="min-width: min(250px, 100%); max-width:400px;">
                                     <label class="form-label mb-0 small">Texto</label>
                                     <input type="text" name="compra" autocomplete="off" class="form-control form-control-sm"
                                            wire:model="compra" wire:keydown.enter="search"
@@ -101,11 +103,11 @@
        list="hist_reporte_pagos" data-search-history="reporte_pagos">
 <datalist id="hist_reporte_pagos" wire:ignore></datalist>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 150px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 150px;">
                                     <label class="form-label mb-0 small">Fecha Inicio</label>
                                     <input type="text" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model="fei" wire:keydown.enter="search">
                                 </div>
-                                <div class="flex-shrink-0" style="width: 150px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 150px;">
                                     <label class="form-label mb-0 small">Fecha Fin</label>
                                     <input type="text" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model="fef" wire:keydown.enter="search">
                                 </div>
@@ -166,8 +168,18 @@
                             --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; --bs-table-bg-state: transparent; box-shadow: none;
                         }
                     </style>
+                    {{-- 11/12 (responsive): tabla-fija-1 deja el Nº a la vista al desplazar; el nombre (A) y el
+                         motivo envuelven entre palabras (celda-texto) para que en escritorio la tabla siga cabiendo.
+                         Las filas de totales se desplazan con la tabla (su primera celda abarca seis columnas).
+                         En el celular (< 768 px) cada pago es una tarjeta (tabla-tarjetas, pedido de Antony «como en
+                         TaxiVan»): el nombre arriba con el Nº al lado, el monto destacado debajo (celda-monto), fecha,
+                         hora, usuario y asesor sin partirse (pago-dato, en adaptable/_reportes.scss), el motivo a todo
+                         el ancho y foto, recibos y mapa como botones al final (celda-acciones). Sin foto o sin ubicación,
+                         esa celda queda como «Foto:» / «Map:» con el ícono tachado, igual que en la tabla (Antony, 23/10:
+                         que se note cuál no tiene). Los totales van en el <tfoot> para quedar al final como resumen;
+                         desde 768 px la tabla es la misma de siempre. --}}
                     <div id="tabla-pagos-rep" class="table-responsive" style="max-height: 650px; overflow:auto;">
-                        <table class="table table-bordered table-striped table-hover table-autofit">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-fija-1 tabla-tarjetas">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th class="text-center">Nº</th>
@@ -178,8 +190,8 @@
                                     <th class="text-center" style="background:#949696;">Hora</th>
                                     <th class="text-center">Usuario</th>
                                     <th class="text-center" style="background:#949696;">Asesor</th>
-                                    <th>A</th>
-                                    <th style="background:#949696;">Motivo</th>
+                                    <th class="celda-texto">A</th>
+                                    <th class="celda-texto" style="background:#949696; --celda-texto-min: 16rem;">Motivo</th>
                                     <th class="text-center">S/.</th>
                                     {{-- 22/10 (Antony): el recibo que genera el sistema por cada cobro (uno por lote), en la
                                          ventana flotante del recibo con "Copiar imagen". 23/10: la columna se llama "Recibo". --}}
@@ -194,8 +206,8 @@
                             <tbody>
                                 @forelse($rows as $row)
                                     <tr :class="{ 'fila-sel': selectedId === {{ $row['n'] }}, 'fila-recibo': conRecibo({{ $row['n'] }}) }">
-                                        <td class="text-center">{{ $row['n'] }}</td>
-                                        <td class="text-center" style="white-space:nowrap;">
+                                        <td class="text-center celda-indice">{{ $row['n'] }}</td>
+                                        <td class="text-center {{ $row['vouchers'] ? 'celda-acciones' : '' }}" style="white-space:nowrap;" data-label="Foto">
                                             @if($row['vouchers'])
                                                 {{-- Misma cámara que ingresos/egresos, con el número al costado (Antony,
                                                      23/10). Los items van inline para que Livewire los regenere en cada
@@ -212,11 +224,11 @@
                                                 <i class="ti ti-camera-off f-s-16 text-muted" title="Sin foto del depósito"></i>
                                             @endif
                                         </td>
-                                        <td>{{ $row['fecha'] }}</td>
-                                        <td>{{ $row['hora'] }}</td>
-                                        <td>{{ $row['usuario'] }}</td>
-                                        <td>{{ $row['asesor'] }}</td>
-                                        <td>
+                                        <td class="pago-dato" data-label="Fecha">{{ $row['fecha'] }}</td>
+                                        <td class="pago-dato" data-label="Hora">{{ $row['hora'] }}</td>
+                                        <td class="pago-dato" data-label="Usuario">{{ $row['usuario'] }}</td>
+                                        <td class="pago-dato" data-label="Asesor">{{ $row['asesor'] }}</td>
+                                        <td class="celda-texto celda-titulo">
                                             @if($puedeVerFicha && $row['client_id'])
                                                 {{-- 23/10 (Antony): clic en el nombre → ficha del cliente, en otra pestaña para no perder el reporte --}}
                                                 <a href="{{ route('clients.show', $row['client_id']) }}" target="_blank" title="Ver ficha del cliente"
@@ -226,7 +238,7 @@
                                             @endif
                                         </td>
                                         {{-- 23/10 (Antony): motivo detallado desde las cuotas, ya no el detalle legacy --}}
-                                        <td style="white-space:nowrap;">
+                                        <td class="celda-texto celda-ancha" style="--celda-texto-min: 16rem;" data-label="Motivo">
                                             <div>
                                                 @include('livewire.reports.partials._etiqueta-motivo', ['etiqueta' => 'Cód. '.$row['credit_id'], 'titulo' => 'Código del crédito', 'creditId' => $row['credit_id']])
                                                 {{ $row['motivo']['resumen'] }}
@@ -234,13 +246,14 @@
                                             @if($row['motivo']['desglose'] !== '' || $row['motivo']['situacion'] !== '')
                                                 <small class="text-muted">
                                                     {{ $row['motivo']['desglose'] }}@if($row['motivo']['desglose'] !== '' && $row['motivo']['situacion'] !== '') · @endif
-                                                    {{-- 23/10 (Antony): el atraso en rojo y negrita --}}
-                                                    <span class="{{ str_starts_with($row['motivo']['situacion'], 'Atraso') ? 'text-danger fw-bold' : '' }}">{{ $row['motivo']['situacion'] }}</span>
+                                                    {{-- 23/10 (Antony): el atraso en rojo y negrita. 11/12 (responsive): «Atraso N días»
+                                                         no se parte en dos renglones (motivo-situacion, en adaptable/_reportes.scss). --}}
+                                                    <span class="motivo-situacion {{ str_starts_with($row['motivo']['situacion'], 'Atraso') ? 'text-danger fw-bold' : '' }}">{{ $row['motivo']['situacion'] }}</span>
                                                 </small>
                                             @endif
                                         </td>
-                                        <td class="text-end">{{ number_format($row['monto'], 2) }}</td>
-                                        <td class="text-center" style="white-space:nowrap;">
+                                        <td class="text-end celda-monto" data-label="S/.">{{ number_format($row['monto'], 2) }}</td>
+                                        <td class="text-center celda-acciones" style="white-space:nowrap;" data-label="Recibo">
                                             {{-- Un recibo por lote del día; con varios, cada ícono lleva su hora.
                                                  Cada clic abre una ventanita más (pueden verse varios a la vez). --}}
                                             @foreach($row['recibos'] as $rec)
@@ -252,7 +265,7 @@
                                             @endforeach
                                         </td>
                                         @if($isAdmin)
-                                            <td class="text-center" style="white-space:nowrap;">
+                                            <td class="text-center {{ $row['latitud'] && $row['longitud'] ? 'celda-acciones' : '' }}" style="white-space:nowrap;" data-label="Map">
                                                 {{-- 22/10 (Antony): Map = SOLO desde dónde se registró el pago (latitud/longitud
                                                      del navegador de quien cobró, obligatoria desde hoy), como en el legacy. --}}
                                                 @if($row['latitud'] && $row['longitud'])
@@ -269,13 +282,14 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="{{ $isAdmin ? 11 : 10 }}" class="text-center py-4 text-muted">
+                                        <td colspan="{{ $isAdmin ? 11 : 10 }}" class="text-center py-4 text-muted celda-vacia">
                                             No se encontraron pagos en el rango seleccionado
                                         </td>
                                     </tr>
                                 @endforelse
-
-                                {{-- Totales --}}
+                            </tbody>
+                            {{-- Totales (11/12: en el tfoot, para que en las tarjetas del celular queden al final como resumen) --}}
+                            <tfoot>
                                 <tr style="background-color:#f0f0f0; font-weight:500;">
                                     <td colspan="6" rowspan="{{ $totals['excedente'] > 0 ? 7 : 6 }}" class="text-center">Total</td>
                                     <td></td>
@@ -328,7 +342,7 @@
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                            </tbody>
+                            </tfoot>
                         </table>
                     </div>
                 </div>

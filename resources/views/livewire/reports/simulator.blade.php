@@ -7,7 +7,7 @@
      que se toca pasa al frente, Esc cierra la de arriba, "Cerrar ventanas" las quita todas y
      una simulación nueva (Procesar) las cierra. El arrastre es `ventanaLibre`
      (assets/js/ventanas-flotantes.js). --}}
-<div class="container-fluid" x-data="{
+<div class="container-fluid reporte-adaptable" x-data="{
         ventanas: [], seq: 0, topZ: 1080, copiado: '',
         abrir(m, n, s, d, c) {
             const monto = parseFloat(m) || 0, meses = parseInt(n) || 0, semanal = parseFloat(s) || 0, diario = parseFloat(d) || 0, capital = parseFloat(c) || 0;
@@ -60,29 +60,30 @@
                 <div class="card-body">
                     {{-- Form --}}
                     <form wire:submit.prevent="simulate">
+                        {{-- 11/12 (responsive): en el celular el nombre ocupa la fila y Capital y % van lado a lado. --}}
                         <div class="row g-2 align-items-end mb-3">
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-4">
                                 <label class="form-label mb-1"><b>Nombre</b></label>
                                 <input type="text" name="nombre" autocomplete="name" class="form-control"
                                        wire:model="nombre" placeholder="Nombres"
                                        style="background-color: yellow; font-weight: 600;">
                                 @error('nombre') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-6 col-md-3">
                                 <label class="form-label mb-1"><b>Capital</b></label>
                                 <input type="number" step="0.01" min="1" name="capital" autocomplete="off" class="form-control"
                                        wire:model="capital" placeholder="Capital"
                                        style="background-color: yellow; font-weight: 600;">
                                 @error('capital') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-1"><b>%</b></label>
                                 <input type="number" step="0.01" min="0" name="interes" autocomplete="off" class="form-control"
                                        wire:model="interes" placeholder="%"
                                        style="background-color: yellow; font-weight: 600;">
                                 @error('interes') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-12 col-md-3">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="ti ti-calculator f-s-14"></i> Procesar
                                 </button>
@@ -114,12 +115,14 @@
                                 </div>
                             </div>
 
-                            {{-- INTERES MENSUAL --}}
+                            {{-- INTERES MENSUAL. 11/12 (responsive): cada bloque de 12 meses va en su caja con desplazamiento
+                                 (table-responsive): en el celular no caben sus 26 columnas y se cortaban. --}}
                             <h5 style="color:red; text-align:center;"><b>INTERES MENSUAL</b></h5>
 
                             @foreach($bloques as $bloque)
                                 @php [$from, $to] = $bloque; @endphp
-                                <table class="table table-bordered table-sm mb-2 sim-table">
+                                <div class="table-responsive mb-2">
+                                <table class="table table-bordered table-sm mb-0 sim-table">
                                     <thead>
                                         <tr>
                                             <th colspan="2" class="text-center" style="background-color:#5bc0de;">Monto</th>
@@ -150,6 +153,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
+                                </div>
                             @endforeach
 
                             {{-- INTERES SEMANAL --}}
@@ -157,7 +161,8 @@
 
                             @foreach($bloques as $bloque)
                                 @php [$from, $to] = $bloque; @endphp
-                                <table class="table table-bordered table-sm mb-2 sim-table">
+                                <div class="table-responsive mb-2">
+                                <table class="table table-bordered table-sm mb-0 sim-table">
                                     <thead>
                                         <tr>
                                             <th colspan="2" class="text-center" style="background-color:#5bc0de;">Monto</th>
@@ -184,6 +189,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
+                                </div>
                             @endforeach
                         </div>
                     @endif

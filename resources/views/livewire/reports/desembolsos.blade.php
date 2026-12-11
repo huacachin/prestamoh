@@ -3,7 +3,7 @@
      Misma fuente (DesembolsosService): los totales cuadran con los
      chips Nuevos/Refinanciados por construcción.
      ========================================================= --}}
-<div class="container-fluid">
+<div class="container-fluid reporte-adaptable">
 
     <div class="row">
         <div class="col-sm-6">
@@ -93,14 +93,17 @@
     {{-- Listado --}}
     <div class="card shadow-sm mt-2" wire:loading.class="opacity-50">
         <div class="card-body pb-2">
+            {{-- 11/12 (responsive): el # queda fijo al desplazar (tabla-fija-1), la cabecera se pega arriba
+                 de la caja (tableFixHead no tenía estilos) y el nombre del cliente envuelve entre palabras
+                 (celda-texto). La fila de totales, con colspan="6", se desplaza con la tabla. --}}
             <div class="table-responsive tableFixHead" style="max-height: 640px; overflow:auto;">
-                <table class="table table-bordered table-striped table-hover table-sm align-middle">
-                    <thead class="bg-primary">
+                <table class="table table-bordered table-striped table-hover table-sm align-middle tabla-fija-1">
+                    <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                     <tr>
                         <th>#</th>
                         <th class="text-center">Exp.</th>
                         <th>Código</th>
-                        <th>Cliente</th>
+                        <th class="celda-texto">Cliente</th>
                         <th>DNI</th>
                         <th>F. Activación</th>
                         <th class="text-end">Capital</th>
@@ -128,7 +131,7 @@
                             <td>
                                 <a href="{{ route('credits.show', $cr->id) }}" class="fw-semibold">{{ $cr->id }}</a>
                             </td>
-                            <td>
+                            <td class="celda-texto">
                                 @if($cr->client)
                                     <a href="{{ route('clients.show', $cr->client->id) }}">{{ $cr->client->fullName() }}</a>
                                 @else
