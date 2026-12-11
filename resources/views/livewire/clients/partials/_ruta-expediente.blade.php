@@ -86,7 +86,8 @@
             .ruta-paso.es-actual { scroll-initial-target: nearest; }
             .ruta-titulo { min-width: 0; }
             .ruta-prestamo { flex: 1 1 100%; min-width: 0; }
-            .ruta-prestamo select.form-select { flex: 1 1 auto; min-width: 0; width: 100% !important; font-size: 16px !important; }
+            .ruta-prestamo select.form-select { flex: 1 1 auto; min-width: 0; width: 100% !important; font-size: 16px !important;
+                                                font-weight: 600; text-overflow: ellipsis; }
         }
     </style>
 
