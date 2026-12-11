@@ -37,6 +37,10 @@
             .tabla-prestamos.table-sm > :not(caption) > * > * { padding-left: 3px !important; padding-right: 3px !important; }
             .acciones-prestamo { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; width: 5.25rem; margin: 0 auto; }
         }
+        /* En pantallas anchas sobra sitio: los botones de Op. vuelven a ir en una sola fila, como antes. */
+        @media (min-width: 1600px) {
+            .acciones-prestamo { flex-wrap: nowrap; width: auto; }
+        }
         @media (min-width: 992px) {
             .tabla-prestamos > thead > tr > th:last-child,
             .tabla-prestamos > tbody > tr > td:last-child { position: sticky; right: -1px; z-index: 1; }
