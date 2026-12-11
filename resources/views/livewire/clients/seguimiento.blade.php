@@ -45,12 +45,12 @@
 
             {{-- Filtros --}}
             <div class="row g-2 align-items-end mb-2">
-                <div class="col-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <label class="form-label mb-0 small" for="seg-buscar"><b>Buscar cliente</b></label>
                     <input type="search" id="seg-buscar" class="form-control form-control-sm" placeholder="Nombre, DNI/RUC o expediente"
                            wire:model.live.debounce.400ms="buscar" autocomplete="off">
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-md-3">
                     <label class="form-label mb-0 small" for="seg-dias"><b>Período</b></label>
                     <select id="seg-dias" class="form-select form-select-sm" wire:model.live="dias" @disabled($conBusqueda)>
                         @foreach(Seguimiento::PERIODOS as $dias => $nombre)
@@ -58,7 +58,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-md-3">
                     <label class="form-label mb-0 small" for="seg-paso"><b>Paso que sigue</b></label>
                     <select id="seg-paso" class="form-select form-select-sm" wire:model.live="paso">
                         <option value="">Cualquiera</option>
@@ -68,7 +68,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-2 text-md-end">
+                <div class="col-12 col-lg-2 text-lg-end">
                     <a href="{{ route('clients.create') }}" class="btn btn-sm btn-primary">
                         <i class="ti ti-user-plus"></i> Nuevo cliente
                     </a>
@@ -114,7 +114,7 @@
                 </div>
             @else
                 <div class="table-responsive">
-                    <table class="table table-sm table-hover seg-tabla mb-2">
+                    <table class="table table-sm table-hover seg-tabla tabla-apilable mb-2" style="--celda-texto-min: 8rem;">
                         <thead>
                             <tr>
                                 <th>Exp.</th>
@@ -138,14 +138,14 @@
                                     ]));
                                 @endphp
                                 <tr wire:key="seg-{{ $client->id }}-{{ $fila['credito']?->id ?? 0 }}">
-                                    <td>{{ $client->expediente ?? $client->id }}</td>
-                                    <td>
+                                    <td data-label="Exp.">{{ $client->expediente ?? $client->id }}</td>
+                                    <td class="celda-texto" data-label="Cliente">
                                         <a href="{{ $ficha }}" class="fw-bold">{{ $client->fullName() }}</a>
                                         <div class="text-muted">{{ $client->documento }}</div>
                                     </td>
-                                    <td>{{ $client->zona ?: '—' }}</td>
-                                    <td>{{ $client->asesor?->name ?? '—' }}</td>
-                                    <td>
+                                    <td class="celda-texto" data-label="T. Crédito">{{ $client->zona ?: '—' }}</td>
+                                    <td class="celda-texto" data-label="Asesor">{{ $client->asesor?->name ?? '—' }}</td>
+                                    <td data-label="Préstamo">
                                         @if($fila['credito'])
                                             #{{ $fila['credito']->id }}
                                             <div class="text-muted">{{ $fila['credito']->fecha_prestamo?->format('d/m/Y') }} · S/ {{ number_format((float) $fila['credito']->importe, 2) }}</div>
@@ -153,7 +153,7 @@
                                             <span class="text-muted">Sin préstamo activo</span>
                                         @endif
                                     </td>
-                                    <td>
+                                    <td data-label="Avance">
                                         <div class="seg-avance">
                                             <span class="seg-puntos">
                                                 @foreach($ruta['pasos'] as $p)
@@ -176,7 +176,7 @@
                                             <span class="seg-cuantos">{{ $ruta['hechos'] }} de {{ $ruta['total'] }}</span>
                                         </div>
                                     </td>
-                                    <td class="text-end">
+                                    <td class="text-end celda-acciones">
                                         @if($siguiente)
                                             <a href="{{ $ficha }}" class="btn btn-sm btn-primary py-1" title="Ir a la ficha: {{ $siguiente['accion'] }}">
                                                 {{ $siguiente['nombre'] }} <i class="ti ti-arrow-right"></i>
