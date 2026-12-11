@@ -21,37 +21,37 @@
                     {{-- Filtros --}}
                     <form wire:submit.prevent="$refresh">
                         <div class="row g-2 align-items-end mb-2">
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>Expediente</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="nexpediente" name="nexpediente" autocomplete="on" list="clients_expediente_hist" data-search-history="clients_expediente" placeholder="Numero Expediente">
                                 <datalist id="clients_expediente_hist" wire:ignore></datalist>
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>DNI</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="documento" name="documento" autocomplete="on" list="clients_documento_hist" data-search-history="clients_documento" placeholder="DNI">
                                 <datalist id="clients_documento_hist" wire:ignore></datalist>
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>Nombre</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="nombre" name="nombre" autocomplete="on" list="clients_nombre_hist" data-search-history="clients_nombre" placeholder="Nombres">
                                 <datalist id="clients_nombre_hist" wire:ignore></datalist>
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>T.Credito</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="ruta" name="ruta" autocomplete="on" list="clients_ruta_hist" data-search-history="clients_ruta" placeholder="Ruta">
                                 <datalist id="clients_ruta_hist" wire:ignore></datalist>
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>Giro</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="giro" name="giro" autocomplete="on" list="clients_giro_hist" data-search-history="clients_giro" placeholder="Giro">
                                 <datalist id="clients_giro_hist" wire:ignore></datalist>
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>Asesor</b></label>
                                 <select class="form-select form-select-sm" wire:model="ejecutivo">
                                     <option value="">Todos</option>
@@ -153,7 +153,7 @@
                                     <th class="text-center">Fecha</th>
                                     <th class="text-center">Usuario</th>
                                     <th class="text-center">Exp.</th>
-                                    <th class="text-center col-wrap">Apellidos y Nombres</th>
+                                    <th class="text-center col-wrap celda-texto">Apellidos y Nombres</th>
                                     <th class="text-center">DNI</th>
                                     <th class="text-center">Movil</th>
                                     <th class="text-center">T.Credito</th>
@@ -201,7 +201,7 @@
                                     <td class="text-center">{{ $client->fecha_registro?->format('Y-m-d') }}</td>
                                     <td class="text-center">{{ $client->usuario }}</td>
                                     <td class="text-center">{{ $client->expediente }}</td>
-                                    <td class="col-wrap">
+                                    <td class="col-wrap celda-texto">
                                         {{-- color: inherit, no black: si no, el nombre se queda negro
                                              y tapa el rojo de la fila, que es justo donde se mira. --}}
                                         @if($copros->isNotEmpty())
@@ -228,7 +228,7 @@
                                         </a>
                                     </td>
                                     <td>{{ $client->celular1 }}</td>
-                                    <td class="text-center">{{ $client->zona }}</td>
+                                    <td class="text-center celda-texto">{{ $client->zona }}</td>
                                     @php $placas = $client->textoVehiculos(); @endphp
                                     {{-- 10/10: al pasar el mouse por el giro, todas las placas de sus vehículos --}}
                                     <td class="text-center" @if($placas) data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" data-bs-custom-class="tip-copro" title="{{ $placas }}" style="cursor: help;" @endif>{{ $client->giro }}</td>
@@ -297,7 +297,7 @@
                             @endphp
                             <div class="card mb-2 shadow-sm {{ $sinVigente ? 'border-danger sin-vigente' : '' }}">
                                 <div class="card-body p-3" style="{{ $sinVigente ? 'color: #FF0000;' : '' }}">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h6 class="mb-0">
                                             @php $copros = $client->copropietariosConPlacas(); @endphp
                                             @if($copros->isNotEmpty())
@@ -322,16 +322,16 @@
                                         </div>
                                         <div class="col-6"><b>Exp.:</b> {{ $client->expediente }}</div>
                                         <div class="col-6"><b>Movil:</b> {{ $client->celular1 }}</div>
-                                        <div class="col-6"><b>T.Credito:</b> {{ $client->zona }}</div>
+                                        <div class="col-6"><b>T.Credito:</b> <span class="d-inline-block">{{ $client->zona }}</span></div>
                                         @php $placas = $client->textoVehiculos(); @endphp
                                         <div class="col-6"><b>Giro:</b>
-                                            <span @if($placas) data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="bottom" data-bs-custom-class="tip-copro" title="{{ $placas }}" @endif>{{ $client->giro }}</span>
+                                            <span class="d-inline-block" @if($placas) data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="bottom" data-bs-custom-class="tip-copro" title="{{ $placas }}" @endif>{{ $client->giro }}</span>
                                         </div>
                                         <div class="col-6"><b>Asesor:</b> {{ $client->asesor?->username ?? $client->asesor?->name }}</div>
                                         <div class="col-6"><b>Fecha:</b> {{ $client->fecha_registro?->format('Y-m-d') }}</div>
                                         <div class="col-6"><b>Usuario:</b> {{ $client->usuario }}</div>
                                     </div>
-                                    <div class="d-flex gap-1 mt-2">
+                                    <div class="d-flex flex-wrap gap-1 mt-2">
                                         <a href="{{ route('clients.show', $client->id) }}" target="_blank" class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;">Prestamo</a>
                                         {{-- OCULTO 28/08 (ver docs/PENDIENTES.md § Avales) --}}
                                         @if(false)
