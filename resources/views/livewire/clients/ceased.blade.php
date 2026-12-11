@@ -223,9 +223,9 @@
                                         </div>
                                     </div>
                                     <div class="d-flex flex-wrap gap-1 mt-2">
-                                        <a href="{{ route('clients.show', $client->id) }}" target="_blank" class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;">Prestamo</a>
-                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-xs {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">Aval</a>
-                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-xs {{ ($client->attachments_count ?? 0) > 0 ? 'btn-info' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">Adjuntos</a>
+                                        <a href="{{ route('clients.show', $client->id) }}" target="_blank" class="btn btn-sm btn-primary">Prestamo</a>
+                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-sm {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}">Aval</a>
+                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-sm {{ ($client->attachments_count ?? 0) > 0 ? 'btn-info' : 'btn-danger' }}">Adjuntos</a>
                                     </div>
                                 </div>
                             </div>

@@ -332,10 +332,10 @@
                                         <div class="col-6"><b>Usuario:</b> {{ $client->usuario }}</div>
                                     </div>
                                     <div class="d-flex flex-wrap gap-1 mt-2">
-                                        <a href="{{ route('clients.show', $client->id) }}" target="_blank" class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;">Prestamo</a>
+                                        <a href="{{ route('clients.show', $client->id) }}" target="_blank" class="btn btn-sm btn-primary">Prestamo</a>
                                         {{-- OCULTO 28/08 (ver docs/PENDIENTES.md § Avales) --}}
                                         @if(false)
-                                        <a href="{{ route('clients.aval', $client->id) }}" class="btn btn-xs {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">Aval</a>
+                                        <a href="{{ route('clients.aval', $client->id) }}" class="btn btn-sm {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}">Aval</a>
                                         @endif
                                         @php
                                             $vencM = $morosidad[$client->id] ?? 0;
@@ -343,7 +343,7 @@
                                         @endphp
                                         @if($vencM >= 2 && $waTelM !== '')
                                             <button type="button" wire:click="$dispatch('abrir-notifs', { clientId: {{ $client->id }} })"
-                                                    class="btn btn-xs btn-success" style="padding: 2px 8px; font-size: 10px;">
+                                                    class="btn btn-sm btn-success">
                                                 <i class="ti ti-brand-whatsapp"></i> WA
                                                 @if(isset($waEnviadosHoy[$client->id]))<i class="ti ti-checks"></i>@endif
                                             </button>
