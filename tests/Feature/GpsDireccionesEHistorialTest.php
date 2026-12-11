@@ -89,7 +89,7 @@ class GpsDireccionesEHistorialTest extends TestCase
             ->assertSet('msgType', 'ok')->assertSet('editClave', null)->assertDispatched('gps-guardado', clave: 'casa');
         $this->assertEqualsWithDelta(-12.2, (float) $c->fresh()->ubicacionFija('casa')->latitud, 0.0001);
         $html = $comp->html();
-        $this->assertStringContainsString('<span class="font-monospace">-12.2000000, -76.8000000</span>', $html);
+        $this->assertStringContainsString('<span class="font-monospace text-nowrap">-12.2000000, -76.8000000</span>', $html);
         $this->assertStringContainsString('href="https://maps.google.com/?q=-12.2000000,-76.8000000" target="_blank"', $html);
         // 14/10 (Antony): la fila lleva la fecha del último registro y quién lo hizo; Negocio sigue sin nada.
         // Orden (14/10, Antony): Op. · N° · Fecha · Usuario · Dirección · Coordenadas.
@@ -187,14 +187,18 @@ class GpsDireccionesEHistorialTest extends TestCase
         $html = $comp->html();
         $this->assertStringContainsString('tabla-cambios-gps', $html);
         $this->assertStringContainsString('<td data-label="Acción">Actualizó</td>', $html);
-        $this->assertStringContainsString('<td class="fw-semibold" style="word-break:break-all;" data-label="Después">-12.5, -76.5</td>', $html);
+        $this->assertStringContainsString('<td class="fw-semibold celda-texto" style="overflow-wrap:anywhere;" data-label="Después">-12.5, -76.5</td>', $html);
         // 10/10: en el celular las tablas se apilan con el rótulo de cada columna (data-label) y la lista de direcciones es flexible.
         $this->assertStringContainsString('tabla-cambios-gps tabla-apilable', $html);
         // 13/10 (Antony): la tabla va escondida tras "Ver movimientos" (Alpine), con el conteo.
         $this->assertStringContainsString('x-data="{ verCambios: false }"', $html);
         $this->assertStringContainsString('<div class="table-responsive" x-show="verCambios" x-cloak x-transition.opacity>', $html);
         $this->assertStringContainsString("Ver movimientos ({$filas->count()})", $html);
-        $this->assertStringContainsString('.tabla-apilable td[data-label]::before { content: attr(data-label) ": "', $html);
+        // 11/12 (responsive): la regla de .tabla-apilable ya no va en la vista; vive en la capa adaptable común.
+        $this->assertMatchesRegularExpression(
+            '/\.tabla-apilable td\[data-label\]::before\s*\{\s*content: attr\(data-label\) ": "/',
+            file_get_contents(public_path('assets/scss/app/adaptable/_base.scss'))
+        );
         $this->assertStringContainsString('<tr wire:key="dir-casa"', $html);
         $this->assertStringNotContainsString('style="width:160px;"', $html, 'sin anchos fijos que aplasten el campo en el celular');
         $this->assertLessThan(strpos($html, 'tabla-cambios-gps'), strpos($html, 'lista-direcciones-gps'), 'la lista de direcciones va antes de la tablita');

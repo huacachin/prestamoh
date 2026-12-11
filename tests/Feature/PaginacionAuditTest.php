@@ -57,20 +57,25 @@ class PaginacionAuditTest extends TestCase
     }
 
     /**
-     * 02/10 (Antony): "debe ser responsive, se junta todo el texto". La tabla
-     * lleva ancho mínimo (scroll horizontal del .table-responsive en pantallas
-     * angostas) y las columnas cortas no parten el texto.
+     * 02/10 (Antony): "debe ser responsive, se junta todo el texto". Las
+     * columnas cortas no parten el texto. 11/12 (responsive): ya sin ancho
+     * mínimo fijo; Usuario y Descripción envuelven entre palabras (celda-texto)
+     * para que la tabla entre a 1280, y en el celular va en tarjetas.
      */
-    public function test_la_tabla_tiene_ancho_minimo_y_las_columnas_cortas_no_parten_el_texto(): void
+    public function test_las_columnas_cortas_no_parten_el_texto_y_usuario_y_descripcion_envuelven(): void
     {
         $this->mundo(1);
 
         $html = Livewire::test(AuditIndex::class)->html();
 
         $this->assertStringContainsString('<div class="table-responsive tableFixHead">', $html);
-        $this->assertStringContainsString('table-sm" style="min-width:1100px;">', $html);
-        // Fecha, Usuario, Rol, Acción, Módulo y Registro van en una línea; la descripción es la que parte.
-        $this->assertGreaterThanOrEqual(6, substr_count(explode('<tbody>', $html)[1], 'class="text-nowrap"') + substr_count(explode('<tbody>', $html)[1], 'class="text-center text-nowrap"'));
+        $this->assertStringContainsString('<table class="table table-bordered table-striped table-hover table-sm tabla-tarjetas">', $html);
+        $this->assertStringNotContainsString('min-width:1100px', $html);
+        // Fecha, Rol, Acción, Módulo y Registro van en una línea; Usuario y Descripción son las que parten.
+        $cuerpo = explode('<tbody>', $html)[1];
+        $this->assertGreaterThanOrEqual(5, substr_count($cuerpo, 'class="text-nowrap"') + substr_count($cuerpo, 'class="text-center text-nowrap"'));
+        $this->assertStringContainsString('<td class="celda-texto celda-ancha" data-label="Usuario">', $cuerpo);
+        $this->assertStringContainsString('<td class="celda-texto celda-titulo">', $cuerpo);
     }
 
     /**

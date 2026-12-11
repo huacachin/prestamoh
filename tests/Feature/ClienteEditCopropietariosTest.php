@@ -75,7 +75,7 @@ class ClienteEditCopropietariosTest extends TestCase
         $this->assertStringNotContainsString('tabla-copropietarios', $html, 'ya no es una tabla');
 
         $this->assertStringContainsString('class="acordeon-copro mb-2" x-on:keydown.enter.prevent', $html);
-        $this->assertSame(2, substr_count($html, 'class="d-flex align-items-center gap-2 px-2 py-1 copro-cabecera"'), 'una cabecera por copropietario');
+        $this->assertSame(2, substr_count($html, 'class="d-flex flex-wrap align-items-center gap-2 px-2 py-1 copro-cabecera"'), 'una cabecera por copropietario');
         $this->assertStringContainsString("wire:click=\"abrirCopro({$this->copro->id})\"", $html);
         $this->assertStringContainsString('Escobar Suma Joselyn</b>', $html);
         $this->assertStringContainsString('DNI 41001467 · vehículos D8M235, AWI132', $html);

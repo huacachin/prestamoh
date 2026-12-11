@@ -139,7 +139,7 @@ class MotivoCobroTest extends TestCase
         $comp = Livewire::test(Payments::class)->set('fei', '2026-10-22')->set('fef', '2026-10-22')->call('search');
 
         $comp->assertSee('Cuota 6 de 48')->assertSee('Capital 208.33 · Interés 125.00')
-            ->assertSeeHtml('<span class="text-danger fw-bold">Atraso 16 días</span>') // el atraso en rojo y negrita (23/10)
+            ->assertSeeHtml('<span class="motivo-situacion text-danger fw-bold">Atraso 16 días</span>') // el atraso en rojo y negrita (23/10)
             // 30/10 (Antony): el código del crédito encabeza el motivo, sutil ("no va el número de expediente").
             ->assertSeeHtml('<span class="exp-motivo" title="Código del crédito">Cód. '.$credit->id.'</span>')
             ->assertDontSee('Exp. 1288');

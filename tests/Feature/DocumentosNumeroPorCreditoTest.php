@@ -73,7 +73,8 @@ class DocumentosNumeroPorCreditoTest extends TestCase
         // Livewire 4 envuelve los @if con marcas <!--[if BLOCK]><![endif]-->: se saltan.
         $hueco = '(?:\s|<!--.*?-->)*';   // la marca lleva un ">" dentro: no vale [^>]*
         preg_match_all(
-            '/<tr style="([^"]*)">'.$hueco.'(?:<td class="text-center fw-bold align-middle" rowspan="(\d+)">(\d+)<\/td>'.$hueco.')?<td class="text-center text-muted">(\d+)<\/td>'.$hueco.'<td>\s*<span class="badge[^>]*>\s*([^<]+?)\s*<\/span>.*?<td class="text-center">#(\d+)<\/td>/s',
+            // 11/12 (responsive): las celdas llevan clases y data-label para la tarjeta del celular; se toleran.
+            '/<tr style="([^"]*)">'.$hueco.'(?:<td class="text-center fw-bold align-middle[^"]*" rowspan="(\d+)"[^>]*>(\d+)<\/td>'.$hueco.')?<td class="text-center text-muted[^"]*"[^>]*>(\d+)<\/td>'.$hueco.'<td[^>]*>\s*<span class="badge[^>]*>\s*([^<]+?)\s*<\/span>.*?<td class="text-center"[^>]*>#(\d+)<\/td>/s',
             $html, $m, PREG_SET_ORDER
         );
 
