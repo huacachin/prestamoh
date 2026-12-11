@@ -54,7 +54,7 @@
             @endif
 
             <div class="row g-2">
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Placa</label>
                     <div class="input-group input-group-sm">
                         <input type="text" class="form-control form-control-sm text-uppercase @error('placa') is-invalid @enderror"
@@ -77,17 +77,17 @@
                         </div>
                     @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Marca <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm @error('marca') is-invalid @enderror @if(in_array('marca', $autoCampos)) campo-api @endif" wire:model.defer="marca" placeholder="Toyota">
                     @error('marca') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Modelo <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm @error('modelo') is-invalid @enderror @if(in_array('modelo', $autoCampos)) campo-api @endif" wire:model.defer="modelo" placeholder="Hiace">
                     @error('modelo') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Valor del vehículo (S/) <span class="text-danger">*</span></label>
                     <input type="number" step="0.01" min="0"
                            class="form-control form-control-sm campo-obligatorio @error('valor') is-invalid @enderror"
@@ -95,17 +95,17 @@
                     @error('valor') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">N° de Motor <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm text-uppercase @error('nro_motor') is-invalid @enderror @if(in_array('nro_motor', $autoCampos)) campo-api @endif" wire:model.defer="nro_motor">
                     @error('nro_motor') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">N° de Serie <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm text-uppercase @error('nro_serie') is-invalid @enderror @if(in_array('nro_serie', $autoCampos)) campo-api @endif" wire:model.defer="nro_serie">
                     @error('nro_serie') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Categoría <span class="text-danger">*</span></label>
                     <select class="form-select form-select-sm select2-tags campo-obligatorio @error('categoria') is-invalid @enderror @if(in_array('categoria', $autoCampos)) campo-api @endif" wire:model.defer="categoria"
                             data-placeholder="— Seleccione —">
@@ -116,13 +116,13 @@
                     </select>
                     @error('categoria') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Año de Modelo <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm campo-obligatorio @error('anio_modelo') is-invalid @enderror @if(in_array('anio_modelo', $autoCampos)) campo-api @endif" wire:model.defer="anio_modelo" placeholder="2018">
                     @error('anio_modelo') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Carrocería <span class="text-danger">*</span></label>
                     <select class="form-select form-select-sm select2-tags campo-obligatorio @error('carroceria') is-invalid @enderror @if(in_array('carroceria', $autoCampos)) campo-api @endif" wire:model.defer="carroceria"
                             data-placeholder="— Seleccione —">
@@ -133,7 +133,7 @@
                     </select>
                     @error('carroceria') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Color <span class="text-danger">*</span></label>
                     <select class="form-select form-select-sm select2-tags campo-obligatorio @error('color') is-invalid @enderror @if(in_array('color', $autoCampos)) campo-api @endif" wire:model.defer="color"
                             data-placeholder="— Seleccione —">
@@ -144,7 +144,7 @@
                     </select>
                     @error('color') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-lg-3">
                     <label class="form-label mb-0 small fw-semibold">Combustible <span class="text-danger">*</span></label>
                     <select class="form-select form-select-sm select2-tags campo-obligatorio @error('combustible') is-invalid @enderror @if(in_array('combustible', $autoCampos)) campo-api @endif" wire:model.defer="combustible"
                             data-placeholder="— Seleccione —">
@@ -199,9 +199,19 @@
         <style>
             /* 04/12: el vehículo vendido, en gris (queda como historial). */
             .vehiculo-vendido > td:not(:last-child) { color: #8a8f98 !important; }
+            /* 11/12 (responsive): los botones de Op. bajan de renglón entre ellos, nunca por dentro. Por debajo de
+               768 px cada vehículo es una tarjeta (.tabla-tarjetas; lo propio, en adaptable/_expediente.scss). */
+            .acciones-vehiculo { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; white-space: nowrap; }
+            /* Los paneles que se abren en una fila (Vendido, Copropietarios) ocupan todo el ancho de la tabla, que en el
+               celular y la tablet se desplaza de lado: el panel se queda pegado a la vista con el ancho de la caja
+               (unidades del contenedor) en vez de estirarse a lo ancho de la tabla. Su texto envuelve. */
+            .tabla-vehiculos-caja { container-type: inline-size; }
+            .panel-en-fila { position: sticky; left: .75rem; width: min(100%, calc(100cqi - 1.5rem)); white-space: normal; }
+            /* Con la letra de 16 px del celular, «DNI» no cabía en el tipo de documento de 4.8rem. */
+            @media screen and (max-width: 575.98px) { .panel-en-fila .input-group > select.form-select { max-width: 6.5rem !important; } }
         </style>
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover table-autofit mb-0" style="font-size: 12px;">
+        <div class="table-responsive tabla-vehiculos-caja">
+            <table class="table table-bordered table-striped table-hover table-autofit mb-0 tabla-vehiculos tabla-tarjetas" style="font-size: 12px;">
                 <thead class="bg-primary">
                     {{-- Motor y serie son códigos largos (hasta 30 car.): van sin
                          cortar y con ancho propio; marca/modelo y color ceden espacio. --}}
@@ -213,7 +223,7 @@
                         <th class="text-center" width="60">Año</th>
                         <th width="120">Color</th>
                         <th class="text-end" width="95">Valor (S/)</th>
-                        @if($puedeEditar)<th class="text-center" style="min-width:335px;">Op.</th>@endif
+                        @if($puedeEditar)<th class="text-center" style="min-width:300px;">Op.</th>@endif
                     </tr>
                 </thead>
                 <tbody>
@@ -224,7 +234,7 @@
                             $vendido = $v->esVendido();
                         @endphp
                         <tr wire:key="veh-{{ $v->id }}" @class(['vehiculo-vendido' => $vendido])>
-                            <td class="text-center fw-bold">
+                            <td class="text-center fw-bold celda-titulo" data-label="Placa">
                                 {{ $v->placa }}
                                 @if($vendido)
                                     <div><span class="badge bg-secondary" style="font-size:9px;">Vendido{{ $v->vendido_el ? ' el '.$v->vendido_el->format('d/m/Y') : '' }}</span></div>
@@ -232,14 +242,15 @@
                                     <div><span class="badge bg-primary" style="font-size:9px;" title="Este vehículo garantiza el préstamo #{{ $prestamoRuta }}">préstamo #{{ $prestamoRuta }}</span></div>
                                 @endif
                             </td>
-                            <td>{{ trim($v->marca.' '.$v->modelo) ?: '—' }}</td>
-                            <td class="text-center" style="white-space:nowrap;">{{ $v->nro_motor ?: '—' }}</td>
-                            <td class="text-center" style="white-space:nowrap;">{{ $v->nro_serie ?: '—' }}</td>
-                            <td class="text-center">{{ $v->anio_modelo ?: '—' }}</td>
-                            <td>{{ $v->color ?: '—' }}</td>
-                            <td class="text-end">{{ $v->valor !== null ? number_format((float) $v->valor, 2) : '—' }}</td>
+                            <td class="celda-texto" style="--celda-texto-min: 7rem;" data-label="Marca / Modelo">{{ trim($v->marca.' '.$v->modelo) ?: '—' }}</td>
+                            <td class="text-center" style="white-space:nowrap;" data-label="N° Motor">{{ $v->nro_motor ?: '—' }}</td>
+                            <td class="text-center" style="white-space:nowrap;" data-label="N° Serie">{{ $v->nro_serie ?: '—' }}</td>
+                            <td class="text-center" data-label="Año">{{ $v->anio_modelo ?: '—' }}</td>
+                            <td class="celda-texto" style="--celda-texto-min: 6rem;" data-label="Color">{{ $v->color ?: '—' }}</td>
+                            <td class="text-end" data-label="Valor (S/)">{{ $v->valor !== null ? number_format((float) $v->valor, 2) : '—' }}</td>
                             @if($puedeEditar)
-                                <td class="text-center" style="white-space:nowrap;">
+                                <td class="text-center celda-acciones">
+                                    <div class="acciones-vehiculo">
                                     @if($vendido)
                                         {{-- Vendido: solo deshacer la venta (si la placa no se registró en otra ficha) o eliminar. --}}
                                         <button type="button" class="btn btn-sm btn-outline-secondary py-0"
@@ -289,20 +300,21 @@
                                         <i class="ti ti-trash"></i> Eliminar
                                     </button>
                                     @endif
+                                    </div>
                                 </td>
                             @endif
                         </tr>
 
                         {{-- 04/12: formulario "Vendido": el día de la venta y confirmar. --}}
                         @if($puedeEditar && $vendiendoId === $v->id)
-                            <tr wire:key="veh-venta-{{ $v->id }}" class="table-light">
-                                <td colspan="8" class="py-2 px-3">
-                                    <div class="d-flex flex-wrap align-items-center gap-2 small">
+                            <tr wire:key="veh-venta-{{ $v->id }}" class="table-light fila-panel-vehiculo">
+                                <td colspan="8" class="py-2 px-3 text-wrap celda-ancha">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 small panel-en-fila">
                                         <span><i class="ti ti-tag"></i> Marcar <b>{{ $v->placa }}</b> como vendido. Queda en esta ficha como historial,
                                             ya no se puede usar en sus préstamos y la placa se podrá registrar en la ficha del comprador.</span>
                                         <label class="mb-0 fw-semibold" for="fecha-venta-{{ $v->id }}">Día de la venta</label>
                                         <input type="date" id="fecha-venta-{{ $v->id }}" class="form-control form-control-sm @error('fechaVenta') is-invalid @enderror"
-                                               style="width:150px;" max="{{ now()->toDateString() }}" wire:model="fechaVenta">
+                                               style="width:100%; max-width:150px;" max="{{ now()->toDateString() }}" wire:model="fechaVenta">
                                         <button type="button" class="btn btn-sm btn-secondary py-0" wire:click="confirmarVenta">
                                             <i class="ti ti-check"></i> Confirmar venta
                                         </button>
@@ -318,13 +330,15 @@
                              (25/09): tabla con celular y correo a la vista, botones con
                              texto; quien no puede editar lo ve abierto si hay alguien. --}}
                         @if($coproVehiculoId === $v->id || (! $puedeEditar && $v->copropietarios->isNotEmpty()))
-                            <tr wire:key="veh-copro-{{ $v->id }}" class="table-light">
-                                <td colspan="{{ $puedeEditar ? 8 : 7 }}" class="py-2 px-3">
+                            <tr wire:key="veh-copro-{{ $v->id }}" class="table-light fila-panel-vehiculo">
+                                <td colspan="{{ $puedeEditar ? 8 : 7 }}" class="py-2 px-3 text-wrap celda-ancha">
+                                    <div class="panel-en-fila">
                                     <div class="fw-semibold mb-1"><i class="ti ti-users"></i> Copropietarios de {{ $v->placa }}</div>
                                     @if($v->copropietarios->isEmpty())
                                         <div class="text-muted fst-italic mb-2">Ninguno todavía.</div>
                                     @else
-                                        <table class="table table-sm table-bordered bg-white mb-2" style="max-width: 980px;">
+                                        <div class="table-responsive mb-2">
+                                        <table class="table table-sm table-bordered bg-white mb-0" style="max-width: 980px;">
                                             <thead class="table-secondary">
                                                 <tr>
                                                     <th>Nombre</th>
@@ -337,7 +351,7 @@
                                             <tbody>
                                             @foreach($v->copropietarios as $cop)
                                                 <tr wire:key="copro-{{ $v->id }}-{{ $cop->id }}">
-                                                    <td class="text-start">{{ $cop->fullName() }}</td>
+                                                    <td class="text-start celda-texto">{{ $cop->fullName() }}</td>
                                                     <td class="text-center">{{ $cop->documento }}</td>
                                                     <td class="text-center">
                                                         @if($cop->celular1)
@@ -368,6 +382,7 @@
                                             @endforeach
                                             </tbody>
                                         </table>
+                                        </div>
                                     @endif
 
                                     @if($puedeEditar && ! $coproAgregando)
@@ -431,7 +446,7 @@
                                                 @endif
 
                                                 <div class="row g-2">
-                                                    <div class="col-6 col-md-3">
+                                                    <div class="col-12 col-sm-6 col-md-3">
                                                         <label class="form-label mb-0 small fw-semibold">Documento *</label>
                                                         <div class="input-group input-group-sm">
                                                             <select class="form-select form-select-sm campo-obligatorio" style="max-width:4.8rem;"
@@ -534,6 +549,7 @@
                                             </div>
                                         @endif
                                     @endif
+                                    </div>
                                 </td>
                             </tr>
                         @endif

@@ -3,18 +3,12 @@
          los vehículos: Op. (lápiz) · N° · Dirección · Coordenadas. El lápiz abre
          arriba el formulario de esa dirección (nombre y coordenadas; Casa y
          Negocio también se renombran) y Borrar vive dentro del formulario.
-         En el celular las tablas se apilan (.tabla-apilable, data-label). --}}
+         En el celular las tablas se apilan (.tabla-apilable, data-label).
+         11/12 (responsive): la regla de .tabla-apilable vive ahora en la capa
+         adaptable común (adaptable/_base.scss, copia exacta de la que estaba aquí). --}}
     <style>
         .alta-direccion { border: 1px dashed #c9cdd2; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fcfcfa; }
         .tabla-direcciones-gps { font-size: 12px; margin-bottom: 0; }
-        @media (max-width: 575.98px) {
-            .tabla-apilable thead { display: none; }
-            .tabla-apilable, .tabla-apilable tbody, .tabla-apilable tr, .tabla-apilable td { display: block; width: 100%; }
-            .tabla-apilable tr { border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 8px; padding: 4px 8px; background: #fff; }
-            .tabla-apilable td { border: 0 !important; padding: 2px 0 !important; text-align: left !important; white-space: normal !important; }
-            .tabla-apilable td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: #6c757d; }
-            .tabla-apilable td.celda-acciones { text-align: right !important; }
-        }
     </style>
 
     <h6 class="mb-2" style="color:red;">
@@ -124,9 +118,9 @@
                         </td>
                         <td class="text-center" data-label="Usuario">{{ ($d['url'] && $d['quien']) ? $d['quien'] : '—' }}</td>
                         <td class="fw-semibold" data-label="Dirección"><i class="ti {{ $d['icono'] }} f-s-16"></i> {{ $d['nombre'] }}</td>
-                        <td data-label="Coordenadas" style="word-break:break-all;">
+                        <td data-label="Coordenadas">
                             @if($d['url'])
-                                <span class="font-monospace">{{ $d['lat'] }}, {{ $d['lng'] }}</span>
+                                <span class="font-monospace text-nowrap">{{ $d['lat'] }}, {{ $d['lng'] }}</span>
                                 <a href="{{ $d['url'] }}" target="_blank" rel="noopener" class="btn btn-success btn-sm py-0 ms-1" style="font-size:11px;" title="Ver en el mapa (pestaña nueva)">
                                     <i class="ti ti-map-pin"></i> Mapa
                                 </a>
@@ -207,8 +201,8 @@
                                 <td class="text-center text-nowrap" data-label="Fecha">{{ $h['fecha']?->format('d/m/Y H:i') }}</td>
                                 <td data-label="Acción">{{ $h['accion'] }}</td>
                                 <td data-label="Dirección">{{ $h['tipo'] }}</td>
-                                <td class="text-muted" style="word-break:break-all;" data-label="Antes">{{ $h['antes'] }}</td>
-                                <td class="fw-semibold" style="word-break:break-all;" data-label="Después">{{ $h['despues'] }}</td>
+                                <td class="text-muted celda-texto" style="overflow-wrap:anywhere;" data-label="Antes">{{ $h['antes'] }}</td>
+                                <td class="fw-semibold celda-texto" style="overflow-wrap:anywhere;" data-label="Después">{{ $h['despues'] }}</td>
                                 <td data-label="Quién">{{ $h['quien'] }}</td>
                             </tr>
                         @endforeach

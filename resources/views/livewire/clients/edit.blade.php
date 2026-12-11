@@ -66,6 +66,10 @@
                 @media (max-width: 575.98px) {
                     .tabs-cliente .btn { font-size:13px; padding:6px 10px; }
                 }
+                /* 11/12 (responsive): con la letra de 16 px del celular, «DNI» no cabía en 4.8rem. */
+                @media screen and (max-width: 575.98px) {
+                    .acordeon-copro .input-group > select.form-select { max-width: 6.5rem !important; }
+                }
             </style>
             @if($client->es_relacionado)
                 <div class="tabs-cliente">
@@ -175,7 +179,7 @@
 
                     {{-- Obs. 6.1 del Área Legal (29/09): sexo, nacimiento y nacionalidad
                          se bloquean como la identidad (solo SuperUsuario). --}}
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Sexo</label>
                         <select class="form-select form-select-sm @unless($puedeEditarIdentidad) bg-light @endunless @error('sexo') is-invalid @enderror" wire:model.defer="sexo"
                                 @unless($puedeEditarIdentidad) disabled @endunless>
@@ -186,7 +190,7 @@
                         </select>
                         @error('sexo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Nacimiento</label>
                         @if($puedeEditarIdentidad)
                             <input type="text" autocomplete="off" name="fecha_nacimiento" class="form-control form-control-sm dates" wire:model.defer="fecha_nacimiento">
@@ -194,18 +198,18 @@
                             <input type="text" class="form-control form-control-sm bg-light" value="{{ $fecha_nacimiento }}" readonly>
                         @endif
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">DNI / RUC</label>
                         <input type="text" class="form-control form-control-sm @error('documento') is-invalid @enderror @unless($puedeEditarIdentidad) bg-light @endunless"
                                wire:model.defer="documento" name="documento" autocomplete="off" placeholder="Número de documento" maxlength="11"
                                @unless($puedeEditarIdentidad) readonly @endunless>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Tipo</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $tipo_documento }}" readonly>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Expediente</label>
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $client->expediente }}" readonly>
@@ -213,7 +217,7 @@
 
                     {{-- Datos que el contrato de garantía exige en la cláusula
                          PRIMERO y que antes solo se capturaban en el alta. --}}
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Nacionalidad</label>
                         {{-- No flexiona: el contrato dice PERUANO / VENEZOLANO
                              tanto para deudor como para deudora. --}}
@@ -226,7 +230,7 @@
                         </select>
                         @error('nacionalidad') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Ocupación</label>
                         <select class="form-select form-select-sm select2-tags @error('ocupacion') is-invalid @enderror" wire:model.defer="ocupacion">
                             @foreach(\App\Livewire\Clients\Create::ocupacionesPara($ocupacion) as $valor => $etiqueta)
@@ -235,7 +239,7 @@
                         </select>
                         @error('ocupacion') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Estado civil</label>
                         <select class="form-select form-select-sm select2-tags @error('estado_civil') is-invalid @enderror" wire:model.defer="estado_civil">
                             <option value="">— Seleccione —</option>
@@ -274,7 +278,7 @@
                          son select2 con búsqueda; el wire:key fuerza nodo nuevo
                          cuando cambia la cascada para que select2 se reinicie
                          limpio tras el morph de Livewire. --}}
-                    <div class="col-md-3" wire:key="ubigeo-dep">
+                    <div class="col-6 col-md-3" wire:key="ubigeo-dep">
                         <label class="form-label mb-0 small fw-semibold">Departamento</label>
                         <select class="form-select form-select-sm select2-tags @error('departamento') is-invalid @enderror"
                                 wire:model.live="departamento">
@@ -284,7 +288,7 @@
                         </select>
                         @error('departamento') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-3" wire:key="ubigeo-prov-{{ md5((string) $departamento) }}">
+                    <div class="col-6 col-md-3" wire:key="ubigeo-prov-{{ md5((string) $departamento) }}">
                         <label class="form-label mb-0 small fw-semibold">Provincia</label>
                         <select class="form-select form-select-sm select2-tags @error('provincia') is-invalid @enderror"
                                 wire:model.live="provincia">
@@ -294,7 +298,7 @@
                         </select>
                         @error('provincia') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-3" wire:key="ubigeo-dist-{{ md5($departamento.'|'.$provincia) }}">
+                    <div class="col-6 col-md-3" wire:key="ubigeo-dist-{{ md5($departamento.'|'.$provincia) }}">
                         <label class="form-label mb-0 small fw-semibold">Distrito</label>
                         {{-- tags: permite texto libre (historial migrado / casos borde) --}}
                         <select class="form-select form-select-sm select2-tags @error('distrito') is-invalid @enderror"
@@ -306,7 +310,7 @@
                         </select>
                         @error('distrito') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Giro</label>
                         <input type="text" class="form-control form-control-sm"
                                wire:model.defer="giro" name="giro" autocomplete="on" placeholder="Giro del negocio">
@@ -329,12 +333,12 @@
                         <input type="text" class="form-control form-control-sm"
                                wire:model.defer="telefono_secundario" name="telefono_secundario" autocomplete="tel" placeholder="999-9999">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Celular / Whatsapp</label>
                         <input type="text" class="form-control form-control-sm"
                                wire:model.defer="celular1" name="celular1" autocomplete="tel" placeholder="999-999-999">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-6 col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Celular Secundario</label>
                         <input type="text" class="form-control form-control-sm"
                                wire:model.defer="celular2" name="celular2" autocomplete="tel" placeholder="999-999-999">
@@ -376,7 +380,7 @@
                         @foreach($copropietarios as $c)
                             @php $p = $c['persona']; $abierto = $coproAbierto === $p->id; @endphp
                             <div class="border rounded mb-1" wire:key="copro-{{ $p->id }}">
-                                <div class="d-flex align-items-center gap-2 px-2 py-1 copro-cabecera" style="background:#f8f9fa; cursor:pointer;"
+                                <div class="d-flex flex-wrap align-items-center gap-2 px-2 py-1 copro-cabecera" style="background:#f8f9fa; cursor:pointer;"
                                      wire:click="abrirCopro({{ $p->id }})">
                                     <button type="button" class="btn btn-xs {{ $abierto ? 'btn-dark' : 'btn-outline-dark' }}" style="padding: 0 6px; font-size: 11px; line-height: 18px;"
                                             title="{{ $abierto ? 'Cerrar' : 'Editar datos para los documentos' }}">
@@ -393,7 +397,7 @@
                                             <div class="small text-muted mb-1"><i class="ti ti-lock"></i> Es cliente titular: su documento, nombres, sexo y nacionalidad se editan desde su ficha (identidad).</div>
                                         @endunless
                                         <div class="row g-2">
-                                            <div class="col-6 col-md-3">
+                                            <div class="col-12 col-sm-6 col-md-3">
                                                 <label class="form-label mb-0 small fw-semibold">Documento *</label>
                                                 <div class="input-group input-group-sm">
                                                     <select class="form-select form-select-sm campo-obligatorio" style="max-width:4.8rem;" wire:model="coproForm.tipo_documento" @disabled(! $identidad)>
@@ -466,7 +470,7 @@
                                             </div>
                                             @include('livewire.clients.partials._ubigeo-cascada', ['prop' => 'coproForm', 'datos' => $coproForm, 'col' => 'col-6 col-md-4'])
                                         </div>
-                                        <div class="d-flex gap-2 mt-2">
+                                        <div class="d-flex flex-wrap gap-2 mt-2">
                                             <button type="button" class="btn btn-sm btn-dark" wire:click="guardarCopro" wire:loading.attr="disabled" wire:target="guardarCopro">
                                                 <i class="ti ti-device-floppy"></i>
                                                 <span wire:loading.remove wire:target="guardarCopro">Guardar copropietario</span>
@@ -488,7 +492,7 @@
                 @endif
 
                 {{-- ════════ Acciones ════════ --}}
-                <div class="d-flex gap-2 justify-content-center mt-3">
+                <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
                     @if($puedeGuardar)
                         <button type="submit" class="btn btn-sm btn-dark"
                                 wire:loading.attr="disabled" wire:target="update">

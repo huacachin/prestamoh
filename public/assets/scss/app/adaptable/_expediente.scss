@@ -6,3 +6,102 @@
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
 // ============================================================================
+
+// ---------------------------------------------------------------------------
+// Tarjetas del celular (.tabla-tarjetas, < 768 px). La regla general está en
+// adaptable/_base.scss; aquí solo lo propio de las tablas del expediente.
+// «screen»: al imprimir en A4 (unos 720 px) estas reglas no deben aplicarse.
+// ---------------------------------------------------------------------------
+@media screen and (max-width: $adaptable-movil) {
+    // Préstamos (livewire/clients/prestamos): código y situación juntos en la
+    // cabecera de la tarjeta (situación entre el título y el resto).
+    table.tabla-prestamos.tabla-tarjetas {
+        > tbody > tr > .celda-titulo {
+            flex: 1 1 auto;
+        }
+
+        > tbody > tr > .celda-situacion {
+            order: -1;
+            flex: 0 0 auto;
+            align-self: center;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        // La segunda «Mora A.» (la pendiente) lleva su etiqueta en rojo, como su
+        // encabezado en la tabla. Sin mora pendiente la celda va vacía y la base
+        // no la muestra.
+        > tbody > tr > .celda-mora-pendiente::before {
+            color: red;
+            opacity: 1;
+        }
+
+        // El préstamo cuyos pasos muestra la ruta: la tarjeta entera en amarillo
+        // (en la tabla el amarillo se pinta celda por celda, con !important).
+        > tbody > tr.fila-en-ruta {
+            background-color: #ffff00;
+            border-left-color: rgba(0, 0, 0, 0.28);
+
+            > td {
+                background-color: transparent !important;
+            }
+        }
+
+        // Una sola acción (el cronograma de un préstamo cancelado): arriba a la
+        // derecha, como hace la base con un botón suelto. Aquí los botones van
+        // dentro de .acciones-prestamo, que la regla de la base no ve.
+        > tbody > tr:has(> .celda-acciones > .acciones-prestamo > :is(a, button, .btn):only-child) {
+            &::after {
+                content: none;
+            }
+
+            > .celda-acciones {
+                position: absolute;
+                top: 10px;
+                right: 12px;
+                margin: 0;
+            }
+
+            > .celda-situacion {
+                margin-right: 44px;
+            }
+        }
+    }
+
+    // Botones de Op. (préstamos y vehículos): a la derecha, como en toda tarjeta.
+    // Los de préstamos traen en línea 10 px y 1 px de relleno (en la tabla van
+    // apretados): en la tarjeta, del tamaño de un dedo.
+    // (.celda-acciones > …: gana al <style> de la vista, que va después en la página.)
+    .celda-acciones > .acciones-prestamo,
+    .celda-acciones > .acciones-vehiculo {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    // Préstamos: son a lo más cuatro y caben en un renglón.
+    .celda-acciones > .acciones-prestamo {
+        flex-wrap: nowrap;
+    }
+
+    .acciones-prestamo > .btn {
+        padding: 0.3rem 0.65rem !important;
+        font-size: 13px !important;
+    }
+
+    .acciones-vehiculo > .btn {
+        padding-top: 0.3rem !important;
+        padding-bottom: 0.3rem !important;
+    }
+
+    // Vehículos: marca y modelo, motor y serie (códigos de hasta 30 caracteres)
+    // ocupan cada uno su renglón; año, color y valor van de a dos.
+    table.tabla-vehiculos.tabla-tarjetas > tbody > tr > td:nth-child(2),
+    table.tabla-vehiculos.tabla-tarjetas > tbody > tr > td:nth-child(3),
+    table.tabla-vehiculos.tabla-tarjetas > tbody > tr > td:nth-child(4) {
+        flex-basis: 100%;
+    }
+}

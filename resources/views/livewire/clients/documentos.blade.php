@@ -72,6 +72,15 @@
                         padding: 5px 14px; font-size: 12px; font-weight: 600; }
         .btn-doc-sigm .ti { color: #3F8F00; }
         .btn-anular-doc { padding: 1px 7px; font-size: 12px; line-height: 1.4; }
+        /* 11/12 (responsive): las celdas ya no se parten y la tabla mide lo que su contenido; para que desde 992 px
+           siga cabiendo sin desplazarse, Imprimir · PDF · Word bajan de renglón entre ellos (nunca por dentro) y la
+           fecha pasa la hora abajo, solo cuando falta ancho. Más angosto la tabla se desplaza dentro de su caja y
+           todo va en una línea (filas bajas). */
+        .descargas-doc { display: flex; justify-content: center; gap: 3px; }
+        @media (min-width: 992px) {
+            .descargas-doc { flex-wrap: wrap; }
+            .fecha-doc { white-space: normal !important; }
+        }
     </style>
     @unless($embebido)
     <div class="row">
@@ -167,7 +176,7 @@
                 <div class="table-responsive">
                     {{-- data-captura (23/10): la foto de auditoría de Anular es esta tabla (pocas filas), no toda la
                          ficha con los modales y sus previas en iframe. --}}
-                    <table class="table table-sm table-bordered table-hover align-middle" style="font-size:11px;" data-captura>
+                    <table class="table table-sm table-bordered table-hover align-middle tabla-tarjetas" style="font-size:11px;" data-captura>
                         <thead class="bg-primary">
                             <tr>
                                 <th class="text-center">N°</th>
@@ -219,10 +228,10 @@
                                  Bootstrap pinta las celdas con --bs-table-bg, así que se fija la variable en la fila. --}}
                             <tr style="{{ $numCredito % 2 === 0 ? '--bs-table-bg:#e9ecef; background-color:#e9ecef;' : '' }} {{ $anulado ? 'opacity:.55;' : '' }}">
                                 @if($k === 0)
-                                    <td class="text-center fw-bold align-middle" rowspan="{{ $filasCredito->count() }}">{{ $numCredito }}</td>
+                                    <td class="text-center fw-bold align-middle d-none d-md-table-cell" rowspan="{{ $filasCredito->count() }}" data-label="N°">{{ $numCredito }}</td>
                                 @endif
-                                <td class="text-center text-muted">{{ $k + 1 }}</td>
-                                <td>
+                                <td class="text-center text-muted celda-indice" data-label="#">{{ $k + 1 }}</td>
+                                <td class="celda-texto celda-titulo" data-label="Tipo">
                                     <span class="badge {{ $badgeTipo }}"
                                           style="font-size:10px; {{ $anulado ? 'text-decoration: line-through;' : '' }}"
                                           @if($esDeclaracion) title="{{ \App\Services\Documentos\GeneradorDeclaracion::TIPOS[$doc->tipo] }}" @endif>
@@ -243,16 +252,17 @@
                                         </small>
                                     @endif
                                 </td>
-                                <td class="text-center">#{{ $doc->credit_id }}</td>
-                                <td class="text-center fw-bold">v{{ $doc->version }}</td>
-                                <td class="text-center">{{ $doc->created_at?->format('d/m/Y H:i') }}</td>
-                                <td class="text-center">{{ $doc->generadoPor?->username ?? $doc->generadoPor?->name ?? '—' }}</td>
-                                <td class="text-center">
+                                <td class="text-center" data-label="Crédito">#{{ $doc->credit_id }}</td>
+                                <td class="text-center fw-bold" data-label="Versión">v{{ $doc->version }}</td>
+                                <td class="text-center fecha-doc" data-label="Fecha">{{ $doc->created_at?->format('d/m/Y H:i') }}</td>
+                                <td class="text-center" data-label="Generado por">{{ $doc->generadoPor?->username ?? $doc->generadoPor?->name ?? '—' }}</td>
+                                <td class="text-center" data-label="Estado">
                                     <span class="badge {{ $anulado ? 'bg-danger' : 'bg-success' }}" style="font-size:10px;">
                                         {{ \App\Models\DocumentoCliente::ESTADOS[$doc->estado] ?? $doc->estado }}
                                     </span>
                                 </td>
-                                <td class="text-center text-nowrap">
+                                <td class="text-center text-nowrap celda-acciones">
+                                    <div class="descargas-doc">
                                     {{-- Las descargas de un anulado siguen disponibles: son la constancia de lo entregado --}}
                                     @if($doc->pdf_path)
                                         {{-- Copia para imprimir: hojas como imagen, lo único que la fotocopiadora saca rápido --}}
@@ -277,11 +287,12 @@
                                        title="Descargar Word (editable)">
                                         <i class="ti ti-file-text"></i> Word
                                     </a>
+                                    </div>
                                 </td>
                                 {{-- 30/10 (Trello "2. Agregar botón SIGM en cada contrato"): un botón por crédito, en una
                                      celda combinada como la del N°; abre la ventana SIGM en ese crédito. --}}
                                 @if($k === 0)
-                                    <td class="text-center align-middle" rowspan="{{ $filasCredito->count() }}">
+                                    <td class="text-center align-middle" rowspan="{{ $filasCredito->count() }}" data-label="SIGM">
                                         @if(in_array((int) $doc->credit_id, array_map('intval', $conContratoSigm), true))
                                             <button type="button" class="btn btn-sm btn-doc btn-doc-sigm" wire:click="abrirModalSigm({{ $doc->credit_id }})"
                                                     title="SIGM del crédito #{{ $doc->credit_id }}: correo previo, resumen de constitución, registro de constitución de GM y resumen de cancelación">
@@ -292,7 +303,7 @@
                                         @endif
                                     </td>
                                 @endif
-                                <td class="text-center">
+                                <td class="text-center celda-acciones" data-label="Anular">
                                     @if(! $anulado)
                                         <button type="button" class="btn btn-xs btn-outline-danger btn-anular-doc"
                                                 x-on:click="$captura('anular', {{ $doc->id }})" @creadoEl($doc)
