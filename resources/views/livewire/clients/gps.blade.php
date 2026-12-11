@@ -124,9 +124,9 @@
                         </td>
                         <td class="text-center" data-label="Usuario">{{ ($d['url'] && $d['quien']) ? $d['quien'] : '—' }}</td>
                         <td class="fw-semibold" data-label="Dirección"><i class="ti {{ $d['icono'] }} f-s-16"></i> {{ $d['nombre'] }}</td>
-                        <td data-label="Coordenadas" style="word-break:break-all;">
+                        <td data-label="Coordenadas">
                             @if($d['url'])
-                                <span class="font-monospace">{{ $d['lat'] }}, {{ $d['lng'] }}</span>
+                                <span class="font-monospace text-nowrap">{{ $d['lat'] }}, {{ $d['lng'] }}</span>
                                 <a href="{{ $d['url'] }}" target="_blank" rel="noopener" class="btn btn-success btn-sm py-0 ms-1" style="font-size:11px;" title="Ver en el mapa (pestaña nueva)">
                                     <i class="ti ti-map-pin"></i> Mapa
                                 </a>
@@ -207,8 +207,8 @@
                                 <td class="text-center text-nowrap" data-label="Fecha">{{ $h['fecha']?->format('d/m/Y H:i') }}</td>
                                 <td data-label="Acción">{{ $h['accion'] }}</td>
                                 <td data-label="Dirección">{{ $h['tipo'] }}</td>
-                                <td class="text-muted" style="word-break:break-all;" data-label="Antes">{{ $h['antes'] }}</td>
-                                <td class="fw-semibold" style="word-break:break-all;" data-label="Después">{{ $h['despues'] }}</td>
+                                <td class="text-muted celda-texto" style="overflow-wrap:anywhere;" data-label="Antes">{{ $h['antes'] }}</td>
+                                <td class="fw-semibold celda-texto" style="overflow-wrap:anywhere;" data-label="Después">{{ $h['despues'] }}</td>
                                 <td data-label="Quién">{{ $h['quien'] }}</td>
                             </tr>
                         @endforeach

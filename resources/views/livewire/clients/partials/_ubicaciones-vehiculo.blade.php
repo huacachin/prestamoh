@@ -35,7 +35,7 @@
                     <td class="text-center" data-label="N°">{{ $loop->iteration }}</td>
                     <td class="text-center" style="white-space:nowrap;" data-label="Fecha">{{ $r->fecha->format('d/m/Y') }} <span class="text-muted">{{ $r->fecha->format('H:i') }}</span></td>
                     <td class="text-center" data-label="Usuario">{{ $r->registradoPor?->username ?? $r->registradoPor?->name ?? '—' }}</td>
-                    <td style="white-space:pre-line;" data-label="Descripción">{{ $r->descripcion ?: '—' }}</td>
+                    <td style="white-space:pre-line; min-width:10rem;" data-label="Descripción">{{ $r->descripcion ?: '—' }}</td>
                     <td class="text-center" style="white-space:nowrap;" data-label="Coordenadas">
                         @if($r->tieneCoordenadas())
                             <span class="font-monospace">{{ $r->coordenadas() }}</span>
