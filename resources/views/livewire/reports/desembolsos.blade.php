@@ -172,7 +172,7 @@
                     </tbody>
                     @if($creditos->isNotEmpty())
                         <tfoot>
-                            <tr class="fw-bold fila-sin-fija" style="background:#f0f0f0;">
+                            <tr class="fw-bold" style="background:#f0f0f0;">
                                 <td colspan="6" class="text-end">Totales ({{ $creditos->count() }} créditos)</td>
                                 <td class="text-end">{{ $fmt($creditos->sum('importe')) }}</td>
                                 <td colspan="6"></td>

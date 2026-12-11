@@ -56,7 +56,7 @@
                     <div id="printme">
                         {{-- TABLA PRINCIPAL. 11/12 (responsive), en las tres tablas: la primera columna (Fecha, Mes, Año)
                              queda fija al desplazar (tabla-fija-1); las filas 2.ª a 5.ª de la cabecera empiezan en otra columna
-                             por el rowspan y no se fijan (fila-sin-fija). --}}
+                             por el rowspan y no se fijan. --}}
                         <div id="tabla-mensual" class="table-responsive" style="max-height: 70vh; overflow: auto;">
                             <style>
                                 /* Domingos en rosado sobre las CELDAS: la cebra de Bootstrap pinta los <td>
@@ -78,19 +78,19 @@
                                         <th colspan="15">CREDITO</th>
                                         <th colspan="6" rowspan="2">OTROS MOVIMIENTOS</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th colspan="13">Ingreso - Caja</th>
                                         <th rowspan="4" class="align-middle">Egreso</th>
                                         <th rowspan="4" class="align-middle">Utilidad<br>Caja 3</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th rowspan="3" class="align-middle">Capital2</th>
                                         <th colspan="11">Interés</th>
                                         <th rowspan="3" class="align-middle">Otros</th>
                                         <th colspan="3">Ingreso</th>
                                         <th colspan="3">Egreso</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th colspan="3">Mensual</th>
                                         <th colspan="3">Semanal</th>
                                         <th colspan="3">Diario</th>
@@ -103,7 +103,7 @@
                                         <th rowspan="2" class="align-middle">Otros</th>
                                         <th rowspan="2" class="align-middle">Total</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th>N°</th><th>S/</th><th>Mora</th>
                                         <th>N°</th><th>S/</th><th>Mora</th>
                                         <th>N°</th><th>S/</th><th>Mora</th>
@@ -190,19 +190,19 @@
                                         <th colspan="15">CREDITO</th>
                                         <th colspan="6" rowspan="2">OTROS MOVIMIENTOS</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th colspan="13">Ingreso - Caja</th>
                                         <th rowspan="4" class="align-middle">Egreso</th>
                                         <th rowspan="4" class="align-middle">Utilidad<br>Caja 3</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th rowspan="3" class="align-middle">Capital</th>
                                         <th colspan="11">Interés</th>
                                         <th rowspan="3" class="align-middle">Otros</th>
                                         <th colspan="3">Ingreso</th>
                                         <th colspan="3">Egreso</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th colspan="3">Mensual</th>
                                         <th colspan="3">Semanal</th>
                                         <th colspan="3">Diario</th>
@@ -215,7 +215,7 @@
                                         <th rowspan="2" class="align-middle">Otros</th>
                                         <th rowspan="2" class="align-middle">Total</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th>N°</th><th>S/</th><th>Mora</th>
                                         <th>N°</th><th>S/</th><th>Mora</th>
                                         <th>N°</th><th>S/</th><th>Mora</th>
@@ -324,19 +324,19 @@
                                         <th colspan="15">CREDITO</th>
                                         <th colspan="6" rowspan="2">OTROS MOVIMIENTOS</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th colspan="13">Ingreso - Caja</th>
                                         <th rowspan="4" class="align-middle">Egreso</th>
                                         <th rowspan="4" class="align-middle">Utilidad<br>Caja 3</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th rowspan="3" class="align-middle">Capital</th>
                                         <th colspan="11">Interés</th>
                                         <th rowspan="3" class="align-middle">Otros</th>
                                         <th colspan="3">Ingreso</th>
                                         <th colspan="3">Egreso</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th colspan="3">Mensual</th>
                                         <th colspan="3">Semanal</th>
                                         <th colspan="3">Diario</th>
@@ -349,7 +349,7 @@
                                         <th rowspan="2" class="align-middle">Otros</th>
                                         <th rowspan="2" class="align-middle">Total</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th>N°</th><th>S/</th><th>Mora</th>
                                         <th>N°</th><th>S/</th><th>Mora</th>
                                         <th>N°</th><th>S/</th><th>Mora</th>

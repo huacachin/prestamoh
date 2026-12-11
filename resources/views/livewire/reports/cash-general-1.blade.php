@@ -253,7 +253,7 @@
                         <div id="tabla-caja-1" class="table-responsive" style="max-height: 70vh; overflow: auto;">
                             {{-- Montos en azul (#0000FF) y totales generales/rótulos en rojo (#FF0000): los <font color=blue|red> del legacy, no el celeste/rojo del tema. 25/09 --}}
                             {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo hacen la 2.ª y
-                                 3.ª fila de la cabecera ni los totales generales con colspan="5" (fila-sin-fija). --}}
+                                 3.ª fila de la cabecera ni los totales generales con colspan="5". --}}
                             <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
                                 <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                     <tr>
@@ -266,7 +266,7 @@
                                         <th rowspan="3" class="align-middle text-center">ASES.</th>
                                         <th rowspan="3" class="align-middle text-center">T.C.</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th rowspan="2" class="align-middle text-center">CDG</th>
                                         <th rowspan="2" class="align-middle text-center col-cliente">CLIENTE</th>
                                         <th rowspan="2" class="align-middle text-center">DETALLE</th>
@@ -278,7 +278,7 @@
                                         <th rowspan="2" class="align-middle text-center">%</th>
                                         <th rowspan="2" class="align-middle text-center">S/</th>
                                     </tr>
-                                    <tr class="fila-sin-fija">
+                                    <tr>
                                         <th class="text-center">TOTAL</th>
                                         <th class="text-center">CAPITAL</th>
                                         <th class="text-center">INTERES</th>
@@ -425,7 +425,7 @@
                                 @if(count($days) > 0)
                                     <tfoot>
                                         {{-- Sub Total General --}}
-                                        <tr class="fila-sin-fija" style="background-color: #ffffff;">
+                                        <tr style="background-color: #ffffff;">
                                             <td colspan="5" class="text-end" style="color:#000;"><strong>Sub Total General</strong></td>
                                             <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tcpi, 2) }}</strong></td>
                                             <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tcpi2, 2) }}</strong></td>
@@ -440,7 +440,7 @@
                                             <td colspan="3"></td>
                                         </tr>
                                         {{-- TOTAL GENERAL --}}
-                                        <tr class="fila-sin-fija" style="background-color: #ffffff;">
+                                        <tr style="background-color: #ffffff;">
                                             <td colspan="5" class="text-end" style="color:#000;">
                                                 <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 1 -</span> TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
                                             </td>

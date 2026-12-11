@@ -98,7 +98,7 @@
                                             <td class="text-end">{{ number_format($income->total, 2) }}</td>
                                         </tr>
                                     @empty
-                                        <tr class="fila-sin-fija">
+                                        <tr>
                                             <td colspan="5" class="py-3 text-muted text-center">Sin ingresos</td>
                                         </tr>
                                     @endforelse
@@ -138,7 +138,7 @@
                                             <td class="text-end">{{ number_format($expense->total, 2) }}</td>
                                         </tr>
                                     @empty
-                                        <tr class="fila-sin-fija">
+                                        <tr>
                                             <td colspan="5" class="py-3 text-muted text-center">Sin egresos</td>
                                         </tr>
                                     @endforelse

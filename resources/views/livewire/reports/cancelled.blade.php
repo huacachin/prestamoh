@@ -161,7 +161,7 @@
                                     <th rowspan="2" class="text-center">Estado</th>
                                     <th rowspan="2" class="text-center">Ases.</th>
                                 </tr>
-                                <tr class="fila-sin-fija">
+                                <tr>
                                     <th>Capital</th>
                                     <th>R./ Capital</th>
                                     <th>Capital Neto</th>
@@ -244,7 +244,7 @@
                                     <td class="text-end">{{ number_format($totals['montomorxdia'], 2) }}</td>
                                     <td colspan="7"></td>
                                 </tr>
-                                <tr class="fila-sin-fija" style="background-color: #f0f0f0; font-weight:500;">
+                                <tr style="background-color: #f0f0f0; font-weight:500;">
                                     <td colspan="5"></td>
                                     <td colspan="3" class="text-end">{{ number_format($totals['distribution_base'], 2) }}</td>
                                     <td colspan="10"></td>

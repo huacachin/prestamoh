@@ -400,7 +400,7 @@
 
                     {{-- El detalle va al final: es consulta, no resumen. --}}
                     {{-- TABLA DETALLE. 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo
-                         hacen la 2.ª fila de la cabecera ni los totales con colspan (fila-sin-fija). --}}
+                         hacen la 2.ª fila de la cabecera ni los totales con colspan. --}}
                     <div id="tabla-cartera" class="table-responsive" style="max-height: 70vh; overflow: auto;">
                         <table class="table table-bordered table-striped table-hover table-nowrap cartera-detalle tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
@@ -424,7 +424,7 @@
                                     <th rowspan="2" class="text-center align-middle" width="100">Tiempo</th>
                                     <th rowspan="2" class="text-center align-middle" width="70">Asesor</th>
                                 </tr>
-                                <tr class="fila-sin-fija">
+                                <tr>
                                     <th class="text-center" width="35">TC</th>
                                     <th class="text-center" width="35">%</th>
                                     <th class="text-center" width="60">S/</th>
@@ -489,7 +489,7 @@
                             </tbody>
                             @if(count($rows) > 0)
                                 <tfoot>
-                                    <tr class="fila-sin-fija" style="background-color:#ffffff;">
+                                    <tr style="background-color:#ffffff;">
                                         <td colspan="5" class="text-end" style="color:#000;"><b>Total Soles</b></td>
                                         <td></td>
                                         <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['capital'], 2) }}</b></td>
@@ -501,7 +501,7 @@
                                         <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['saldo'], 2) }}</b></td>
                                         <td colspan="7"></td>
                                     </tr>
-                                    <tr class="fila-sin-fija" style="background-color:#ffffff;">
+                                    <tr style="background-color:#ffffff;">
                                         <td colspan="5" class="text-end" style="color:#000;"><b>Total Dólares</b></td>
                                         <td></td>
                                         <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['capital'] / $tc, 2) }}</b></td>

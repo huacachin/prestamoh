@@ -67,7 +67,7 @@
                         <div id="tabla-caja-2" class="table-responsive" style="max-height: 650px; overflow: auto;">
                             {{-- Azul de ingresos/TOTAL/SALDO (#0000FF) y rojo de egresos y rótulos (#FF0000): los <font color=blue|red> del legacy, no el celeste/rojo del tema. 25/09 --}}
                             {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); el total general, con
-                                 colspan="4", se desplaza con la tabla (fila-sin-fija). --}}
+                                 colspan="4", se desplaza con la tabla. --}}
                             <table class="table table-bordered table-striped table-hover table-sm caja2-legacy tabla-fija-1">
                                 <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                     <tr>
@@ -135,7 +135,7 @@
                                 </tbody>
                                 @if(count($report['days']) > 0)
                                     <tfoot>
-                                        <tr class="fila-sin-fija" style="background-color:#ffffff;">
+                                        <tr style="background-color:#ffffff;">
                                             <td colspan="4" style="color:#000;">
                                                 <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 2 - </span>TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
                                             </td>

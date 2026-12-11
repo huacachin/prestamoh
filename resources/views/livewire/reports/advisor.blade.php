@@ -78,7 +78,7 @@
                                     <th colspan="2" class="text-center">COBRADOS</th>
                                     <th colspan="2" class="text-center">NO COBRADOS</th>
                                 </tr>
-                                <tr class="fila-sin-fija">
+                                <tr>
                                     <th class="text-center">NUEVO</th>
                                     <th class="text-center">REN./REF.</th>
                                     <th class="text-center">CANC.</th>
@@ -153,7 +153,7 @@
                                     <th colspan="2" class="text-center">COBRADOS</th>
                                     <th colspan="2" class="text-center">NO COBRADOS</th>
                                 </tr>
-                                <tr class="fila-sin-fija">
+                                <tr>
                                     <th class="text-center">X.C.N.</th>
                                     <th class="text-center">X.R.C.</th>
                                     <th class="text-center">CANC.</th>

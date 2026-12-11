@@ -84,7 +84,7 @@
                     </div>
 
                     {{-- TABLA DIARIA del mes seleccionado. 11/12 (responsive), en las dos tablas: la Fecha queda fija al
-                         desplazar (tabla-fija-1); la 2.ª fila de la cabecera (Cap./Int.) no se fija (fila-sin-fija). --}}
+                         desplazar (tabla-fija-1); la 2.ª fila de la cabecera (Cap./Int.) no se fija. --}}
                     <div id="tabla-cred-1" class="table-responsive" style="max-height: 650px; overflow:auto;">
                         <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
@@ -97,7 +97,7 @@
                                     @endforeach
                                     <th rowspan="2" class="text-center align-middle">TOTAL</th>
                                 </tr>
-                                <tr class="fila-sin-fija">
+                                <tr>
                                     @foreach($dailyRates as $rate)
                                         <th class="text-center">Cap.</th>
                                         <th class="text-center">Int.</th>
@@ -156,7 +156,7 @@
                                     @endforeach
                                     <th rowspan="2" class="text-center align-middle">TOTAL</th>
                                 </tr>
-                                <tr class="fila-sin-fija">
+                                <tr>
                                     @foreach($monthlyRates as $rate)
                                         <th class="text-center">Cap.</th>
                                         <th class="text-center">Int.</th>
