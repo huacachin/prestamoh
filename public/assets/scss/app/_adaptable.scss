@@ -1,0 +1,158 @@
+// ============================================================================
+// _adaptable.scss — capa adaptable (responsive) del sistema
+// ============================================================================
+//
+// Se importa al FINAL de style.scss (después de app/custom y app/responsive),
+// así que gana a igualdad de especificidad. Nadie más toca style.scss: cada
+// módulo escribe en su parcial.
+//
+//   adaptable/_base.scss      agente 1 · armazón, tablas, celular (este archivo
+//                             documenta sus piezas; las reglas están allí)
+//   adaptable/_clientes.scss  agente 2 · clientes y expediente
+//   adaptable/_cobranza.scss  agente 3 · créditos y cobranza
+//   adaptable/_caja.scss      agente 4 · caja y reportes
+//
+// Interfaz: Bootstrap 5.3 + tema AdminX. Tailwind NO está cargado (sm:/md:/lg:
+// no hacen nada). Cortes de Bootstrap: sm 576 · md 768 · lg 992 · xl 1200 ·
+// xxl 1400. El menú lateral es «cajón» por debajo de 1200 px.
+//
+// ----------------------------------------------------------------------------
+// LO QUE YA HACE LA BASE SIN QUE LA VISTA HAGA NADA
+// ----------------------------------------------------------------------------
+//
+// · Celdas de datos (<td>) en una línea: no se parten palabras, montos, fechas
+//   ni botones. Los encabezados (<th>) envuelven, pero solo entre palabras.
+//   Sin !important: un style="white-space: normal" en línea, .text-wrap,
+//   .text-nowrap y .text-break siguen mandando. (Antes, _custom.scss forzaba
+//   `white-space: normal !important; overflow-wrap: anywhere` en th/td y la
+//   tabla se encogía partiendo «Cód/igo», «40,000./00», «2025-/05-20».)
+//   Consecuencia: una tabla que antes «cabía» aplastada ahora es tan ancha como
+//   su contenido y se desplaza dentro de su .table-responsive. Si en escritorio
+//   sobra ancho por un texto largo, márcalo con .celda-texto (abajo).
+//   Ojo: dentro de .row.table-section (unas 40 vistas) el tema ya pone
+//   `td { white-space: nowrap }` con más especificidad que cualquier clase
+//   suelta, y los style="white-space: nowrap" en línea de las vistas (que antes
+//   no hacían nada) ahora sí se aplican. Para envolver una celda ahí usa
+//   .celda-texto (lleva !important a propósito) o un estilo en línea.
+//
+// · Red de seguridad: una <table> que NO está dentro de .table-responsive (ni
+//   de otra caja con overflow en línea) hace que su contenedor directo se
+//   desplace de lado, para que no la corte el overflow: hidden de
+//   .app-content. Solo actúa si ese contenedor es .card-body, .modal-body,
+//   .tab-pane, .accordion-body, .offcanvas-body o una columna col-*: con
+//   cualquier div creaba cajas de scroll anidadas (cartera). Es un parche: lo
+//   correcto sigue siendo envolverla.
+//
+// · Armazón: la cabecera ya no se sale 12 px a la derecha (row sin gutter) y en
+//   el celular muestra la lupa del buscador (abre la paleta, igual que ⌘K); el
+//   pie fijo (≥ 992 px) ya no tapa el final del contenido; en el teléfono
+//   (< 576 px) las tarjetas de main tienen 12 px de relleno lateral en vez de
+//   ~20 px, para ganar ancho útil.
+//
+// · Celular (< 768 px): input, select, textarea y select2 con letra de 16 px
+//   (iOS no hace zoom al enfocar); los campos de fecha (.dates*, .hasDatepicker,
+//   type=date) no bajan del ancho de «aaaa-mm-dd» + ícono aunque la vista les
+//   ponga un width en línea más chico. Táctil (hover: none y pointer: coarse,
+//   teléfono y tableta): .btn de al menos 36 px de alto (.btn-sm 32 px),
+//   .form-control/.form-select 36 px (-sm 32 px), pastillas de .lw-pager 32 px.
+//   Con mouse no cambia nada. No hace falta tocar las vistas para esto.
+//
+// · Calendario de jQuery UI y desplegable de select2 nunca más anchos que la
+//   pantalla; en el teléfono el calendario crece (días de ~38 px).
+//
+// · Título + migas (.row > .col-sm-6 > h4.main-title + .col-sm-6 >
+//   ul.breadcrumb.float-sm-end): ya se apilan por debajo de 576 px. No cambies
+//   ese marcado.
+//
+// · Modales de Bootstrap: por debajo de 576 px Bootstrap ya los deja a todo el
+//   ancho con 8 px de margen (la base no añade reglas). Si la vista les pone un
+//   ancho en línea, que sea max-width, nunca width. Las ventanas flotantes
+//   (.modal-flotante, ≥ 768 px, ventanas-flotantes.js) no se tocan.
+//
+// ----------------------------------------------------------------------------
+// PATRONES PARA LAS VISTAS (clases que pone la vista)
+// ----------------------------------------------------------------------------
+//
+// 1) Tabla de datos: SIEMPRE dentro de su caja con desplazamiento.
+//
+//      <div class="table-responsive">
+//          <table class="table table-bordered table-striped table-hover"> … </table>
+//      </div>
+//
+//    Con alto tope y cabecera pegajosa (como ya hacen muchas vistas):
+//      <div class="table-responsive" style="max-height: 650px; overflow: auto;">
+//          <table class="table …">
+//              <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+//
+//    Se respetan las piezas que ya existían en _custom.scss: .table-nowrap
+//    (todo en una línea, también los th), .table-autofit, .table-fit,
+//    .col-shrink, td.col-cliente + <span class="ellip"> (nombre en 2 líneas
+//    de 150 px) y tableFixHead.
+//
+// 2) Texto largo en una celda (nombre, glosa, dirección, observación):
+//
+//      <td class="celda-texto">{{ $cliente->nombre_completo }}</td>
+//      <td class="celda-texto" style="--celda-texto-min: 16rem">{{ $glosa }}</td>
+//
+//    Envuelve entre palabras y no baja de 10rem (o del mínimo que le pongas),
+//    para que en una tabla que ya se desplaza no quede una palabra por renglón.
+//    Ponla también en el <th> de esa columna si el encabezado es largo.
+//
+// 3) Primera columna fija al desplazar (reportes anchos: el N.° o el código
+//    sigue a la vista):
+//
+//      <div class="table-responsive">
+//          <table class="table … tabla-fija-1">
+//
+//    La celda fija conserva su propio fondo (rayado, filas de color en línea,
+//    clases table-*) y lleva una raya a la derecha. No la uses si la primera columna
+//    tiene rowspan: las filas siguientes no tienen esa celda y fijarían otra.
+//    Una fila de totales con colspan en la primera celda se fija entera.
+//
+// 4) Listado corto que en celular conviene como tarjetas (cobro, listas de
+//    pocas columnas). Un solo marcado; por debajo de 576 px cada fila es una
+//    tarjeta y cada celda una línea «Etiqueta: valor»:
+//
+//      <table class="table table-sm tabla-apilable">
+//          <thead> … </thead>          ← se oculta en celular
+//          <tr>
+//              <td data-label="Fecha">2026-12-11</td>
+//              <td data-label="Monto">1,250.00</td>
+//              <td class="celda-acciones"> <button …>Ver</button> </td>   ← a la derecha
+//          </tr>
+//
+//    Los reportes anchos NO se apilan: se quedan como tabla con desplazamiento.
+//    Es la misma regla que tenía livewire/clients/gps.blade.php en su <style>
+//    (copiada tal cual); esa copia local ya sobra y la puede quitar el agente 2.
+//
+// 5) Barra de filtros: grilla que envuelve, sin anchos fijos en px.
+//
+//      <div class="row g-2 align-items-end">
+//          <div class="col-6 col-md-auto"> <label …> <select class="form-select form-select-sm"> </div>
+//          <div class="col-12 col-md-auto d-flex flex-wrap gap-2"> <button class="btn btn-sm …"> … </div>
+//      </div>
+//
+//    Un style="width: 200px" fijo pasa a style="width: 100%; max-width: 200px"
+//    (o a una columna de la grilla).
+//
+// 6) Formulario: col-12 col-md-6 col-xl-3 (o lo que toque). La letra de 16 px
+//    del celular ya la pone la base.
+//
+// 7) Grupo de botones de acción: <div class="d-flex flex-wrap gap-2"> … </div>.
+//    El alto táctil lo pone la base.
+//
+// ----------------------------------------------------------------------------
+// PARA MEDIR
+// ----------------------------------------------------------------------------
+//
+// Herramienta en _prestamoh-responsive-qa (capturar.mjs / comparar.mjs). Ojo:
+// una tabla en su .table-responsive cuenta como «scroll» (bien) y no como
+// «fuera» ni «cortado»; mira las capturas para juzgar si el desplazamiento en
+// escritorio es razonable o pide .celda-texto.
+//
+// ============================================================================
+
+@import "adaptable/base";
+@import "adaptable/clientes";
+@import "adaptable/cobranza";
+@import "adaptable/caja";
