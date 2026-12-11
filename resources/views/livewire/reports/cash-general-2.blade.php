@@ -85,7 +85,7 @@
                                                 <td><strong>{{ $item['fecha'] }}</strong></td>
                                                 <td class="text-start">{{ $item['cliente'] }}</td>
                                                 <td class="text-start col-wrap">
-                                                    {{ $item['detalle'] }}
+                                                    {{ trim($item['detalle'].' '.($item['nota'] ?? '')) }}
                                                     {{-- 11/12 (Antony): la apertura dice de qué mes viene y lleva a ese mes para comprobarlo
                                                          (otra pestaña: este mes queda abierto al lado). No se imprime. --}}
                                                     @isset($item['ver_mes'])
@@ -146,6 +146,10 @@
                                                 <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 2 - </span>TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
                                                 {{-- 11/12 (Antony): este total es la apertura del mes siguiente. --}}
                                                 <div class="small fw-normal text-muted">{{ $report['nota_cierre'] }}</div>
+                                                {{-- 11/12 (Antony): cuánto excedente lleva ese saldo al mes siguiente. --}}
+                                                @if($report['nota_excedente'])
+                                                    <div class="small fw-normal text-muted">{{ $report['nota_excedente'] }}</div>
+                                                @endif
                                             </td>
                                             <td class="text-end text-nowrap" colspan="2" style="color:#0000FF;">
                                                 <strong>{{ number_format($report['balance_general'], 2) }}</strong>

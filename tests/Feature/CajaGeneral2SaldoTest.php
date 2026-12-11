@@ -63,6 +63,30 @@ class CajaGeneral2SaldoTest extends TestCase
         }
     }
 
+    /**
+     * Cobros de un crédito de prueba en una fecha.
+     *
+     * @param  array<string, float>  $montos  importe por tipo de pago (CAPITAL, INTERES, MORA, EXCEDENTE)
+     */
+    private function cobrar(string $fecha, array $montos): void
+    {
+        $sede = Headquarter::firstOrCreate(['name' => 'Sede Caja 2 cobros'], ['status' => 'active']);
+        $client = Client::firstOrCreate(['documento' => '49000004'], [
+            'expediente' => '9996', 'nombre' => 'CAJA', 'apellido_pat' => 'DOS',
+            'tipo_documento' => 'DNI', 'sexo' => 'M', 'headquarter_id' => $sede->id, 'status' => 'active',
+        ]);
+        $credit = Credit::firstOrCreate(['client_id' => $client->id], [
+            'fecha_prestamo' => '2026-06-01', 'importe' => 1000, 'cuotas' => 4, 'tipo_planilla' => 1,
+            'interes' => 10, 'situacion' => 'Activo', 'estado' => 1, 'headquarter_id' => $sede->id,
+        ]);
+        foreach ($montos as $tipo => $monto) {
+            Payment::create([
+                'credit_id' => $credit->id, 'fecha' => $fecha, 'tipo' => $tipo, 'documento' => $tipo,
+                'monto' => $monto, 'detalle' => 'Pago : X Cuota: 1/4', 'user_id' => auth()->id(), 'headquarter_id' => $sede->id,
+            ]);
+        }
+    }
+
     /** @return list<array{date:string,total_ingreso:float,total_egreso:float,saldo:float}> */
     private function dias(): array
     {
@@ -199,7 +223,8 @@ class CajaGeneral2SaldoTest extends TestCase
 
         Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
             ->assertSee('Este saldo pasa como apertura de septiembre 2026.')
-            ->assertDontSee('Al cerrar el mes');
+            ->assertDontSee('Al cerrar el mes')
+            ->assertDontSee('xcedente');   // sin cobros de excedente, ni en las filas ni bajo el total
     }
 
     /** Con el mes en curso (también su último día) el total todavía se mueve. */
@@ -212,16 +237,72 @@ class CajaGeneral2SaldoTest extends TestCase
             ->assertSee('Al cerrar el mes, este saldo pasa como apertura de septiembre 2026.');
     }
 
-    public function test_el_excel_lleva_el_mes_de_la_apertura_y_el_aviso_del_total_general(): void
+    /**
+     * 11/12/2026 (Antony: "¿dónde hace referencia a ese 1.07 que se está sumando?"): el excedente va dentro
+     * de la fila CREDITO del día; la fila lo anota y el total general dice cuánto pasa al mes siguiente.
+     */
+    public function test_la_fila_del_dia_anota_su_excedente_y_el_total_general_dice_cuanto_pasa_al_mes_siguiente(): void
     {
         $this->travelTo('2026-09-10');
         $this->mundo();
+        $this->cobrar('2026-08-02', ['CAPITAL' => 100, 'INTERES' => 20, 'EXCEDENTE' => 0.38]);
+        $this->cobrar('2026-08-03', ['CAPITAL' => 50]);
+
+        $html = Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
+            ->assertSee('CREDITO (incluye excedente 0.38)')
+            ->assertSee('Excedente que pasa a septiembre 2026: 0.38 (de agosto 2026).')
+            ->html();
+
+        $this->assertSame(1, substr_count($html, 'incluye excedente'), 'solo el día que lo tuvo; ni el día sin excedente ni la apertura');
+    }
+
+    /** El saldo que abre el mes ya trae el excedente de los meses anteriores: se nombra y se suma al que sigue. */
+    public function test_el_excedente_de_meses_anteriores_se_nombra_en_la_apertura_y_se_suma_al_que_pasa(): void
+    {
+        $this->travelTo('2026-09-10');
+        $this->mundo();
+        $this->cobrar('2026-07-20', ['CAPITAL' => 100, 'EXCEDENTE' => 1.07]);
+        $this->cobrar('2026-08-02', ['CAPITAL' => 100, 'EXCEDENTE' => 0.38]);
+
+        Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
+            ->assertSee('SALDO FINAL DE JULIO 2026 (total general de Caja 2 de ese mes; incluye excedente 1.07)')
+            ->assertSee('Excedente que pasa a septiembre 2026: 1.45 (0.38 de agosto 2026 + 1.07 de meses anteriores).');
+    }
+
+    public function test_sin_excedente_en_el_mes_pasa_solo_el_de_los_meses_anteriores(): void
+    {
+        $this->travelTo('2026-09-10');
+        $this->mundo();
+        $this->cobrar('2026-07-20', ['CAPITAL' => 100, 'EXCEDENTE' => 1.07]);
+
+        Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
+            ->assertSee('Excedente que pasa a septiembre 2026: 1.07 (de meses anteriores).');
+    }
+
+    public function test_con_el_mes_en_curso_el_excedente_se_anuncia_hasta_hoy(): void
+    {
+        $this->travelTo('2026-08-20');
+        $this->mundo();
+        $this->cobrar('2026-08-02', ['CAPITAL' => 100, 'EXCEDENTE' => 0.38]);
+
+        Livewire::test(CashGeneral2::class)->set('month', 8)->set('year', 2026)
+            ->assertSee('Excedente que pasará a septiembre 2026, hasta hoy: 0.38 (de agosto 2026).');
+    }
+
+    public function test_el_excel_lleva_los_mismos_textos_que_la_pantalla_sin_el_enlace(): void
+    {
+        $this->travelTo('2026-09-10');
+        $this->mundo();
+        $this->cobrar('2026-07-20', ['CAPITAL' => 100, 'EXCEDENTE' => 1.07]);
+        $this->cobrar('2026-08-02', ['CAPITAL' => 100, 'EXCEDENTE' => 0.38]);
         auth()->user()->givePermissionTo(Permission::findOrCreate('reportes.caja-general-2', 'web'));
 
         $excel = $this->get(route('exports.reports.cash-general-2', ['month' => 8, 'year' => 2026]))->assertOk()->getContent();
 
-        $this->assertStringContainsString('SALDO FINAL DE JULIO 2026 (total general de Caja 2 de ese mes)', $excel);
+        $this->assertStringContainsString('SALDO FINAL DE JULIO 2026 (total general de Caja 2 de ese mes; incluye excedente 1.07)', $excel);
+        $this->assertStringContainsString('CREDITO (incluye excedente 0.38)', $excel);
         $this->assertStringContainsString('<i>Este saldo pasa como apertura de septiembre 2026.</i>', $excel);
+        $this->assertStringContainsString('<i>Excedente que pasa a septiembre 2026: 1.45 (0.38 de agosto 2026 + 1.07 de meses anteriores).</i>', $excel);
         $this->assertStringNotContainsString('ver julio', $excel, 'el enlace es solo de la pantalla');
     }
 }

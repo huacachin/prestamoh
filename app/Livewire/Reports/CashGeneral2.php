@@ -50,6 +50,19 @@ class CashGeneral2 extends Component
         $mesSiguiente = Carbon::create($year, $month, 1)->addMonthNoOverflow();
         $nombreMesAnterior = $mesAnterior->locale('es')->translatedFormat('F Y');
         $nombreMesSiguiente = $mesSiguiente->locale('es')->translatedFormat('F Y');
+        $nombreMes = Carbon::create($year, $month, 1)->locale('es')->translatedFormat('F Y');
+        $mesCerrado = $endMonth < $today;
+
+        // 11/12/2026 (Antony: "¿dónde hace referencia a ese 1.07 que se está sumando?"): el excedente de
+        // redondeo va dentro de la fila CREDITO de cada día y, por la apertura, se arrastra al mes siguiente
+        // sin verse. El reporte lo nombra: en la fila del día, en la apertura (lo que ya traía el saldo) y
+        // bajo el total general (lo que pasa al mes siguiente: lo del mes más lo anterior).
+        $excedenteAnterior = round((float) Payment::query()
+            ->where('tipo', 'EXCEDENTE')
+            ->where('fecha', '<', $startMonth)
+            ->whereHas('credit')
+            ->sum('monto'), 2);
+        $excedenteDelMes = 0.0;
 
         // ─── PRECARGAS DEL MES (1 query c/u) ───────────────────────────
         $allPayments = Payment::query()
@@ -138,7 +151,8 @@ class CashGeneral2 extends Component
                 $items[] = [
                     'n' => $cont, 'fecha' => $date,
                     'cliente' => 'APERTURA DE MES',
-                    'detalle' => 'SALDO FINAL DE '.mb_strtoupper($nombreMesAnterior).' (total general de Caja 2 de ese mes)',
+                    'detalle' => 'SALDO FINAL DE '.mb_strtoupper($nombreMesAnterior).' (total general de Caja 2 de ese mes'
+                        .($excedenteAnterior > 0 ? '; incluye excedente '.number_format($excedenteAnterior, 2) : '').')',
                     'ver_mes' => ['mes' => $mesAnterior->month, 'anio' => $mesAnterior->year, 'nombre' => $mesAnterior->locale('es')->translatedFormat('F')],
                     'ingreso' => $monto, 'egreso' => 0,
                 ];
@@ -151,10 +165,15 @@ class CashGeneral2 extends Component
             $totalIngresoCredito = $this->calcularTotalIngresoCredito($dayPayments, $date, $pagosPreviosPorCredito);
             if ($totalIngresoCredito > 0) {
                 $cont++;
+                $excedenteDelDia = $this->excedenteDelDia($dayPayments);
+                $excedenteDelMes += $excedenteDelDia;
                 $items[] = [
                     'n' => $cont, 'fecha' => $date,
                     'cliente' => 'CLIENTE',
                     'detalle' => 'CREDITO',
+                    // Parte del ingreso que es excedente; las vistas la anotan al lado del detalle solo si hubo.
+                    'excedente' => $excedenteDelDia,
+                    'nota' => $excedenteDelDia > 0 ? '(incluye excedente '.number_format($excedenteDelDia, 2).')' : null,
                     'ingreso' => $totalIngresoCredito, 'egreso' => 0,
                 ];
                 $sumIngresoDay += $totalIngresoCredito;
@@ -239,11 +258,45 @@ class CashGeneral2 extends Component
                 'days' => $rows,
                 'balance_general' => $balanceAcumulado, // legacy: $totalImporte0 final
                 // Con el mes ya cerrado el total es definitivo; con el mes en curso todavía se mueve.
-                'nota_cierre' => $endMonth < $today
+                'nota_cierre' => $mesCerrado
                     ? "Este saldo pasa como apertura de {$nombreMesSiguiente}."
                     : "Al cerrar el mes, este saldo pasa como apertura de {$nombreMesSiguiente}.",
+                'nota_excedente' => $this->notaExcedente(round($excedenteDelMes, 2), $excedenteAnterior, $nombreMes, $nombreMesSiguiente, $mesCerrado),
             ],
         ]);
+    }
+
+    /**
+     * Excedente que `calcularTotalIngresoCredito` suma al ingreso por créditos del día (los cobros de tipo
+     * EXCEDENTE de créditos que existen).
+     */
+    private function excedenteDelDia($dayPayments): float
+    {
+        return round((float) $dayPayments
+            ->filter(fn (Payment $pago): bool => $pago->tipo === 'EXCEDENTE' && $pago->credit !== null)
+            ->sum('monto'), 2);
+    }
+
+    /**
+     * Línea bajo el total general: cuánto excedente lleva el saldo que pasa al mes siguiente, separado en lo
+     * cobrado este mes y lo que ya venía en la apertura. Sin excedente no hay línea.
+     */
+    private function notaExcedente(float $delMes, float $anterior, string $nombreMes, string $nombreMesSiguiente, bool $mesCerrado): ?string
+    {
+        if ($delMes <= 0 && $anterior <= 0) {
+            return null;
+        }
+
+        $origen = match (true) {
+            $anterior <= 0 => "de {$nombreMes}",
+            $delMes <= 0 => 'de meses anteriores',
+            default => number_format($delMes, 2)." de {$nombreMes} + ".number_format($anterior, 2).' de meses anteriores',
+        };
+        $encabezado = $mesCerrado
+            ? "Excedente que pasa a {$nombreMesSiguiente}"
+            : "Excedente que pasará a {$nombreMesSiguiente}, hasta hoy";
+
+        return $encabezado.': '.number_format($delMes + $anterior, 2)." ({$origen}).";
     }
 
     /**

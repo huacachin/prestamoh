@@ -28,7 +28,7 @@
                         <td {!! $cell !!}><b>{{ $item['n'] }}</b></td>
                         <td {!! $cell !!}><b>{{ $item['fecha'] }}</b></td>
                         <td {!! $cell !!}>{{ $item['cliente'] }}</td>
-                        <td {!! $cell !!}>{{ $item['detalle'] }}</td>
+                        <td {!! $cell !!}>{{ trim($item['detalle'].' '.($item['nota'] ?? '')) }}</td>
                         <td class="num" {!! $cellR !!}><font color="blue">{{ ($item['ingreso'] ?? 0) > 0 ? number_format($item['ingreso'], 2, '.', '') : '' }}</font></td>
                         <td class="num" {!! $cellR !!}><font color="red">{{ ($item['egreso'] ?? 0) > 0 ? number_format($item['egreso'], 2, '.', '') : '' }}</font></td>
                     </tr>
@@ -63,6 +63,11 @@
             @if(count($days) > 0 && ! empty($report['nota_cierre']))
                 <tr>
                     <td colspan="6" style="border-style:dotted solid dotted solid;text-align:center;"><i>{{ $report['nota_cierre'] }}</i></td>
+                </tr>
+            @endif
+            @if(count($days) > 0 && ! empty($report['nota_excedente']))
+                <tr>
+                    <td colspan="6" style="border-style:dotted solid dotted solid;text-align:center;"><i>{{ $report['nota_excedente'] }}</i></td>
                 </tr>
             @endif
         </tbody>
