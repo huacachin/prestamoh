@@ -21,7 +21,7 @@
                     {{-- Filtros --}}
                     <form wire:submit.prevent="$refresh">
                         <div class="row g-2 align-items-end mb-2">
-                            <div class="col-md-3">
+                            <div class="col-8 col-md-3">
                                 <label class="form-label mb-0 small"><b>Nombre</b></label>
                                 {{-- Historial propio (data-search-history en custom.js). --}}
                                 <input type="text" name="nombre" autocomplete="on" class="form-control form-control-sm"
@@ -29,14 +29,14 @@
                                        list="credits_nombre_hist" data-search-history="credits_nombre">
                                 <datalist id="credits_nombre_hist" wire:ignore></datalist>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-4 col-md-2">
                                 <label class="form-label mb-0 small"><b>Código</b></label>
                                 <input type="text" name="codigo" autocomplete="on" class="form-control form-control-sm"
                                        wire:model.live.debounce.300ms="codigo" placeholder="Código"
                                        list="credits_codigo_hist" data-search-history="credits_codigo">
                                 <datalist id="credits_codigo_hist" wire:ignore></datalist>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-7 col-md-3">
                                 <label class="form-label mb-0 small"><b>Asesor</b></label>
                                 <select class="form-select form-select-sm" wire:model.live="ejecutivo">
                                     <option value="">Todos</option>
@@ -45,7 +45,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-5 col-md-2">
                                 <label class="form-label mb-0 small"><b>Tipo</b></label>
                                 <select class="form-select form-select-sm" wire:model.live="seletipl">
                                     <option value="0000">Todos</option>
@@ -55,7 +55,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="d-flex gap-2 mb-2">
+                        <div class="d-flex flex-wrap gap-2 mb-2">
                             <button type="submit" class="btn btn-sm btn-primary">
                                 <i class="ti ti-search f-s-12"></i> Buscar
                             </button>
@@ -141,7 +141,7 @@
                                             {{ $credit->id }}
                                         </a>
                                     </td>
-                                    <td>{{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}</td>
+                                    <td class="celda-texto">{{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}</td>
                                     <td class="text-end">{{ number_format($credit->importe, 2) }}</td>
                                     <td class="text-center">
                                         @if((int)$credit->interes == (float)$credit->interes)
@@ -246,7 +246,9 @@
                     </div>
                     @endif
 
-                    {{ $credits->links() }}
+                    <div class="mt-2">
+                        {{ $credits->links() }}
+                    </div>
                     </div>
 
                 </div>

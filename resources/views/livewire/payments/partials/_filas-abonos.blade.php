@@ -25,21 +25,22 @@
     @endphp
     <tr class="fila-abono{{ $cuotaPagada ? ' abono-pagada' : '' }}" wire:key="abono-{{ $insId }}-{{ $i }}"
         @if($ab['tarde']) style="background-color:#fff3cd;" @endif>
-        <td style="{{ $stAb }}" class="text-center">{{ $n }}.{{ $i + 1 }}{!! $marcaN !!}</td>
-        <td colspan="{{ $tieneExc ? 4 : 3 }}" class="text-muted" style="white-space:normal; font-size:.9em;">{{ $nota }}</td>
-        <td style="{{ $stAb }}" class="text-end">{{ number_format($ab['cap'], 2) }}</td>
-        <td style="{{ $stAb }}" class="text-end">{{ number_format($ab['int'], 2) }}</td>
-        <td style="{{ $stAb }}" class="text-end">{{ number_format($ab['monto'], 2) }}</td>
-        <td style="{{ $stAb }}" class="text-end">{{ number_format($ab['saldo'], 2) }}</td>
+        {{-- data-label y clases: en el celular la pantalla de cobro apila el cronograma en tarjetas (tabla-apilable). --}}
+        <td style="{{ $stAb }}" class="text-center celda-cuota" data-label="Abono">{{ $n }}.{{ $i + 1 }}{!! $marcaN !!}</td>
+        <td colspan="{{ $tieneExc ? 4 : 3 }}" class="text-muted celda-nota" style="white-space:normal; font-size:.9em;">{{ $nota }}</td>
+        <td style="{{ $stAb }}" class="text-end" data-label="Pagado Cap.">{{ number_format($ab['cap'], 2) }}</td>
+        <td style="{{ $stAb }}" class="text-end" data-label="Pagado Int.">{{ number_format($ab['int'], 2) }}</td>
+        <td style="{{ $stAb }}" class="text-end" data-label="Pagado">{{ number_format($ab['monto'], 2) }}</td>
+        <td style="{{ $stAb }}" class="text-end" data-label="Saldo">{{ number_format($ab['saldo'], 2) }}</td>
         <td></td>
-        <td class="text-center"><span class="badge bg-success">Pagado</span></td>
-        <td style="{{ $stAb }}">
+        <td class="text-center celda-estado"><span class="badge bg-success">Pagado</span></td>
+        <td style="{{ $stAb }}" data-label="Fecha Pago">
             {{ $fechaAb }}
             @if($ab['hora'])
                 <small>{{ $ab['hora'] }}</small>
             @endif
         </td>
-        <td class="text-center" style="white-space:nowrap;">
+        <td class="text-center celda-acciones" style="white-space:nowrap;">
             @if($ab['recibo'])
                 <button type="button" class="btn btn-sm btn-secondary py-0 px-1"
                         title="Ver recibo" onclick="abrirRecibo(@js($ab['recibo']), @js(trim('Recibo · abono '.$fechaAb.' '.($ab['hora'] ?? ''))))">

@@ -70,9 +70,10 @@
                         </div>
                     </form>
 
-                    {{-- Tabla Desktop --}}
-                    <div class="table-responsive d-none d-md-block">
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px;">
+                    {{-- Tabla. 11/12/2026 (responsive): una sola versión. En celular la misma tabla se ve como tarjetas
+                         (.tabla-tarjetas); antes había un bloque de tarjetas aparte (d-md-none) con los mismos datos. --}}
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas" style="font-size: 11px;">
                             <thead class="bg-primary">
                                 <tr>
                                     <th class="text-center" width="40">Estado</th>
@@ -95,19 +96,19 @@
                                     $isIngreso = strtolower($concept->type) === 'ingreso';
                                     if ($isIngreso) { $ingo++; $num = $ingo; } else { $egrino++; $num = $egrino; }
                                 @endphp
-                                <tr onmouseover="this.style.backgroundColor='#CCFF66'"
+                                <tr class="{{ $isIngreso ? 'tarjeta-ok' : 'tarjeta-peligro' }}" onmouseover="this.style.backgroundColor='#CCFF66'"
                                     onmouseout="this.style.backgroundColor=''">
-                                    <td class="text-center">
+                                    <td class="text-center" data-label="Estado">
                                         @if($concept->status === 'active')
                                             <i class="ti ti-circle-check f-s-16 text-success"></i>
                                         @else
                                             <i class="ti ti-circle-x f-s-16 text-danger"></i>
                                         @endif
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center celda-indice">
                                         <span style="color: {{ $isIngreso ? 'black' : 'red' }}; font-weight: bold;">{{ $num }}</span>
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center" data-label="Código">
                                         @can('configuracion.conceptos')
                                             <a href="{{ route('settings.concepts.edit', $concept->id) }}" style="color: black;">
                                                 {{ $concept->code }}
@@ -116,17 +117,17 @@
                                             {{ $concept->code }}
                                         @endcan
                                     </td>
-                                    <td>{{ $concept->name }}</td>
-                                    <td class="text-center">
+                                    <td class="celda-titulo">{{ $concept->name }}</td>
+                                    <td class="text-center" data-label="Tipo">
                                         @if($isIngreso)
                                             <b style="color: black;">INGRESO</b>
                                         @else
                                             <span style="color: red;">EGRESO</span>
                                         @endif
                                     </td>
-                                    <td class="text-end">{{ number_format($concept->factor_ingreso, 2) }}</td>
-                                    <td class="text-end">{{ number_format($concept->factor_egreso, 2) }}</td>
-                                    <td class="text-center">
+                                    <td class="text-end" data-label="ING. S/">{{ number_format($concept->factor_ingreso, 2) }}</td>
+                                    <td class="text-end" data-label="EGR. S/">{{ number_format($concept->factor_egreso, 2) }}</td>
+                                    <td class="text-center celda-acciones">
                                         @can('configuracion.conceptos')
                                             <a href="{{ route('settings.concepts.edit', $concept->id) }}"
                                                class="btn btn-xs btn-success" style="padding: 2px 8px; font-size: 10px;">
@@ -148,54 +149,6 @@
                                 </tr>
                             </tfoot>
                         </table>
-                    </div>
-
-                    {{-- Cards Mobile --}}
-                    <div class="d-md-none">
-                        @php
-                            $ingoM = 0;
-                            $egrinoM = 0;
-                        @endphp
-                        @forelse($concepts as $concept)
-                            @php
-                                $isIngreso = strtolower($concept->type) === 'ingreso';
-                                if ($isIngreso) { $ingoM++; $numM = $ingoM; } else { $egrinoM++; $numM = $egrinoM; }
-                            @endphp
-                            <div class="card mb-2 shadow-sm {{ $isIngreso ? 'border-success' : 'border-danger' }}">
-                                <div class="card-body p-3">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
-                                        <h6 class="mb-0">
-                                            @if($isIngreso)
-                                                <b style="color: black;">INGRESO #{{ $numM }}</b>
-                                            @else
-                                                <span style="color: red; font-weight: bold;">EGRESO #{{ $numM }}</span>
-                                            @endif
-                                        </h6>
-                                        @if($concept->status === 'active')
-                                            <i class="ti ti-circle-check f-s-20 text-success"></i>
-                                        @else
-                                            <i class="ti ti-circle-x f-s-20 text-danger"></i>
-                                        @endif
-                                    </div>
-                                    <div class="row g-1" style="font-size: 12px;">
-                                        <div class="col-6"><b>Código:</b> {{ $concept->code }}</div>
-                                        <div class="col-12"><b>Nombre:</b> {{ $concept->name }}</div>
-                                        <div class="col-6"><b>ING. S/:</b> {{ number_format($concept->factor_ingreso, 2) }}</div>
-                                        <div class="col-6"><b>EGR. S/:</b> {{ number_format($concept->factor_egreso, 2) }}</div>
-                                    </div>
-                                    @can('configuracion.conceptos')
-                                        <div class="mt-2">
-                                            <a href="{{ route('settings.concepts.edit', $concept->id) }}" class="btn btn-xs btn-success" style="padding: 2px 8px; font-size: 10px;">Editar</a>
-                                        </div>
-                                    @endcan
-                                </div>
-                            </div>
-                        @empty
-                            <div class="text-center text-muted py-4">No se encontraron resultados</div>
-                        @endforelse
-                        <div class="text-center mt-2">
-                            <span class="badge bg-primary">Total: {{ $concepts->count() }}</span>
-                        </div>
                     </div>
                 </div>
             </div>
