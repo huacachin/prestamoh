@@ -197,13 +197,13 @@
                                     <td data-label="Usuario">{{ $expense->user?->username ?? $expense->user?->name ?? '-' }}</td>
                                     <td class="text-center" data-label="A">{{ $expense->reason }}</td>
                                     <td class="col-wrap celda-titulo" data-label="Motivo">{{ $expense->detail }}</td>
-                                    <td class="text-end fw-bold caja-monto" data-label="S/.">{{ number_format($expense->total, 2) }}</td>
+                                    <td class="text-end fw-bold celda-monto" data-label="S/.">{{ number_format($expense->total, 2) }}</td>
                                     <td class="text-center" data-label="T.Comp.">{{ $expense->document_type }}</td>
                                     <td data-label="Respons.">{{ $expense->in_charge }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="10" class="py-4 text-muted text-center celda-ancha">No se encontraron resultados</td>
+                                    <td colspan="10" class="py-4 text-muted text-center celda-vacia">No se encontraron resultados</td>
                                 </tr>
                             @endforelse
                             </tbody>
