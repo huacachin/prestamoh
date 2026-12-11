@@ -58,106 +58,70 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros: Buscar por --}}
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-3 py-1">
-                                <div class="d-flex flex-column">
-                                    <label class="form-label mb-1 small fw-semibold">BUSCAR X</label>
-                                    <div class="d-flex gap-2 flex-wrap">
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" wire:model="tipo" value="1" id="tipo1">
-                                            <label class="form-check-label" for="tipo1">A/</label>
-                                        </div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" wire:model="tipo" value="2" id="tipo2">
-                                            <label class="form-check-label" for="tipo2">Motivo</label>
-                                        </div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" wire:model="tipo" value="3" id="tipo3">
-                                            <label class="form-check-label" for="tipo3">Asesor</label>
-                                        </div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" wire:model="tipo" value="4" id="tipo4">
-                                            <label class="form-check-label" for="tipo4">Usuario</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Filtros. 23/10 (Antony): se aplican al pulsar Buscar (o Enter), ya no en cada tecla: con
+                         wire:model.live cada cambio de fecha disparaba la consulta y el redibujado completo, y
+                         un "desde" vacío a medias colgaba el navegador.
+                         11/12 (diseño robusto, piloto): la barra es la pieza común <x-filtros>, la misma de
+                         Ingresos. Aquí solo se dice qué campos y botones lleva; los anchos y el acomodo los
+                         decide la pieza (antes: min-width: min(250px, 100%); max-width: 400px; width:
+                         calc(50% - .25rem); max-width: 150px… escritos en cada campo). --}}
+                    <x-filtros>
+                        <x-filtros.buscar-por id="pagos-tipo" wire:model="tipo"
+                                              :opciones="[1 => 'A/', 2 => 'Motivo', 3 => 'Asesor', 4 => 'Usuario']">
+                            <input type="text" name="compra" autocomplete="off" class="form-control form-control-sm"
+                                   wire:model="compra" wire:keydown.enter="search"
+                                   placeholder="Ingrese el texto a buscar"
+                                   list="hist_reporte_pagos" data-search-history="reporte_pagos">
+                            <datalist id="hist_reporte_pagos" wire:ignore></datalist>
+                        </x-filtros.buscar-por>
 
-                    {{-- Filtros: texto + fechas. 23/10 (Antony): se aplican al pulsar Buscar (o Enter),
-                         ya no en cada tecla: con wire:model.live cada cambio de fecha disparaba la consulta
-                         y el redibujado completo, y un "desde" vacío a medias colgaba el navegador. --}}
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 py-1">
-                                {{-- 11/12 (responsive): en el celular el texto ocupa la fila y las dos fechas van
-                                     lado a lado (cada una la mitad, hasta sus 150 px de siempre). --}}
-                                <div class="flex-grow-1" style="min-width: min(250px, 100%); max-width:400px;">
-                                    <label class="form-label mb-0 small">Texto</label>
-                                    <input type="text" name="compra" autocomplete="off" class="form-control form-control-sm"
-                                           wire:model="compra" wire:keydown.enter="search"
-                                           placeholder="Ingrese el texto a buscar"
-       list="hist_reporte_pagos" data-search-history="reporte_pagos">
-<datalist id="hist_reporte_pagos" wire:ignore></datalist>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 150px;">
-                                    <label class="form-label mb-0 small">Fecha Inicio</label>
-                                    <input type="text" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model="fei" wire:keydown.enter="search">
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 150px;">
-                                    <label class="form-label mb-0 small">Fecha Fin</label>
-                                    <input type="text" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model="fef" wire:keydown.enter="search">
-                                </div>
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="search">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                                <a href="{{ route('exports.reports.payments', ['tipo' => $tipo, 'compra' => $compra, 'fei' => $desdeEfectivo, 'fef' => $hastaEfectivo, 'cliente' => $clienteId, 'credito' => $creditoId]) }}"
-                                   target="_blank"
-                                   class="btn btn-sm btn-success flex-shrink-0">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                                <button type="button" class="btn btn-sm btn-secondary flex-shrink-0" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-12"></i>
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-dark flex-shrink-0"
-                                        x-show="recibos.length > 0" x-cloak x-on:click="cerrarRecibos()">
-                                    <i class="ti ti-x"></i> Cerrar recibos (<span x-text="recibos.length"></span>)
-                                </button>
-                                <x-scroll-bottom-btn scrollable="#tabla-pagos-rep" />
-                            </div>
-                            @if($rangoRecortado)
-                                <div class="small text-warning py-1">
-                                    <i class="ti ti-alert-triangle"></i> Rango limitado a 3 meses ({{ $desdeEfectivo }} a {{ $hastaEfectivo }}): filtra por cliente o crédito para ver más.
-                                </div>
-                            @endif
-                            {{-- Filtro por crédito o cliente (26/09, viene del cronograma / ficha):
-                                 en su propia línea, alineado con los filtros. Con crédito, el reporte
-                                 trae SOLO los pagos de ese crédito. --}}
-                            @if($creditoFiltrado || $clienteFiltrado)
-                                <div class="d-flex align-items-center gap-2 py-1 small flex-wrap">
-                                    @if($creditoFiltrado)
-                                        <span class="text-muted">Crédito:</span>
-                                        <a href="{{ route('credits.show', $creditoFiltrado->id) }}" class="badge bg-dark text-decoration-none" style="font-size:11px;" title="Ir al crédito">
-                                            <i class="ti ti-file-invoice"></i> #{{ $creditoFiltrado->id }}
-                                        </a>
-                                    @endif
-                                    @if($clienteFiltrado)
-                                        <span class="text-muted">Cliente:</span>
-                                        <span class="badge bg-dark" style="font-size:11px;">
-                                            <i class="ti ti-user"></i> {{ $clienteFiltrado->fullName() }}
-                                        </span>
-                                    @endif
-                                    <a href="#" class="text-danger text-decoration-none" wire:click.prevent="quitarFiltro"
-                                       title="Quitar el filtro (vuelve al reporte de hoy)">
-                                        <i class="ti ti-x"></i> quitar filtro
-                                    </a>
-                                </div>
-                            @endif
+                        <x-filtros.campo etiqueta="Fecha Inicio" tipo="fecha" para="pagos-fei">
+                            <input type="text" id="pagos-fei" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model="fei" wire:keydown.enter="search">
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Fecha Fin" tipo="fecha" para="pagos-fef">
+                            <input type="text" id="pagos-fef" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model="fef" wire:keydown.enter="search">
+                        </x-filtros.campo>
+
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="search" />
+                            <x-boton accion="excel" target="_blank"
+                                     :href="route('exports.reports.payments', ['tipo' => $tipo, 'compra' => $compra, 'fei' => $desdeEfectivo, 'fef' => $hastaEfectivo, 'cliente' => $clienteId, 'credito' => $creditoId])" />
+                            <x-boton accion="imprimir" solo-icono onclick="window.print()" />
+                            <x-boton color="outline-dark" icono="x" x-show="recibos.length > 0" x-cloak x-on:click="cerrarRecibos()">
+                                Cerrar recibos (<span x-text="recibos.length"></span>)
+                            </x-boton>
+                            <x-scroll-bottom-btn scrollable="#tabla-pagos-rep" />
+                        </x-filtros.acciones>
+                    </x-filtros>
+                    @if($rangoRecortado)
+                        <div class="small text-warning py-1">
+                            <i class="ti ti-alert-triangle"></i> Rango limitado a 3 meses ({{ $desdeEfectivo }} a {{ $hastaEfectivo }}): filtra por cliente o crédito para ver más.
                         </div>
-                    </div>
+                    @endif
+                    {{-- Filtro por crédito o cliente (26/09, viene del cronograma / ficha):
+                         en su propia línea, alineado con los filtros. Con crédito, el reporte
+                         trae SOLO los pagos de ese crédito. --}}
+                    @if($creditoFiltrado || $clienteFiltrado)
+                        <div class="d-flex align-items-center gap-2 py-1 small flex-wrap">
+                            @if($creditoFiltrado)
+                                <span class="text-muted">Crédito:</span>
+                                <a href="{{ route('credits.show', $creditoFiltrado->id) }}" class="badge bg-dark text-decoration-none" style="font-size:11px;" title="Ir al crédito">
+                                    <i class="ti ti-file-invoice"></i> #{{ $creditoFiltrado->id }}
+                                </a>
+                            @endif
+                            @if($clienteFiltrado)
+                                <span class="text-muted">Cliente:</span>
+                                <span class="badge bg-dark" style="font-size:11px;">
+                                    <i class="ti ti-user"></i> {{ $clienteFiltrado->fullName() }}
+                                </span>
+                            @endif
+                            <a href="#" class="text-danger text-decoration-none" wire:click.prevent="quitarFiltro"
+                               title="Quitar el filtro (vuelve al reporte de hoy)">
+                                <i class="ti ti-x"></i> quitar filtro
+                            </a>
+                        </div>
+                    @endif
 
                     {{-- Tabla --}}
                     <style>
