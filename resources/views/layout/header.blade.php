@@ -12,9 +12,11 @@
                                 </span>
 
                                 {{-- Trigger visual de la paleta de comandos (cmd+k) --}}
+                                {{-- 11/12/2026 (responsive): también en el celular, solo la lupa
+                                     (antes d-none d-md-inline-flex: sin teclado no había cómo abrir la búsqueda). --}}
                                 <button type="button"
-                                        class="cmdk-trigger d-none d-md-inline-flex"
-                                        title="Buscar (Cmd+K)"
+                                        class="cmdk-trigger"
+                                        title="Buscar (Cmd+K)" aria-label="Buscar"
                                         onclick="window.dispatchEvent(new KeyboardEvent('keydown', {key: 'k', metaKey: true}))">
                                     <i class="ti ti-search"></i>
                                     <span>Buscar</span>
@@ -46,6 +48,11 @@
                                     font-size: 10px;
                                     font-family: 'Poppins', sans-serif;
                                     border: 0;
+                                }
+                                @media (max-width: 767.98px) {
+                                    .cmdk-trigger { min-width: 0; padding: 6px 9px; }
+                                    .cmdk-trigger i { font-size: 18px; opacity: 1; }
+                                    .cmdk-trigger span, .cmdk-trigger kbd { display: none; }
                                 }
                             </style>
 
