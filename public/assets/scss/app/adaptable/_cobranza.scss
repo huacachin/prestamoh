@@ -9,8 +9,8 @@
 
 // Tarjeta del celular con el aspecto de las de TaxiVan (newtaxivan,
 // app/_mobile-list-cards.scss): borde tenue, raya de color a la izquierda,
-// esquinas redondeadas y sombra suave. La raya es celeste (el del menú) y roja
-// en la cuota vencida.
+// esquinas redondeadas y sombra suave. La raya es celeste (el del menú), roja
+// en la cuota vencida y verde en la pagada (los tonos de la base).
 @mixin cobranza-tarjeta($radio: 14px) {
     border: 1px solid rgba(15, 23, 42, 0.08);
     border-left: 4px solid #009bdc;
@@ -35,7 +35,7 @@
 // estado. Se conservan los colores de negocio: la vencida en rojo
 // (table-danger), el abono tardío en amarillo (en línea) y la mora en
 // negro/ámbar/rojo. La cebra de escritorio (fila-par) no se lleva a la tarjeta.
-@media (max-width: $adaptable-sm) {
+@media screen and (max-width: $adaptable-sm) {
     // La caja lleva max-height: 500px en línea: en el celular, casi toda la pantalla.
     #tabla-cronograma {
         max-height: 75vh !important;
@@ -54,6 +54,11 @@
         &.table-danger {
             border-left-color: #dc2626;
             background-color: var(--bs-table-bg, #f8d7da);
+        }
+
+        // Cuota pagada: raya verde (la fila no lleva clase; lo dice su pastilla).
+        &:not(.fila-abono):has(> td.celda-estado > .badge.bg-success) {
+            border-left-color: #16a34a;
         }
 
         // La tarjeta es la que lleva el color: sin el fondo por celda de escritorio.
@@ -199,7 +204,7 @@
 // ---------------------------------------------------------------------------
 // Cada cuota es una tarjeta de dos renglones con la casilla a la izquierda; así
 // la columna editable de la mora no queda fuera de la vista.
-@media (max-width: $adaptable-sm) {
+@media screen and (max-width: $adaptable-sm) {
     #moraCuotasModal .modal-body > div[style*="max-height"],
     #moraAcumModal .modal-body > div[style*="max-height"] {
         max-height: 55vh !important;
@@ -286,24 +291,11 @@
 // (fechas, expediente, código, DNI) pasan por debajo. El orden de columnas no
 // cambia y en escritorio (≥ 1200 px) todo queda como estaba.
 $cobranza-ancho-n: 2rem;
+// Raya de CLIENTE: los mismos tonos opacos que la de N. en la base (tabla-fija-1).
 $cobranza-raya-cuerpo: #bdbdbd;
-$cobranza-raya-cabecera: #007fb4; // el azul del thead con el 18 % de negro de la raya de la base
+$cobranza-raya-cabecera: #007fb4;
 
-// La raya de la celda fija (base) es translúcida y cae 1 px fuera de la celda,
-// encima de lo que pasa por debajo: por ella asomaban puntitos del texto de las
-// columnas desplazadas. Aquí va opaca (gris en el cuerpo, azul oscuro en la
-// cabecera azul). Pedido a la base para todas las tablas.
-.tabla-cobranza.tabla-fija-1 {
-    > tbody > tr > td:first-child:not([colspan])::after {
-        background: $cobranza-raya-cuerpo;
-    }
-
-    > thead > tr > th:first-child:not([colspan])::after {
-        background: $cobranza-raya-cabecera;
-    }
-}
-
-@media (max-width: 1199.98px) {
+@media screen and (max-width: 1199.98px) {
     .tabla-cobranza.tabla-fija-1 {
         > thead > tr > th:first-child,
         > tbody > tr > td:first-child:not([colspan]) {
@@ -354,7 +346,7 @@ $cobranza-raya-cabecera: #007fb4; // el azul del thead con el 18 % de negro de l
 }
 
 // Filtros en el celular: Ejecutivo a todo el ancho, Estado y Código lado a lado.
-@media (max-width: $adaptable-sm) {
+@media screen and (max-width: $adaptable-sm) {
     .filtros-cobranza > div {
         width: auto !important;
         flex: 1 1 40%;

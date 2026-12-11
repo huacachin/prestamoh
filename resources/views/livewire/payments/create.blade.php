@@ -668,14 +668,14 @@
                (span de 12 columnas) se reparten de nuevo en la grilla de 6.
                Tableta: Expediente·Cliente | DNI·Ejecutivo·Moneda | Capital·Int. %·Interés |
                Total·Mor. %·Pago x día·Vencimiento. */
-            @media (min-width: 768px) and (max-width: 991.98px) {
+            @media screen and (min-width: 768px) and (max-width: 991.98px) {
                 .dato-band > .dato:nth-child(8) { grid-column: span 3 !important; }
                 .dato-band > .dato:nth-child(11) { grid-column: span 1 !important; }
             }
             /* Celular: Expediente·Cliente | DNI·Ejecutivo | Moneda·Capital·Int. % |
                Interés·Total | Mor. %·Pago x día·Vencimiento. Cliente y Ejecutivo pueden
                partirse en dos renglones en vez de cortarse con «…». */
-            @media (max-width: 767.98px) {
+            @media screen and (max-width: 767.98px) {
                 .dato-band > .dato:nth-child(3),
                 .dato-band > .dato:nth-child(4),
                 .dato-band > .dato:nth-child(8),
@@ -686,7 +686,7 @@
                 .dato-band > .dato:nth-child(2) .dato-val,
                 .dato-band > .dato:nth-child(4) .dato-val { white-space: normal; }
             }
-            @media (max-width: 575.98px) {
+            @media screen and (max-width: 575.98px) {
                 .dato-band { column-gap: 6px; }
                 .dato { padding: 3px 6px; }
             }
