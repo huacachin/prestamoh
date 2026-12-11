@@ -62,7 +62,7 @@
                     </div>
 
                     <div class="table-responsive tableFixHead">
-                        <table class="table table-bordered table-striped table-hover table-autofit" >
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas" >
                             <thead class="bg-primary">
                             <tr>
                                 <th>#</th>
@@ -78,17 +78,17 @@
                             <tbody>
                             @forelse($headquarters as $hq)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $hq->sort_order }}</td>
-                                    <td>{{ $hq->name }}</td>
-                                    <td>{{ $hq->activeUsers->pluck('username')->implode(', ') ?: '—' }}</td>
-                                    <td>
+                                    <td class="celda-indice">{{ $loop->iteration }}</td>
+                                    <td data-label="Orden">{{ $hq->sort_order }}</td>
+                                    <td class="celda-titulo">{{ $hq->name }}</td>
+                                    <td class="celda-ancha" data-label="Usuarios">{{ $hq->activeUsers->pluck('username')->implode(', ') ?: '—' }}</td>
+                                    <td data-label="Estado">
                                         <span class="badge {{ $hq->status === 'active' ? 'bg-success' : 'bg-secondary' }}">
                                             {{ $hq->status === 'active' ? 'Activo' : 'Inactivo' }}
                                         </span>
                                     </td>
                                     @can('configuracion.sucursales')
-                                    <td>
+                                    <td class="celda-acciones">
                                         <a href="{{ route('settings.headquarters.edit', $hq->id) }}">
                                             <i class="ti ti-edit f-s-18 text-success" style="cursor:pointer"></i>
                                         </a>
