@@ -25,6 +25,18 @@
 
 
 
+// >>-- 00 Preferencias del tema --<<
+// 11/12/2026: getLocalStorageItem / setLocalStorageItem vivían en customizer.js,
+// que dejó de cargarse en la purga del 21/08 (827cff7). Sin ellas el arranque de
+// este archivo lanzaba "getLocalStorageItem is not defined" en todas las
+// pantallas y el botón de la luna fallaba a medio camino. El sistema no tiene
+// personalizador: se devuelve siempre el valor por defecto y no se guarda nada,
+// que es lo que ya pasaba en la práctica.
+function getLocalStorageItem(key, defaultValue) {
+  return defaultValue === undefined ? null : defaultValue;
+}
+function setLocalStorageItem() {}
+
 // >>-- 01 Flag  Icon Js --<<
 // Horizontal Nav css
 let navBar = $(".main-nav");
