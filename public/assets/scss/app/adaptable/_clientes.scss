@@ -41,13 +41,16 @@ td.celda-texto.texto-balanceado {
 // Alta de cliente (livewire/clients/create)
 // ---------------------------------------------------------------------------
 
+// Las reglas de celular van en `@media screen`: al imprimir en A4 (unos 720 px)
+// Chrome aplicaría las de max-width, y la ficha del cliente se imprime.
+
 // Correo en partes (usuario @ dominio [otro]). Con la letra de 16 px del teléfono
 // el desplegable de 150 px (en línea) cortaba «— dominio —» y «@HOTMAIL.COM», y
 // ensancharlo dejaba al usuario sin sitio. En el teléfono el dominio (y el
 // dominio escrito a mano) bajan a su propio renglón a todo el ancho. Desde 576
 // px queda como estaba. (.input-group en el selector: tiene que ganarle a
 // `.input-group > .form-select { flex: 1 1 auto }` de Bootstrap.)
-@media (max-width: 575.98px) {
+@media screen and (max-width: 575.98px) {
     .input-group.correo-partes > .input-group-text {
         border-top-right-radius: var(--bs-border-radius-sm) !important;
         border-bottom-right-radius: var(--bs-border-radius-sm) !important;
@@ -105,11 +108,44 @@ td.celda-texto.texto-balanceado {
 // Seguimiento de expedientes (livewire/clients/seguimiento)
 // ---------------------------------------------------------------------------
 
-// En tableta (576 a 991 px) la tabla no cabe y el avance y el botón del paso que
-// sigue quedaban fuera de la caja: cada préstamo va como tarjeta, de a dos por
-// renglón. Por debajo de 576 px la apila la .tabla-apilable común (una por
-// renglón); desde 992 px es la tabla de siempre.
-@media (min-width: 576px) and (max-width: 991.98px) {
+// Tarjetas de seguimiento y de avales (< 768 px, .tabla-tarjetas): su única
+// acción es un botón con texto («Documentos →», «Eliminar»). La base sube la
+// acción única arriba a la derecha y le deja al título 44 px (lo que mide el
+// botón cuadrado de ícono): el botón con texto tapaba el nombre. Aquí va al
+// último renglón, a la derecha, y el título usa todo el ancho (la clase repetida
+// es para ganarle a ese padding-right con !important de la base).
+// En seguimiento la celda también trae «Completo» (insignia, sin botón), que la
+// base escondería: se ve. Y el DNI bajo el nombre va en letra normal.
+@media screen and (max-width: 767.98px) {
+    table.tabla-tarjetas.tabla-tarjetas:is(.seg-tabla, .avales-tabla) > tbody > tr:has(> td.celda-acciones) {
+        > td.celda-acciones {
+            position: static !important;
+            margin-left: auto !important;
+        }
+
+        > td.celda-titulo.celda-titulo.celda-titulo.celda-titulo.celda-titulo {
+            padding-right: 0 !important;
+        }
+    }
+
+    table.tabla-tarjetas.tabla-tarjetas.seg-tabla > tbody > tr {
+        > td.celda-acciones {
+            display: flex !important;
+        }
+
+        > td.celda-titulo .text-muted {
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+    }
+}
+
+// Por debajo de 768 px cada préstamo es una tarjeta de la .tabla-tarjetas común
+// (una por renglón). De 768 a 991 px la tabla todavía no cabe (el avance y el
+// botón del paso que sigue quedaban fuera de la caja): tarjetas de a dos por
+// renglón, con el mismo marco. Desde 992 px es la tabla de siempre.
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
     .seg-tabla {
         display: block;
 
@@ -125,10 +161,12 @@ td.celda-texto.texto-balanceado {
 
         > tbody > tr {
             display: block;
-            border: 1px solid #dee2e6;
-            border-radius: 6px;
-            padding: 4px 8px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-left: 4px solid #009bdc;
+            border-radius: 14px;
+            padding: 10px 14px;
             background: #fff;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
         }
 
         > tbody > tr > td {
@@ -143,8 +181,12 @@ td.celda-texto.texto-balanceado {
 
         > tbody > tr > td[data-label]::before {
             content: attr(data-label) ": ";
-            font-weight: 600;
-            color: #6c757d;
+            font-weight: 500;
+            opacity: 0.65;
+        }
+
+        > tbody > tr > td.celda-titulo::before {
+            content: none;
         }
 
         > tbody > tr > td.celda-acciones {
@@ -159,16 +201,17 @@ td.celda-texto.texto-balanceado {
 
 // De 576 a 991 px Bootstrap deja el .modal-lg en 500 px y el historial se
 // desplazaba de lado (el compromiso de pago quedaba fuera): ocupa el ancho.
-@media (min-width: 576px) and (max-width: 991.98px) {
+@media screen and (min-width: 576px) and (max-width: 991.98px) {
     #notifModal .modal-dialog.modal-lg {
         max-width: calc(100vw - 2rem);
     }
 }
 
-// En el teléfono cada notificación es una tarjeta (.tabla-apilable): el crédito
-// y las cuotas vencidas van al lado de su dato, no centrados en un renglón aparte.
-@media (max-width: 575.98px) {
-    #notifModal .tabla-apilable .badge.d-block {
+// Por debajo de 768 px cada notificación es una tarjeta (.tabla-tarjetas): el
+// crédito y las cuotas vencidas van al lado de su dato, no centrados en un
+// renglón aparte.
+@media screen and (max-width: 767.98px) {
+    #notifModal .tabla-tarjetas .badge.d-block {
         display: inline-block !important;
         margin: 0 0 0 0.25rem !important;
     }

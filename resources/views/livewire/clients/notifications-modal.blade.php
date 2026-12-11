@@ -81,7 +81,7 @@
                         <p class="text-muted small mb-0">Aún no se han enviado notificaciones a este cliente.</p>
                     @else
                         <div class="table-responsive">
-                            <table class="table table-sm table-bordered align-middle tabla-apilable" style="font-size:12px;">
+                            <table class="table table-sm table-bordered align-middle tabla-tarjetas" style="font-size:12px;">
                                 <thead class="bg-primary">
                                     <tr>
                                         <th class="text-center" style="width:34px;">#</th>
@@ -111,7 +111,7 @@
                                                 </span>
                                             @endif
                                         </td>
-                                        <td class="celda-texto" data-label="Mensaje" style="max-width: 320px;">
+                                        <td class="celda-texto celda-ancha" data-label="Mensaje" style="max-width: 320px;">
                                             @if(mb_strlen($n->mensaje) > 50)
                                                 <span data-bs-toggle="tooltip" data-bs-placement="top"
                                                       data-bs-custom-class="notif-tooltip"
@@ -123,7 +123,7 @@
                                             @endif
                                         </td>
                                         <td class="text-center" data-label="Usuario">{{ $n->usuario ?? $n->usuario_name ?? '—' }}</td>
-                                        <td class="celda-texto" data-label="Compromiso de pago">
+                                        <td class="celda-texto celda-ancha" data-label="Compromiso de pago">
                                             {{-- Compromisos MÚLTIPLES por notificación (ej. "25/08
                                                  paga 2 cuotas" + "30/08 paga 3"), todos editables --}}
                                             @foreach($compromisos[$n->id] ?? [] as $comp)

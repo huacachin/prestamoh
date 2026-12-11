@@ -114,7 +114,7 @@
                 </div>
             @else
                 <div class="table-responsive">
-                    <table class="table table-sm table-hover seg-tabla tabla-apilable mb-2" style="--celda-texto-min: 7rem;">
+                    <table class="table table-sm table-hover seg-tabla tabla-tarjetas mb-2" style="--celda-texto-min: 7rem;">
                         <thead>
                             <tr>
                                 <th>Exp.</th>
@@ -139,13 +139,13 @@
                                 @endphp
                                 <tr wire:key="seg-{{ $client->id }}-{{ $fila['credito']?->id ?? 0 }}">
                                     <td data-label="Exp.">{{ $client->expediente ?? $client->id }}</td>
-                                    <td class="celda-texto" data-label="Cliente">
+                                    <td class="celda-texto celda-titulo" data-label="Cliente">
                                         <a href="{{ $ficha }}" class="fw-bold">{{ $client->fullName() }}</a>
                                         <div class="text-muted">{{ $client->documento }}</div>
                                     </td>
                                     <td class="celda-texto" data-label="T. Crédito">{{ $client->zona ?: '—' }}</td>
                                     <td class="celda-texto" data-label="Asesor">{{ $client->asesor?->name ?? '—' }}</td>
-                                    <td data-label="Préstamo">
+                                    <td class="celda-ancha" data-label="Préstamo">
                                         @if($fila['credito'])
                                             #{{ $fila['credito']->id }}
                                             <div class="text-muted">{{ $fila['credito']->fecha_prestamo?->format('d/m/Y') }} · S/ {{ number_format((float) $fila['credito']->importe, 2) }}</div>
@@ -153,7 +153,7 @@
                                             <span class="text-muted">Sin préstamo activo</span>
                                         @endif
                                     </td>
-                                    <td data-label="Avance">
+                                    <td class="celda-ancha" data-label="Avance">
                                         <div class="seg-avance">
                                             <span class="seg-puntos">
                                                 @foreach($ruta['pasos'] as $p)
