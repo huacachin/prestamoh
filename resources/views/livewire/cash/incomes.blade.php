@@ -47,8 +47,10 @@
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
                     {{-- Filtros. 11/12 (diseño robusto, piloto): la barra es la pieza común <x-filtros>. Aquí solo
-                         se dice qué campos y botones lleva; cuánto mide cada uno y cómo se acomodan lo decide
-                         la pieza según el espacio (antes: col-12 col-md-6 col-xl-5, col-6 col-md-3 col-xl-2…). --}}
+                         se dice qué campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se
+                         ven lo decide la pieza según el espacio (antes: col-12 col-md-6 col-xl-5, col-6
+                         col-md-3 col-xl-2…). Buscar va con los campos; lo que actúa sobre la tabla (Excel,
+                         recorrerla, «Agregar Nuevo»), a la derecha. --}}
                     <form wire:submit.prevent="$refresh">
                         <x-filtros>
                             <x-filtros.buscar-por id="ingresos-tipo" wire:model.defer="tipo"
@@ -63,26 +65,32 @@
                                 <datalist id="incomes_search_hist" wire:ignore></datalist>
                             </x-filtros.buscar-por>
 
-                            <x-filtros.campo etiqueta="Fecha Inicio" tipo="fecha" para="ingresos-fei">
-                                <input type="text" id="ingresos-fei" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model.defer="fei">
-                            </x-filtros.campo>
-
-                            <x-filtros.campo etiqueta="Fecha Fin" tipo="fecha" para="ingresos-fef">
-                                <input type="text" id="ingresos-fef" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model.defer="fef">
-                            </x-filtros.campo>
+                            <x-filtros.rango para="ingresos-fei">
+                                <x-slot:desde>
+                                    <input type="text" id="ingresos-fei" name="fei" autocomplete="off" aria-label="Desde" class="form-control form-control-sm dates" wire:model.defer="fei">
+                                </x-slot:desde>
+                                <x-slot:hasta>
+                                    <input type="text" id="ingresos-fef" name="fef" autocomplete="off" aria-label="Hasta" class="form-control form-control-sm dates" wire:model.defer="fef">
+                                </x-slot:hasta>
+                            </x-filtros.rango>
 
                             <x-filtros.acciones>
                                 <x-boton accion="buscar" type="submit" />
-                                @can('caja.ingresos')
-                                    <x-boton accion="nuevo" :href="route('cash.incomes.create')" />
-                                @endcan
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
                                 <x-boton accion="excel" target="_blank"
                                          :href="route('exports.incomes', ['tipo' => $tipo, 'compra' => $compra, 'fei' => $fei, 'fef' => $fef])" />
                                 {{-- 18/09 (Antony): dos botones explícitos para recorrer la tabla,
                                      que tiene su propio scroll (max-height 70vh). Antes era uno
                                      flotante que alternaba y caía sobre el menú lateral. --}}
-                                <x-scroll-bottom-btn scrollable="#incomesTable" dir="down" />
-                                <x-scroll-bottom-btn scrollable="#incomesTable" dir="up" />
+                                <div class="btn-group" role="group" aria-label="Recorrer la tabla">
+                                    <x-scroll-bottom-btn scrollable="#incomesTable" dir="down" />
+                                    <x-scroll-bottom-btn scrollable="#incomesTable" dir="up" />
+                                </div>
+                                @can('caja.ingresos')
+                                    <x-boton accion="nuevo" :href="route('cash.incomes.create')" />
+                                @endcan
                             </x-filtros.acciones>
                         </x-filtros>
                     </form>

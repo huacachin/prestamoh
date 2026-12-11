@@ -1,6 +1,7 @@
 @props([
     'etiqueta' => null,
-    // fecha | corto (mes, año, estado) | medio (asesor, usuario, sede) | largo (texto libre)
+    // fecha (una sola) | corto (mes, año, estado) | medio (asesor, usuario, sede) | largo (texto libre)
+    // | casilla (una casilla de verificación con su texto, sin rótulo arriba)
     'tipo' => 'medio',
     // id del control: así tocar el rótulo lleva al campo
     'para' => null,

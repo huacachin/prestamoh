@@ -62,9 +62,10 @@
                          wire:model.live cada cambio de fecha disparaba la consulta y el redibujado completo, y
                          un "desde" vacío a medias colgaba el navegador.
                          11/12 (diseño robusto, piloto): la barra es la pieza común <x-filtros>, la misma de
-                         Ingresos. Aquí solo se dice qué campos y botones lleva; los anchos y el acomodo los
-                         decide la pieza (antes: min-width: min(250px, 100%); max-width: 400px; width:
-                         calc(50% - .25rem); max-width: 150px… escritos en cada campo). --}}
+                         Ingresos. Aquí solo se dice qué campos y botones lleva; los anchos, el acomodo y el
+                         aspecto los decide la pieza (antes: min-width: min(250px, 100%); max-width: 400px;
+                         width: calc(50% - .25rem); max-width: 150px… escritos en cada campo). Buscar va con
+                         los campos; lo que actúa sobre la tabla, a la derecha. --}}
                     <x-filtros>
                         <x-filtros.buscar-por id="pagos-tipo" wire:model="tipo"
                                               :opciones="[1 => 'A/', 2 => 'Motivo', 3 => 'Asesor', 4 => 'Usuario']">
@@ -75,16 +76,20 @@
                             <datalist id="hist_reporte_pagos" wire:ignore></datalist>
                         </x-filtros.buscar-por>
 
-                        <x-filtros.campo etiqueta="Fecha Inicio" tipo="fecha" para="pagos-fei">
-                            <input type="text" id="pagos-fei" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model="fei" wire:keydown.enter="search">
-                        </x-filtros.campo>
-
-                        <x-filtros.campo etiqueta="Fecha Fin" tipo="fecha" para="pagos-fef">
-                            <input type="text" id="pagos-fef" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model="fef" wire:keydown.enter="search">
-                        </x-filtros.campo>
+                        <x-filtros.rango para="pagos-fei">
+                            <x-slot:desde>
+                                <input type="text" id="pagos-fei" name="fei" autocomplete="off" aria-label="Desde" class="form-control form-control-sm dates" wire:model="fei" wire:keydown.enter="search">
+                            </x-slot:desde>
+                            <x-slot:hasta>
+                                <input type="text" id="pagos-fef" name="fef" autocomplete="off" aria-label="Hasta" class="form-control form-control-sm dates" wire:model="fef" wire:keydown.enter="search">
+                            </x-slot:hasta>
+                        </x-filtros.rango>
 
                         <x-filtros.acciones>
                             <x-boton accion="buscar" wire:click="search" />
+                        </x-filtros.acciones>
+
+                        <x-filtros.acciones lado="derecha">
                             <x-boton accion="excel" target="_blank"
                                      :href="route('exports.reports.payments', ['tipo' => $tipo, 'compra' => $compra, 'fei' => $desdeEfectivo, 'fef' => $hastaEfectivo, 'cliente' => $clienteId, 'credito' => $creditoId])" />
                             <x-boton accion="imprimir" solo-icono onclick="window.print()" />

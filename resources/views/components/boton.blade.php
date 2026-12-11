@@ -10,7 +10,9 @@
 ])
 {{-- Botón de acción (diseño robusto, piloto del 11/12/2026). El color y el ícono de cada acción se
      definen aquí y en ningún otro lado: antes cada pantalla elegía los suyos (Buscar era azul en 15
-     pantallas y negro en 9). El texto del slot reemplaza al estándar. --}}
+     pantallas y negro en 9). El texto del slot reemplaza al estándar. El texto va en su propio
+     <span class="boton-texto"> y la acción queda como clase (boton-excel…): así la barra de filtros
+     puede dejar solo el ícono cuando de verdad no hay sitio. --}}
 @php
     $estandar = [
         'buscar' => ['primary', 'search', 'Buscar'],
@@ -31,7 +33,7 @@
         $propios += ['title' => $rotulo, 'aria-label' => $rotulo];
     }
 @endphp
-<{{ $etiqueta }} {{ $attributes->merge($propios)->class(['btn', 'btn-sm', "btn-{$color}", 'btn-icono' => $soloIcono]) }}>
-    @if($icono)<i class="ti ti-{{ $icono }} f-s-12"></i>@endif
-    @unless($soloIcono){{ $texto }}@endunless
+<{{ $etiqueta }} {{ $attributes->merge($propios)->class(['btn', 'btn-sm', "btn-{$color}", "boton-{$accion}" => $accion, 'btn-icono' => $soloIcono]) }}>
+    @if($icono)<i class="ti ti-{{ $icono }} f-s-12" aria-hidden="true"></i>@endif
+    @unless($soloIcono)<span class="boton-texto">{{ $texto }}</span>@endunless
 </{{ $etiqueta }}>
