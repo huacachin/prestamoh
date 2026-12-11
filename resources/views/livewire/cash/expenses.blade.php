@@ -117,14 +117,17 @@
                         $hoy = now()->format('Y-m-d');
                     @endphp
 
-                    {{-- Tabla en todos los anchos (11/12, responsive): en celular se desplaza dentro
-                         de su caja con la primera columna fija (tabla-fija-1). Desde el 18/09 el
-                         contenedor había perdido su </div> de cierre y las tarjetas de celular quedaban
-                         dentro de este d-none: en el celular no se veía ningún egreso. --}}
+                    {{-- 11/12 (responsive): una sola tabla para todos los anchos. Por debajo de 768 px
+                         cada fila es una tarjeta (tabla-tarjetas + data-label; título = Motivo, monto
+                         destacado, editar y fotos abajo) y el pie, un resumen al final; entre 768 y 1199
+                         la tabla se desplaza con la primera columna fija (tabla-fija-1). Desde el 18/09 el
+                         contenedor había perdido su </div> de cierre y las tarjetas de celular, que eran
+                         un bloque aparte (sin cámara), quedaban dentro de este d-none: en el celular no
+                         se veía ningún egreso. --}}
                     <div class="position-relative">
                     @include('livewire.partials._tope-filas')
                         <div id="expensesTable" class="table-responsive" style="max-height: 70vh; overflow: auto;">
-                        <table class="table table-bordered table-hover table-autofit expenses-legacy tabla-fija-1">
+                        <table class="table table-bordered table-hover table-autofit expenses-legacy tabla-fija-1 tabla-tarjetas">
                             <thead style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th class="text-center" style="background:#949696;">Op.</th>
@@ -158,15 +161,15 @@
                                     :class="{ 'fila-sel': selectedId === {{ $expense->id }} }"
                                     onmouseover="this.style.backgroundColor='#CCFF66'"
                                     onmouseout="this.style.backgroundColor=this.getAttribute('data-bg')">
-                                    <td class="text-center">
+                                    <td class="text-center celda-acciones" data-label="Op.">
                                         @if($canEdit)
                                             <a href="{{ route('cash.expenses.edit', $expense->id) }}" title="Editar">
                                                 <i class="ti ti-edit f-s-16 text-primary"></i>
                                             </a>
                                         @endif
                                     </td>
-                                    <td class="text-center">{{ $loop->iteration }}</td>
-                                    <td class="text-center">
+                                    <td class="text-center celda-indice" data-label="N°">{{ $loop->iteration }}</td>
+                                    <td class="text-center celda-acciones" data-label="Adjuntos">
                                         @if(isset($galleries[$expense->id]))
                                             {{-- Tiene fotos → abre el lightbox inline. Los items se pasan
                                                  inline (no en un mapa de x-data) para que Livewire los
@@ -190,17 +193,17 @@
                                             </a>
                                         @endif
                                     </td>
-                                    <td class="text-center col-fecha">{{ $expense->date?->format('d/m/Y') }}</td>
-                                    <td>{{ $expense->user?->username ?? $expense->user?->name ?? '-' }}</td>
-                                    <td class="text-center">{{ $expense->reason }}</td>
-                                    <td class="col-wrap">{{ $expense->detail }}</td>
-                                    <td class="text-end fw-bold">{{ number_format($expense->total, 2) }}</td>
-                                    <td class="text-center">{{ $expense->document_type }}</td>
-                                    <td>{{ $expense->in_charge }}</td>
+                                    <td class="text-center col-fecha" data-label="Fecha">{{ $expense->date?->format('d/m/Y') }}</td>
+                                    <td data-label="Usuario">{{ $expense->user?->username ?? $expense->user?->name ?? '-' }}</td>
+                                    <td class="text-center" data-label="A">{{ $expense->reason }}</td>
+                                    <td class="col-wrap celda-titulo" data-label="Motivo">{{ $expense->detail }}</td>
+                                    <td class="text-end fw-bold caja-monto" data-label="S/.">{{ number_format($expense->total, 2) }}</td>
+                                    <td class="text-center" data-label="T.Comp.">{{ $expense->document_type }}</td>
+                                    <td data-label="Respons.">{{ $expense->in_charge }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="10" class="py-4 text-muted text-center">No se encontraron resultados</td>
+                                    <td colspan="10" class="py-4 text-muted text-center celda-ancha">No se encontraron resultados</td>
                                 </tr>
                             @endforelse
                             </tbody>
@@ -290,14 +293,14 @@
                         }
                         /* Fecha: un poco más de aire. */
                         .expenses-legacy th.col-fecha, .expenses-legacy td.col-fecha { min-width: 92px; }
-                        /* tfoot legacy: texto negro sobre fondo claro (no azul) */
+                        /* tfoot legacy: texto negro sobre fondo claro (no azul). 11/12: cómo se fija el pie
+                           según el ancho y el alto: adaptable/_caja.scss */
                         .expenses-legacy tfoot.expenses-foot td {
                             color: #000;
                             background-color: #F2F2EC;
                             position: -webkit-sticky;
                             position: sticky;
                             bottom: 0;
-                            left: auto; /* 11/12: el pie no se fija a la izquierda con tabla-fija-1 (su primera celda ocupa siete columnas) */
                             z-index: 3;
                         }
                                             </style>

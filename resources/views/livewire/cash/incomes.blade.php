@@ -117,14 +117,17 @@
                         $hoy = now()->format('Y-m-d');
                     @endphp
 
-                    {{-- Tabla en todos los anchos (11/12, responsive): en celular se desplaza dentro
-                         de su caja con la primera columna fija (tabla-fija-1). Desde el 18/09 el
-                         contenedor había perdido su </div> de cierre y las tarjetas de celular quedaban
-                         dentro de este d-none: en el celular no se veía ningún ingreso. --}}
+                    {{-- 11/12 (responsive): una sola tabla para todos los anchos. Por debajo de 768 px
+                         cada fila es una tarjeta (tabla-tarjetas + data-label; título = A, monto destacado,
+                         editar y fotos abajo) y el pie, un resumen al final; entre 768 y 1199 la tabla se
+                         desplaza con la primera columna fija (tabla-fija-1). Desde el 18/09 el contenedor
+                         había perdido su </div> de cierre y las tarjetas de celular, que eran un bloque
+                         aparte (sin cámara y con otra regla de edición), quedaban dentro de este d-none:
+                         en el celular no se veía ningún ingreso. --}}
                     <div class="position-relative">
                     @include('livewire.partials._tope-filas')
                         <div id="incomesTable" class="table-responsive" style="max-height: 70vh; overflow: auto;">
-                        <table class="table table-bordered table-hover table-autofit incomes-legacy tabla-fija-1">
+                        <table class="table table-bordered table-hover table-autofit incomes-legacy tabla-fija-1 tabla-tarjetas">
                             <thead style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th class="text-center" style="background:#949696;">Op</th>
@@ -158,15 +161,15 @@
                                     :class="{ 'fila-sel': selectedId === {{ $row['id'] }} }"
                                     onmouseover="this.style.backgroundColor='#CCFF66'"
                                     onmouseout="this.style.backgroundColor=this.getAttribute('data-bg')">
-                                    <td class="text-center">
+                                    <td class="text-center celda-acciones" data-label="Op">
                                         @if($canEdit)
                                             <a href="{{ route('cash.incomes.edit', $row['id']) }}" title="Editar">
                                                 <i class="ti ti-edit f-s-16 text-primary"></i>
                                             </a>
                                         @endif
                                     </td>
-                                    <td class="text-center">{{ $loop->iteration }}</td>
-                                    <td class="text-center">
+                                    <td class="text-center celda-indice" data-label="N°">{{ $loop->iteration }}</td>
+                                    <td class="text-center celda-acciones" data-label="Adjuntos">
                                         @if($row['kind'] === 'income')
                                             @if(isset($galleries[$row['id']]))
                                                 {{-- Tiene fotos → abre el lightbox inline. Items inline
@@ -192,16 +195,16 @@
                                             @endif
                                         @endif
                                     </td>
-                                    <td class="text-center col-fecha">{{ $row['date']?->format('d/m/Y') }}</td>
-                                    <td>{{ $row['usuario'] }}</td>
-                                    <td>{{ $row['asesor'] }}</td>
-                                    <td class="text-center">{{ $row['reason'] }}</td>
-                                    <td class="col-wrap">{{ $row['detail'] }}</td>
-                                    <td class="text-end fw-bold">{{ number_format($row['total'], 2) }}</td>
+                                    <td class="text-center col-fecha" data-label="Fecha">{{ $row['date']?->format('d/m/Y') }}</td>
+                                    <td data-label="Usuario">{{ $row['usuario'] }}</td>
+                                    <td data-label="Asesor">{{ $row['asesor'] }}</td>
+                                    <td class="text-center celda-titulo" data-label="A">{{ $row['reason'] }}</td>
+                                    <td class="col-wrap celda-ancha" data-label="Motivo">{{ $row['detail'] }}</td>
+                                    <td class="text-end fw-bold caja-monto" data-label="S/.">{{ number_format($row['total'], 2) }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="9" class="py-4 text-muted text-center">No se encontraron resultados</td>
+                                    <td colspan="9" class="py-4 text-muted text-center celda-ancha">No se encontraron resultados</td>
                                 </tr>
                             @endforelse
                             </tbody>
@@ -316,30 +319,7 @@
                             bottom: 0;
                             z-index: 3;
                         }
-                        /* 11/12 (responsive): el pie queda fijo abajo de la caja con sus filas una sobre
-                           otra. Antes todas las celdas iban a bottom:0 y las 6-7 filas se encimaban en la
-                           última línea: el bloque «Total» (cinco columnas de ancho y seis filas de alto)
-                           tapaba las primeras columnas de las últimas filas y los totales se leían
-                           encimados. Cada fila sube lo que miden las de abajo (21 px: interlineado y
-                           relleno fijos aquí para que el cálculo no dependa de la regla global de
-                           celdas). Con border-collapse, Chrome deja rendijas de 1 px entre las celdas
-                           fijas por donde se ve el texto de las filas de abajo (también si se fija el
-                           <tfoot> entero): el contorno del color de la grilla las tapa y se ve como el
-                           borde de siempre. */
-                        .incomes-legacy tfoot.incomes-foot td {
-                            line-height: 18px;
-                            padding-top: 1px !important;
-                            padding-bottom: 1px !important;
-                            outline: 1px solid var(--bs-table-border-color, #dee2e6);
-                            left: auto; /* «Total» no se fija a la izquierda con tabla-fija-1 */
-                        }
-                        .incomes-legacy tfoot.incomes-foot tr:nth-last-child(2) > td { bottom: 21px; }
-                        .incomes-legacy tfoot.incomes-foot tr:nth-last-child(3) > td { bottom: 42px; }
-                        .incomes-legacy tfoot.incomes-foot tr:nth-last-child(4) > td { bottom: 63px; }
-                        .incomes-legacy tfoot.incomes-foot tr:nth-last-child(5) > td { bottom: 84px; }
-                        .incomes-legacy tfoot.incomes-foot tr:nth-last-child(6) > td { bottom: 105px; }
-                        .incomes-legacy tfoot.incomes-foot tr:nth-last-child(7) > td { bottom: 126px; }
-                        .incomes-legacy tfoot.incomes-foot tr:first-child > td[rowspan] { bottom: 0; }
+                        /* 11/12: cómo se fija el pie según el ancho y el alto: adaptable/_caja.scss */
                                             </style>
 
                 </div>

@@ -6,3 +6,204 @@
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
 // ============================================================================
+
+// Listados de Ingresos y Egresos (livewire/cash/incomes.blade.php y
+// expenses.blade.php): una sola tabla .tabla-tarjetas. Por debajo de 768 px cada
+// fila es una tarjeta (aspecto común de la base) y el pie, un resumen al final;
+// desde 768 es la tabla de siempre, con la primera columna fija hasta 1199
+// (tabla-fija-1) y el pie fijo abajo de su caja.
+
+// ---------------------------------------------------------------------------
+// 1. Pie (tfoot) en la tabla (≥ 768 px)
+// ---------------------------------------------------------------------------
+//
+// La tabla vive en una caja con alto tope (70vh) y el <style> de la vista deja
+// cada celda del pie en `position: sticky; bottom: 0`. Así las 6-7 filas de
+// totales se encimaban en la última línea: en ingresos el bloque «Total»
+// (5 columnas × 6 filas) tapaba las primeras columnas de las últimas filas y los
+// importes se leían encimados; en egresos solo se veía «Fijos Total».
+//
+// · Alto suficiente (≥ 700 px): el pie entero queda fijo abajo, cada fila subida
+//   lo que miden las de abajo. Las filas del pie son solo texto en una línea:
+//   miden 21 px con o sin táctil (interlineado y relleno fijados aquí para no
+//   depender de la regla global de celdas ni del alto táctil de botones).
+// · Pantalla baja (< 700 px de alto, p. ej. un portátil 1366×768 con el
+//   navegador abierto): egresos deja fija solo «Fijos Total», como antes;
+//   ingresos, ninguna (su última fila es Mora y sola no dice nada).
+//
+// tabla-fija-1: en ingresos, las filas 2-7 del pie empiezan en la columna 6
+// porque «Total» las ocupa con rowspan; su primera celda («Fijos», «Otros»…) no
+// tiene colspan y la base la fijaría a la izquierda, encima de «Total». Aquí no
+// se fija ninguna celda del pie a la izquierda.
+//
+// Con border-collapse, Chrome deja rendijas de 1 px entre celdas fijas por las
+// que asoma el texto de las filas que pasan por debajo (también si se fija el
+// <tfoot> entero): el contorno del color de la grilla las tapa.
+//
+// Especificidad (0,3,3): gana al <style> de la vista (0,2,2, que va después en la
+// cascada) y a la regla de tabla-fija-1 (0,3,2).
+
+$caja-pie-fila: 21px; // 18 px de interlineado + 2 px de relleno + 1 px de borde
+
+.incomes-legacy.tabla-fija-1 > tfoot.incomes-foot > tr > td,
+.expenses-legacy.tabla-fija-1 > tfoot.expenses-foot > tr > td {
+    position: static;
+    left: auto;
+    z-index: auto;
+
+    &::after {
+        content: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .incomes-legacy.tabla-fija-1 > tfoot.incomes-foot > tr > td,
+    .expenses-legacy.tabla-fija-1 > tfoot.expenses-foot > tr > td {
+        line-height: 18px;
+        padding-top: 1px !important;
+        padding-bottom: 1px !important;
+    }
+}
+
+@media (min-width: 768px) and (min-height: 700px) {
+    .incomes-legacy.tabla-fija-1 > tfoot.incomes-foot > tr > td,
+    .expenses-legacy.tabla-fija-1 > tfoot.expenses-foot > tr > td {
+        position: sticky;
+        bottom: 0;
+        z-index: 3;
+        outline: 1px solid var(--bs-table-border-color, #dee2e6);
+    }
+
+    @for $fila from 2 through 7 {
+        .incomes-legacy.tabla-fija-1 > tfoot.incomes-foot > tr:nth-last-child(#{$fila}) > td,
+        .expenses-legacy.tabla-fija-1 > tfoot.expenses-foot > tr:nth-last-child(#{$fila}) > td {
+            bottom: ($fila - 1) * $caja-pie-fila;
+        }
+    }
+
+    // «Total» abarca todas las filas (rowspan): su borde de abajo es el del pie.
+    .incomes-legacy.tabla-fija-1 > tfoot.incomes-foot > tr:first-child > td[rowspan] {
+        bottom: 0;
+    }
+}
+
+@media (min-width: 768px) and (max-height: 699.98px) {
+    .expenses-legacy.tabla-fija-1 > tfoot.expenses-foot > tr:last-child > td {
+        position: sticky;
+        bottom: 0;
+        z-index: 3;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 2. Tarjetas en el celular (< 768 px): lo propio de caja
+// ---------------------------------------------------------------------------
+@media (max-width: $adaptable-movil) {
+    // 2.1 La caja de 70vh (style en línea en la vista) hacía desplazar las
+    // tarjetas dentro de otro desplazamiento: en el celular la lista sigue la
+    // página, como en TaxiVan. Los botones ⌄ / ⌃ de la barra siguen sirviendo
+    // (bajan al final de la página y suben al inicio de la lista).
+    #incomesTable,
+    #expensesTable {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    // 2.2 Cabecera de la tarjeta: N.° · título (A en ingresos, Motivo en
+    // egresos); debajo, el importe destacado en su propia línea «S/.», como el
+    // monto de las tarjetas de TaxiVan. Al lado del título dejaba al motivo
+    // ~160 px a 360 y partía a la mitad palabras largas (un enlace en el motivo).
+    .incomes-legacy.tabla-tarjetas > tbody > tr > td.caja-monto,
+    .expenses-legacy.tabla-tarjetas > tbody > tr > td.caja-monto {
+        order: -1;
+        align-items: baseline;
+        font-size: 15px !important;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap !important;
+
+        &::before {
+            font-size: 13px;
+        }
+    }
+
+    // El <style> de cada vista deja sus celdas en una línea (nowrap !important,
+    // la tabla se mide por contenido; en egresos el motivo con un mínimo de
+    // 260 px): en la tarjeta, el título y el motivo envuelven entre palabras.
+    .incomes-legacy.tabla-tarjetas > tbody > tr > td.celda-titulo,
+    .incomes-legacy.tabla-tarjetas > tbody > tr > td.celda-ancha,
+    .expenses-legacy.tabla-tarjetas > tbody > tr > td.celda-titulo,
+    .expenses-legacy.tabla-tarjetas > tbody > tr > td.celda-ancha {
+        white-space: normal !important;
+        overflow-wrap: break-word;
+        min-width: 0;
+        width: auto;
+    }
+
+    // 2.3 Sin dato no hay línea: Asesor vacío en los ingresos de caja, celda de
+    // acciones sin botones (fila que el usuario no puede editar, cobro sin fotos).
+    .incomes-legacy.tabla-tarjetas > tbody > tr > td:empty,
+    .expenses-legacy.tabla-tarjetas > tbody > tr > td:empty,
+    .incomes-legacy.tabla-tarjetas > tbody > tr > td.celda-acciones:not(:has(a, button)),
+    .expenses-legacy.tabla-tarjetas > tbody > tr > td.celda-acciones:not(:has(a, button)) {
+        display: none;
+    }
+
+    // 2.4 Pie: un bloque de resumen al final, «etiqueta … importe» por línea.
+    // El pie trae colspan/rowspan y celdas vacías de relleno: las vacías se
+    // esconden; la etiqueta es la primera celda con texto. En egresos, Diario /
+    // Mensual / D.M llevan dos importes (columnas S/. y la de al lado).
+    .incomes-legacy.tabla-tarjetas > tfoot,
+    .expenses-legacy.tabla-tarjetas > tfoot {
+        display: block;
+        background: #fff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-left: 4px solid #005F8C;
+        border-radius: 14px;
+        padding: 8px 14px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+
+        > tr {
+            display: flex;
+            align-items: baseline;
+            column-gap: 12px;
+            padding: 5px 0;
+
+            + tr {
+                border-top: 1px dashed rgba(15, 23, 42, 0.1);
+            }
+
+            > td {
+                display: block;
+                flex: 0 0 auto;
+                width: auto;
+                border: 0 !important;
+                padding: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                text-align: right !important;
+                font-size: 13px !important;
+                line-height: 1.3;
+                white-space: nowrap !important;
+                font-variant-numeric: tabular-nums;
+
+                &:empty {
+                    display: none;
+                }
+            }
+
+            > td:first-child:not(:empty),
+            > td:first-child:empty + td {
+                flex: 1 1 auto;
+                text-align: left !important;
+                white-space: normal !important;
+            }
+        }
+
+        > tr:first-child > td {
+            font-size: 14px !important;
+            font-weight: 700;
+        }
+    }
+}
