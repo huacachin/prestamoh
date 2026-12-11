@@ -74,14 +74,16 @@ table.table-nowrap th.col-cliente {
     text-align: center;
 }
 
+// 11/12/2026 (responsive): aquí ya no se decide cómo se reparten las líneas.
+// Antes llevaba `white-space: normal !important; word-break: break-word;
+// overflow-wrap: anywhere;`, que dejaba encoger la tabla por debajo de su
+// contenido y partía «Cód/igo», «40,000./00», «2025-/05-20» en cualquier ancho.
+// Las reglas de líneas de las celdas viven en app/adaptable/_base.scss.
 th, td {
     padding: 1px !important;
     font-size: 10px !important;
     text-align: center !important;
     vertical-align: middle;
-    white-space: normal !important;
-    word-break: break-word;
-    overflow-wrap: anywhere;
 }
 
 .btn, input, select {
@@ -107,8 +109,10 @@ thead, tfoot {
 
 // --- Datepicker: ícono de calendario ---
 // jQuery UI añade .hasDatepicker automáticamente a cada input inicializado
+// La ruta es relativa a style.scss (como las imágenes del tema): Vite la empaqueta.
+// Antes apuntaba a /images/calen.png, que no existe (404 en cada pantalla con fecha).
 input.hasDatepicker {
-    background: url('/images/calen.png') #fff no-repeat right;
+    background: url('../vendor/jquery-ui/calen.png') #fff no-repeat right;
     background-size: 21px 16px;
     padding-right: 2rem;
 }
