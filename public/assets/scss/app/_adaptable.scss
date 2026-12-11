@@ -228,10 +228,31 @@
 //
 // ============================================================================
 
-@import "adaptable/base";
-@import "adaptable/clientes";
-@import "adaptable/expediente";
-@import "adaptable/creditos";
-@import "adaptable/cobranza";
-@import "adaptable/caja";
-@import "adaptable/reportes";
+// Solo en pantalla. Al imprimir (A4 con márgenes ≈ 720 px de ancho) las reglas
+// de celular y tableta se aplicarían a la hoja: tarjetas, letra de 16 px,
+// celdas en una línea que se salen del papel, columnas fijas, overflow que
+// recorta. Todo lo de esta capa va dentro de @media screen: en papel se imprime
+// como en main. No pongas @media print en los parciales (dentro de screen no
+// aplicaría nunca); si un módulo necesita algo para imprimir, pídelo a la base.
+@media screen {
+    @import "adaptable/base";
+    @import "adaptable/clientes";
+    @import "adaptable/expediente";
+    @import "adaptable/creditos";
+    @import "adaptable/cobranza";
+    @import "adaptable/caja";
+    @import "adaptable/reportes";
+}
+
+// Papel: lo que _custom.scss hacía en th/td antes de la capa adaptable (las
+// celdas se aprietan y envuelven donde sea para que la tabla quepa en la hoja).
+// Mismo selector y mismo !important que tenía allí, así la cascada al imprimir
+// es la de main.
+@media print {
+    th,
+    td {
+        white-space: normal !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+}
