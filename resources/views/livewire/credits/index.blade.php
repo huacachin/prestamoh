@@ -192,7 +192,7 @@
 
                     {{-- Cards Mobile --}}
                     @if($movil)
-                    <div class="d-md-none">
+                    <div class="d-md-none lista-tarjetas">
                         @forelse($credits as $credit)
                             @php
                                 $iapli  = $pagosMap[$credit->id]['iapli'] ?? 0;
@@ -210,7 +210,7 @@
                             @endphp
                             <div class="card mb-2 shadow-sm" data-captura>
                                 <div class="card-body p-3">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h6 class="mb-0">
                                             <a href="{{ route('credits.show', $credit->id) }}" style="color: black;">
                                                 #{{ $credit->id }} - {{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}
