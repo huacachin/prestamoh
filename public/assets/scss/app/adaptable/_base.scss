@@ -382,6 +382,27 @@ th.celda-texto {
             }
         }
 
+        // Valores cortos (fechas, montos, códigos) sin partirse («2026-10-» /
+        // «06»). La celda normal es una fila flexible: la etiqueta y cada trozo
+        // del valor (texto, badge, enlace) son piezas que no se parten; si no
+        // caben juntas, el valor baja entero al renglón siguiente, y un valor
+        // más ancho que media tarjeta toma su propio renglón (min-width: auto).
+        // Envuelven solo celda-titulo, celda-ancha y celda-texto: el texto
+        // largo va con una de ellas o se sale de la tarjeta (y la medición lo
+        // marca). Un <br> dentro de una celda normal no corta el renglón.
+        > tbody > tr > :not(.celda-titulo, .celda-ancha, .celda-texto, .celda-indice, .celda-acciones) {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            column-gap: 0.3em;
+            min-width: auto;
+            white-space: nowrap !important;
+
+            &::before {
+                white-space: normal;
+            }
+        }
+
         // Fuera el fondo de cada celda (rayado, hover): manda el de la tarjeta.
         // Una celda con fondo en línea lo conserva.
         > tbody > tr > :not([style*="background"]) {
@@ -555,6 +576,14 @@ th.celda-texto {
                     padding-right: 56px;
                 }
             }
+        }
+
+        // Botones de la tarjeta: al menos 32 × 32 px para el dedo, aunque la
+        // vista los haga finos para la tabla (py-0, padding en línea).
+        > tbody > tr > .celda-acciones > .btn {
+            min-width: 2rem;
+            padding-top: max(0.25rem, calc((2rem - 1.5em - 2px) / 2)) !important;
+            padding-bottom: max(0.25rem, calc((2rem - 1.5em - 2px) / 2)) !important;
         }
 
         // Un ícono o enlace sin .btn como acción toma el botón cuadrado de 36 px
