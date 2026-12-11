@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules" style="color:red;">REPORTE GENERAL CAJA 2</h4>
@@ -21,7 +21,8 @@
                     <div class="row my-2">
                         <div class="col-12">
                             <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                <div class="flex-shrink-0" style="width: 150px;">
+                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 150px;">
                                     <label class="form-label mb-0 small">Mes</label>
                                     <select class="form-select form-select-sm" wire:model="month">
                                         <option value="1">Enero</option>
@@ -38,7 +39,7 @@
                                         <option value="12">Diciembre</option>
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 120px;">
+                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 120px;">
                                     <label class="form-label mb-0 small">Anio</label>
                                     <select class="form-select form-select-sm" wire:model="year">
                                         @for($y = date('Y') - 5; $y <= date('Y') + 2; $y++)
@@ -65,7 +66,9 @@
                     <div id="printme">
                         <div id="tabla-caja-2" class="table-responsive" style="max-height: 650px; overflow: auto;">
                             {{-- Azul de ingresos/TOTAL/SALDO (#0000FF) y rojo de egresos y rótulos (#FF0000): los <font color=blue|red> del legacy, no el celeste/rojo del tema. 25/09 --}}
-                            <table class="table table-bordered table-striped table-hover table-sm caja2-legacy">
+                            {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); el total general, con
+                                 colspan="4", se desplaza con la tabla (fila-sin-fija). --}}
+                            <table class="table table-bordered table-striped table-hover table-sm caja2-legacy tabla-fija-1">
                                 <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                     <tr>
                                         <th class="text-center">N&deg;</th>
@@ -132,7 +135,7 @@
                                 </tbody>
                                 @if(count($report['days']) > 0)
                                     <tfoot>
-                                        <tr style="background-color:#ffffff;">
+                                        <tr class="fila-sin-fija" style="background-color:#ffffff;">
                                             <td colspan="4" style="color:#000;">
                                                 <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 2 - </span>TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
                                             </td>

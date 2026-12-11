@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules" style="color:red;">REPORTE GENERAL CAJA 1</h4>
@@ -32,8 +32,9 @@
                         @if($vista === 'resumen')
                             <input type="hidden" name="vista" value="resumen">
                         @endif
+                        {{-- 11/12 (responsive): en el celular Mes y Año van lado a lado (col-6). --}}
                         <div class="row g-2 align-items-end mb-2">
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small"><b>Mes</b></label>
                                 <select class="form-select form-select-sm" name="mes">
                                     @foreach(['01' => 'Enero', '02' => 'Febrero', '03' => 'Marzo', '04' => 'Abril', '05' => 'Mayo', '06' => 'Junio', '07' => 'Julio', '08' => 'Agosto', '09' => 'Septiembre', '10' => 'Octubre', '11' => 'Noviembre', '12' => 'Diciembre'] as $m => $nombreMes)
@@ -41,7 +42,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small"><b>Año</b></label>
                                 <select class="form-select form-select-sm" name="anio">
                                     @for($y = (int) date('Y') - 5; $y <= (int) date('Y') + 2; $y++)
@@ -49,7 +50,7 @@
                                     @endfor
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small"><b>Tipo</b></label>
                                 <select class="form-select form-select-sm" name="tipo">
                                     @foreach(['0000' => 'Todos', '4' => 'Diario', '1' => 'Semanal', '3' => 'Mensual'] as $t => $nombreTipo)
@@ -58,7 +59,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-6 d-flex gap-2 flex-wrap">
+                            <div class="col-12 col-md-6 d-flex gap-2 flex-wrap">
                                 <button type="submit" class="btn btn-sm btn-primary">
                                     <i class="ti ti-search f-s-12"></i> Consultar
                                 </button>
@@ -251,7 +252,9 @@
                     <div id="printme">
                         <div id="tabla-caja-1" class="table-responsive" style="max-height: 70vh; overflow: auto;">
                             {{-- Montos en azul (#0000FF) y totales generales/rótulos en rojo (#FF0000): los <font color=blue|red> del legacy, no el celeste/rojo del tema. 25/09 --}}
-                            <table class="table table-bordered table-striped table-hover table-nowrap">
+                            {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo hacen la 2.ª y
+                                 3.ª fila de la cabecera ni los totales generales con colspan="5" (fila-sin-fija). --}}
+                            <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
                                 <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                     <tr>
                                         <th rowspan="3" class="align-middle text-center">N°</th>
@@ -263,7 +266,7 @@
                                         <th rowspan="3" class="align-middle text-center">ASES.</th>
                                         <th rowspan="3" class="align-middle text-center">T.C.</th>
                                     </tr>
-                                    <tr>
+                                    <tr class="fila-sin-fija">
                                         <th rowspan="2" class="align-middle text-center">CDG</th>
                                         <th rowspan="2" class="align-middle text-center col-cliente">CLIENTE</th>
                                         <th rowspan="2" class="align-middle text-center">DETALLE</th>
@@ -275,7 +278,7 @@
                                         <th rowspan="2" class="align-middle text-center">%</th>
                                         <th rowspan="2" class="align-middle text-center">S/</th>
                                     </tr>
-                                    <tr>
+                                    <tr class="fila-sin-fija">
                                         <th class="text-center">TOTAL</th>
                                         <th class="text-center">CAPITAL</th>
                                         <th class="text-center">INTERES</th>
@@ -422,7 +425,7 @@
                                 @if(count($days) > 0)
                                     <tfoot>
                                         {{-- Sub Total General --}}
-                                        <tr style="background-color: #ffffff;">
+                                        <tr class="fila-sin-fija" style="background-color: #ffffff;">
                                             <td colspan="5" class="text-end" style="color:#000;"><strong>Sub Total General</strong></td>
                                             <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tcpi, 2) }}</strong></td>
                                             <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tcpi2, 2) }}</strong></td>
@@ -437,7 +440,7 @@
                                             <td colspan="3"></td>
                                         </tr>
                                         {{-- TOTAL GENERAL --}}
-                                        <tr style="background-color: #ffffff;">
+                                        <tr class="fila-sin-fija" style="background-color: #ffffff;">
                                             <td colspan="5" class="text-end" style="color:#000;">
                                                 <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 1 -</span> TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
                                             </td>
