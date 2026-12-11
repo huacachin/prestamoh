@@ -6,8 +6,9 @@
 <meta name="keywords"
       content="Huacachin | Prestamo |">
 <meta name="author" content="la-themes">
-<link rel="icon" href="{{('../assets/images/logo/logo.png')}}" type="image/x-icon">
-<link rel="shortcut icon" href="{{('../assets/images/logo/logo.png')}}" type="image/x-icon">
+{{-- asset(): la ruta relativa ../assets fallaba (404) en las rutas anidadas (/clients/173/edit). --}}
+<link rel="icon" href="{{ asset('assets/images/logo/logo.png') }}" type="image/png">
+<link rel="shortcut icon" href="{{ asset('assets/images/logo/logo.png') }}" type="image/png">
 <title>@yield('title', 'Sistema') | Préstamos | Huacachin</title>
 
 <!-- TODO: Cambiar de datepicker y dejar de usar jquery -->
