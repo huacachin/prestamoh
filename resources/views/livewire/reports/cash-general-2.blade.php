@@ -87,7 +87,16 @@
                                                 <td><strong>{{ $item['n'] }}</strong></td>
                                                 <td><strong>{{ $item['fecha'] }}</strong></td>
                                                 <td class="text-start">{{ $item['cliente'] }}</td>
-                                                <td class="text-start col-wrap">{{ $item['detalle'] }}</td>
+                                                <td class="text-start col-wrap">
+                                                    {{ trim($item['detalle'].' '.($item['nota'] ?? '')) }}
+                                                    {{-- 11/12 (Antony): la apertura dice de qué mes viene y lleva a ese mes para comprobarlo
+                                                         (otra pestaña: este mes queda abierto al lado). No se imprime. --}}
+                                                    @isset($item['ver_mes'])
+                                                        <a href="{{ route('reports.cash-general-2', ['mes' => $item['ver_mes']['mes'], 'anio' => $item['ver_mes']['anio']]) }}"
+                                                           target="_blank" rel="noopener" class="d-print-none ms-1 text-nowrap text-primary text-decoration-underline"
+                                                           title="Abrir Caja General 2 de {{ $item['ver_mes']['nombre'] }} {{ $item['ver_mes']['anio'] }} para ver de dónde sale este saldo">ver {{ $item['ver_mes']['nombre'] }}</a>
+                                                    @endisset
+                                                </td>
                                                 <td class="text-end text-nowrap">
                                                     @if($item['ingreso'] > 0)
                                                         <span style="color:#0000FF;">{{ number_format($item['ingreso'], 2) }}</span>
@@ -138,6 +147,12 @@
                                         <tr style="background-color:#ffffff;">
                                             <td colspan="4" style="color:#000;">
                                                 <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 2 - </span>TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
+                                                {{-- 11/12 (Antony): este total es la apertura del mes siguiente. --}}
+                                                <div class="small fw-normal text-muted">{{ $report['nota_cierre'] }}</div>
+                                                {{-- 11/12 (Antony): cuánto excedente lleva ese saldo al mes siguiente. --}}
+                                                @if($report['nota_excedente'])
+                                                    <div class="small fw-normal text-muted">{{ $report['nota_excedente'] }}</div>
+                                                @endif
                                             </td>
                                             <td class="text-end text-nowrap" colspan="2" style="color:#0000FF;">
                                                 <strong>{{ number_format($report['balance_general'], 2) }}</strong>
