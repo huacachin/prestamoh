@@ -177,7 +177,7 @@
 
                     {{-- Cards Mobile --}}
                     @if($movil)
-                    <div class="d-md-none">
+                    <div class="d-md-none lista-tarjetas">
                         @forelse($clients as $client)
                             @php
                                 $hasCredit = isset($clientsWithCredit[$client->id]);

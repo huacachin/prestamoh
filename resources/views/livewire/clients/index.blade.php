@@ -289,7 +289,7 @@
                     @endunless
                     {{-- Cards Mobile --}}
                     @if($movil)
-                    <div class="d-md-none">
+                    <div class="d-md-none lista-tarjetas">
                         @forelse($clients as $client)
                             @php
                                 // Mismo criterio que la tabla: sin crédito vigente (nuevo o todo cancelado) → rojo.
