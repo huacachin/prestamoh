@@ -17,7 +17,7 @@
     {{-- Acciones --}}
     <div class="row my-2">
         <div class="col-12">
-            <div class="d-flex gap-2 py-1">
+            <div class="d-flex flex-wrap gap-2 py-1">
                 <a href="{{ route('exports.credits.schedule', $credit->id) }}" target="_blank" class="btn btn-sm btn-success">
                     <i class="ti ti-file-spreadsheet"></i> Excel
                 </a>
@@ -40,6 +40,7 @@
     {{-- Ficha del crédito --}}
     <div class="card shadow-sm">
         <div class="card-body p-0">
+            <div class="table-responsive">
             <table class="table table-bordered mb-0" style="font-size: 13px;">
                 <tr>
                     <td colspan="4" class="bg-primary text-white" style="font-weight:500; padding:6px 12px;">
@@ -48,9 +49,9 @@
                 </tr>
                 <tr>
                     <td style="background-color:#f0f0f0; width:15%;">Cliente</td>
-                    <td style="width:35%;">{{ $credit->client?->fullName() }}</td>
+                    <td class="text-wrap" style="width:35%;">{{ $credit->client?->fullName() }}</td>
                     <td style="background-color:#f0f0f0; width:15%;">Asesor</td>
-                    <td>{{ $credit->asesor ?: $credit->client?->asesor?->name }}</td>
+                    <td class="text-wrap">{{ $credit->asesor ?: $credit->client?->asesor?->name }}</td>
                 </tr>
                 <tr>
                     <td style="background-color:#f0f0f0;">DNI</td>
@@ -66,7 +67,7 @@
                         </a>
                     </td>
                     <td style="background-color:#f0f0f0;">MOR. %</td>
-                    <td>
+                    <td class="text-wrap">
                         @php
                             $cuotaRef = count($rows) ? $rows[0]['total'] : 0.0;
                             $tp = (int) $credit->tipo_planilla;
@@ -82,13 +83,14 @@
                 </tr>
                 <tr>
                     <td style="background-color:#f0f0f0;">N° Cred.</td>
-                    <td>
+                    <td class="text-wrap">
                         <strong>{{ $credit->id }}</strong> - <b>{{ $credit->fecha_prestamo?->format('d/m/Y') }}</b>
                     </td>
                     <td style="background-color:#f0f0f0;">Capital</td>
                     <td>{{ number_format($credit->importe, 2) }}</td>
                 </tr>
             </table>
+            </div>
         </div>
     </div>
 
@@ -97,7 +99,7 @@
         <div class="card-body pb-2">
             <div class="table-responsive" style="max-height: 650px; overflow:auto;">
                 @php $tieneExc = ($totals['excedente'] ?? 0) > 0; @endphp
-                <table class="table table-bordered table-hover" style="font-size: 11px;">
+                <table class="table table-bordered table-hover tabla-fija-1 cronograma-credito" style="font-size: 11px;">
                     <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                         {{-- Columnas homologadas con /payments/create --}}
                         <tr>
