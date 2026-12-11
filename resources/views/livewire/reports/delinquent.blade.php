@@ -127,6 +127,15 @@
                                 background-color: #ffff00 !important;
                                 --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
                             }
+                            /* 11/12 (responsive): en el papel, filtros y botones como en main: bajo 768 px de hoja cada
+                               filtro ocupa su fila (en pantalla van de a dos, col-6) y Buscar, Excel y el menú siguen en
+                               una sola fila (en pantalla bajan de renglón por debajo de 1200, flex-wrap). */
+                            @media print and (max-width: 767.98px) {
+                                .reporte-adaptable form .row > .col-6 { width: 100%; }
+                            }
+                            @media print {
+                                .reporte-adaptable form .row > .flex-xl-nowrap { flex-wrap: nowrap !important; }
+                            }
                         </style>
                         {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo hacen la 2.ª fila de la
                              cabecera ni los totales con colspan. --}}
