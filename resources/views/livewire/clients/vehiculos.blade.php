@@ -206,6 +206,8 @@
                (unidades del contenedor) en vez de estirarse a lo ancho de la tabla. Su texto envuelve. */
             .tabla-vehiculos-caja { container-type: inline-size; }
             .panel-en-fila { position: sticky; left: .75rem; width: min(100%, calc(100cqi - 1.5rem)); white-space: normal; }
+            /* Con la letra de 16 px del celular, «DNI» no cabía en el tipo de documento de 4.8rem. */
+            @media (max-width: 575.98px) { .panel-en-fila .input-group > select.form-select { max-width: 6.5rem !important; } }
         </style>
         <div class="table-responsive tabla-vehiculos-caja">
             <table class="table table-bordered table-striped table-hover table-autofit mb-0" style="font-size: 12px;">
@@ -443,7 +445,7 @@
                                                 @endif
 
                                                 <div class="row g-2">
-                                                    <div class="col-6 col-md-3">
+                                                    <div class="col-12 col-sm-6 col-md-3">
                                                         <label class="form-label mb-0 small fw-semibold">Documento *</label>
                                                         <div class="input-group input-group-sm">
                                                             <select class="form-select form-select-sm campo-obligatorio" style="max-width:4.8rem;"

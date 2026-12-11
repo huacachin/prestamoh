@@ -65,6 +65,8 @@
                 .tabs-cliente .btn { white-space:nowrap; flex:0 0 auto; font-size:12px; line-height:1.2; }
                 @media (max-width: 575.98px) {
                     .tabs-cliente .btn { font-size:13px; padding:6px 10px; }
+                    /* 11/12 (responsive): con la letra de 16 px del celular, «DNI» no cabía en 4.8rem. */
+                    .acordeon-copro .input-group > select.form-select { max-width: 6.5rem !important; }
                 }
             </style>
             @if($client->es_relacionado)
@@ -393,7 +395,7 @@
                                             <div class="small text-muted mb-1"><i class="ti ti-lock"></i> Es cliente titular: su documento, nombres, sexo y nacionalidad se editan desde su ficha (identidad).</div>
                                         @endunless
                                         <div class="row g-2">
-                                            <div class="col-6 col-md-3">
+                                            <div class="col-12 col-sm-6 col-md-3">
                                                 <label class="form-label mb-0 small fw-semibold">Documento *</label>
                                                 <div class="input-group input-group-sm">
                                                     <select class="form-select form-select-sm campo-obligatorio" style="max-width:4.8rem;" wire:model="coproForm.tipo_documento" @disabled(! $identidad)>
