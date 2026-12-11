@@ -429,5 +429,7 @@ function commandPalette() {
 
 @media (max-width: 600px) {
     .cmdk-help-grid { grid-template-columns: 1fr; }
+    /* 11/12/2026 (responsive): las ayudas de teclado envuelven; a 360 px «atajos» quedaba cortado. */
+    .cmdk-footer { flex-wrap: wrap; gap: 6px 12px; }
 }
 </style>
