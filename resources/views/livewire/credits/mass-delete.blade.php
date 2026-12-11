@@ -109,11 +109,11 @@
                                             </a>
                                         @endif
                                     </td>
-                                    <td class="text-end fw-bold" data-label="Total">{{ number_format($record->amount, 2) }}</td>
+                                    <td class="text-end fw-bold celda-monto" data-label="Total">{{ number_format($record->amount, 2) }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="9" class="py-4 text-muted text-center">No se encontraron resultados</td>
+                                    <td colspan="9" class="py-4 text-muted text-center celda-vacia">No se encontraron resultados</td>
                                 </tr>
                             @endforelse
                             </tbody>
