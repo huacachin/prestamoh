@@ -892,3 +892,12 @@ th.celda-texto {
         }
     }
 }
+
+// 3.6 Formulario en dos columnas de _custom.scss (.form-two-cols: alta y
+// edición de usuarios): en el teléfono, un campo por renglón. A dos columnas
+// cada campo medía ~140 px y la contraseña dejaba 20 px para escribir.
+@media (max-width: $adaptable-sm) {
+    .form-two-cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

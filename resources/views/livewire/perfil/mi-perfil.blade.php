@@ -53,7 +53,7 @@
             @else
                 <p class="small text-muted mb-2">Equipos y navegadores donde tu cuenta está abierta ahora. Si ves alguno que no reconoces, cierra las otras sesiones y cambia tu contraseña.</p>
                 <div class="table-responsive">
-                    <table class="table table-sm table-bordered align-middle mb-2 tabla-sesiones" style="font-size:12px;">
+                    <table class="table table-sm table-bordered align-middle mb-2 tabla-sesiones tabla-tarjetas" style="font-size:12px;">
                         <thead class="table-secondary">
                             <tr>
                                 <th>Dispositivo</th>
@@ -66,17 +66,17 @@
                         <tbody>
                         @forelse($sesiones as $s)
                             <tr wire:key="sesion-{{ md5($s['id']) }}" @class(['table-success' => $s['actual']])>
-                                <td>
+                                <td class="celda-titulo">
                                     <i class="ti {{ $s['agente']['dispositivo'] === 'Celular' ? 'ti-device-mobile' : ($s['agente']['dispositivo'] === 'Tablet' ? 'ti-device-tablet' : 'ti-device-desktop') }} f-s-16"></i>
                                     {{ $s['agente']['dispositivo'] }} · {{ $s['agente']['plataforma'] }}
                                 </td>
-                                <td>{{ $s['agente']['navegador'] }}</td>
-                                <td class="font-monospace">{{ $s['ip'] ?: '—' }}</td>
-                                <td style="white-space:nowrap;" title="{{ $s['ultima']->format('d/m/Y H:i:s') }}">{{ $s['ultima']->diffForHumans() }}</td>
+                                <td data-label="Navegador">{{ $s['agente']['navegador'] }}</td>
+                                <td class="font-monospace" data-label="Dirección IP">{{ $s['ip'] ?: '—' }}</td>
+                                <td style="white-space:nowrap;" title="{{ $s['ultima']->format('d/m/Y H:i:s') }}" data-label="Última actividad">{{ $s['ultima']->diffForHumans() }}</td>
                                 <td>@if($s['actual'])<span class="badge bg-success">Esta sesión</span>@endif</td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="text-muted">No hay sesiones registradas.</td></tr>
+                            <tr><td colspan="5" class="text-muted celda-vacia">No hay sesiones registradas.</td></tr>
                         @endforelse
                         </tbody>
                     </table>
