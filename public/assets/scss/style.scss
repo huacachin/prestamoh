@@ -239,3 +239,5 @@
 
 @import "app/custom";
 @import "app/responsive";
+// Capa adaptable (responsive): siempre la última. Ver app/_adaptable.scss.
+@import "app/adaptable";
