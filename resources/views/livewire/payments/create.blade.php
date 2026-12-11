@@ -463,7 +463,7 @@
                         <div class="mt-2 p-3 rounded-3"
                              style="background:#f4f8ff; border-left:4px solid #2a78d6;">
                             <div class="row g-3">
-                                <div class="col-6 col-md-3">
+                                <div class="col-12 col-sm-6 col-md-3">
                                     <label class="form-label mb-1 small fw-semibold">Banco</label>
                                     <select class="form-select form-select-sm" wire:model.live="depBanco">
                                         @foreach(\App\Livewire\Payments\Create::DEP_BANCOS as $b)
@@ -491,7 +491,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-6 col-md-3">
+                                <div class="col-12 col-sm-6 col-md-3">
                                     <label class="form-label mb-1 small fw-semibold">
                                         Fecha del depósito
                                         <span class="text-muted fw-normal">(vacío = hoy)</span>
@@ -1471,7 +1471,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <label class="form-label mb-0 small fw-semibold">Calcular al:</label>
                         <input type="text" autocomplete="off" readonly
-                               class="form-control form-control-sm bg-light dates-dyn" style="width:110px;"
+                               class="form-control form-control-sm bg-light dates-dyn cobro-calcular-al" style="width:110px;"
                                wire:model.live="fecsim" data-mindate="{{ $fecsimMin }}"
                                title="Se puede retroceder hasta el último pago registrado ({{ \Carbon\Carbon::parse($fecsimMin)->format('d/m/Y') }})">
                     </div>
@@ -2222,7 +2222,8 @@
                 </style>
                 <div id="tabla-cronograma" class="table-responsive tableFixHead historial-plegado"
                      :class="{ 'historial-plegado': ! verTodo }" style="max-height: 500px; overflow:auto;">
-                    <table class="table table-bordered table-hover">
+                    {{-- En el celular (< 576 px) cada cuota es una tarjeta (tabla-apilable + data-label): un solo marcado. --}}
+                    <table class="table table-bordered table-hover tabla-apilable cronograma-cobro">
                         <thead class="bg-primary">
                         <tr>
                             <th>Cuota</th>
@@ -2256,17 +2257,17 @@
                                 {{-- Numeración del legacy: vencidas y pendientes llevan su
                                      propio contador delante del número de cuota (1-16, 2-17...)
                                      así se ve de un vistazo cuántas hay de cada una --}}
-                                <td>@if($vencida){{ $nVencida }}-@elseif($pendiente){{ $nPendiente }}-@endif{{ $inst->num_cuota }}</td>
-                                <td>{{ $inst->fecha_vencimiento?->format('d/m/Y') }}</td>
-                                <td class="text-end">{{ number_format($inst->importe_cuota, 2) }}</td>
-                                <td class="text-end">{{ number_format($inst->importe_interes, 2) }}</td>
+                                <td class="celda-cuota" data-label="Cuota">@if($vencida){{ $nVencida }}-@elseif($pendiente){{ $nPendiente }}-@endif{{ $inst->num_cuota }}</td>
+                                <td data-label="Fecha Venc.">{{ $inst->fecha_vencimiento?->format('d/m/Y') }}</td>
+                                <td class="text-end" data-label="Capital">{{ number_format($inst->importe_cuota, 2) }}</td>
+                                <td class="text-end" data-label="Interés">{{ number_format($inst->importe_interes, 2) }}</td>
                                 @if($tieneExc)
-                                    <td class="text-end">{{ number_format($inst->importe_excedente, 2) }}</td>
+                                    <td class="text-end" data-label="Excedente">{{ number_format($inst->importe_excedente, 2) }}</td>
                                 @endif
-                                <td class="text-end">{{ number_format($inst->importe_aplicado, 2) }}</td>
-                                <td class="text-end">{{ number_format($inst->interes_aplicado, 2) }}</td>
-                                <td class="text-end">{{ number_format($inst->importe_aplicado + $inst->interes_aplicado + $inst->excedente_aplicado, 2) }}</td>
-                                <td class="text-end">{{ number_format($saldo, 2) }}</td>
+                                <td class="text-end" data-label="Pagado Cap.">{{ number_format($inst->importe_aplicado, 2) }}</td>
+                                <td class="text-end" data-label="Pagado Int.">{{ number_format($inst->interes_aplicado, 2) }}</td>
+                                <td class="text-end" data-label="Pagado">{{ number_format($inst->importe_aplicado + $inst->interes_aplicado + $inst->excedente_aplicado, 2) }}</td>
+                                <td class="text-end" data-label="Saldo">{{ number_format($saldo, 2) }}</td>
                                 {{-- Mora unificada: pagada (negro) y exonerada (rojo).
                                      17/09: la celda muestra la parte de ESTA cuota en el
                                      reparto del cobro (MoraPagada::mostradaPorCuota). Antes
@@ -2279,7 +2280,7 @@
                                     $mc = $moraCelda[$inst->id] ?? null;
                                     $mPag = $mc['monto'] ?? 0;
                                 @endphp
-                                <td class="text-end" style="white-space:nowrap;">
+                                <td class="text-end" style="white-space:nowrap;" data-label="Mora">
                                     {{-- 04/12: la parte acumulada, aparte y en ámbar (como en /credits/{id}/schedule). --}}
                                     @include('livewire.payments.partials._mora-pagada', [
                                         'pagada' => $mPag, 'acumulada' => $moraAcum['por_cuota'][$inst->id] ?? 0, 'detalle' => $mc['detalle'] ?? null,
@@ -2292,7 +2293,7 @@
                                         0.00
                                     @endif
                                 </td>
-                                <td>
+                                <td class="celda-estado">
                                     @if($inst->pagado)
                                         <span class="badge bg-success">Pagado</span>
                                     @elseif($vencida)
@@ -2317,8 +2318,8 @@
                                               x-on:click="$dispatch('ver-abonos', @js(['credito' => $credit->id, 'cliente' => $credit->client?->fullName() ?? '', 'cuota' => $inst->num_cuota, 'abonos' => $lineasAb]))">{{ $nAb }} {{ $nAb === 1 ? 'abono' : 'abonos' }}</span>
                                     @endif
                                 </td>
-                                <td>{{ $inst->pagado ? $inst->fecha_pago?->format('d/m/Y') : '' }}</td>
-                                <td class="text-center" style="white-space:nowrap;">
+                                <td data-label="Fecha Pago">{{ $inst->pagado ? $inst->fecha_pago?->format('d/m/Y') : '' }}</td>
+                                <td class="text-center celda-acciones" style="white-space:nowrap;">
                                     {{-- 17/10 (Antony): con varios abonos el recibo va en cada fila del desglose;
                                          con un solo pago, aquí, en la fila de la cuota. --}}
                                     @php $rec = isset($abonos[$inst->id]) ? null : ($recibos[$inst->id] ?? null); @endphp
@@ -2364,17 +2365,17 @@
                             $tMoraPag = $credit->installments->sum(fn ($i) => $i->importe_mora + $i->mora_interes);
                         @endphp
                         <tfoot>
-                            <tr class="fw-bold" style="background:#f0f0f0;">
+                            <tr class="fw-bold fila-totales" style="background:#f0f0f0;">
                                 <td colspan="2" class="text-end">Totales</td>
-                                <td class="text-end">{{ number_format($tCap, 2) }}</td>
-                                <td class="text-end">{{ number_format($tInt, 2) }}</td>
+                                <td class="text-end" data-label="Capital">{{ number_format($tCap, 2) }}</td>
+                                <td class="text-end" data-label="Interés">{{ number_format($tInt, 2) }}</td>
                                 @if($tieneExc)
-                                    <td class="text-end">{{ number_format($tExc, 2) }}</td>
+                                    <td class="text-end" data-label="Excedente">{{ number_format($tExc, 2) }}</td>
                                 @endif
-                                <td class="text-end">{{ number_format($tPagCap, 2) }}</td>
-                                <td class="text-end">{{ number_format($tPagInt, 2) }}</td>
-                                <td class="text-end">{{ number_format($tPagCap + $tPagInt + $tPagExc, 2) }}</td>
-                                <td class="text-end">{{ number_format($tSaldo, 2) }}</td>
+                                <td class="text-end" data-label="Pagado Cap.">{{ number_format($tPagCap, 2) }}</td>
+                                <td class="text-end" data-label="Pagado Int.">{{ number_format($tPagInt, 2) }}</td>
+                                <td class="text-end" data-label="Pagado">{{ number_format($tPagCap + $tPagInt + $tPagExc, 2) }}</td>
+                                <td class="text-end" data-label="Saldo">{{ number_format($tSaldo, 2) }}</td>
                                 @php
                                     $tExon = collect($moraExon)->sum('monto');
                                     $tExonDias = collect($moraExon)->sum('dias');
@@ -2397,7 +2398,7 @@
                                 @endphp
                                 {{-- Total Mora: pagada y exonerada juntas (la exonerada es
                                      informativa, no suma a los demás totales) --}}
-                                <td class="text-end" style="white-space:nowrap;">
+                                <td class="text-end" style="white-space:nowrap;" data-label="Mora">
                                     @if($tMoraPag > 0)
                                         @include('livewire.payments.partials._mora-pagada', [
                                             'pagada' => $tMoraPag, 'acumulada' => array_sum($moraAcum['por_cuota']), 'detalle' => $tipMoraPagTotal,
