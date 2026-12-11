@@ -303,7 +303,7 @@
                                         @endif
                                     </td>
                                 @endif
-                                <td class="text-center" data-label="Anular">
+                                <td class="text-center celda-acciones" data-label="Anular">
                                     @if(! $anulado)
                                         <button type="button" class="btn btn-xs btn-outline-danger btn-anular-doc"
                                                 x-on:click="$captura('anular', {{ $doc->id }})" @creadoEl($doc)

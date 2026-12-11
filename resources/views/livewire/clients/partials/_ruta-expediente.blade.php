@@ -79,7 +79,7 @@
            persona relacionada) en vez de cuatro filas de dos; la pantalla abierta es la que se ve al cargar (donde el
            navegador lo sabe hacer). El selector de préstamo ocupa su renglón y a 16 px, para que el iPhone no acerque
            la página al tocarlo. */
-        @media (max-width: 575.98px) {
+        @media screen and (max-width: 575.98px) {
             .ruta-pasos { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
                           padding-bottom: 4px; }
             .ruta-paso { flex: 0 0 auto; width: 9.5rem; scroll-snap-align: start; }

@@ -208,7 +208,7 @@
             .tabla-vehiculos-caja { container-type: inline-size; }
             .panel-en-fila { position: sticky; left: .75rem; width: min(100%, calc(100cqi - 1.5rem)); white-space: normal; }
             /* Con la letra de 16 px del celular, «DNI» no cabía en el tipo de documento de 4.8rem. */
-            @media (max-width: 575.98px) { .panel-en-fila .input-group > select.form-select { max-width: 6.5rem !important; } }
+            @media screen and (max-width: 575.98px) { .panel-en-fila .input-group > select.form-select { max-width: 6.5rem !important; } }
         </style>
         <div class="table-responsive tabla-vehiculos-caja">
             <table class="table table-bordered table-striped table-hover table-autofit mb-0 tabla-vehiculos tabla-tarjetas" style="font-size: 12px;">

@@ -65,7 +65,9 @@
                 .tabs-cliente .btn { white-space:nowrap; flex:0 0 auto; font-size:12px; line-height:1.2; }
                 @media (max-width: 575.98px) {
                     .tabs-cliente .btn { font-size:13px; padding:6px 10px; }
-                    /* 11/12 (responsive): con la letra de 16 px del celular, «DNI» no cabía en 4.8rem. */
+                }
+                /* 11/12 (responsive): con la letra de 16 px del celular, «DNI» no cabía en 4.8rem. */
+                @media screen and (max-width: 575.98px) {
                     .acordeon-copro .input-group > select.form-select { max-width: 6.5rem !important; }
                 }
             </style>
