@@ -87,6 +87,13 @@
                     <td class="num" {!! $cellr !!}><font color="#0000FF">{{ number_format($report['total_interes'], 2, '.', '') }}</font></td>
                     <td class="num" {!! $cellr !!} rowspan="4">{{ number_format($report['total_interes'] + $report['total_mora'] + $report['total_mora_acum'] + $report['total_excedente'], 2, '.', '') }}</td>
                 </tr>
+                {{-- El excedente va en segundo lugar, como en la pantalla (11/12/2026). --}}
+                <tr>
+                    <td {!! $cellc !!}><b>{{ ++$sCount }}</b></td>
+                    <td {!! $cell !!}><b>EXCEDENTE</b></td>
+                    <td {!! $cellr !!}><font color="#0000FF">0.00</font></td>
+                    <td class="num" {!! $cellr !!}><font color="#0000FF">{{ number_format($report['total_excedente'], 2, '.', '') }}</font></td>
+                </tr>
                 <tr>
                     <td {!! $cellc !!}><b>{{ ++$sCount }}</b></td>
                     <td {!! $cell !!}><b>MORA</b></td>
@@ -99,12 +106,6 @@
                     <td {!! $cell !!}><b>MORA ACUMULADA</b></td>
                     <td {!! $cellr !!}><font color="#b8860b">0.00</font></td>
                     <td class="num" {!! $cellr !!}><font color="#b8860b">{{ number_format($report['total_mora_acum'], 2, '.', '') }}</font></td>
-                </tr>
-                <tr>
-                    <td {!! $cellc !!}><b>{{ ++$sCount }}</b></td>
-                    <td {!! $cell !!}><b>EXCEDENTE</b></td>
-                    <td {!! $cellr !!}><font color="#0000FF">0.00</font></td>
-                    <td class="num" {!! $cellr !!}><font color="#0000FF">{{ number_format($report['total_excedente'], 2, '.', '') }}</font></td>
                 </tr>
                 @foreach($report['by_advisor'] as $row)
                     @php $advisorIdx++; @endphp

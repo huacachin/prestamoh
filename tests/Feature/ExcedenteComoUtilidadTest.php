@@ -73,8 +73,9 @@ class ExcedenteComoUtilidadTest extends TestCase
         $reporte = $this->cajaGeneral3();
         $dias = collect($reporte['days'])->keyBy('date');
 
+        // 11/12/2026 (Antony): el excedente va en segundo lugar, después del interés.
         $this->assertSame(
-            ['INTERES' => 20.0, 'MORA' => 5.0, 'EXCEDENTE' => 0.38],
+            ['INTERES' => 20.0, 'EXCEDENTE' => 0.38, 'MORA' => 5.0],
             collect($dias['2026-09-15']['items'])->mapWithKeys(fn (array $item): array => [$item['detalle'] => round($item['ingreso'], 2)])->all()
         );
         $this->assertEqualsWithDelta(25.38, $dias['2026-09-15']['saldo'], 0.001, 'el saldo del día cuenta el excedente');
@@ -85,6 +86,10 @@ class ExcedenteComoUtilidadTest extends TestCase
         $this->assertEqualsWithDelta(0.38, $reporte['total_excedente'], 0.001);
         $this->assertEqualsWithDelta(35.38, $reporte['total_resumen'], 0.001, 'interés 30 + mora 5 + excedente 0.38');
         $this->assertEqualsWithDelta(35.38, $reporte['balance_general'], 0.001);
+
+        // El resumen del mes, en el mismo orden.
+        $pantalla = Livewire::test(CashGeneral3::class)->set('month', 9)->set('year', 2026)->html();
+        $this->assertMatchesRegularExpression('#<strong>INTERES</strong>.*<strong>EXCEDENTE</strong>.*<strong>MORA</strong>.*<strong>MORA ACUMULADA</strong>#s', $pantalla);
     }
 
     public function test_la_estadistica_muestra_el_excedente_y_lo_cuenta_en_el_total_y_en_la_utilidad(): void
@@ -120,6 +125,7 @@ class ExcedenteComoUtilidadTest extends TestCase
     {
         $caja3 = $this->get(route('exports.reports.cash-general-3', ['month' => 9, 'year' => 2026]))->assertOk()->getContent();
         $this->assertSame(2, substr_count($caja3, 'EXCEDENTE'), 'la fila del día y la del resumen');
+        $this->assertMatchesRegularExpression('#<b>INTERES</b>.*<b>EXCEDENTE</b>.*<b>MORA</b>.*<b>MORA ACUMULADA</b>#s', $caja3, 'el resumen, en el orden de la pantalla');
         $this->assertStringContainsString('>0.38<', $caja3);
         $this->assertStringContainsString('>35.38<', $caja3);
 
