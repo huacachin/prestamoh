@@ -197,8 +197,11 @@
                                             <a href="{{ route('credits.create', $client->id) }}">{{ $client->documento }}</a>
                                         </div>
                                         <div class="col-6"><b>Exp.:</b> {{ $client->expediente }}</div>
-                                        <div class="col-6"><b>Movil:</b> {{ $client->celular1 }}</div>
-                                        <div class="col-6"><b>T.Credito:</b> <span class="d-inline-block">{{ $client->zona }}</span></div>
+                                        {{-- 11/12 (responsive): un T.Crédito largo (notas como «Demandado Plan.-Descuento») no cabe en media
+                                             tarjeta y se partía por el guion: ese renglón y el del móvil van a todo el ancho. --}}
+                                        @php $colTcredito = mb_strlen(trim((string) $client->zona)) > 16 ? 'col-12' : 'col-6'; @endphp
+                                        <div class="{{ $colTcredito }}"><b>Movil:</b> {{ $client->celular1 }}</div>
+                                        <div class="{{ $colTcredito }}"><b>T.Credito:</b> <span class="d-inline-block">{{ $client->zona }}</span></div>
                                         <div class="col-6"><b>Giro:</b> <span class="d-inline-block">{{ $client->giro }}</span></div>
                                         <div class="col-6"><b>Asesor:</b> {{ $client->asesor?->username ?? $client->asesor?->name }}</div>
                                         <div class="col-6"><b>Fecha:</b> {{ $client->fecha_registro?->format('Y-m-d') }}</div>
