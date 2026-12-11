@@ -6,3 +6,70 @@
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
 // ============================================================================
+
+// Listados de Ingresos y Egresos (livewire/cash/incomes.blade.php y
+// expenses.blade.php): una sola tabla con .tabla-tarjetas y .tabla-fija-1. En el
+// celular las tarjetas y el resumen del pie los pone la base; aquí solo va el
+// pie de la TABLA (≥ 768 px).
+
+// ---------------------------------------------------------------------------
+// 1. Pie (tfoot) en la tabla (≥ 768 px)
+// ---------------------------------------------------------------------------
+//
+// La tabla vive en una caja con alto tope (70vh) y el <style> de la vista deja
+// cada celda del pie en `position: sticky; bottom: 0`. Así las 6-7 filas de
+// totales se encimaban en la última línea: en ingresos el bloque «Total»
+// (5 columnas × 6 filas) tapaba las primeras columnas de las últimas filas y los
+// importes se leían encimados; en egresos solo se veía «Fijos Total».
+//
+// · Alto suficiente (≥ 700 px): el pie entero queda fijo abajo, cada fila subida
+//   lo que miden las de abajo. Las filas del pie son solo texto en una línea:
+//   miden 21 px con o sin táctil (interlineado y relleno fijados aquí para no
+//   depender de la regla global de celdas ni del alto táctil de botones).
+// · Pantalla baja (< 700 px de alto, p. ej. un portátil 1366×768 con el
+//   navegador abierto): egresos deja fija solo «Fijos Total», como antes;
+//   ingresos, ninguna (su última fila es Mora y sola no dice nada).
+//
+// Con border-collapse, Chrome deja rendijas de 1 px entre celdas fijas por las
+// que asoma el texto de las filas que pasan por debajo (también si se fija el
+// <tfoot> entero): el contorno del color de la grilla las tapa.
+//
+// Especificidad (0,2,3): gana al <style> de la vista (0,2,2, que va después en la
+// cascada). En tarjetas manda la base (0,2,4).
+
+$caja-pie-fila: 21px; // 18 px de interlineado + 2 px de relleno + 1 px de borde
+
+@media screen and (min-width: 768px) {
+    .incomes-legacy > tfoot.incomes-foot > tr > td,
+    .expenses-legacy > tfoot.expenses-foot > tr > td {
+        line-height: 18px;
+        padding-top: 1px !important;
+        padding-bottom: 1px !important;
+    }
+}
+
+@media screen and (min-width: 768px) and (min-height: 700px) {
+    .incomes-legacy > tfoot.incomes-foot > tr > td,
+    .expenses-legacy > tfoot.expenses-foot > tr > td {
+        outline: 1px solid var(--bs-table-border-color, #dee2e6);
+    }
+
+    @for $fila from 2 through 7 {
+        .incomes-legacy > tfoot.incomes-foot > tr:nth-last-child(#{$fila}) > td,
+        .expenses-legacy > tfoot.expenses-foot > tr:nth-last-child(#{$fila}) > td {
+            bottom: ($fila - 1) * $caja-pie-fila;
+        }
+    }
+
+    // «Total» abarca todas las filas (rowspan): su borde de abajo es el del pie.
+    .incomes-legacy > tfoot.incomes-foot > tr:first-child > td[rowspan] {
+        bottom: 0;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-height: 699.98px) {
+    .incomes-legacy > tfoot.incomes-foot > tr > td,
+    .expenses-legacy > tfoot.expenses-foot > tr:not(:last-child) > td {
+        position: static;
+    }
+}

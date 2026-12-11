@@ -102,6 +102,15 @@
         font-size: 16px; cursor: pointer; text-decoration: none; transition: background .15s ease; }
     .huac-lb__btn:hover { background: rgba(255,255,255,.22); color: #fff; }
     .huac-lb__zoom { width: auto; min-width: 56px; padding: 0 8px; font-size: 12px; font-family: ui-monospace, monospace; }
+    /* Celular (11/12, responsive): con varias fotos los botones no cabían en una línea y Cerrar
+       quedaba fuera de la ventana. El nombre y Cerrar van en la primera línea; el contador, el zoom
+       y las flechas, debajo (y bajan a otra línea si aún no caben). En escritorio no cambia nada. */
+    @media (max-width: 767.98px) {
+        .huac-lb__cabecera { flex-wrap: wrap; justify-content: center; column-gap: 4px; row-gap: 6px; }
+        .huac-lb__titulo { order: -2; flex-basis: calc(100% - 34px); }
+        .huac-lb__close { order: -1; }
+        .huac-lb__counter { padding: 2px 8px; }
+    }
     .huac-lb__cuerpo { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; background: #111;
         touch-action: none; }
     .huac-lb__cuerpo--mover { cursor: grab; }

@@ -46,7 +46,7 @@
 
                     {{-- Paso 1: selector de Tipo de Ingreso --}}
                     <div class="row g-2 mb-2 align-items-end">
-                        <div class="col-md-2">
+                        <div class="col-12 col-sm-6 col-md-4 col-xl-2">
                             <label class="form-label mb-0 small fw-semibold">Tipo de Ingreso</label>
                             <select class="form-select form-select-sm @error('modo') is-invalid @enderror"
                                     wire:model.live="modo"
@@ -64,8 +64,11 @@
                     @if($modo)
                         <hr class="my-2" style="border-color:#e8e2d5;">
 
+                        {{-- 11/12 (responsive): celular una columna; tablet Fecha + A en una fila y Detalle + Monto
+                             en otra; escritorio (≥ 1200) una sola fila como antes. La Fecha pasa de 1 a 2 columnas
+                             en escritorio (en 1 se cortaba: «2026-1» a 1280) y el Detalle cede esa columna. --}}
                         <div class="row g-2">
-                            <div class="col-md-1">
+                            <div class="col-12 col-sm-6 col-md-4 col-xl-2">
                                 <label class="form-label mb-0 small fw-semibold">Fecha (*)</label>
                                 <input type="text" autocomplete="off"
                                        class="form-control form-control-sm dates @error('date') is-invalid @enderror @unless($canEditDate) bg-light @endunless"
@@ -79,7 +82,7 @@
                                  ingreso queda para la próxima vez; en "Fijos" son los conceptos de Configuración, que
                                  no se crean desde aquí. El wire:key cambia con el tipo para que el cuadro se rearme.
                                  Con .live, al elegir se recalcula la lista de montos previos del Monto (02/10). --}}
-                            <div class="col-md-2" wire:key="campo-a-{{ $modo === 'Fijos' ? 'fijos' : 'otros' }}">
+                            <div class="col-12 col-sm-6 col-md-8 col-xl-2" wire:key="campo-a-{{ $modo === 'Fijos' ? 'fijos' : 'otros' }}">
                                 <label class="form-label mb-0 small fw-semibold">A (*)</label>
                                 @if($modo === 'Fijos')
                                     <select class="form-select form-select-sm select2-simple @error('reason') is-invalid @enderror"
@@ -104,13 +107,13 @@
 
                             {{-- Solo para conceptos con precio unitario (hoy: Sunarp) --}}
                             @if($usaCantidad)
-                                <div class="col-md-1">
+                                <div class="col-6 col-md-2 col-xl-1">
                                     <label class="form-label mb-0 small fw-semibold">Cant.</label>
                                     <input type="number" min="1" step="1" name="cantidad" autocomplete="off"
                                            class="form-control form-control-sm"
                                            wire:model.live.debounce.400ms="cantidad">
                                 </div>
-                                <div class="col-md-1">
+                                <div class="col-6 col-md-2 col-xl-1">
                                     <label class="form-label mb-0 small fw-semibold">Precio</label>
                                     <input type="number" min="0" step="0.01" name="precio_unitario" autocomplete="off"
                                            class="form-control form-control-sm"
@@ -119,7 +122,7 @@
                                 </div>
                             @endif
 
-                            <div class="col-md-{{ $usaCantidad ? 6 : 8 }}">
+                            <div class="col-12 col-md-{{ $usaCantidad ? 5 : 9 }} col-xl-{{ $usaCantidad ? 5 : 7 }}">
                                 <label class="form-label mb-0 small fw-semibold">Detalle (*)</label>
                                 {{-- .live.blur: con el detalle escrito, la lista del Monto pone primero los de ese mismo detalle (02/10) --}}
                                 <input type="text" name="detail" autocomplete="on"
@@ -129,7 +132,7 @@
                                        maxlength="500">
                             </div>
 
-                            <div class="col-md-1">
+                            <div class="col-12 col-sm-6 col-md-3 col-xl-1">
                                 <label class="form-label mb-0 small fw-semibold">Monto (*)</label>
                                 {{-- Igual que egresos (02/10): texto numérico con la lista de montos usados antes
                                      para este motivo (datalist); con type=number Chrome no abre la lista. --}}
