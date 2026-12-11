@@ -22,7 +22,8 @@
 
 
 <!-- App js-->
-<script src="{{asset('assets/js/script.js')}}"></script>
+{{-- ?v= por fecha de modificación (como custom.js): sin esto el navegador sigue con el script.js viejo de caché. --}}
+<script src="{{ asset('assets/js/script.js') }}?v={{ filemtime(public_path('assets/js/script.js')) }}"></script>
 
 
 {{-- Handler global para el botón "ir al final" (componente x-scroll-bottom-btn).
