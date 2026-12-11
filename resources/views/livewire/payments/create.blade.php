@@ -664,7 +664,32 @@
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
             @media (max-width: 991.98px) { .dato-band { grid-template-columns: repeat(6, 1fr); } }
-            @media (max-width: 575.98px) { .dato-band { grid-template-columns: repeat(4, 1fr); } }
+            /* Renglones completos, sin huecos y sin cambiar el orden: los anchos en línea
+               (span de 12 columnas) se reparten de nuevo en la grilla de 6.
+               Tableta: Expediente·Cliente | DNI·Ejecutivo·Moneda | Capital·Int. %·Interés |
+               Total·Mor. %·Pago x día·Vencimiento. */
+            @media (min-width: 768px) and (max-width: 991.98px) {
+                .dato-band > .dato:nth-child(8) { grid-column: span 3 !important; }
+                .dato-band > .dato:nth-child(11) { grid-column: span 1 !important; }
+            }
+            /* Celular: Expediente·Cliente | DNI·Ejecutivo | Moneda·Capital·Int. % |
+               Interés·Total | Mor. %·Pago x día·Vencimiento. Cliente y Ejecutivo pueden
+               partirse en dos renglones en vez de cortarse con «…». */
+            @media (max-width: 767.98px) {
+                .dato-band > .dato:nth-child(3),
+                .dato-band > .dato:nth-child(4),
+                .dato-band > .dato:nth-child(8),
+                .dato-band > .dato:nth-child(9) { grid-column: span 3 !important; }
+                .dato-band > .dato:nth-child(5),
+                .dato-band > .dato:nth-child(7),
+                .dato-band > .dato:nth-child(10) { grid-column: span 2 !important; }
+                .dato-band > .dato:nth-child(2) .dato-val,
+                .dato-band > .dato:nth-child(4) .dato-val { white-space: normal; }
+            }
+            @media (max-width: 575.98px) {
+                .dato-band { column-gap: 6px; }
+                .dato { padding: 3px 6px; }
+            }
 
             /* ── Atraso: escalón INTERMEDIO — semáforo en tinte suave ── */
             .atraso-band {
@@ -1472,7 +1497,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <label class="form-label mb-0 small fw-semibold">Calcular al:</label>
                         <input type="text" autocomplete="off" readonly
-                               class="form-control form-control-sm bg-light dates-dyn cobro-calcular-al" style="width:110px;"
+                               class="form-control form-control-sm bg-light dates-dyn" style="width:110px;"
                                wire:model.live="fecsim" data-mindate="{{ $fecsimMin }}"
                                title="Se puede retroceder hasta el último pago registrado ({{ \Carbon\Carbon::parse($fecsimMin)->format('d/m/Y') }})">
                     </div>
@@ -2400,7 +2425,7 @@
                                 @endphp
                                 {{-- Total Mora: pagada y exonerada juntas (la exonerada es
                                      informativa, no suma a los demás totales) --}}
-                                <td class="text-end" style="white-space:nowrap;" data-label="Mora">
+                                <td class="text-end celda-mora" style="white-space:nowrap;" data-label="Mora">
                                     @if($tMoraPag > 0)
                                         @include('livewire.payments.partials._mora-pagada', [
                                             'pagada' => $tMoraPag, 'acumulada' => array_sum($moraAcum['por_cuota']), 'detalle' => $tipMoraPagTotal,

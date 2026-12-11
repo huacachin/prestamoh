@@ -6,3 +6,272 @@
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
 // ============================================================================
+
+// Tarjeta del celular con el aspecto de las de TaxiVan (newtaxivan,
+// app/_mobile-list-cards.scss): borde tenue, raya de color a la izquierda,
+// esquinas redondeadas y sombra suave. La raya es celeste (el del menú) y roja
+// en la cuota vencida.
+@mixin cobranza-tarjeta($radio: 14px) {
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-left: 4px solid #009bdc;
+    border-radius: $radio;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+// Rótulo arriba, cifra abajo (la base pone «Rótulo: valor» en un renglón).
+@mixin cobranza-rotulo-arriba {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(15, 23, 42, 0.55);
+}
+
+// ---------------------------------------------------------------------------
+// 1. Pantalla de cobro: el cronograma en tarjetas en el celular
+// ---------------------------------------------------------------------------
+// tabla-apilable de la base + esta grilla de tres columnas; arriba la cuota y su
+// estado. Se conservan los colores de negocio: la vencida en rojo
+// (table-danger), el abono tardío en amarillo (en línea) y la mora en
+// negro/ámbar/rojo. La cebra de escritorio (fila-par) no se lleva a la tarjeta.
+@media (max-width: $adaptable-sm) {
+    // La caja lleva max-height: 500px en línea: en el celular, casi toda la pantalla.
+    #tabla-cronograma {
+        max-height: 75vh !important;
+    }
+
+    .cronograma-cobro > tbody > tr {
+        @include cobranza-tarjeta;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 3px;
+        margin-bottom: 10px;
+        padding: 8px 12px 8px;
+        background-color: #fff;
+
+        &.table-danger {
+            border-left-color: #dc2626;
+            background-color: var(--bs-table-bg, #f8d7da);
+        }
+
+        // La tarjeta es la que lleva el color: sin el fondo por celda de escritorio.
+        > td {
+            font-size: 12px !important;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: transparent !important;
+            box-shadow: none !important;
+
+            &[data-label]::before {
+                @include cobranza-rotulo-arriba;
+            }
+
+            &:empty {
+                display: none;
+            }
+        }
+
+        // Cabecera de la tarjeta: «Cuota 3-21» como título y el estado a la
+        // derecha, separados de las cifras por una raya punteada.
+        > td.celda-cuota,
+        > td.celda-estado {
+            padding: 0 0 6px !important;
+            margin-bottom: 3px;
+            border-bottom: 1px dashed rgba(15, 23, 42, 0.12) !important;
+        }
+
+        > td.celda-cuota {
+            order: -2;
+            grid-column: span 2;
+            font-size: 15px !important;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+
+            &::before {
+                content: attr(data-label) " ";
+                display: inline;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0;
+                color: rgba(15, 23, 42, 0.55);
+            }
+        }
+
+        > td.celda-estado {
+            order: -1;
+            text-align: right !important;
+        }
+
+        > td.celda-nota,
+        > td.celda-acciones {
+            grid-column: 1 / -1;
+        }
+
+        > td.celda-nota {
+            font-weight: 400;
+        }
+
+        > td.celda-acciones:not(:has(button)) {
+            display: none;
+        }
+
+        // Abono de una cuota: tarjeta subordinada, un poco adentro y punteada.
+        &.fila-abono {
+            margin-left: 14px;
+            width: calc(100% - 14px);
+            border-style: dashed;
+            border-left: 4px solid rgba(0, 155, 220, 0.45);
+            box-shadow: none;
+        }
+    }
+
+    // Totales: una sola tarjeta gris; la fila «Totales» en grilla y el resto
+    // «rótulo … cifra».
+    .cronograma-cobro > tfoot {
+        @include cobranza-tarjeta;
+        display: block;
+        border-left-color: #64748b;
+        background: #f0f0f0;
+        padding: 8px 12px;
+
+        > tr {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            border: 0;
+            border-radius: 0;
+            margin: 0;
+            padding: 1px 0;
+            background: transparent !important;
+
+            > td {
+                width: auto;
+                font-size: 12px !important;
+                color: #0f172a;
+                background-color: transparent !important;
+                box-shadow: none !important;
+
+                &:empty {
+                    display: none;
+                }
+            }
+
+            &:not(.fila-totales) > td:last-of-type {
+                text-align: right !important;
+            }
+        }
+
+        > tr.fila-totales {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: 10px;
+            row-gap: 3px;
+            border-bottom: 1px dashed rgba(15, 23, 42, 0.18);
+            padding-bottom: 6px;
+            margin-bottom: 4px;
+
+            > td:first-child {
+                grid-column: 1 / -1;
+                font-size: 15px !important;
+                letter-spacing: 0.04em;
+            }
+
+            > td[data-label]::before {
+                @include cobranza-rotulo-arriba;
+            }
+
+            // La mora total trae pagada, ámbar y roja con sus días: dos columnas.
+            > td.celda-mora {
+                grid-column: span 2;
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 2. Ventanas del cobro en el celular: Elegir cuotas, Cobrar mora acumulada y
+//    Pagos a una fecha
+// ---------------------------------------------------------------------------
+// Cada cuota es una tarjeta de dos renglones con la casilla a la izquierda; así
+// la columna editable de la mora no queda fuera de la vista.
+@media (max-width: $adaptable-sm) {
+    #moraCuotasModal .modal-body > div[style*="max-height"],
+    #moraAcumModal .modal-body > div[style*="max-height"] {
+        max-height: 55vh !important;
+    }
+
+    .tabla-elegir-cuotas,
+    .pagos-fecha-tabla,
+    .tabla-mora-acum {
+        > tbody > tr {
+            @include cobranza-tarjeta(12px);
+            display: grid;
+            grid-template-columns: 26px repeat(3, minmax(0, 1fr));
+            column-gap: 8px;
+            row-gap: 2px;
+            align-items: center;
+            padding: 6px 10px;
+            background-color: #fff;
+
+            > td {
+                font-size: 12px !important;
+                font-weight: 600;
+                background-color: transparent !important;
+                box-shadow: none !important;
+
+                &[data-label]::before {
+                    @include cobranza-rotulo-arriba;
+                }
+            }
+        }
+    }
+
+    .tabla-elegir-cuotas,
+    .pagos-fecha-tabla {
+        > tbody > tr > td.celda-check {
+            grid-row: span 2;
+        }
+    }
+
+    // Cobrar mora acumulada: cuatro datos en un solo renglón, el importe más ancho.
+    // La fila del mensaje de error no es una tarjeta: va pegada debajo.
+    .tabla-mora-acum > tbody > tr {
+        grid-template-columns: 26px minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+
+        &:has(> td[colspan]) {
+            border: 0;
+            box-shadow: none;
+            margin-top: -6px;
+            padding: 0 2px;
+            background: transparent;
+        }
+
+        > td[colspan] {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .tabla-elegir-cuotas,
+    .tabla-mora-acum {
+        > tfoot {
+            display: block;
+
+            > tr {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 2px 8px;
+
+                > td {
+                    width: auto;
+                    font-size: 12px !important;
+                }
+            }
+        }
+    }
+}
