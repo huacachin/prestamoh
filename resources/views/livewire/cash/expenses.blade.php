@@ -118,12 +118,12 @@
                     @endphp
 
                     {{-- 11/12 (responsive): una sola tabla para todos los anchos. Por debajo de 768 px
-                         cada fila es una tarjeta (tabla-tarjetas + data-label; título = Motivo, monto
-                         destacado, editar y fotos abajo) y el pie, un resumen al final; entre 768 y 1199
-                         la tabla se desplaza con la primera columna fija (tabla-fija-1). Desde el 18/09 el
-                         contenedor había perdido su </div> de cierre y las tarjetas de celular, que eran
-                         un bloque aparte (sin cámara), quedaban dentro de este d-none: en el celular no
-                         se veía ningún egreso. --}}
+                         cada fila es una tarjeta (tabla-tarjetas + data-label; título = A y Motivo a todo
+                         el ancho, como en ingresos; monto destacado, editar y fotos abajo) y el pie, un
+                         resumen al final; entre 768 y 1199 la tabla se desplaza con la primera columna
+                         fija (tabla-fija-1). Desde el 18/09 el contenedor había perdido su </div> de
+                         cierre y las tarjetas de celular, que eran un bloque aparte (sin cámara),
+                         quedaban dentro de este d-none: en el celular no se veía ningún egreso. --}}
                     <div class="position-relative">
                     @include('livewire.partials._tope-filas')
                         <div id="expensesTable" class="table-responsive" style="max-height: 70vh; overflow: auto;">
@@ -195,8 +195,8 @@
                                     </td>
                                     <td class="text-center col-fecha" data-label="Fecha">{{ $expense->date?->format('d/m/Y') }}</td>
                                     <td data-label="Usuario">{{ $expense->user?->username ?? $expense->user?->name ?? '-' }}</td>
-                                    <td class="text-center" data-label="A">{{ $expense->reason }}</td>
-                                    <td class="col-wrap celda-titulo" data-label="Motivo">{{ $expense->detail }}</td>
+                                    <td class="text-center celda-titulo" data-label="A">{{ $expense->reason }}</td>
+                                    <td class="col-wrap celda-ancha" data-label="Motivo">{{ $expense->detail }}</td>
                                     <td class="text-end fw-bold celda-monto" data-label="S/.">{{ number_format($expense->total, 2) }}</td>
                                     <td class="text-center" data-label="T.Comp.">{{ $expense->document_type }}</td>
                                     <td data-label="Respons.">{{ $expense->in_charge }}</td>
