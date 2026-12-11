@@ -789,8 +789,9 @@
                         @if(count($moraCuotas) === 0)
                             <p class="text-muted mb-0 py-2 text-center">No hay cuotas pendientes.</p>
                         @else
+                            {{-- En el celular cada cuota es una tarjeta de dos renglones (tabla-apilable + data-label). --}}
                             <div style="max-height: 320px; overflow:auto;">
-                                <table class="table table-sm table-striped mb-0 align-middle">
+                                <table class="table table-sm table-striped mb-0 align-middle tabla-apilable tabla-elegir-cuotas">
                                     <thead style="position: sticky; top: 0; background: var(--bs-body-bg); z-index: 1;">
                                         <tr>
                                             <th style="width:34px;"></th>
@@ -806,7 +807,7 @@
                                         @foreach($moraCuotas as $i => $fila)
                                             <tr class="{{ $fila['sel'] ? '' : 'opacity-50' }}" style="cursor:pointer;"
                                                 wire:key="mora-cuota-{{ $fila['num'] }}">
-                                                <td class="text-center">
+                                                <td class="text-center celda-check">
                                                     {{-- wire:model (no wire:click): el checkbox debe ser CONTROLADO
                                                          por Livewire — con wire:click el navegador lo marca por su
                                                          cuenta y queda desfasado del estado real cuando el servidor
@@ -815,14 +816,14 @@
                                                            wire:model.live="moraCuotas.{{ $i }}.sel"
                                                            title="La selección no puede saltarse cuotas: el pago se imputa a la más antigua primero">
                                                 </td>
-                                                <td class="text-center" wire:click="toggleCuota({{ $i }})">{{ $fila['num'] }}</td>
-                                                <td wire:click="toggleCuota({{ $i }})">{{ $fila['venc'] }}</td>
-                                                <td class="text-end" wire:click="toggleCuota({{ $i }})">{{ number_format($fila['saldo'], 2) }}</td>
-                                                <td class="text-center {{ $fila['dias'] > 0 ? 'text-danger fw-semibold' : '' }}" wire:click="toggleCuota({{ $i }})">
+                                                <td class="text-center" data-label="Cuota" wire:click="toggleCuota({{ $i }})">{{ $fila['num'] }}</td>
+                                                <td data-label="Vencimiento" wire:click="toggleCuota({{ $i }})">{{ $fila['venc'] }}</td>
+                                                <td class="text-end" data-label="Saldo" wire:click="toggleCuota({{ $i }})">{{ number_format($fila['saldo'], 2) }}</td>
+                                                <td class="text-center {{ $fila['dias'] > 0 ? 'text-danger fw-semibold' : '' }}" data-label="Días" wire:click="toggleCuota({{ $i }})">
                                                     {{ $fila['dias'] > 0 ? $fila['dias'] : '—' }}
                                                 </td>
-                                                <td class="text-end" wire:click="toggleCuota({{ $i }})">{{ number_format($fila['calc'], 2) }}</td>
-                                                <td>
+                                                <td class="text-end" data-label="Mora calc." wire:click="toggleCuota({{ $i }})">{{ number_format($fila['calc'], 2) }}</td>
+                                                <td data-label="Mora">
                                                     @if($this->canEditMora())
                                                         <input type="number" step="0.01" min="0"
                                                                class="form-control form-control-sm text-end input-rojo"
@@ -893,7 +894,7 @@
                             <p class="text-muted mb-0 py-2 text-center">No hay mora acumulada por cobrar.</p>
                         @else
                             <div style="max-height: 320px; overflow:auto;">
-                                <table class="table table-sm table-striped mb-0 align-middle">
+                                <table class="table table-sm table-striped mb-0 align-middle tabla-apilable tabla-mora-acum">
                                     <thead style="position: sticky; top: 0; background: var(--bs-body-bg); z-index: 1;">
                                         <tr>
                                             <th style="width:34px;"></th>
@@ -906,14 +907,14 @@
                                     <tbody>
                                         @foreach($moraAcumFilas as $i => $fila)
                                             <tr class="{{ $fila['sel'] ? '' : 'opacity-50' }}" wire:key="mora-acum-{{ $fila['num'] }}">
-                                                <td class="text-center">
+                                                <td class="text-center celda-check">
                                                     <input type="checkbox" class="form-check-input" id="mora-acum-{{ $fila['num'] }}"
                                                            wire:model.live="moraAcumFilas.{{ $i }}.sel">
                                                 </td>
-                                                <td class="text-center"><label class="mb-0 w-100" for="mora-acum-{{ $fila['num'] }}">{{ $fila['num'] }}</label></td>
-                                                <td class="text-center text-danger fw-semibold">{{ $fila['dias'] }}</td>
-                                                <td class="text-end">{{ number_format($fila['monto'], 2) }}</td>
-                                                <td>
+                                                <td class="text-center" data-label="Cuota"><label class="mb-0 w-100" for="mora-acum-{{ $fila['num'] }}">{{ $fila['num'] }}</label></td>
+                                                <td class="text-center text-danger fw-semibold" data-label="Días de atraso">{{ $fila['dias'] }}</td>
+                                                <td class="text-end" data-label="Debe">{{ number_format($fila['monto'], 2) }}</td>
+                                                <td data-label="A cobrar">
                                                     <input type="number" step="0.01" min="0.01" max="{{ $fila['tope'] }}" title="Hasta {{ number_format($fila['tope'], 2) }} (lo que debe, redondeado a 0.10)"
                                                            class="form-control form-control-sm text-end input-rojo @error('moraAcumFilas.'.$i.'.valor') is-invalid @enderror"
                                                            wire:model.live.debounce.400ms="moraAcumFilas.{{ $i }}.valor"
@@ -1903,20 +1904,21 @@
                                         {{-- 30/10 (Antony): checks; solo las marcadas van al total, al texto y al cobro. Siempre
                                              de la más antigua en adelante (el cobro paga en ese orden), como "Elegir cuotas". --}}
                                         <div class="table-responsive">
-                                        <table class="table table-sm table-bordered mb-1 small pagos-fecha-tabla">
+                                        {{-- En el celular cada cuota es una tarjeta de dos renglones (tabla-apilable + data-label). --}}
+                                        <table class="table table-sm table-bordered mb-1 small pagos-fecha-tabla tabla-apilable">
                                             <thead>
                                                 <tr><th></th><th>Cuota</th><th>Vence</th><th class="text-end">Monto</th><th class="text-end">Abonado</th><th>Estado</th><th class="text-end">Mora</th></tr>
                                             </thead>
                                             <tbody>
                                                 <template x-for="(f, i) in r.filas" :key="f.num">
                                                     <tr :class="{ 'text-muted': ! f.sel }">
-                                                        <td class="text-center"><input type="checkbox" class="form-check-input m-0" :checked="f.sel" x-on:change="marcar(i, $event.target.checked)"></td>
-                                                        <td x-text="f.orden + '-' + f.num"></td>
-                                                        <td x-text="fechaCorta(f.venc)"></td>
-                                                        <td class="text-end" x-text="numero(f.cuota)"></td>
-                                                        <td class="text-end" x-text="numero(f.pagado)"></td>
-                                                        <td><span class="badge" :class="f.dias > 0 ? 'bg-danger' : 'bg-warning text-dark'" x-text="f.estado"></span></td>
-                                                        <td class="text-end" x-text="f.dias > 0 ? numero(f.mora) + ' (' + f.dias + ' d)' : '—'"></td>
+                                                        <td class="text-center celda-check"><input type="checkbox" class="form-check-input m-0" :checked="f.sel" x-on:change="marcar(i, $event.target.checked)"></td>
+                                                        <td data-label="Cuota" x-text="f.orden + '-' + f.num"></td>
+                                                        <td data-label="Vence" x-text="fechaCorta(f.venc)"></td>
+                                                        <td class="text-end" data-label="Monto" x-text="numero(f.cuota)"></td>
+                                                        <td class="text-end" data-label="Abonado" x-text="numero(f.pagado)"></td>
+                                                        <td data-label="Estado"><span class="badge" :class="f.dias > 0 ? 'bg-danger' : 'bg-warning text-dark'" x-text="f.estado"></span></td>
+                                                        <td class="text-end" data-label="Mora" x-text="f.dias > 0 ? numero(f.mora) + ' (' + f.dias + ' d)' : '—'"></td>
                                                     </tr>
                                                 </template>
                                             </tbody>
@@ -2200,9 +2202,9 @@
                  Alpine (sin round trip) los muestra; vive en el card-body, que Livewire no reemplaza al
                  morfear la tabla tras cobrar, así que queda como lo dejó el cajero. --}}
             <div class="card-body pb-2" x-data="{ verTodo: false }">
-                <div class="d-flex justify-content-between align-items-center mb-1">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
                     <h6 class="mb-0">CRONOGRAMA DE CUOTAS</h6>
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3 ms-auto">
                         @if($abonos !== [])
                             <div class="form-check form-switch mb-0 small" title="Las cuotas ya pagadas llegan con sus abonos plegados; la cuota que se está cobrando siempre los muestra">
                                 <input class="form-check-input" type="checkbox" id="ver-abonos-pagadas" x-model="verTodo">
