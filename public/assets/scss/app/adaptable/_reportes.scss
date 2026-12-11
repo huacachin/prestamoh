@@ -92,7 +92,9 @@
 // y «SIN MOVIMIENTOS» van en una celda de 21 columnas, centrados: en la tabla de
 // 1 400 px quedaban a 700 px, fuera de la pantalla del celular y de la tableta.
 // Por debajo de 1200 px van a la izquierda y se quedan a la vista al desplazar.
-@media (max-width: 1199.98px) {
+// Solo en pantalla: al imprimir, el ancho de la hoja (A4 ≈ 720 px) también es
+// «menos de 1200» y el reporte impreso debe salir como siempre.
+@media screen and (max-width: 1199.98px) {
     .reporte-adaptable #tabla-caja-1 > table > tbody > tr > td[colspan="21"] {
         text-align: left !important;
 
@@ -110,4 +112,47 @@
 // entero al renglón siguiente en vez de partirse.
 .reporte-adaptable .motivo-situacion {
     white-space: nowrap;
+}
+
+// 5. Reporte de pagos en tarjetas (celular, < 768 px; .tabla-tarjetas de la base).
+// Desde 768 px nada de esto aplica: la tabla es la de siempre. Solo en pantalla,
+// por lo mismo que el punto 3. Todo lo de aquí es inofensivo si la tabla se ve
+// como tabla (order, flex y ::before sin contenido no hacen nada en una celda):
+// así no estorba mientras los estilos de tarjeta de la base no estén.
+@media screen and (max-width: 767.98px) {
+    // Fecha, hora, usuario y asesor: «Etiqueta: valor» sin partirse (a 360 px la
+    // fecha quedaba «2026-10-» / «06»). Cada uno mide lo que su texto; si dos no
+    // caben en un renglón, el segundo baja entero.
+    .reporte-adaptable table.tabla-tarjetas.tabla-tarjetas > tbody > tr > .pago-dato {
+        flex: 1 1 auto;
+        white-space: nowrap !important;
+    }
+
+    // El monto, solo en su renglón: es lo que se busca.
+    .reporte-adaptable table.tabla-tarjetas.tabla-tarjetas > tbody > tr > .pago-monto {
+        flex-basis: 100%;
+        white-space: nowrap !important;
+    }
+
+    // Foto, recibos y mapa: juntos en el último renglón, de a tercio, con la
+    // etiqueta arriba y los íconos debajo.
+    .reporte-adaptable table.tabla-tarjetas.tabla-tarjetas > tbody > tr > .pago-accion {
+        order: 90;
+        flex: 1 1 calc(33.333% - 8px);
+
+        &[data-label]::before {
+            display: block;
+            margin-bottom: 2px;
+        }
+    }
+
+    // Tarjeta con las fotos abiertas (verde) o con recibos abiertos (amarillo):
+    // el mismo color que la fila en la tabla, en toda la tarjeta.
+    .reporte-adaptable #tabla-pagos-rep table.tabla-tarjetas > tbody > tr.fila-recibo {
+        background-color: #ffff00;
+    }
+
+    .reporte-adaptable #tabla-pagos-rep table.tabla-tarjetas > tbody > tr.fila-sel {
+        background-color: #ccff66;
+    }
 }
