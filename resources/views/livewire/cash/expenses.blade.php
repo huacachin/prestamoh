@@ -49,9 +49,9 @@
                     {{-- Filtros --}}
                     <form wire:submit.prevent="$refresh">
                         <div class="row g-2 align-items-end mb-2">
-                            <div class="col-md-5">
+                            <div class="col-12 col-md-6 col-xl-5">
                                 <label class="form-label mb-0 small"><b>BUSCAR X</b></label>
-                                <div class="d-flex gap-3 mb-1">
+                                <div class="d-flex flex-wrap column-gap-3 row-gap-1 mb-1">
                                     <div class="form-check">
                                         <input class="form-check-input me-1" type="radio" wire:model.defer="tipo" value="1" id="tipoA">
                                         <label class="form-check-label small" for="tipoA">A</label>
@@ -79,17 +79,17 @@
                                 <datalist id="expenses_search_hist" wire:ignore></datalist>
                             </div>
 
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-3 col-xl-2">
                                 <label class="form-label mb-0 small"><b>Fecha Inicio</b></label>
                                 <input type="text" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model.defer="fei">
                             </div>
 
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-3 col-xl-2">
                                 <label class="form-label mb-0 small"><b>Fecha Fin</b></label>
                                 <input type="text" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model.defer="fef">
                             </div>
                         </div>
-                        <div class="d-flex gap-2 mb-2">
+                        <div class="d-flex flex-wrap gap-2 mb-2">
                             <button type="submit" class="btn btn-sm btn-primary">
                                 <i class="ti ti-search f-s-12"></i> Buscar
                             </button>
@@ -117,11 +117,14 @@
                         $hoy = now()->format('Y-m-d');
                     @endphp
 
-                    {{-- Tabla Desktop con FAB scroll --}}
-                    <div class="position-relative d-none d-md-block">
+                    {{-- Tabla en todos los anchos (11/12, responsive): en celular se desplaza dentro
+                         de su caja con la primera columna fija (tabla-fija-1). Desde el 18/09 el
+                         contenedor había perdido su </div> de cierre y las tarjetas de celular quedaban
+                         dentro de este d-none: en el celular no se veía ningún egreso. --}}
+                    <div class="position-relative">
                     @include('livewire.partials._tope-filas')
                         <div id="expensesTable" class="table-responsive" style="max-height: 70vh; overflow: auto;">
-                        <table class="table table-bordered table-hover table-autofit expenses-legacy">
+                        <table class="table table-bordered table-hover table-autofit expenses-legacy tabla-fija-1">
                             <thead style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th class="text-center" style="background:#949696;">Op.</th>
@@ -247,7 +250,8 @@
                         {{-- 18/09: el botón flotante se movió a la barra de filtros, junto a
                              Excel: en left:24px caía ENCIMA del menú lateral (17rem) y
                              nadie lo veía. Ahora son dos, y están donde en las otras 22
-                             pantallas. --}}{{-- /position-relative --}}
+                             pantallas. --}}
+                    </div>{{-- /position-relative --}}
 
                     <style>
                         /* Colores legacy (gastos.php): cabecera azul/gris, filas blanco/#F2F2EC */
@@ -293,60 +297,11 @@
                             position: -webkit-sticky;
                             position: sticky;
                             bottom: 0;
+                            left: auto; /* 11/12: el pie no se fija a la izquierda con tabla-fija-1 (su primera celda ocupa siete columnas) */
                             z-index: 3;
                         }
                                             </style>
 
-                    {{-- Cards Mobile --}}
-                    <div class="d-md-none">
-                        @forelse($expenses as $expense)
-                            @php
-                                $isOtros = $expense->modo === 'Otros';
-                                $canEdit = $puedeEditarHistorico || (
-                                    $expense->date?->format('Y-m-d') === $hoy
-                                    && (int) $expense->user_id === (int) auth()->id()
-                                );
-                            @endphp
-                            <div class="card mb-2 shadow-sm {{ $isOtros ? 'border-danger' : '' }}">
-                                <div class="card-body p-3" style="{{ $isOtros ? 'color: red;' : '' }}">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
-                                        <div>
-                                            <h6 class="mb-0">{{ $expense->reason }}</h6>
-                                            <small class="text-muted">{{ $expense->date?->format('d/m/Y') }}</small>
-                                        </div>
-                                        <span class="badge bg-primary">S/ {{ number_format($expense->total, 2) }}</span>
-                                    </div>
-                                    <div class="row g-1 mt-1" style="font-size: 12px;">
-                                        <div class="col-12"><b>Motivo:</b> {{ $expense->detail }}</div>
-                                        <div class="col-6"><b>Usuario:</b> {{ $expense->user?->username ?? '-' }}</div>
-                                        <div class="col-6"><b>T.Comp.:</b> {{ $expense->document_type ?: '-' }}</div>
-                                        <div class="col-12"><b>Respons.:</b> {{ $expense->in_charge ?: '-' }}</div>
-                                    </div>
-                                    @if($canEdit)
-                                        <div class="mt-2">
-                                            <a href="{{ route('cash.expenses.edit', $expense->id) }}" class="btn btn-xs btn-outline-primary" style="padding: 2px 8px; font-size: 10px;">
-                                                <i class="ti ti-edit"></i> Editar
-                                            </a>
-                                        </div>
-                                    @endif
-                                </div>
-                            </div>
-                        @empty
-                            <div class="text-center text-muted py-4">No se encontraron resultados</div>
-                        @endforelse
-                        <div class="card mt-2">
-                            <div class="card-body p-2" style="font-size: 12px;">
-                                <div><b>Total General:</b> S/ {{ number_format($totalGeneral, 2) }}</div>
-                                <div style="color: red;"><b>Fijos:</b> S/ {{ number_format($tofijo, 2) }}</div>
-                                <div><b>Otros:</b> S/ {{ number_format($totros, 2) }}</div>
-                                <hr class="my-1">
-                                <div><b>Diario:</b> S/ {{ number_format($sumdiario, 2) }} → {{ number_format($valor1, 2) }}</div>
-                                <div><b>Mensual:</b> S/ {{ number_format($summensu, 2) }} → {{ number_format($valor2, 2) }}</div>
-                                <div><b>D.M:</b> S/ {{ number_format($sumdm, 2) }} → {{ number_format($sumdm/2, 2) }}</div>
-                                <div style="color: red;"><b>Fijos Total:</b> S/ {{ number_format($valor3, 2) }}</div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
