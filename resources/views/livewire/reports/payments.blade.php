@@ -78,10 +78,10 @@
 
                         <x-filtros.rango para="pagos-fei">
                             <x-slot:desde>
-                                <input type="text" id="pagos-fei" name="fei" autocomplete="off" aria-label="Desde" class="form-control form-control-sm dates" wire:model="fei" wire:keydown.enter="search">
+                                <input type="text" id="pagos-fei" name="fei" autocomplete="off" aria-label="Desde" placeholder="Desde" class="form-control form-control-sm dates" wire:model="fei" wire:keydown.enter="search">
                             </x-slot:desde>
                             <x-slot:hasta>
-                                <input type="text" id="pagos-fef" name="fef" autocomplete="off" aria-label="Hasta" class="form-control form-control-sm dates" wire:model="fef" wire:keydown.enter="search">
+                                <input type="text" id="pagos-fef" name="fef" autocomplete="off" aria-label="Hasta" placeholder="Hasta" class="form-control form-control-sm dates" wire:model="fef" wire:keydown.enter="search">
                             </x-slot:hasta>
                         </x-filtros.rango>
 

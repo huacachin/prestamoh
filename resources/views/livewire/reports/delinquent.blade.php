@@ -18,13 +18,17 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros. 11/12 (responsive): en el celular van de a dos por fila (col-6) y, por debajo de 1200, los
-                         botones bajan de renglón en vez de salirse de su columna. --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, con la misma estructura
+                         que la de Cartera (reports/portfolio), su gemela. Aquí solo se dice qué campos y botones
+                         lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la pieza (antes: un
+                         row g-2 con col-6 col-md-2 / col-md-1 en cada campo —de a dos por fila en el celular— y
+                         col-12 col-md-3 con flex-wrap para los botones, porque «con 2 no cabían los tres botones
+                         y el último se salía 19px»). «Fecha I» y «Fecha F» son ahora un solo bloque desde → hasta.
+                         Buscar va con los campos; lo que actúa sobre la tabla, a la derecha. --}}
                     <form wire:submit.prevent="search">
-                        <div class="row g-2 mb-2">
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Mes</label>
-                                <select class="form-select form-select-sm" wire:model="selemes0">
+                        <x-filtros>
+                            <x-filtros.campo etiqueta="Mes" tipo="corto" para="morosos-mes">
+                                <select id="morosos-mes" class="form-select form-select-sm" wire:model="selemes0">
                                     <option value="">Seleccione</option>
                                     <option value="01">Enero</option>
                                     <option value="02">Febrero</option>
@@ -39,75 +43,75 @@
                                     <option value="11">Noviembre</option>
                                     <option value="12">Diciembre</option>
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Año</label>
-                                <select class="form-select form-select-sm" wire:model="selecano0">
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Año" tipo="corto" para="morosos-anio">
+                                <select id="morosos-anio" class="form-select form-select-sm" wire:model="selecano0">
                                     <option value="">Seleccione</option>
                                     @for($y = (int) date('Y') - 5; $y <= (int) date('Y') + 2; $y++)
                                         <option value="{{ $y }}">{{ $y }}</option>
                                     @endfor
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Tipo</label>
-                                <select class="form-select form-select-sm" wire:model="seletipl0">
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Tipo" tipo="corto" para="morosos-tipo">
+                                <select id="morosos-tipo" class="form-select form-select-sm" wire:model="seletipl0">
                                     <option value="">Seleccione</option>
                                     <option value="1">Semanal</option>
                                     <option value="3">Mensual</option>
                                     <option value="4">Diario</option>
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-1">
-                                <label class="form-label mb-0 small">Exp</label>
-                                <input type="text" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp"
-       list="hist_delinquent_exp" data-search-history="delinquent_exp">
-<datalist id="hist_delinquent_exp" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-1">
-                                <label class="form-label mb-0 small">Código</label>
-                                <input type="text" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo"
-       list="hist_delinquent_codigo" data-search-history="delinquent_codigo">
-<datalist id="hist_delinquent_codigo" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">DNI</label>
-                                <input type="text" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni"
-       list="hist_delinquent_cdni" data-search-history="delinquent_cdni">
-<datalist id="hist_delinquent_cdni" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Nombre</label>
-                                <input type="text" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre"
-       list="hist_delinquent_cnombre" data-search-history="delinquent_cnombre">
-<datalist id="hist_delinquent_cnombre" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Asesor</label>
-                                <input type="text" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor"
-       list="hist_delinquent_casesor" data-search-history="delinquent_casesor">
-<datalist id="hist_delinquent_casesor" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Fecha I</label>
-                                <input type="text" name="fechai" autocomplete="off" class="form-control form-control-sm dates" wire:model="fechai">
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Fecha F</label>
-                                <input type="text" name="fechaf" autocomplete="off" class="form-control form-control-sm dates" wire:model="fechaf">
-                            </div>
-                            {{-- col-md-3: con 2 no cabian los tres botones y el ultimo se salia 19px. --}}
-                            <div class="col-12 col-md-3 d-flex flex-wrap flex-xl-nowrap align-items-end gap-2">
-                                <button type="submit" class="btn btn-sm btn-primary text-nowrap">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                                <a href="{{ route('exports.reports.delinquent', ['selemes0' => $selemes0, 'selecano0' => $selecano0, 'seletipl0' => $seletipl0, 'exp' => $exp, 'codigo' => $codigo, 'cdni' => $cdni, 'cnombre' => $cnombre, 'casesor' => $casesor, 'fechai' => $fechai, 'fechaf' => $fechaf]) }}"
-                                   class="btn btn-sm btn-success text-nowrap" target="_blank">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Exp" tipo="corto" para="morosos-exp">
+                                <input type="text" id="morosos-exp" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp"
+                                       list="hist_delinquent_exp" data-search-history="delinquent_exp">
+                                <datalist id="hist_delinquent_exp" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Código" tipo="corto" para="morosos-codigo">
+                                <input type="text" id="morosos-codigo" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo"
+                                       list="hist_delinquent_codigo" data-search-history="delinquent_codigo">
+                                <datalist id="hist_delinquent_codigo" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="DNI" tipo="corto" para="morosos-dni">
+                                <input type="text" id="morosos-dni" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni"
+                                       list="hist_delinquent_cdni" data-search-history="delinquent_cdni">
+                                <datalist id="hist_delinquent_cdni" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Nombre" tipo="medio" para="morosos-nombre">
+                                <input type="text" id="morosos-nombre" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre"
+                                       list="hist_delinquent_cnombre" data-search-history="delinquent_cnombre">
+                                <datalist id="hist_delinquent_cnombre" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Asesor" tipo="medio" para="morosos-asesor">
+                                <input type="text" id="morosos-asesor" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor"
+                                       list="hist_delinquent_casesor" data-search-history="delinquent_casesor">
+                                <datalist id="hist_delinquent_casesor" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.rango para="morosos-fechai">
+                                <x-slot:desde>
+                                    <input type="text" id="morosos-fechai" name="fechai" autocomplete="off" aria-label="Desde" placeholder="Desde" class="form-control form-control-sm dates" wire:model="fechai">
+                                </x-slot:desde>
+                                <x-slot:hasta>
+                                    <input type="text" id="morosos-fechaf" name="fechaf" autocomplete="off" aria-label="Hasta" placeholder="Hasta" class="form-control form-control-sm dates" wire:model="fechaf">
+                                </x-slot:hasta>
+                            </x-filtros.rango>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.reports.delinquent', ['selemes0' => $selemes0, 'selecano0' => $selecano0, 'seletipl0' => $seletipl0, 'exp' => $exp, 'codigo' => $codigo, 'cdni' => $cdni, 'cnombre' => $cnombre, 'casesor' => $casesor, 'fechai' => $fechai, 'fechaf' => $fechaf])" />
                                 <x-scroll-bottom-btn scrollable="#tabla-morosidad" />
-                            </div>
-                        </div>
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     {{-- TABLA. El paginador va arriba Y abajo, y al cambiar de página se
@@ -126,15 +130,6 @@
                             .morosos-detalle > tbody > tr.fila-vencida > td {
                                 background-color: #ffff00 !important;
                                 --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
-                            }
-                            /* 11/12 (responsive): en el papel, filtros y botones como en main: bajo 768 px de hoja cada
-                               filtro ocupa su fila (en pantalla van de a dos, col-6) y Buscar, Excel y el menú siguen en
-                               una sola fila (en pantalla bajan de renglón por debajo de 1200, flex-wrap). */
-                            @media print and (max-width: 767.98px) {
-                                .reporte-adaptable form .row > .col-6 { width: 100%; }
-                            }
-                            @media print {
-                                .reporte-adaptable form .row > .flex-xl-nowrap { flex-wrap: nowrap !important; }
                             }
                         </style>
                         {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo hacen la 2.ª fila de la

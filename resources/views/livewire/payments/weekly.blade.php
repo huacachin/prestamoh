@@ -20,42 +20,44 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 py-1 filtros-cobranza">
-                                <div class="flex-shrink-0" style="width: 200px; max-width: 100%;">
-                                    <label class="form-label mb-0 small">Ejecutivo</label>
-                                    <select class="form-select form-select-sm" wire:model="ejecutivo">
-                                        <option value="Todos">Todos</option>
-                                        @foreach($asesores as $a)
-                                            <option value="{{ $a->id }}">{{ $a->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: 140px; max-width: 100%;">
-                                    <label class="form-label mb-0 small">Estado</label>
-                                    <select class="form-select form-select-sm" wire:model="eestado">
-                                        <option value="Vigente">Vigentes</option>
-                                        <option value="Cancelado">Cancelados</option>
-                                        <option value="Vencida">Vencida</option>
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: 140px; max-width: 100%;">
-                                    <label class="form-label mb-0 small">Codigo</label>
-                                    <input type="text" name="codio1" autocomplete="off" class="form-control form-control-sm" wire:model="codio1" wire:keydown.enter="search">
-                                </div>
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="search" wire:loading.attr="disabled">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                                <x-scroll-bottom-btn scrollable="#tabla-pagos" />
-                                <a href="{{ route('exports.payments.weekly', ['ejecutivo' => $ejecutivo, 'eestado' => $eestado, 'codio1' => $codio1]) }}"
-                                   class="btn btn-sm btn-success flex-shrink-0" target="_blank">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, igual en los tres
+                         reportes de crédito (diario, semanal, mensual). Aquí solo se dice qué campos y botones
+                         lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la pieza según
+                         el espacio (antes: width: 200px / 140px; max-width: 100% en cada campo, la clase
+                         filtros-cobranza para el celular y Buscar en negro). Buscar va con los campos; lo que
+                         actúa sobre la tabla (Excel, recorrerla), a la derecha. --}}
+                    <x-filtros>
+                        <x-filtros.campo etiqueta="Ejecutivo" tipo="medio" para="semanal-ejecutivo">
+                            <select id="semanal-ejecutivo" class="form-select form-select-sm" wire:model="ejecutivo">
+                                <option value="Todos">Todos</option>
+                                @foreach($asesores as $a)
+                                    <option value="{{ $a->id }}">{{ $a->name }}</option>
+                                @endforeach
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Estado" tipo="corto" para="semanal-estado">
+                            <select id="semanal-estado" class="form-select form-select-sm" wire:model="eestado">
+                                <option value="Vigente">Vigentes</option>
+                                <option value="Cancelado">Cancelados</option>
+                                <option value="Vencida">Vencida</option>
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Codigo" tipo="corto" para="semanal-codigo">
+                            <input type="text" id="semanal-codigo" name="codio1" autocomplete="off" class="form-control form-control-sm" wire:model="codio1" wire:keydown.enter="search">
+                        </x-filtros.campo>
+
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="search" wire:loading.attr="disabled" />
+                        </x-filtros.acciones>
+
+                        <x-filtros.acciones lado="derecha">
+                            <x-boton accion="excel" target="_blank"
+                                     :href="route('exports.payments.weekly', ['ejecutivo' => $ejecutivo, 'eestado' => $eestado, 'codio1' => $codio1])" />
+                            <x-scroll-bottom-btn scrollable="#tabla-pagos" />
+                        </x-filtros.acciones>
+                    </x-filtros>
 
                     @include('livewire.partials._tope-filas')
                     <div id="tabla-pagos" class="table-responsive" style="max-height: 650px; overflow:auto;">

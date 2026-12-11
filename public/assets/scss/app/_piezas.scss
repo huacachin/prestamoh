@@ -32,24 +32,28 @@
 // <x-filtros.rango>, <x-filtros.opciones>, <x-filtros.campo> y <x-filtros.acciones>
 // ----------------------------------------------------------------------------
 //
-// Cada campo tiene un ancho ideal según su tipo y la fila envuelve sola: no hay
-// cortes de pantalla escritos a mano. El texto de búsqueda crece hasta su tope;
-// Buscar va pegado a los campos y los botones que actúan sobre la tabla (Excel,
-// imprimir, recorrer, «Agregar Nuevo») se van a la derecha.
+// Cada campo tiene, según su tipo, un ancho mínimo (con el que se decide cuántos
+// caben en la fila) y un tope hasta el que crece si sobra sitio; la fila envuelve
+// sola: no hay cortes de pantalla escritos a mano. Los anchos se miden en letras
+// del propio campo, así que valen igual con la letra de 12 px del escritorio y
+// con la de 16 px del celular. Buscar va pegado a los campos y los botones que
+// actúan sobre la tabla (Excel, imprimir, recorrer, «Agregar Nuevo») se van a la
+// derecha.
 //
 // Aspecto: versión «sobria», elegida por Antony el 11/12/2026 entre dos vistas
 // previas. Todas las medidas y colores son las variables de aquí abajo: se
 // cambian en este único lugar.
 
 .filtros {
-    // Anchos ideales por tipo de campo
+    // Anchos por tipo de campo: el mínimo y, si crece, su tope
     --filtros-busqueda: 18rem; // texto libre con sus opciones «buscar por»
     --filtros-busqueda-tope: 30rem;
     --filtros-fecha: 9.5rem; // aaaa-mm-dd y el ícono del calendario
-    --filtros-corto: 7rem; // mes, año, estado
-    --filtros-medio: 12rem; // asesor, usuario, sede
-    --filtros-largo: 18rem; // texto libre sin opciones
-    --filtros-largo-tope: 26rem;
+    --filtros-corto: calc(var(--filtros-letra-campo) * 10); // mes, año, tipo, código: no crece
+    --filtros-medio: calc(var(--filtros-letra-campo) * 10.5); // asesor, usuario, documento
+    --filtros-medio-tope: calc(var(--filtros-letra-campo) * 16);
+    --filtros-largo: calc(var(--filtros-letra-campo) * 16); // texto libre sin opciones
+    --filtros-largo-tope: calc(var(--filtros-letra-campo) * 34);
 
     // Medidas
     --filtros-hueco: 0.5rem; // entre botones y entre una fila y la siguiente
@@ -88,13 +92,10 @@
     --filtros-verde: #e2f5e9; // Excel
     --filtros-verde-encima: #cfeedb;
     --filtros-verde-texto: #0a7a38;
+    --filtros-verde-raya: #a9dfbd; // el borde de un segundo Excel (solo contorno)
 
     container-type: inline-size;
     container-name: filtros;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--filtros-hueco) var(--filtros-hueco-campos);
     margin-bottom: 0.625rem;
     padding: 0.625rem 0.75rem;
     background: var(--filtros-fondo);
@@ -102,8 +103,21 @@
     border-radius: calc(var(--filtros-radio) + 2px);
 }
 
-// Modo oscuro del tema (body.dark)
-body.dark .filtros {
+// La fila que acomoda campos y botones. Va dentro de la barra, y no es la barra misma, porque
+// una barra no puede cambiarse a sí misma según su propio ancho (@container), y esta sí cambia.
+.filtros-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--filtros-hueco) var(--filtros-hueco-campos);
+}
+
+// Modo oscuro: con el MISMO selector que usa el tema (app/_variables.scss), para que la barra se
+// oscurezca solo cuando se oscurece el resto de la pantalla. Hoy el botón de la luna deja al body con
+// la clase «dark» a secas, el tema no la reconoce y nada cambia: con «body.dark» la barra era lo único
+// que se oscurecía.
+body[class='ltr dark'] .filtros,
+body[class='ltr dark modal-open'] .filtros {
     --filtros-azul-texto: #6fd0f7;
     --filtros-tinta: #f1f3f8;
     --filtros-fondo: #33353f;
@@ -125,6 +139,7 @@ body.dark .filtros {
     --filtros-verde: rgba(15, 180, 80, 0.2);
     --filtros-verde-encima: rgba(15, 180, 80, 0.3);
     --filtros-verde-texto: #74dda0;
+    --filtros-verde-raya: rgba(15, 180, 80, 0.45);
 }
 
 // --- Campos -----------------------------------------------------------------
@@ -132,14 +147,15 @@ body.dark .filtros {
 .filtros-campo {
     flex: 0 1 var(--filtros-ancho, var(--filtros-medio));
     min-width: 0;
+    max-width: var(--filtros-tope, none);
 }
 
 .filtros-campo-busqueda {
     --filtros-ancho: var(--filtros-busqueda);
-    flex-grow: 1;
+    --filtros-tope: var(--filtros-busqueda-tope);
+    flex-grow: 3;
     // nunca más angosto que su cabecera (rótulo + pastillas): así las pastillas no se salen
     min-width: min-content;
-    max-width: var(--filtros-busqueda-tope);
 }
 
 .filtros-campo-fecha {
@@ -152,12 +168,14 @@ body.dark .filtros {
 
 .filtros-campo-medio {
     --filtros-ancho: var(--filtros-medio);
+    --filtros-tope: var(--filtros-medio-tope);
+    flex-grow: 1;
 }
 
 .filtros-campo-largo {
     --filtros-ancho: var(--filtros-largo);
-    flex-grow: 1;
-    max-width: var(--filtros-largo-tope);
+    --filtros-tope: var(--filtros-largo-tope);
+    flex-grow: 3;
 }
 
 .filtros-campo-rango {
@@ -232,12 +250,24 @@ body.dark .filtros {
 
 .filtros .form-control {
     padding-right: 0.625rem;
+    // lo que no cabe (un texto de ayuda largo en una caja angosta) termina en «…», no cortado a media letra
+    text-overflow: ellipsis;
 }
 
 .filtros .form-select {
     padding-right: 1.875rem;
     background-position: right 0.5rem center;
     background-size: 14px 10px;
+}
+
+// Apagadas (un filtro que no aplica mientras hay otro puesto): se nota que no responden.
+.filtros .form-control:disabled,
+.filtros .form-select:disabled {
+    color: var(--filtros-tenue);
+    background-color: var(--filtros-pista);
+    border-color: var(--filtros-marco);
+    cursor: not-allowed;
+    opacity: 1;
 }
 
 // Una fecha suelta: el calendario de línea en lugar del ícono antiguo (calen.png). Lleva
@@ -248,6 +278,12 @@ body.dark .filtros {
     background-repeat: no-repeat;
     background-position: right 0.5625rem center !important;
     background-size: 15px 15px !important;
+}
+
+// Una fecha de calendario nativo (type="date") ya trae el suyo: no se le pone otro.
+.filtros .filtros-campo-fecha > .form-control[type='date'] {
+    padding-right: 0.5rem !important;
+    background-image: none !important;
 }
 
 // --- «Buscar por»: pastillas + caja de texto con lupa y ✕ ---------------------
@@ -348,6 +384,16 @@ body.dark .filtros {
 .filtros .filtros-buscar > .form-control {
     padding-right: 1.875rem;
     padding-left: 1.875rem;
+
+    // una caja type="search" trae su propia ✕ en Chrome y Safari: queda la de la pieza
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+
+    // vacía no hay ✕ que esquivar: el texto de ayuda usa todo el ancho
+    &:placeholder-shown {
+        padding-right: 0.625rem;
+    }
 }
 
 // La ✕ solo aparece cuando hay algo escrito (por eso la caja necesita un placeholder).
@@ -427,6 +473,10 @@ body.dark .filtros {
     border: 0;
     border-radius: 0;
     box-shadow: none;
+
+    &[type='date'] {
+        width: auto;
+    }
 }
 
 // --- Botones -----------------------------------------------------------------
@@ -441,6 +491,22 @@ body.dark .filtros {
 
 .filtros-acciones-derecha {
     margin-left: auto;
+}
+
+// Un botón envuelto (el <span title="…"> que explica por qué está apagado) se acomoda como botón.
+.filtros-acciones > span:not(.filtros-nota) {
+    display: inline-flex;
+}
+
+// Una nota corta dentro de la barra (<x-filtros.nota>): a la altura de las cajas.
+.filtros-nota {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: var(--filtros-alto);
+    font-size: var(--filtros-letra-rotulo);
+    line-height: 1.2;
+    color: var(--filtros-rotulo);
 }
 
 // La letra y el ícono llevan !important porque el tema los fuerza así (10 px en «.btn» y
@@ -528,6 +594,26 @@ body.dark .filtros {
     @include filtros-boton-suave(--filtros-suave, --filtros-suave-encima, --filtros-suave-texto);
 }
 
+// Un segundo Excel junto al principal («Excel 2da categoría»): el mismo verde, solo en contorno.
+.filtros .btn-outline-success {
+    &,
+    &:hover,
+    &:focus,
+    &:active {
+        color: var(--filtros-verde-texto);
+    }
+
+    background-color: transparent;
+    border-color: var(--filtros-verde-raya);
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--filtros-verde) !important;
+        border-color: var(--filtros-verde-raya) !important;
+    }
+}
+
 // Dos botones de ícono pegados (bajar y subir la tabla): <div class="btn-group">
 .filtros .btn-group {
     flex-wrap: nowrap;
@@ -557,6 +643,10 @@ body.dark .filtros {
     .filtros .filtros-buscar > .form-control {
         padding-right: 2.125rem;
         padding-left: 2.125rem;
+
+        &:placeholder-shown {
+            padding-right: 0.625rem;
+        }
     }
 
     .filtros-limpiar {
@@ -567,7 +657,8 @@ body.dark .filtros {
 }
 
 // Ventana angosta sin ser táctil: la capa adaptable también garantiza 16 px en las cajas.
-@media (max-width: 767.98px) {
+// (Solo en pantalla: la hoja impresa mide menos de 768 px y no necesita letra para el dedo.)
+@media screen and (max-width: 767.98px) {
     .filtros {
         --filtros-letra-campo: 16px;
     }
@@ -586,19 +677,53 @@ body.dark .filtros {
 // --- Barra angosta (celular, ventana flotante): cada cosa a lo ancho ---------
 
 @mixin filtros-angosto {
+    // Los botones empiezan siempre en fila propia, debajo de los campos (un salto de fila entre
+    // unos y otros). Para que ese salto no sume un hueco de más, el espacio entre filas lo lleva
+    // cada elemento por debajo, y la fila lo descuenta al final.
+    .filtros-fila {
+        row-gap: 0;
+        margin-bottom: calc(var(--filtros-hueco) * -1);
+
+        &::after {
+            flex: 0 0 100%;
+            order: 1;
+            height: 0;
+            content: '';
+        }
+    }
+
+    .filtros-campo,
+    .filtros-acciones > * {
+        margin-bottom: var(--filtros-hueco);
+    }
+
+    .filtros-acciones > * {
+        order: 2;
+    }
+
+    // De a dos por fila los que caben así; el que queda solo ocupa toda la fila.
     .filtros-campo {
         flex-grow: 1;
+        flex-basis: min(var(--filtros-ancho, var(--filtros-medio)), calc(50% - var(--filtros-hueco-campos) / 2));
+        max-width: none;
     }
 
     .filtros-campo-busqueda,
     .filtros-campo-largo,
-    .filtros-campo-rango {
+    .filtros-campo-rango,
+    .filtros-campo-opciones,
+    .filtros-campo-casilla {
         flex-basis: 100%;
-        max-width: none;
     }
 
-    .filtros-campo-fecha {
-        flex-basis: calc(50% - var(--filtros-hueco-campos) / 2);
+    // Una lista no queda más angosta que su opción más larga (hasta el ancho de la fila): si dos
+    // listas no caben lado a lado con el texto entero, cada una toma su fila. Va en regla aparte:
+    // un navegador sin :has() la descarta sola y se queda con el reparto de a dos.
+    .filtros-campo-corto:has(> .form-select),
+    .filtros-campo-medio:has(> .form-select) {
+        flex-basis: auto;
+        min-width: min(var(--filtros-ancho, var(--filtros-medio)), calc(50% - var(--filtros-hueco-campos) / 2));
+        max-width: 100%;
     }
 
     // Una fecha a 16 px con su ícono no baja de ~11rem por la capa adaptable
@@ -631,8 +756,9 @@ body.dark .filtros {
         }
     }
 
-    // El bloque de fechas se explica solo (calendario, desde → hasta).
-    .filtros-campo-rango > .filtros-etiqueta {
+    // El bloque «Fechas» se explica solo (calendario, desde → hasta); si la pantalla le puso otro
+    // rótulo («Inicios»), ese sí se queda.
+    .filtros-campo-rango > .filtros-etiqueta-obvia {
         @include solo-lectores;
     }
 
@@ -641,30 +767,35 @@ body.dark .filtros {
         width: auto;
     }
 
-    // Los botones se acomodan todos juntos: Buscar es el que más crece, los de ícono no
-    // crecen y el par de recorrer la tabla va al final, junto a «Agregar Nuevo».
+    // Los botones se acomodan todos juntos y se reparten la fila: Buscar es el que más crece.
     .filtros-acciones {
         display: contents;
     }
 
-    .filtros .btn {
+    .filtros .btn,
+    .filtros .btn-group,
+    .filtros-acciones > span:not(.filtros-nota) {
         flex: 1 1 auto;
+    }
+
+    .filtros .btn {
         padding: 0 0.625rem;
     }
 
-    .filtros .filtros-acciones:not(.filtros-acciones-derecha) > .btn {
+    .filtros .filtros-acciones:not(.filtros-acciones-derecha) > .btn:not(.btn-icono) {
         flex-grow: 4;
     }
 
     .filtros .btn.btn-icono,
     .filtros .btn[data-scroll-sel] {
-        flex: 0 0 var(--filtros-alto);
+        flex: 1 0 var(--filtros-alto);
+        width: auto;
         padding: 0;
     }
 
-    .filtros .btn-group {
-        flex: 0 0 auto;
-        order: 1;
+    .filtros-nota {
+        flex: 1 1 100%;
+        min-height: 0;
     }
 }
 
@@ -674,7 +805,7 @@ body.dark .filtros {
     .filtros .boton-excel,
     .filtros .boton-imprimir,
     .filtros .boton-limpiar {
-        flex: 0 0 var(--filtros-alto);
+        flex: 1 0 var(--filtros-alto);
         padding: 0;
 
         > .boton-texto {
@@ -698,5 +829,33 @@ body.dark .filtros {
 
     @media (max-width: 359.98px) {
         @include filtros-muy-angosto;
+    }
+}
+
+// En el papel la barra solo cuenta qué se filtró: sin botones (ahí no sirven y alargan la hoja),
+// sin franja y con las cajas más bajas, para no quitarle sitio a la tabla. Va al final para que
+// mande también cuando se imprime desde un equipo táctil.
+@media print {
+    .filtros {
+        --filtros-alto: 24px;
+        --filtros-rotulo-alto: 14px;
+        --filtros-hueco: 0.25rem;
+
+        margin-bottom: 0.375rem;
+        padding: 0;
+        background: none;
+        border: 0;
+    }
+
+    .filtros .btn,
+    .filtros .btn-group,
+    .filtros .filtros-limpiar,
+    .filtros-acciones > span:not(.filtros-nota) {
+        display: none !important;
+    }
+
+    // un grupo de botones que se quedó vacío no ocupa fila
+    .filtros-acciones:not(:has(.filtros-nota)) {
+        display: none;
     }
 }

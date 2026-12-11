@@ -18,36 +18,38 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice
+                         qué campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo
+                         decide la pieza según el espacio (antes: row g-2 con tres col-12 col-sm-4 col-md-3 y
+                         los botones en una fila aparte). Buscar va con los campos; lo que actúa sobre la
+                         tabla (Excel, recorrerla), a la derecha. --}}
                     <form wire:submit.prevent="$refresh">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-12 col-sm-4 col-md-3">
-                                <label class="form-label mb-0 small"><b>DNI</b></label>
-                                <input type="text" name="nombre" autocomplete="off" class="form-control form-control-sm"
+                        <x-filtros>
+                            <x-filtros.campo etiqueta="DNI" tipo="corto" para="pagocredito-dni">
+                                <input type="text" id="pagocredito-dni" name="nombre" autocomplete="off" class="form-control form-control-sm"
                                        wire:model.live.debounce.500ms="nombre" placeholder="DNI">
-                            </div>
-                            <div class="col-12 col-sm-4 col-md-3">
-                                <label class="form-label mb-0 small"><b>Nombre</b></label>
-                                <input type="text" name="nombre1" autocomplete="off" class="form-control form-control-sm"
+                            </x-filtros.campo>
+
+                            <x-filtros.busqueda etiqueta="Nombre" para="pagocredito-nombre">
+                                <input type="text" id="pagocredito-nombre" name="nombre1" autocomplete="off" class="form-control form-control-sm"
                                        wire:model.live.debounce.500ms="nombre1" placeholder="Nombre">
-                            </div>
-                            <div class="col-12 col-sm-4 col-md-3">
-                                <label class="form-label mb-0 small"><b>Código</b></label>
-                                <input type="text" name="codigo1" autocomplete="off" class="form-control form-control-sm"
+                            </x-filtros.busqueda>
+
+                            <x-filtros.campo etiqueta="Código" tipo="corto" para="pagocredito-codigo">
+                                <input type="text" id="pagocredito-codigo" name="codigo1" autocomplete="off" class="form-control form-control-sm"
                                        wire:model.live.debounce.500ms="codigo1" placeholder="Código">
-                            </div>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mb-2">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="ti ti-search f-s-12"></i> Buscar
-                            </button>
-                            <a href="{{ route('exports.payments', ['nombre' => $nombre, 'nombre1' => $nombre1, 'codigo1' => $codigo1]) }}"
-                               target="_blank"
-                               class="btn btn-sm btn-success">
-                                <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                            </a>
-                            <x-scroll-bottom-btn />
-                        </div>
+                            </x-filtros.campo>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.payments', ['nombre' => $nombre, 'nombre1' => $nombre1, 'codigo1' => $codigo1])" />
+                                <x-scroll-bottom-btn />
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     {{-- Tabla Desktop / Cards Mobile: solo se renderiza la que se ve

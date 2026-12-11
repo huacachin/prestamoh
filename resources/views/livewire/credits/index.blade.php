@@ -18,58 +18,61 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice
+                         qué campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo
+                         decide la pieza según el espacio (antes: row g-2 con col-8 col-md-3, col-4 col-md-2,
+                         col-7 col-md-3, col-5 col-md-2 y los botones en una fila aparte). Buscar va con los
+                         campos; lo que actúa sobre la tabla (Excel, recorrerla, «Nuevo»), a la derecha. --}}
                     <form wire:submit.prevent="$refresh">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-8 col-md-3">
-                                <label class="form-label mb-0 small"><b>Nombre</b></label>
+                        <x-filtros>
+                            <x-filtros.busqueda etiqueta="Nombre" para="creditos-nombre">
                                 {{-- Historial propio (data-search-history en custom.js). --}}
-                                <input type="text" name="nombre" autocomplete="on" class="form-control form-control-sm"
+                                <input type="text" id="creditos-nombre" name="nombre" autocomplete="on" class="form-control form-control-sm"
                                        wire:model.live.debounce.300ms="nombre" placeholder="Nombres"
                                        list="credits_nombre_hist" data-search-history="credits_nombre">
                                 <datalist id="credits_nombre_hist" wire:ignore></datalist>
-                            </div>
-                            <div class="col-4 col-md-2">
-                                <label class="form-label mb-0 small"><b>Código</b></label>
-                                <input type="text" name="codigo" autocomplete="on" class="form-control form-control-sm"
+                            </x-filtros.busqueda>
+
+                            <x-filtros.campo etiqueta="Código" tipo="corto" para="creditos-codigo">
+                                <input type="text" id="creditos-codigo" name="codigo" autocomplete="on" class="form-control form-control-sm"
                                        wire:model.live.debounce.300ms="codigo" placeholder="Código"
                                        list="credits_codigo_hist" data-search-history="credits_codigo">
                                 <datalist id="credits_codigo_hist" wire:ignore></datalist>
-                            </div>
-                            <div class="col-7 col-md-3">
-                                <label class="form-label mb-0 small"><b>Asesor</b></label>
-                                <select class="form-select form-select-sm" wire:model.live="ejecutivo">
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Asesor" tipo="medio" para="creditos-asesor">
+                                <select id="creditos-asesor" class="form-select form-select-sm" wire:model.live="ejecutivo">
                                     <option value="">Todos</option>
                                     @foreach($asesores as $asesor)
                                         <option value="{{ $asesor->id }}">{{ $asesor->name }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-                            <div class="col-5 col-md-2">
-                                <label class="form-label mb-0 small"><b>Tipo</b></label>
-                                <select class="form-select form-select-sm" wire:model.live="seletipl">
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Tipo" tipo="corto" para="creditos-tipo">
+                                <select id="creditos-tipo" class="form-select form-select-sm" wire:model.live="seletipl">
                                     <option value="0000">Todos</option>
                                     <option value="1">Semanal</option>
                                     <option value="3">Mensual</option>
                                     <option value="4">Diario</option>
                                 </select>
-                            </div>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mb-2">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="ti ti-search f-s-12"></i> Buscar
-                            </button>
-                            @unless(auth()->user()->can('clientes.scope-propio'))
-                            <a href="{{ route('credits.create') }}" class="btn btn-sm btn-danger">
-                                <i class="ti ti-plus f-s-12"></i> Nuevo
-                            </a>
-                        @endunless
-                            <a href="{{ route('exports.credits') }}?nombre={{ $nombre }}&codigo={{ $codigo }}&ejecutivo={{ $ejecutivo }}&seletipl={{ $seletipl }}"
-                               class="btn btn-sm btn-success" target="_blank">
-                                <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                            </a>
+                            </x-filtros.campo>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                {{-- La misma dirección de antes (la ruta y, pegados a mano, los cuatro filtros):
+                                     va como :href porque <x-boton> escapa el href una vez al pintarlo. --}}
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.credits').'?nombre='.$nombre.'&codigo='.$codigo.'&ejecutivo='.$ejecutivo.'&seletipl='.$seletipl" />
                                 <x-scroll-bottom-btn scrollable="#tabla-creditos" />
-                        </div>
+                                @unless(auth()->user()->can('clientes.scope-propio'))
+                                    <x-boton accion="nuevo" :href="route('credits.create')">Nuevo</x-boton>
+                                @endunless
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     @php

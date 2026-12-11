@@ -344,15 +344,3 @@ $cobranza-raya-cabecera: #007fb4;
         }
     }
 }
-
-// Filtros en el celular: Ejecutivo a todo el ancho, Estado y Código lado a lado.
-@media screen and (max-width: $adaptable-sm) {
-    .filtros-cobranza > div {
-        width: auto !important;
-        flex: 1 1 40%;
-    }
-
-    .filtros-cobranza > div:first-child {
-        flex-basis: 100%;
-    }
-}

@@ -33,38 +33,39 @@
     {{-- Filtros + tabs --}}
     <div class="card shadow-sm">
         <div class="card-body py-2">
-            <div class="row g-2 align-items-end">
-                <div class="col-6 col-md-2">
-                    <label class="form-label mb-0 small fw-semibold">Año</label>
-                    <select class="form-select form-select-sm" wire:model.live="year">
+            {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice qué
+                 campos lleva (año, mes y día, que siguen aplicándose al cambiar: no hay Buscar); los anchos,
+                 el acomodo y el aspecto los decide la pieza (antes: row g-2 > col-6 col-md-2 en cada lista y
+                 col-12 col-md-6 text-md-end en la etiqueta del período). La etiqueta del período no es un
+                 botón: va tal cual en el lado derecho de la barra, que es donde estaba. --}}
+            <x-filtros>
+                <x-filtros.campo etiqueta="Año" tipo="corto" para="desembolsos-anio">
+                    <select id="desembolsos-anio" class="form-select form-select-sm" wire:model.live="year">
                         @foreach($anios as $a)
                             <option value="{{ $a }}">{{ $a }}</option>
                         @endforeach
                     </select>
-                </div>
-                <div class="col-6 col-md-2">
-                    <label class="form-label mb-0 small fw-semibold">Mes</label>
-                    <select class="form-select form-select-sm" wire:model.live="month">
+                </x-filtros.campo>
+                <x-filtros.campo etiqueta="Mes" tipo="corto" para="desembolsos-mes">
+                    <select id="desembolsos-mes" class="form-select form-select-sm" wire:model.live="month">
                         @foreach($meses as $num => $nombre)
                             <option value="{{ $num }}">{{ $nombre }}</option>
                         @endforeach
                     </select>
-                </div>
-                <div class="col-6 col-md-2">
-                    <label class="form-label mb-0 small fw-semibold">Día</label>
-                    <select class="form-select form-select-sm" wire:model.live="day">
+                </x-filtros.campo>
+                <x-filtros.campo etiqueta="Día" tipo="corto" para="desembolsos-dia">
+                    <select id="desembolsos-dia" class="form-select form-select-sm" wire:model.live="day">
                         <option value="">Todo el mes</option>
                         @for($d = 1; $d <= $diasDelMes; $d++)
                             <option value="{{ $d }}">{{ $d }}</option>
                         @endfor
                     </select>
-                </div>
-                <div class="col-12 col-md-6 text-md-end">
-                    <span class="badge bg-dark f-s-13 px-3 py-2">
-                        <i class="ti ti-calendar"></i> {{ $etiqueta }}
-                    </span>
-                </div>
-            </div>
+                </x-filtros.campo>
+
+                <x-filtros.acciones lado="derecha">
+                    <x-filtros.nota><i class="ti ti-calendar" aria-hidden="true"></i> {{ $etiqueta }}</x-filtros.nota>
+                </x-filtros.acciones>
+            </x-filtros>
 
             <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
                 <div class="btn-group btn-group-sm" role="group" aria-label="Tipo de desembolso">

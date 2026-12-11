@@ -20,25 +20,25 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                {{-- 11/12 (responsive): en el celular las dos fechas van lado a lado (cada una la mitad,
-                                     hasta sus 170 px de siempre). --}}
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 170px;">
-                                    <label class="form-label mb-0 small">Desde</label>
-                                    <input type="text" name="fecha_desde" autocomplete="off" class="form-control form-control-sm dates" wire:model="fecha_desde">
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 170px;">
-                                    <label class="form-label mb-0 small">Hasta</label>
-                                    <input type="text" name="fecha_hasta" autocomplete="off" class="form-control form-control-sm dates" wire:model="fecha_hasta">
-                                </div>
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="search">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice
+                         qué lleva (las dos fechas en un bloque «desde → hasta» y Buscar); los anchos, el acomodo
+                         y el aspecto los decide la pieza (antes: row my-2 > col-12 > d-flex flex-wrap…, cada
+                         fecha con width: calc(50% - .25rem); max-width: 170px para ir lado a lado en el celular,
+                         y Buscar en negro). --}}
+                    <x-filtros>
+                        <x-filtros.rango para="caja-desde">
+                            <x-slot:desde>
+                                <input type="text" id="caja-desde" name="fecha_desde" autocomplete="off" aria-label="Desde" placeholder="Desde" class="form-control form-control-sm dates" wire:model="fecha_desde">
+                            </x-slot:desde>
+                            <x-slot:hasta>
+                                <input type="text" id="caja-hasta" name="fecha_hasta" autocomplete="off" aria-label="Hasta" placeholder="Hasta" class="form-control form-control-sm dates" wire:model="fecha_hasta">
+                            </x-slot:hasta>
+                        </x-filtros.rango>
+
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="search" />
+                        </x-filtros.acciones>
+                    </x-filtros>
 
                     {{-- Summary cards --}}
                     <div class="row mb-3">

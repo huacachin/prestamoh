@@ -46,29 +46,16 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, igual que en
+                         Ingresos. Aquí solo se dice qué campos y botones lleva; cuánto mide cada uno, cómo se
+                         acomodan y cómo se ven lo decide la pieza según el espacio (antes: col-12 col-md-6
+                         col-xl-5, col-6 col-md-3 col-xl-2… y los botones en una fila aparte). Buscar va con
+                         los campos; lo que actúa sobre la tabla (Excel, recorrerla, «Agregar Nuevo»), a la
+                         derecha. --}}
                     <form wire:submit.prevent="$refresh">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-12 col-md-6 col-xl-5">
-                                <label class="form-label mb-0 small"><b>BUSCAR X</b></label>
-                                <div class="d-flex flex-wrap column-gap-3 row-gap-1 mb-1">
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model.defer="tipo" value="1" id="tipoA">
-                                        <label class="form-check-label small" for="tipoA">A</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model.defer="tipo" value="2" id="tipoMotivo">
-                                        <label class="form-check-label small" for="tipoMotivo">Motivo</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model.defer="tipo" value="3" id="tipoUsuario">
-                                        <label class="form-check-label small" for="tipoUsuario">Usuario</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model.defer="tipo" value="4" id="tipoRespons">
-                                        <label class="form-check-label small" for="tipoRespons">Respons.</label>
-                                    </div>
-                                </div>
+                        <x-filtros>
+                            <x-filtros.buscar-por id="egresos-tipo" wire:model.defer="tipo"
+                                                  :opciones="[1 => 'A', 2 => 'Motivo', 3 => 'Usuario', 4 => 'Respons.']">
                                 {{-- Historial propio (datalist + localStorage via data-search-history
                                      en custom.js): Chrome no guarda autofill de cajas de búsqueda. --}}
                                 <input type="text" name="compra" autocomplete="on" class="form-control form-control-sm"
@@ -77,38 +64,36 @@
                                        data-search-history="cash_expenses"
                                        placeholder="Ingrese el texto a buscar">
                                 <datalist id="expenses_search_hist" wire:ignore></datalist>
-                            </div>
+                            </x-filtros.buscar-por>
 
-                            <div class="col-6 col-md-3 col-xl-2">
-                                <label class="form-label mb-0 small"><b>Fecha Inicio</b></label>
-                                <input type="text" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model.defer="fei">
-                            </div>
+                            <x-filtros.rango para="egresos-fei">
+                                <x-slot:desde>
+                                    <input type="text" id="egresos-fei" name="fei" autocomplete="off" aria-label="Desde" placeholder="Desde" class="form-control form-control-sm dates" wire:model.defer="fei">
+                                </x-slot:desde>
+                                <x-slot:hasta>
+                                    <input type="text" id="egresos-fef" name="fef" autocomplete="off" aria-label="Hasta" placeholder="Hasta" class="form-control form-control-sm dates" wire:model.defer="fef">
+                                </x-slot:hasta>
+                            </x-filtros.rango>
 
-                            <div class="col-6 col-md-3 col-xl-2">
-                                <label class="form-label mb-0 small"><b>Fecha Fin</b></label>
-                                <input type="text" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model.defer="fef">
-                            </div>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mb-2">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="ti ti-search f-s-12"></i> Buscar
-                            </button>
-                            @can('caja.egresos')
-                                <a href="{{ route('cash.expenses.create') }}" class="btn btn-sm btn-danger">
-                                    <i class="ti ti-plus f-s-12"></i> Agregar Nuevo
-                                </a>
-                            @endcan
-                            <a href="{{ route('exports.expenses', ['tipo' => $tipo, 'compra' => $compra, 'fei' => $fei, 'fef' => $fef]) }}"
-                               target="_blank"
-                               class="btn btn-sm btn-success">
-                                <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                            </a>
-                            {{-- 18/09 (Antony): dos botones explícitos para recorrer la tabla,
-                                 que tiene su propio scroll (max-height 70vh). Antes era uno
-                                 flotante que alternaba y caía sobre el menú lateral. --}}
-                            <x-scroll-bottom-btn scrollable="#expensesTable" dir="down" />
-                            <x-scroll-bottom-btn scrollable="#expensesTable" dir="up" />
-                        </div>
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.expenses', ['tipo' => $tipo, 'compra' => $compra, 'fei' => $fei, 'fef' => $fef])" />
+                                {{-- 18/09 (Antony): dos botones explícitos para recorrer la tabla,
+                                     que tiene su propio scroll (max-height 70vh). Antes era uno
+                                     flotante que alternaba y caía sobre el menú lateral. --}}
+                                <div class="btn-group" role="group" aria-label="Recorrer la tabla">
+                                    <x-scroll-bottom-btn scrollable="#expensesTable" dir="down" />
+                                    <x-scroll-bottom-btn scrollable="#expensesTable" dir="up" />
+                                </div>
+                                @can('caja.egresos')
+                                    <x-boton accion="nuevo" :href="route('cash.expenses.create')" />
+                                @endcan
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     @php

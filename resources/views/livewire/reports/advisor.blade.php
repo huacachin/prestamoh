@@ -18,51 +18,48 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 py-1">
-                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 220px;">
-                                    <label class="form-label mb-0 small">Asesor</label>
-                                    <select class="form-select form-select-sm" wire:model="ejecutivo">
-                                        <option value="Todos">Todos</option>
-                                        @foreach($asesores as $a)
-                                            <option value="{{ $a->id }}">{{ $a->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 140px;">
-                                    <label class="form-label mb-0 small">Mes</label>
-                                    <select class="form-select form-select-sm" wire:model="selemes">
-                                        @foreach($months as $key => $nombre)
-                                            <option value="{{ $key }}">{{ $nombre }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
-                                    <label class="form-label mb-0 small">Año</label>
-                                    <select class="form-select form-select-sm" wire:model="selecano">
-                                        @for($y = 2015; $y <= 2028; $y++)
-                                            <option value="{{ $y }}">{{ $y }}</option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="search" wire:loading.attr="disabled">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                                <a href="{{ route('exports.reports.advisor', ['selemes' => $selemes, 'selecano' => $selecano, 'ejecutivo' => $ejecutivo]) }}"
-                                   target="_blank"
-                                   class="btn btn-sm btn-success flex-shrink-0">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                                <button type="button" class="btn btn-sm btn-secondary flex-shrink-0" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-12"></i>
-                                </button>
-                                <x-scroll-bottom-btn class="flex-shrink-0" scrollable="#tabla-diaria" />
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice qué
+                         campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la
+                         pieza (antes: un d-flex con «width: calc(50% - .25rem); max-width: 220px / 140px / 110px»
+                         en cada campo —la mitad de la fila en el celular y su ancho de siempre desde que cabía—
+                         y Buscar en negro). Buscar va con los campos; lo que actúa sobre la tabla, a la derecha. --}}
+                    <x-filtros>
+                        <x-filtros.campo etiqueta="Asesor" tipo="medio" para="asesores-asesor">
+                            <select id="asesores-asesor" class="form-select form-select-sm" wire:model="ejecutivo">
+                                <option value="Todos">Todos</option>
+                                @foreach($asesores as $a)
+                                    <option value="{{ $a->id }}">{{ $a->name }}</option>
+                                @endforeach
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Mes" tipo="corto" para="asesores-mes">
+                            <select id="asesores-mes" class="form-select form-select-sm" wire:model="selemes">
+                                @foreach($months as $key => $nombre)
+                                    <option value="{{ $key }}">{{ $nombre }}</option>
+                                @endforeach
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Año" tipo="corto" para="asesores-anio">
+                            <select id="asesores-anio" class="form-select form-select-sm" wire:model="selecano">
+                                @for($y = 2015; $y <= 2028; $y++)
+                                    <option value="{{ $y }}">{{ $y }}</option>
+                                @endfor
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="search" wire:loading.attr="disabled" />
+                        </x-filtros.acciones>
+
+                        <x-filtros.acciones lado="derecha">
+                            <x-boton accion="excel" target="_blank"
+                                     :href="route('exports.reports.advisor', ['selemes' => $selemes, 'selecano' => $selecano, 'ejecutivo' => $ejecutivo])" />
+                            <x-boton accion="imprimir" solo-icono onclick="window.print()" />
+                            <x-scroll-bottom-btn scrollable="#tabla-diaria" />
+                        </x-filtros.acciones>
+                    </x-filtros>
 
                     {{-- TABLA DIARIA. 11/12 (responsive), en las dos tablas: el N° queda fijo al desplazar
                          (tabla-fija-1); no lo hacen la 2.ª fila de la cabecera ni la de promedios, que empiezan en otra

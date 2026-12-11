@@ -32,60 +32,55 @@
                         @if($vista === 'resumen')
                             <input type="hidden" name="vista" value="resumen">
                         @endif
-                        {{-- 11/12 (responsive): en el celular Mes y Año van lado a lado (col-6). --}}
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small"><b>Mes</b></label>
-                                <select class="form-select form-select-sm" name="mes">
+                        {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice
+                             qué campos y botones lleva; los anchos, el acomodo y el aspecto los decide la pieza
+                             (antes: row g-2 > col-6 col-md-2 en Mes, Año y Tipo, para ir lado a lado en el celular,
+                             y col-12 col-md-6 d-flex en los botones). El formulario GET, los name y los enlaces de
+                             Resumen/Detalle quedan como estaban. Consultar va con los campos; lo demás, a la derecha. --}}
+                        <x-filtros>
+                            <x-filtros.campo etiqueta="Mes" tipo="corto" para="caja1-mes">
+                                <select id="caja1-mes" class="form-select form-select-sm" name="mes">
                                     @foreach(['01' => 'Enero', '02' => 'Febrero', '03' => 'Marzo', '04' => 'Abril', '05' => 'Mayo', '06' => 'Junio', '07' => 'Julio', '08' => 'Agosto', '09' => 'Septiembre', '10' => 'Octubre', '11' => 'Noviembre', '12' => 'Diciembre'] as $m => $nombreMes)
                                         <option value="{{ $m }}" @selected((int) $selemes === (int) $m)>{{ $nombreMes }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small"><b>Año</b></label>
-                                <select class="form-select form-select-sm" name="anio">
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="Año" tipo="corto" para="caja1-anio">
+                                <select id="caja1-anio" class="form-select form-select-sm" name="anio">
                                     @for($y = (int) date('Y') - 5; $y <= (int) date('Y') + 2; $y++)
                                         <option value="{{ $y }}" @selected((int) $selecano === $y)>{{ $y }}</option>
                                     @endfor
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small"><b>Tipo</b></label>
-                                <select class="form-select form-select-sm" name="tipo">
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="Tipo" tipo="corto" para="caja1-tipo">
+                                <select id="caja1-tipo" class="form-select form-select-sm" name="tipo">
                                     @foreach(['0000' => 'Todos', '4' => 'Diario', '1' => 'Semanal', '3' => 'Mensual'] as $t => $nombreTipo)
                                         {{-- (string) en ambos lados: PHP vuelve enteros las claves '4','1','3' y Livewire hidrata ?tipo=1 como int. --}}
                                         <option value="{{ $t }}" @selected((string) $seletipl === (string) $t)>{{ $nombreTipo }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-                            <div class="col-12 col-md-6 d-flex gap-2 flex-wrap">
-                                <button type="submit" class="btn btn-sm btn-primary">
-                                    <i class="ti ti-search f-s-12"></i> Consultar
-                                </button>
+                            </x-filtros.campo>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit">Consultar</x-boton>
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.reports.cash-general-1', ['selemes' => $selemes, 'selecano' => $selecano, 'seletipl' => $seletipl])" />
+                                <x-boton accion="imprimir" onclick="window.print()" />
                                 {{-- Resumen/Detalle también navegan (cambiar de vista era otro morph de 2 MB). --}}
                                 <div class="btn-group" role="group" aria-label="Vista">
-                                    <a href="{{ route('reports.cash-general-1', $filtros + ['vista' => 'resumen']) }}"
-                                       class="btn btn-sm {{ $vista === 'resumen' ? 'btn-dark' : 'btn-outline-dark' }}">
-                                        <i class="ti ti-layout-list f-s-12"></i> Resumen
-                                    </a>
-                                    <a href="{{ route('reports.cash-general-1', $filtros) }}"
-                                       class="btn btn-sm {{ $vista === 'detalle' ? 'btn-dark' : 'btn-outline-dark' }}">
-                                        <i class="ti ti-table f-s-12"></i> Detalle
-                                    </a>
+                                    <x-boton :color="$vista === 'resumen' ? 'dark' : 'outline-dark'" icono="layout-list"
+                                             :href="route('reports.cash-general-1', $filtros + ['vista' => 'resumen'])">Resumen</x-boton>
+                                    <x-boton :color="$vista === 'detalle' ? 'dark' : 'outline-dark'" icono="table"
+                                             :href="route('reports.cash-general-1', $filtros)">Detalle</x-boton>
                                 </div>
                                 @if($vista === 'detalle')
                                 <x-scroll-bottom-btn scrollable="#tabla-caja-1" />
                                 @endif
-                                <a href="{{ route('exports.reports.cash-general-1', ['selemes' => $selemes, 'selecano' => $selecano, 'seletipl' => $seletipl]) }}"
-                                   class="btn btn-sm btn-success" target="_blank">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                                <button type="button" class="btn btn-sm btn-secondary" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-12"></i> Imprimir
-                                </button>
-                            </div>
-                        </div>
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     {{-- ═══ VISTA RESUMEN: una fila por día, para comparar días de un vistazo ═══ --}}

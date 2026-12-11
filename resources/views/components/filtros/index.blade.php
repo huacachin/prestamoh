@@ -7,10 +7,13 @@
        <x-filtros.opciones>    opciones excluyentes como pastillas (Estado: Todos | Activos…)
        <x-filtros.campo>       un campo con su rótulo (lista, fecha suelta, número…);
                                tipo: fecha | corto | medio | largo | casilla
+       <x-filtros.nota>        una nota corta de texto dentro de la barra
        <x-filtros.acciones>    el botón del filtro (Buscar); con lado="derecha", los que actúan sobre
                                la tabla (Excel, imprimir, recorrer, «Agregar Nuevo»)
      Los botones son <x-boton accion="buscar|nuevo|excel|imprimir|limpiar">. Aquí dentro no se escriben
      col-md-N, anchos en px ni estilos en línea. --}}
 <div {{ $attributes->class('filtros') }}>
-    {{ $slot }}
+    <div class="filtros-fila">
+        {{ $slot }}
+    </div>
 </div>

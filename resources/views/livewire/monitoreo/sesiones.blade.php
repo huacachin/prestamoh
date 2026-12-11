@@ -9,12 +9,6 @@
         .monitoreo-sesiones .mon-kpi-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
         .monitoreo-sesiones .mon-kpi-num { font-size: 26px; font-weight: 700; line-height: 1; color: #1b2430; }
         .monitoreo-sesiones .mon-kpi-label { font-size: 12px; color: #6b7280; margin-top: 3px; }
-        .monitoreo-sesiones .mon-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--mon-borde); border-radius: var(--mon-radius); box-shadow: var(--mon-sombra); padding: 10px 14px; margin-bottom: 16px; }
-        .monitoreo-sesiones .mon-buscar { position: relative; flex: 1 1 220px; max-width: 360px; }
-        .monitoreo-sesiones .mon-buscar i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #9aa3af; }
-        .monitoreo-sesiones .mon-buscar select { padding-left: 32px; border-radius: 10px; }
-        .monitoreo-sesiones .mon-fechas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .monitoreo-sesiones .mon-fechas input { width: 112px; border-radius: 10px; }
         .monitoreo-sesiones .mon-usuario { background: #fff; border: 1px solid var(--mon-borde); border-radius: var(--mon-radius); box-shadow: var(--mon-sombra); margin-bottom: 16px; overflow: hidden; }
         .monitoreo-sesiones .mon-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--mon-borde); }
         .monitoreo-sesiones .mon-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(135deg, #6b7280, #9aa3af); flex-shrink: 0; position: relative; }
@@ -103,33 +97,48 @@
     </div>
 
     {{-- Barra --}}
-    <div class="mon-toolbar">
+    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice qué
+         lleva; cuánto mide cada cosa, cómo se acomoda y cómo se ve lo decide la pieza (antes: .mon-toolbar,
+         .mon-buscar y .mon-fechas del <style> de esta vista, con flex: 1 1 220px; max-width: 360px en
+         la lista y width: 112px en cada fecha). --}}
+    <x-filtros>
         {{-- 16/10 (Antony): desplegable de usuarios activos en vez de buscador de texto. --}}
-        <div class="mon-buscar">
-            <i class="ti ti-user"></i>
-            <select class="form-select form-select-sm" wire:model.live="usuarioId" title="Usuario">
+        <x-filtros.campo etiqueta="Usuario" tipo="largo" para="monitoreo-usuario">
+            <select id="monitoreo-usuario" class="form-select form-select-sm" wire:model.live="usuarioId" title="Usuario">
                 <option value="">Todos los usuarios activos</option>
                 @foreach($usuariosActivos as $ua)
                     <option value="{{ $ua->id }}">{{ $ua->username }} · {{ $ua->name }}</option>
                 @endforeach
             </select>
-        </div>
-        <div class="form-check form-switch mb-0 small">
-            <input class="form-check-input" type="checkbox" id="soloConSesion" wire:model.live="soloConSesion">
-            <label class="form-check-label" for="soloConSesion">Solo con sesión abierta</label>
-        </div>
+        </x-filtros.campo>
+
+        <x-filtros.campo tipo="casilla">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="soloConSesion" wire:model.live="soloConSesion">
+                <label class="form-check-label" for="soloConSesion">Solo con sesión abierta</label>
+            </div>
+        </x-filtros.campo>
+
         {{-- 16/10 (Antony): rango de fechas de los inicios de sesión con el datepicker del sistema (clase .dates). --}}
-        <div class="mon-fechas">
-            <span class="text-muted small"><i class="ti ti-calendar"></i> Inicios</span>
-            <input type="text" name="desde" autocomplete="off" class="form-control form-control-sm dates" placeholder="Desde" wire:model.live="desde" title="Desde (aaaa-mm-dd)">
-            <span class="text-muted small">al</span>
-            <input type="text" name="hasta" autocomplete="off" class="form-control form-control-sm dates" placeholder="Hasta" wire:model.live="hasta" title="Hasta (aaaa-mm-dd)">
-            @if($desde !== '' || $hasta !== '')
-                <button type="button" class="btn btn-sm btn-light" wire:click="limpiarFechas" title="Quitar el rango"><i class="ti ti-x"></i></button>
-            @endif
-        </div>
-        <span class="ms-auto text-muted small"><i class="ti ti-refresh"></i> Se actualiza solo cada 30 s · <span class="mon-vivo"></span> actividad reciente</span>
-    </div>
+        <x-filtros.rango etiqueta="Inicios" para="monitoreo-desde">
+            <x-slot:desde>
+                <input type="text" id="monitoreo-desde" name="desde" autocomplete="off" aria-label="Desde" class="form-control form-control-sm dates" placeholder="Desde" wire:model.live="desde" title="Desde (aaaa-mm-dd)">
+            </x-slot:desde>
+            <x-slot:hasta>
+                <input type="text" id="monitoreo-hasta" name="hasta" autocomplete="off" aria-label="Hasta" class="form-control form-control-sm dates" placeholder="Hasta" wire:model.live="hasta" title="Hasta (aaaa-mm-dd)">
+            </x-slot:hasta>
+        </x-filtros.rango>
+
+        @if($desde !== '' || $hasta !== '')
+            <x-filtros.acciones>
+                <x-boton color="light" icono="x" solo-icono wire:click="limpiarFechas">Quitar el rango</x-boton>
+            </x-filtros.acciones>
+        @endif
+
+        <x-filtros.acciones lado="derecha">
+            <x-filtros.nota><i class="ti ti-refresh" aria-hidden="true"></i> Se actualiza solo cada 30 s · <span class="mon-vivo"></span> actividad reciente</x-filtros.nota>
+        </x-filtros.acciones>
+    </x-filtros>
 
     @forelse($bloques as $b)
         @php

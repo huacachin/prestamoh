@@ -18,39 +18,40 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros. 11/12 (responsive): en el celular Mes y Año van lado a lado (col-6). --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, con la misma
+                         estructura que Caja General 2 y 3. Aquí solo se dice qué campos y botones lleva; los
+                         anchos, el acomodo y el aspecto los decide la pieza (antes: row g-2 > col-6 col-md-2 en
+                         Mes y en Año, para ir lado a lado en el celular, y col-12 col-md-auto d-flex en los
+                         botones). Consultar va con los campos; lo que actúa sobre la tabla (Excel, imprimir,
+                         recorrerla), a la derecha. --}}
                     <form wire:submit.prevent="search">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small"><b>Mes</b></label>
-                                <select class="form-select form-select-sm" wire:model="month">
+                        <x-filtros>
+                            <x-filtros.campo etiqueta="Mes" tipo="corto" para="estadistica-mes">
+                                <select id="estadistica-mes" class="form-select form-select-sm" wire:model="month">
                                     @foreach($months as $num => $name)
                                         <option value="{{ $num }}">{{ $name }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small"><b>Año</b></label>
-                                <select class="form-select form-select-sm" wire:model="year">
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="Año" tipo="corto" para="estadistica-anio">
+                                <select id="estadistica-anio" class="form-select form-select-sm" wire:model="year">
                                     @for($y = (int) date('Y') - 5; $y <= (int) date('Y') + 2; $y++)
                                         <option value="{{ $y }}">{{ $y }}</option>
                                     @endfor
                                 </select>
-                            </div>
-                            <div class="col-12 col-md-auto d-flex gap-2 flex-wrap">
-                                <button type="submit" class="btn btn-sm btn-primary flex-shrink-0">
-                                    <i class="ti ti-search f-s-12"></i> Consultar
-                                </button>
-                                <button type="button" class="btn btn-sm btn-secondary flex-shrink-0" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-12"></i> Imprimir
-                                </button>
-                                <a href="{{ route('exports.reports.cash-statistics', ['month' => $month, 'year' => $year]) }}"
-                                   class="btn btn-sm btn-success text-nowrap flex-shrink-0" target="_blank">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                                <x-scroll-bottom-btn class="flex-shrink-0" scrollable="#tabla-mensual" />
-                            </div>
-                        </div>
+                            </x-filtros.campo>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit">Consultar</x-boton>
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.reports.cash-statistics', ['month' => $month, 'year' => $year])" />
+                                <x-boton accion="imprimir" onclick="window.print()" />
+                                <x-scroll-bottom-btn scrollable="#tabla-mensual" />
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     <div id="printme">
@@ -69,11 +70,6 @@
                                     --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
                                 }
                                 .caja-estadistica-dias > tbody > tr.fila-domingo:hover > td { background-color: #CCFF66 !important; }
-                                /* 11/12 (responsive): en el papel, bajo 768 px de hoja, Mes y Año ocupan cada uno su
-                                   fila, como en main (en pantalla van lado a lado, col-6). */
-                                @media print and (max-width: 767.98px) {
-                                    .reporte-adaptable form .row > .col-6 { width: 100%; }
-                                }
                             </style>
                             <table class="table table-bordered table-striped table-hover table-nowrap caja-estadistica-dias tabla-fija-1">
                                 <thead class="bg-primary text-center" style="position: sticky; top: 0; z-index: 2;">

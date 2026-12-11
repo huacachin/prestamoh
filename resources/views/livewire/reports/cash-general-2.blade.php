@@ -18,50 +18,48 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 150px;">
-                                    <label class="form-label mb-0 small">Mes</label>
-                                    <select class="form-select form-select-sm" wire:model="month">
-                                        <option value="1">Enero</option>
-                                        <option value="2">Febrero</option>
-                                        <option value="3">Marzo</option>
-                                        <option value="4">Abril</option>
-                                        <option value="5">Mayo</option>
-                                        <option value="6">Junio</option>
-                                        <option value="7">Julio</option>
-                                        <option value="8">Agosto</option>
-                                        <option value="9">Septiembre</option>
-                                        <option value="10">Octubre</option>
-                                        <option value="11">Noviembre</option>
-                                        <option value="12">Diciembre</option>
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 120px;">
-                                    <label class="form-label mb-0 small">Anio</label>
-                                    <select class="form-select form-select-sm" wire:model="year">
-                                        @for($y = date('Y') - 5; $y <= date('Y') + 2; $y++)
-                                            <option value="{{ $y }}">{{ $y }}</option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="search">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                                <a href="{{ route('exports.reports.cash-general-2', ['month' => $month, 'year' => $year]) }}"
-                                   target="_blank"
-                                   class="btn btn-sm btn-success flex-shrink-0">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                                <button type="button" class="btn btn-sm btn-secondary flex-shrink-0" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-12"></i> Imprimir
-                                </button>
-                                <x-scroll-bottom-btn scrollable="#tabla-caja-2" />
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, con la misma
+                         estructura que Caja General 3 y la Estadística de caja. Aquí solo se dice qué campos y
+                         botones lleva; los anchos, el acomodo y el aspecto los decide la pieza (antes: row my-2 >
+                         col-12 > d-flex flex-wrap…, Mes con width: calc(50% - .25rem); max-width: 150px y Año
+                         con max-width: 120px para ir dos por fila en el celular, y Buscar en negro). Buscar va
+                         con los campos; lo que actúa sobre la tabla (Excel, imprimir, recorrerla), a la derecha. --}}
+                    <x-filtros>
+                        <x-filtros.campo etiqueta="Mes" tipo="corto" para="caja2-mes">
+                            <select id="caja2-mes" class="form-select form-select-sm" wire:model="month">
+                                <option value="1">Enero</option>
+                                <option value="2">Febrero</option>
+                                <option value="3">Marzo</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Mayo</option>
+                                <option value="6">Junio</option>
+                                <option value="7">Julio</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Septiembre</option>
+                                <option value="10">Octubre</option>
+                                <option value="11">Noviembre</option>
+                                <option value="12">Diciembre</option>
+                            </select>
+                        </x-filtros.campo>
+                        <x-filtros.campo etiqueta="Año" tipo="corto" para="caja2-anio">
+                            <select id="caja2-anio" class="form-select form-select-sm" wire:model="year">
+                                @for($y = date('Y') - 5; $y <= date('Y') + 2; $y++)
+                                    <option value="{{ $y }}">{{ $y }}</option>
+                                @endfor
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="search" />
+                        </x-filtros.acciones>
+
+                        <x-filtros.acciones lado="derecha">
+                            <x-boton accion="excel" target="_blank"
+                                     :href="route('exports.reports.cash-general-2', ['month' => $month, 'year' => $year])" />
+                            <x-boton accion="imprimir" onclick="window.print()" />
+                            <x-scroll-bottom-btn scrollable="#tabla-caja-2" />
+                        </x-filtros.acciones>
+                    </x-filtros>
 
                     <div id="printme">
                         <div id="tabla-caja-2" class="table-responsive" style="max-height: 650px; overflow: auto;">

@@ -18,70 +18,69 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 140px;">
-                                    <label class="form-label mb-0 small">Mes</label>
-                                    <select class="form-select form-select-sm" wire:model.live="selemes">
-                                        <option value="0000">Seleccione</option>
-                                        <option value="01">Enero</option>
-                                        <option value="02">Febrero</option>
-                                        <option value="03">Marzo</option>
-                                        <option value="04">Abril</option>
-                                        <option value="05">Mayo</option>
-                                        <option value="06">Junio</option>
-                                        <option value="07">Julio</option>
-                                        <option value="08">Agosto</option>
-                                        <option value="09">Septiembre</option>
-                                        <option value="10">Octubre</option>
-                                        <option value="11">Noviembre</option>
-                                        <option value="12">Diciembre</option>
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
-                                    <label class="form-label mb-0 small">Año</label>
-                                    <select class="form-select form-select-sm" wire:model.live="selecano">
-                                        <option value="0000">Seleccione</option>
-                                        @for($y = 2015; $y <= 2028; $y++)
-                                            <option value="{{ $y }}">{{ $y }}</option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
-                                    <label class="form-label mb-0 small">Tipo</label>
-                                    <select class="form-select form-select-sm" wire:model.live="seletipl">
-                                        <option value="0000">Todos</option>
-                                        <option value="1">Semanal</option>
-                                        <option value="3">Mensual</option>
-                                        <option value="4">Diario</option>
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 200px;">
-                                    <label class="form-label mb-0 small">Asesor</label>
-                                    <select class="form-select form-select-sm" wire:model.live="nomasesores">
-                                        <option value="Todos">Todos</option>
-                                        @foreach($asesores as $key => $nombre)
-                                            <option value="{{ $key }}">{{ $nombre }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="search">
-                                    <i class="ti ti-search f-s-12"></i> Consultar
-                                </button>
-                                <a href="{{ route('exports.reports.credit-statistics', ['mes' => $selemes, 'anio' => $selecano, 'tipo' => $seletipl, 'asesor' => $nomasesores]) }}"
-                                   class="btn btn-sm btn-success flex-shrink-0">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                                <button type="button" class="btn btn-sm btn-secondary flex-shrink-0" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-12"></i>
-                                </button>
-                                <x-scroll-bottom-btn class="flex-shrink-0" scrollable="#tabla-cred-1" />
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice qué
+                         campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la
+                         pieza (antes: un d-flex con «width: calc(50% - .25rem); max-width: 140px / 110px / 130px /
+                         200px» en cada campo —la mitad de la fila en el celular y su ancho de siempre desde que
+                         cabía— y Consultar en negro). Consultar va con los campos; lo que actúa sobre la tabla, a
+                         la derecha. --}}
+                    <x-filtros>
+                        <x-filtros.campo etiqueta="Mes" tipo="corto" para="estadistico-mes">
+                            <select id="estadistico-mes" class="form-select form-select-sm" wire:model.live="selemes">
+                                <option value="0000">Seleccione</option>
+                                <option value="01">Enero</option>
+                                <option value="02">Febrero</option>
+                                <option value="03">Marzo</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Mayo</option>
+                                <option value="06">Junio</option>
+                                <option value="07">Julio</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Septiembre</option>
+                                <option value="10">Octubre</option>
+                                <option value="11">Noviembre</option>
+                                <option value="12">Diciembre</option>
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Año" tipo="corto" para="estadistico-anio">
+                            <select id="estadistico-anio" class="form-select form-select-sm" wire:model.live="selecano">
+                                <option value="0000">Seleccione</option>
+                                @for($y = 2015; $y <= 2028; $y++)
+                                    <option value="{{ $y }}">{{ $y }}</option>
+                                @endfor
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Tipo" tipo="corto" para="estadistico-tipo">
+                            <select id="estadistico-tipo" class="form-select form-select-sm" wire:model.live="seletipl">
+                                <option value="0000">Todos</option>
+                                <option value="1">Semanal</option>
+                                <option value="3">Mensual</option>
+                                <option value="4">Diario</option>
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Asesor" tipo="medio" para="estadistico-asesor">
+                            <select id="estadistico-asesor" class="form-select form-select-sm" wire:model.live="nomasesores">
+                                <option value="Todos">Todos</option>
+                                @foreach($asesores as $key => $nombre)
+                                    <option value="{{ $key }}">{{ $nombre }}</option>
+                                @endforeach
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="search">Consultar</x-boton>
+                        </x-filtros.acciones>
+
+                        <x-filtros.acciones lado="derecha">
+                            <x-boton accion="excel"
+                                     :href="route('exports.reports.credit-statistics', ['mes' => $selemes, 'anio' => $selecano, 'tipo' => $seletipl, 'asesor' => $nomasesores])" />
+                            <x-boton accion="imprimir" solo-icono onclick="window.print()" />
+                            <x-scroll-bottom-btn scrollable="#tabla-cred-1" />
+                        </x-filtros.acciones>
+                    </x-filtros>
 
                     {{-- TABLA DIARIA del mes seleccionado. 11/12 (responsive), en las dos tablas: la Fecha queda fija al
                          desplazar (tabla-fija-1); la 2.ª fila de la cabecera (Cap./Int.) no se fija. --}}

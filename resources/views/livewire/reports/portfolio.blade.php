@@ -40,13 +40,19 @@
                         </div>
                     @endif
 
-                    {{-- Filtros. 11/12 (responsive): en el celular van de a dos por fila (col-6) y, por debajo de 1200, los
-                         botones bajan de renglón en vez de salirse de su columna. --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, con la misma estructura
+                         que la de Pendientes por cobrar (reports/delinquent), su gemela. Aquí solo se dice qué
+                         campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la
+                         pieza (antes: un row g-2 con col-6 col-md-2 / col-md-1 en cada campo —de a dos por fila en
+                         el celular— y col-12 col-md-3 con flex-wrap para los botones, porque «con 2 no cabían los
+                         tres botones y el último se salía 19px»; Buscar y Excel llevaban text-nowrap porque
+                         Bootstrap 5 quitó el nowrap que traían los botones en la v4 y el ícono se separaba del
+                         texto en dos líneas). «Fecha I» y «Fecha F» son ahora un solo bloque desde → hasta.
+                         Buscar va con los campos; lo que actúa sobre la tabla, a la derecha. --}}
                     <form wire:submit.prevent="search">
-                        <div class="row g-2 mb-2">
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Mes</label>
-                                <select class="form-select form-select-sm" wire:model="selemes0">
+                        <x-filtros>
+                            <x-filtros.campo etiqueta="Mes" tipo="corto" para="cartera-mes">
+                                <select id="cartera-mes" class="form-select form-select-sm" wire:model="selemes0">
                                     <option value="">Seleccione</option>
                                     <option value="01">Enero</option>
                                     <option value="02">Febrero</option>
@@ -61,77 +67,75 @@
                                     <option value="11">Noviembre</option>
                                     <option value="12">Diciembre</option>
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Año</label>
-                                <select class="form-select form-select-sm" wire:model="selecano0">
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Año" tipo="corto" para="cartera-anio">
+                                <select id="cartera-anio" class="form-select form-select-sm" wire:model="selecano0">
                                     <option value="">Seleccione</option>
                                     @for($y = (int) date('Y') - 5; $y <= (int) date('Y') + 2; $y++)
                                         <option value="{{ $y }}">{{ $y }}</option>
                                     @endfor
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Tipo</label>
-                                <select class="form-select form-select-sm" wire:model="seletipl0">
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Tipo" tipo="corto" para="cartera-tipo">
+                                <select id="cartera-tipo" class="form-select form-select-sm" wire:model="seletipl0">
                                     <option value="">Seleccione</option>
                                     <option value="1">Semanal</option>
                                     <option value="3">Mensual</option>
                                     <option value="4">Diario</option>
                                 </select>
-                            </div>
-                            <div class="col-6 col-md-1">
-                                <label class="form-label mb-0 small">Exp</label>
-                                <input type="text" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp"
-       list="hist_portfolio_exp" data-search-history="portfolio_exp">
-<datalist id="hist_portfolio_exp" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-1">
-                                <label class="form-label mb-0 small">Código</label>
-                                <input type="text" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo"
-       list="hist_portfolio_codigo" data-search-history="portfolio_codigo">
-<datalist id="hist_portfolio_codigo" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">DNI</label>
-                                <input type="text" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni"
-       list="hist_portfolio_cdni" data-search-history="portfolio_cdni">
-<datalist id="hist_portfolio_cdni" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Nombre</label>
-                                <input type="text" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre"
-       list="hist_portfolio_cnombre" data-search-history="portfolio_cnombre">
-<datalist id="hist_portfolio_cnombre" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Asesor</label>
-                                <input type="text" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor"
-       list="hist_portfolio_casesor" data-search-history="portfolio_casesor">
-<datalist id="hist_portfolio_casesor" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Fecha I</label>
-                                <input type="text" name="fechai" autocomplete="off" class="form-control form-control-sm dates" wire:model="fechai">
-                            </div>
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small">Fecha F</label>
-                                <input type="text" name="fechaf" autocomplete="off" class="form-control form-control-sm dates" wire:model="fechaf">
-                            </div>
-                            {{-- col-md-3: con 2 no cabian los tres botones y el ultimo se salia 19px. --}}
-                            <div class="col-12 col-md-3 d-flex flex-wrap flex-xl-nowrap align-items-end gap-2">
-                                {{-- text-nowrap: Bootstrap 5 quito el nowrap que traian los botones en la
-                                     v4, y en este ancho el icono se separaba del texto en dos lineas. --}}
-                                <button type="submit" class="btn btn-sm btn-primary text-nowrap">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                                <a href="{{ route('exports.reports.portfolio', ['selemes0' => $selemes0, 'selecano0' => $selecano0, 'seletipl0' => $seletipl0, 'exp' => $exp, 'codigo' => $codigo, 'cdni' => $cdni, 'cnombre' => $cnombre, 'casesor' => $casesor, 'fechai' => $fechai, 'fechaf' => $fechaf, 'fInteres' => $fInteres]) }}"
-                                   class="btn btn-sm btn-success text-nowrap" target="_blank">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Exp" tipo="corto" para="cartera-exp">
+                                <input type="text" id="cartera-exp" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp"
+                                       list="hist_portfolio_exp" data-search-history="portfolio_exp">
+                                <datalist id="hist_portfolio_exp" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Código" tipo="corto" para="cartera-codigo">
+                                <input type="text" id="cartera-codigo" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo"
+                                       list="hist_portfolio_codigo" data-search-history="portfolio_codigo">
+                                <datalist id="hist_portfolio_codigo" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="DNI" tipo="corto" para="cartera-dni">
+                                <input type="text" id="cartera-dni" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni"
+                                       list="hist_portfolio_cdni" data-search-history="portfolio_cdni">
+                                <datalist id="hist_portfolio_cdni" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Nombre" tipo="medio" para="cartera-nombre">
+                                <input type="text" id="cartera-nombre" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre"
+                                       list="hist_portfolio_cnombre" data-search-history="portfolio_cnombre">
+                                <datalist id="hist_portfolio_cnombre" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.campo etiqueta="Asesor" tipo="medio" para="cartera-asesor">
+                                <input type="text" id="cartera-asesor" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor"
+                                       list="hist_portfolio_casesor" data-search-history="portfolio_casesor">
+                                <datalist id="hist_portfolio_casesor" wire:ignore></datalist>
+                            </x-filtros.campo>
+
+                            <x-filtros.rango para="cartera-fechai">
+                                <x-slot:desde>
+                                    <input type="text" id="cartera-fechai" name="fechai" autocomplete="off" aria-label="Desde" placeholder="Desde" class="form-control form-control-sm dates" wire:model="fechai">
+                                </x-slot:desde>
+                                <x-slot:hasta>
+                                    <input type="text" id="cartera-fechaf" name="fechaf" autocomplete="off" aria-label="Hasta" placeholder="Hasta" class="form-control form-control-sm dates" wire:model="fechaf">
+                                </x-slot:hasta>
+                            </x-filtros.rango>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.reports.portfolio', ['selemes0' => $selemes0, 'selecano0' => $selecano0, 'seletipl0' => $seletipl0, 'exp' => $exp, 'codigo' => $codigo, 'cdni' => $cdni, 'cnombre' => $cnombre, 'casesor' => $casesor, 'fechai' => $fechai, 'fechaf' => $fechaf, 'fInteres' => $fInteres])" />
                                 <x-scroll-bottom-btn scrollable="#tabla-cartera" />
-                            </div>
-                        </div>
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
 
@@ -778,15 +782,6 @@
         .tasas-cols { flex-direction: column; gap: 0; }
     }
 
-    /* 11/12 (responsive): en el papel, filtros y botones como en main: bajo 768 px de hoja cada
-       filtro ocupa su fila (en pantalla van de a dos, col-6) y Buscar, Excel y el menú siguen en
-       una sola fila (en pantalla bajan de renglón por debajo de 1200, flex-wrap). */
-    @media print and (max-width: 767.98px) {
-        .reporte-adaptable form .row > .col-6 { width: 100%; }
-    }
-    @media print {
-        .reporte-adaptable form .row > .flex-xl-nowrap { flex-wrap: nowrap !important; }
-    }
     .tasas-cols > table { margin-bottom: 0; width: auto; font-size: 11px; }
     /* Relleno apretado: con 12 columnas (dos mitades de 6) el padding por
        defecto se comia 55px de mas y la columna Total quedaba cortada. */

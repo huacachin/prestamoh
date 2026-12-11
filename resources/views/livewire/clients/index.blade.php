@@ -18,67 +18,66 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice
+                         qué campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo
+                         decide la pieza (antes: row g-2 con seis col-6 col-md-4 col-lg y, debajo, un d-flex
+                         gap-2 con los botones). Buscar va con los campos; lo que actúa sobre la tabla (Excel,
+                         ir al final, «Nuevo Cliente»), a la derecha. Los chips de morosidad no tienen pieza
+                         (son enlaces que abren otra ventana): van debajo de la barra, en fila propia. --}}
                     <form wire:submit.prevent="$refresh">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>Expediente</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                        <x-filtros>
+                            <x-filtros.campo etiqueta="Expediente" tipo="medio" para="clientes-expediente">
+                                <input type="text" id="clientes-expediente" class="form-control form-control-sm"
                                        wire:model="nexpediente" name="nexpediente" autocomplete="on" list="clients_expediente_hist" data-search-history="clients_expediente" placeholder="Numero Expediente">
                                 <datalist id="clients_expediente_hist" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>DNI</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="DNI" tipo="medio" para="clientes-documento">
+                                <input type="text" id="clientes-documento" class="form-control form-control-sm"
                                        wire:model="documento" name="documento" autocomplete="on" list="clients_documento_hist" data-search-history="clients_documento" placeholder="DNI">
                                 <datalist id="clients_documento_hist" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>Nombre</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                            </x-filtros.campo>
+                            <x-filtros.busqueda etiqueta="Nombre" para="clientes-nombre">
+                                <input type="text" id="clientes-nombre" class="form-control form-control-sm"
                                        wire:model="nombre" name="nombre" autocomplete="on" list="clients_nombre_hist" data-search-history="clients_nombre" placeholder="Nombres">
                                 <datalist id="clients_nombre_hist" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>T.Credito</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                            </x-filtros.busqueda>
+                            <x-filtros.campo etiqueta="T.Credito" tipo="medio" para="clientes-ruta">
+                                <input type="text" id="clientes-ruta" class="form-control form-control-sm"
                                        wire:model="ruta" name="ruta" autocomplete="on" list="clients_ruta_hist" data-search-history="clients_ruta" placeholder="Ruta">
                                 <datalist id="clients_ruta_hist" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>Giro</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="Giro" tipo="medio" para="clientes-giro">
+                                <input type="text" id="clientes-giro" class="form-control form-control-sm"
                                        wire:model="giro" name="giro" autocomplete="on" list="clients_giro_hist" data-search-history="clients_giro" placeholder="Giro">
                                 <datalist id="clients_giro_hist" wire:ignore></datalist>
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>Asesor</b></label>
-                                <select class="form-select form-select-sm" wire:model="ejecutivo">
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="Asesor" tipo="medio" para="clientes-asesor">
+                                <select id="clientes-asesor" class="form-select form-select-sm" wire:model="ejecutivo">
                                     <option value="">Todos</option>
                                     <option value="Ninguno">Sin Asesor</option>
                                     @foreach($asesores as $asesor)
                                         <option value="{{ $asesor->id }}">{{ $asesor->name }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-                        </div>
-                        <div class="d-flex gap-2 mb-2 align-items-center flex-wrap">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="ti ti-search f-s-12"></i> Buscar
-                            </button>
-                            {{-- estado = chip de morosidad activo: sin él, el Excel salía sin
-                                 el filtro de al día / 2 / 3 / 4+ / ejecución. --}}
-                            <a href="{{ route('exports.clients') }}?nexpediente={{ $nexpediente }}&documento={{ $documento }}&nombre={{ $nombre }}&ruta={{ $ruta }}&giro={{ $giro }}&ejecutivo={{ $ejecutivo }}&estado={{ $morosidadFiltro }}"
-                               class="btn btn-sm btn-success" target="_blank">
-                                <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                            </a>
-                                <x-scroll-bottom-btn />
-                            @unless(auth()->user()->can('clientes.scope-propio'))
-                            <a href="{{ route('clients.create') }}" class="btn btn-sm btn-danger">
-                                <i class="ti ti-user-plus f-s-12"></i> Nuevo Cliente
-                            </a>
-                        @endunless
+                            </x-filtros.campo>
 
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                {{-- estado = chip de morosidad activo: sin él, el Excel salía sin
+                                     el filtro de al día / 2 / 3 / 4+ / ejecución. --}}
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.clients').'?nexpediente='.$nexpediente.'&documento='.$documento.'&nombre='.$nombre.'&ruta='.$ruta.'&giro='.$giro.'&ejecutivo='.$ejecutivo.'&estado='.$morosidadFiltro" />
+                                <x-scroll-bottom-btn />
+                                @unless(auth()->user()->can('clientes.scope-propio'))
+                                    <x-boton accion="nuevo" icono="user-plus" :href="route('clients.create')">Nuevo Cliente</x-boton>
+                                @endunless
+                            </x-filtros.acciones>
+                        </x-filtros>
+
+                        <div class="d-flex gap-2 mb-2 align-items-center flex-wrap">
                             {{-- Chips de morosidad: cada uno abre una ventana nueva ya filtrada,
                                  conservando los filtros de búsqueda que estén puestos. --}}
                             @php
@@ -101,7 +100,7 @@
                                     ['masde8',  'rojo',    '+8',     $countMasde8,  'Algún crédito activo con 8 o más cuotas vencidas'],
                                 ];
                             @endphp
-                            <div class="moros-chips ms-md-2" role="group" aria-label="Filtro de morosidad">
+                            <div class="moros-chips" role="group" aria-label="Filtro de morosidad">
                                 @foreach($chips as [$estado, $color, $etiqueta, $conteo, $ayuda])
                                     <a href="{{ route('clients.index', $filtrosPuestos + ['estado' => $estado]) }}"
                                        target="_blank" rel="noopener"

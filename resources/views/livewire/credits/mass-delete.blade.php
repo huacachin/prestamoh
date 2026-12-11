@@ -18,51 +18,40 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, la misma de
+                         Ingresos. Aquí solo se dice qué campos y botones lleva; cuánto mide cada uno, cómo se
+                         acomodan y cómo se ven lo decide la pieza según el espacio (antes: row g-2 con col-12
+                         col-md-5 y col-6 col-md-2, los radios «BUSCAR X» escritos uno por uno y los botones en
+                         una fila aparte). Buscar va con los campos; el Excel, a la derecha. --}}
                     <form wire:submit.prevent="$refresh">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-12 col-md-5">
-                                <label class="form-label mb-0 small"><b>BUSCAR X</b></label>
-                                <div class="d-flex flex-wrap gap-3 mb-1">
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model="tipo" value="1" id="tipoCodigo">
-                                        <label class="form-check-label small" for="tipoCodigo">Código</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model="tipo" value="2" id="tipoAsesor">
-                                        <label class="form-check-label small" for="tipoAsesor">Asesor</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model="tipo" value="3" id="tipoUsuario">
-                                        <label class="form-check-label small" for="tipoUsuario">Usuario</label>
-                                    </div>
-                                </div>
+                        <x-filtros>
+                            <x-filtros.buscar-por id="masivo-tipo" wire:model="tipo"
+                                                  :opciones="[1 => 'Código', 2 => 'Asesor', 3 => 'Usuario']">
                                 <input type="text" name="compra" autocomplete="off" class="form-control form-control-sm"
                                        wire:model="compra"
                                        placeholder="Ingrese el texto a buscar"
-       list="hist_mass_delete" data-search-history="mass_delete">
-<datalist id="hist_mass_delete" wire:ignore></datalist>
-                            </div>
+                                       list="hist_mass_delete" data-search-history="mass_delete">
+                                <datalist id="hist_mass_delete" wire:ignore></datalist>
+                            </x-filtros.buscar-por>
 
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small"><b>Fecha Inicio</b></label>
-                                <input type="text" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model="fei">
-                            </div>
+                            <x-filtros.rango para="masivo-fei">
+                                <x-slot:desde>
+                                    <input type="text" id="masivo-fei" name="fei" autocomplete="off" aria-label="Desde" placeholder="Desde" class="form-control form-control-sm dates" wire:model="fei">
+                                </x-slot:desde>
+                                <x-slot:hasta>
+                                    <input type="text" id="masivo-fef" name="fef" autocomplete="off" aria-label="Hasta" placeholder="Hasta" class="form-control form-control-sm dates" wire:model="fef">
+                                </x-slot:hasta>
+                            </x-filtros.rango>
 
-                            <div class="col-6 col-md-2">
-                                <label class="form-label mb-0 small"><b>Fecha Fin</b></label>
-                                <input type="text" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model="fef">
-                            </div>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mb-2">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="ti ti-search f-s-12"></i> Buscar
-                            </button>
-                            <a href="{{ route('exports.credits.mass-deletions', ['tipo' => $tipo, 'buscar' => $compra, 'desde' => $fei, 'hasta' => $fef]) }}"
-                               class="btn btn-sm btn-success">
-                                <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                            </a>
-                        </div>
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel"
+                                         :href="route('exports.credits.mass-deletions', ['tipo' => $tipo, 'buscar' => $compra, 'desde' => $fei, 'hasta' => $fef])" />
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     @php

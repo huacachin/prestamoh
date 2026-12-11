@@ -35,31 +35,30 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                <div class="flex-shrink-0" style="width: 260px;">
-                                    <input type="search" name="search" autocomplete="off"
-                                           class="form-control form-control-sm"
-                                           placeholder="Buscar por nombre"
-                                           wire:model="search"
-       list="hist_headquarters" data-search-history="headquarters">
-<datalist id="hist_headquarters" wire:ignore></datalist>
-                                </div>
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se
+                         dice qué lleva; cuánto mide cada cosa y cómo se acomoda lo decide la pieza (antes:
+                         row my-2 > col-12 > d-flex… con la caja a width: 260px). Buscar va con el campo y
+                         «Nuevo», a la derecha. --}}
+                    <x-filtros>
+                        <x-filtros.busqueda etiqueta="Buscar" para="sucursales-buscar">
+                            <input type="search" id="sucursales-buscar" name="search" autocomplete="off"
+                                   class="form-control form-control-sm"
+                                   placeholder="Buscar por nombre"
+                                   wire:model="search"
+                                   list="hist_headquarters" data-search-history="headquarters">
+                            <datalist id="hist_headquarters" wire:ignore></datalist>
+                        </x-filtros.busqueda>
 
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="$refresh">
-                                    <i class="ti ti-search f-s-12"></i>
-                                </button>
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="$refresh" />
+                        </x-filtros.acciones>
 
-                                @can('configuracion.sucursales')
-                                <a class="btn btn-sm btn-primary flex-shrink-0"
-                                   href="{{ route('settings.headquarters.create') }}" target="_blank">
-                                    <i class="ti ti-square-plus f-s-12"></i> Nuevo
-                                </a>
-                                @endcan
-                            </div>
-                        </div>
-                    </div>
+                        @can('configuracion.sucursales')
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="nuevo" target="_blank" :href="route('settings.headquarters.create')">Nuevo</x-boton>
+                            </x-filtros.acciones>
+                        @endcan
+                    </x-filtros>
 
                     <div class="table-responsive tableFixHead">
                         <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas" >

@@ -22,52 +22,41 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se
+                         dice qué campos y botones lleva; cuánto mide cada uno y cómo se acomodan lo decide la
+                         pieza (antes: col-md-5 y col-md-2, con los botones en una fila aparte). Buscar va con
+                         los campos; Excel, ir al final y «Nuevo Concepto», a la derecha. --}}
                     <form wire:submit.prevent="$refresh">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-md-5">
-                                <label class="form-label mb-0 small"><b>BUSCAR X</b></label>
-                                <div class="d-flex gap-3 mb-1">
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model.live="tipo" value="1" id="tipoCodigo">
-                                        <label class="form-check-label small " for="tipoCodigo">Código</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input me-1" type="radio" wire:model.live="tipo" value="2" id="tipoNombre">
-                                        <label class="form-check-label small " for="tipoNombre">Nombre</label>
-                                    </div>
-                                </div>
+                        <x-filtros>
+                            <x-filtros.buscar-por id="conceptos-tipo" wire:model.live="tipo"
+                                                  :opciones="[1 => 'Código', 2 => 'Nombre']">
                                 <input type="text" name="compra" autocomplete="off" class="form-control form-control-sm"
                                        wire:model.live.debounce.300ms="compra"
                                        placeholder="Ingrese el texto a buscar"
-       list="hist_concepts" data-search-history="concepts">
-<datalist id="hist_concepts" wire:ignore></datalist>
-                            </div>
+                                       list="hist_concepts" data-search-history="concepts">
+                                <datalist id="hist_concepts" wire:ignore></datalist>
+                            </x-filtros.buscar-por>
 
-                            <div class="col-md-2">
-                                <label class="form-label mb-0 small"><b>Estado</b></label>
-                                <select class="form-select form-select-sm" wire:model.live="estados">
+                            <x-filtros.campo etiqueta="Estado" tipo="corto" para="conceptos-estado">
+                                <select id="conceptos-estado" class="form-select form-select-sm" wire:model.live="estados">
                                     <option value="Activo">Activo</option>
                                     <option value="Cesado">Cesado</option>
                                 </select>
-                            </div>
-                        </div>
-                        <div class="d-flex gap-2 mb-2">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="ti ti-search f-s-12"></i> Buscar
-                            </button>
-                            <a href="{{ route('exports.concepts', ['tipo' => $tipo, 'compra' => $compra, 'estados' => $estados]) }}"
-                               target="_blank"
-                               class="btn btn-sm btn-success">
-                                <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                            </a>
+                            </x-filtros.campo>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.concepts', ['tipo' => $tipo, 'compra' => $compra, 'estados' => $estados])" />
                                 <x-scroll-bottom-btn />
-                            @can('configuracion.conceptos')
-                                <a href="{{ route('settings.concepts.create') }}" class="btn btn-sm btn-danger">
-                                    <i class="ti ti-plus f-s-12"></i> Nuevo Concepto
-                                </a>
-                            @endcan
-                        </div>
+                                @can('configuracion.conceptos')
+                                    <x-boton accion="nuevo" :href="route('settings.concepts.create')">Nuevo Concepto</x-boton>
+                                @endcan
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     {{-- Tabla. 11/12/2026 (responsive): una sola versión. En celular la misma tabla se ve como tarjetas

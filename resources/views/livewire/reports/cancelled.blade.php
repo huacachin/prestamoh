@@ -18,119 +18,106 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros principales --}}
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                {{-- 11/12 (responsive): cada filtro mide la mitad de la fila en el celular (dos por fila) y su ancho de siempre desde que cabe. --}}
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 140px;">
-                                    <label class="form-label mb-0 small">Mes</label>
-                                    <select class="form-select form-select-sm" wire:model="selemes">
-                                        <option value="00">Seleccione</option>
-                                        @foreach($months as $key => $nombre)
-                                            <option value="{{ $key }}">{{ $nombre }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
-                                    <label class="form-label mb-0 small">Año</label>
-                                    <select class="form-select form-select-sm" wire:model="selecano">
-                                        <option value="0000">Seleccione</option>
-                                        @for($y = 2015; $y <= 2028; $y++)
-                                            <option value="{{ $y }}">{{ $y }}</option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
-                                    <label class="form-label mb-0 small">Tipo</label>
-                                    <select class="form-select form-select-sm" wire:model="seletipl">
-                                        <option value="">Seleccione</option>
-                                        <option value="1">Semanal</option>
-                                        <option value="3">Mensual</option>
-                                        <option value="4">Diario</option>
-                                    </select>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
-                                    <label class="form-label mb-0 small">Intereses %</label>
-                                    <select class="form-select form-select-sm" wire:model="intereses">
-                                        <option value="">Seleccione</option>
-                                        <option value="0">0</option>
-                                        <option value="3">3</option>
-                                        <option value="5">5</option>
-                                        <option value="10">10</option>
-                                        <option value="12">12</option>
-                                        <option value="15">15</option>
-                                        <option value="20">20</option>
-                                    </select>
-                                </div>
-                                <button class="btn btn-sm btn-dark flex-shrink-0" wire:click="search">
-                                    <i class="ti ti-search f-s-12"></i> Buscar
-                                </button>
-                                <a href="{{ route('exports.reports.cancelled', ['selemes' => $selemes, 'selecano' => $selecano, 'seletipl' => $seletipl, 'exp' => $exp, 'codigo' => $codigo, 'cdni' => $cdni, 'cnombre' => $cnombre, 'casesor' => $casesor]) }}"
-                                   target="_blank"
-                                   class="btn btn-sm btn-success flex-shrink-0">
-                                    <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                                </a>
-                                {{-- 30/10 (Antony): el Excel de la renta de 2da categoría del mes elegido (formato del
-                                     "2-cat-prestamoh" manual; sale del cronograma, ver RentaSegundaCategoria). --}}
-                                @if($selemes !== '00' && $selecano !== '0000')
-                                    <a href="{{ route('exports.reports.renta-2da-categoria', ['selemes' => $selemes, 'selecano' => $selecano]) }}"
-                                       class="btn btn-sm btn-outline-success flex-shrink-0"
-                                       title="Renta de 2da categoría del mes: cuotas que vencen en el mes de los créditos SIGM y con garantía hipotecaria, y el 5 % para la SUNAT">
-                                        <i class="ti ti-file-spreadsheet f-s-12"></i> Excel 2da categoría
-                                    </a>
-                                @else
-                                    <span class="d-inline-block flex-shrink-0" title="Elige el mes y el año">
-                                        <button type="button" class="btn btn-sm btn-outline-success" disabled>
-                                            <i class="ti ti-file-spreadsheet f-s-12"></i> Excel 2da categoría
-                                        </button>
-                                    </span>
-                                @endif
-                                <button type="button" class="btn btn-sm btn-secondary flex-shrink-0" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-12"></i>
-                                </button>
-                                <x-scroll-bottom-btn scrollable="#tabla-cancelados" />
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice qué
+                         campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la
+                         pieza (antes: dos franjas d-flex, «Filtros principales» —Mes, Año, Tipo, Intereses % y los
+                         botones— y «Filtros secundarios» —Exp, Codigo, Dni, Nombre, Asesor—, con «width: calc(50% -
+                         .25rem); max-width: 110px…220px» en cada campo —la mitad de la fila en el celular y su
+                         ancho de siempre desde que cabía— y Buscar en negro). Ahora es una sola barra: primero
+                         todos los campos, Buscar con ellos y, a la derecha, lo que actúa sobre la tabla. --}}
+                    <x-filtros>
+                        <x-filtros.campo etiqueta="Mes" tipo="corto" para="cancelados-mes">
+                            <select id="cancelados-mes" class="form-select form-select-sm" wire:model="selemes">
+                                <option value="00">Seleccione</option>
+                                @foreach($months as $key => $nombre)
+                                    <option value="{{ $key }}">{{ $nombre }}</option>
+                                @endforeach
+                            </select>
+                        </x-filtros.campo>
 
-                    {{-- Filtros secundarios --}}
-                    <div class="row my-2">
-                        <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 overflow-auto py-1">
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
-                                    <label class="form-label mb-0 small">Exp</label>
-                                    <input type="text" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp" wire:keydown.enter="search"
-       list="hist_cancelled_exp" data-search-history="cancelled_exp">
-<datalist id="hist_cancelled_exp" wire:ignore></datalist>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 110px;">
-                                    <label class="form-label mb-0 small">Codigo</label>
-                                    <input type="text" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo" wire:keydown.enter="search"
-       list="hist_cancelled_codigo" data-search-history="cancelled_codigo">
-<datalist id="hist_cancelled_codigo" wire:ignore></datalist>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 130px;">
-                                    <label class="form-label mb-0 small">Dni</label>
-                                    <input type="text" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni" wire:keydown.enter="search"
-       list="hist_cancelled_cdni" data-search-history="cancelled_cdni">
-<datalist id="hist_cancelled_cdni" wire:ignore></datalist>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 220px;">
-                                    <label class="form-label mb-0 small">Nombre</label>
-                                    <input type="text" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre" wire:keydown.enter="search"
-       list="hist_cancelled_cnombre" data-search-history="cancelled_cnombre">
-<datalist id="hist_cancelled_cnombre" wire:ignore></datalist>
-                                </div>
-                                <div class="flex-shrink-0" style="width: calc(50% - .25rem); max-width: 180px;">
-                                    <label class="form-label mb-0 small">Asesor</label>
-                                    <input type="text" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor" wire:keydown.enter="search"
-       list="hist_cancelled_casesor" data-search-history="cancelled_casesor">
-<datalist id="hist_cancelled_casesor" wire:ignore></datalist>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                        <x-filtros.campo etiqueta="Año" tipo="corto" para="cancelados-anio">
+                            <select id="cancelados-anio" class="form-select form-select-sm" wire:model="selecano">
+                                <option value="0000">Seleccione</option>
+                                @for($y = 2015; $y <= 2028; $y++)
+                                    <option value="{{ $y }}">{{ $y }}</option>
+                                @endfor
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Tipo" tipo="corto" para="cancelados-tipo">
+                            <select id="cancelados-tipo" class="form-select form-select-sm" wire:model="seletipl">
+                                <option value="">Seleccione</option>
+                                <option value="1">Semanal</option>
+                                <option value="3">Mensual</option>
+                                <option value="4">Diario</option>
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Intereses %" tipo="corto" para="cancelados-intereses">
+                            <select id="cancelados-intereses" class="form-select form-select-sm" wire:model="intereses">
+                                <option value="">Seleccione</option>
+                                <option value="0">0</option>
+                                <option value="3">3</option>
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="12">12</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                            </select>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Exp" tipo="corto" para="cancelados-exp">
+                            <input type="text" id="cancelados-exp" name="exp" autocomplete="off" class="form-control form-control-sm" wire:model="exp" wire:keydown.enter="search"
+                                   list="hist_cancelled_exp" data-search-history="cancelled_exp">
+                            <datalist id="hist_cancelled_exp" wire:ignore></datalist>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Codigo" tipo="corto" para="cancelados-codigo">
+                            <input type="text" id="cancelados-codigo" name="codigo" autocomplete="off" class="form-control form-control-sm" wire:model="codigo" wire:keydown.enter="search"
+                                   list="hist_cancelled_codigo" data-search-history="cancelled_codigo">
+                            <datalist id="hist_cancelled_codigo" wire:ignore></datalist>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Dni" tipo="corto" para="cancelados-dni">
+                            <input type="text" id="cancelados-dni" name="cdni" autocomplete="off" class="form-control form-control-sm" wire:model="cdni" wire:keydown.enter="search"
+                                   list="hist_cancelled_cdni" data-search-history="cancelled_cdni">
+                            <datalist id="hist_cancelled_cdni" wire:ignore></datalist>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Nombre" tipo="medio" para="cancelados-nombre">
+                            <input type="text" id="cancelados-nombre" name="cnombre" autocomplete="off" class="form-control form-control-sm" wire:model="cnombre" wire:keydown.enter="search"
+                                   list="hist_cancelled_cnombre" data-search-history="cancelled_cnombre">
+                            <datalist id="hist_cancelled_cnombre" wire:ignore></datalist>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Asesor" tipo="medio" para="cancelados-asesor">
+                            <input type="text" id="cancelados-asesor" name="casesor" autocomplete="off" class="form-control form-control-sm" wire:model="casesor" wire:keydown.enter="search"
+                                   list="hist_cancelled_casesor" data-search-history="cancelled_casesor">
+                            <datalist id="hist_cancelled_casesor" wire:ignore></datalist>
+                        </x-filtros.campo>
+
+                        <x-filtros.acciones>
+                            <x-boton accion="buscar" wire:click="search" />
+                        </x-filtros.acciones>
+
+                        <x-filtros.acciones lado="derecha">
+                            <x-boton accion="excel" target="_blank"
+                                     :href="route('exports.reports.cancelled', ['selemes' => $selemes, 'selecano' => $selecano, 'seletipl' => $seletipl, 'exp' => $exp, 'codigo' => $codigo, 'cdni' => $cdni, 'cnombre' => $cnombre, 'casesor' => $casesor])" />
+                            {{-- 30/10 (Antony): el Excel de la renta de 2da categoría del mes elegido (formato del
+                                 "2-cat-prestamoh" manual; sale del cronograma, ver RentaSegundaCategoria). --}}
+                            @if($selemes !== '00' && $selecano !== '0000')
+                                <x-boton color="outline-success" icono="file-spreadsheet"
+                                         :href="route('exports.reports.renta-2da-categoria', ['selemes' => $selemes, 'selecano' => $selecano])"
+                                         title="Renta de 2da categoría del mes: cuotas que vencen en el mes de los créditos SIGM y con garantía hipotecaria, y el 5 % para la SUNAT">Excel 2da categoría</x-boton>
+                            @else
+                                <span title="Elige el mes y el año">
+                                    <x-boton color="outline-success" icono="file-spreadsheet" disabled>Excel 2da categoría</x-boton>
+                                </span>
+                            @endif
+                            <x-boton accion="imprimir" solo-icono onclick="window.print()" />
+                            <x-scroll-bottom-btn scrollable="#tabla-cancelados" />
+                        </x-filtros.acciones>
+                    </x-filtros>
 
                     {{-- Tabla principal --}}
                     @include('livewire.partials._tope-filas')

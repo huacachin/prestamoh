@@ -31,60 +31,63 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
-                    <div class="row g-2 mb-2">
-                        <div class="col-6 col-md-4 col-xl">
-                            <label class="form-label mb-0 small">Desde</label>
-                            <input type="date" class="form-control form-control-sm" wire:model.live="desde">
-                        </div>
-                        <div class="col-6 col-md-4 col-xl">
-                            <label class="form-label mb-0 small">Hasta</label>
-                            <input type="date" class="form-control form-control-sm" wire:model.live="hasta">
-                        </div>
-                        <div class="col-6 col-md-4 col-xl">
-                            <label class="form-label mb-0 small">Usuario</label>
-                            <select class="form-select form-select-sm" wire:model.live="causer">
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se
+                         dice qué campos y botones lleva; cuánto mide cada uno y cómo se acomodan lo decide la
+                         pieza (antes: row g-2 con un col-6 col-md-4 col-xl por campo y col-12 col-xl-auto
+                         para Limpiar). Desde y Hasta siguen siendo dos fechas sueltas y no <x-filtros.rango>:
+                         son type="date" (calendario del navegador) y en el bloque de rango, pensado para las
+                         cajas de texto aaaa-mm-dd, el año salía cortado. --}}
+                    <x-filtros>
+                        <x-filtros.campo etiqueta="Desde" tipo="fecha" para="auditoria-desde">
+                            <input type="date" id="auditoria-desde" class="form-control form-control-sm" wire:model.live="desde">
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Hasta" tipo="fecha" para="auditoria-hasta">
+                            <input type="date" id="auditoria-hasta" class="form-control form-control-sm" wire:model.live="hasta">
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Usuario" tipo="medio" para="auditoria-usuario">
+                            <select id="auditoria-usuario" class="form-select form-select-sm" wire:model.live="causer">
                                 <option value="">Todos</option>
                                 @foreach($this->usuarios as $u)
                                     <option value="{{ $u->id }}">{{ $u->name }} ({{ $u->username }})</option>
                                 @endforeach
                             </select>
-                        </div>
-                        <div class="col-6 col-md-4 col-xl">
-                            <label class="form-label mb-0 small">Módulo</label>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Módulo" tipo="medio" para="auditoria-modulo">
                             {{-- Modelo afectado (subject_type), con las etiquetas de config/auditoria.php --}}
-                            <select class="form-select form-select-sm" wire:model.live="modulo">
+                            <select id="auditoria-modulo" class="form-select form-select-sm" wire:model.live="modulo">
                                 <option value="">Todos</option>
                                 @foreach($this->modulos as $clase => $etiqueta)
                                     <option value="{{ $clase }}">{{ $etiqueta }}</option>
                                 @endforeach
                             </select>
-                        </div>
-                        <div class="col-6 col-md-4 col-xl">
-                            <label class="form-label mb-0 small">Acción</label>
+                        </x-filtros.campo>
+
+                        <x-filtros.campo etiqueta="Acción" tipo="medio" para="auditoria-accion">
                             {{-- Réplica del filtro de acciones de newtaxivan: el tipo se
                                  deriva del event del registro automático o del verbo
                                  inicial de la descripción. --}}
-                            <select class="form-select form-select-sm" wire:model.live="accion">
+                            <select id="auditoria-accion" class="form-select form-select-sm" wire:model.live="accion">
                                 <option value="">Todas</option>
                                 @foreach(\App\Livewire\Audit\Index::ACCIONES as $tipo => $cfg)
                                     <option value="{{ $tipo }}">{{ $cfg['label'] }}</option>
                                 @endforeach
                             </select>
-                        </div>
-                        <div class="col-6 col-md-4 col-xl">
-                            <label class="form-label mb-0 small">Buscar acción</label>
-                            <input type="text" class="form-control form-control-sm" placeholder="Ej. pago, anuló, usuario…"
+                        </x-filtros.campo>
+
+                        <x-filtros.busqueda etiqueta="Buscar acción" para="auditoria-buscar">
+                            <input type="text" id="auditoria-buscar" class="form-control form-control-sm" placeholder="Ej. pago, anuló, usuario…"
                                    wire:model.live.debounce.400ms="buscar" autocomplete="off"
-       list="hist_audit" data-search-history="audit">
-<datalist id="hist_audit" wire:ignore></datalist>
-                        </div>
-                        <div class="col-12 col-xl-auto d-flex align-items-end">
-                            <button class="btn btn-sm btn-secondary" wire:click="limpiar">
-                                <i class="ti ti-eraser f-s-12"></i> Limpiar
-                            </button>
-                        </div>
-                    </div>
+                                   list="hist_audit" data-search-history="audit">
+                            <datalist id="hist_audit" wire:ignore></datalist>
+                        </x-filtros.busqueda>
+
+                        <x-filtros.acciones lado="derecha">
+                            <x-boton accion="limpiar" wire:click="limpiar" />
+                        </x-filtros.acciones>
+                    </x-filtros>
 
                     {{-- El paginador va arriba Y abajo, y al cambiar de página se vuelve
                          al inicio de la lista (data-lista), no de la página entera. --}}

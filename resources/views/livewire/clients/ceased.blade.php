@@ -18,50 +18,50 @@
         <div class="col-xl-12">
             <div class="card shadow-sm">
                 <div class="card-body pb-2">
-                    {{-- Filtros --}}
+                    {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>, con la misma
+                         estructura que el listado de clientes (clients/index). Aquí solo se dice qué campos y
+                         botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la pieza
+                         (antes: row g-2 con cinco col-6 col-md-4 col-lg y, debajo, un d-flex flex-wrap gap-2
+                         con los botones). Buscar va con los campos; lo que actúa sobre la tabla (Excel, ir al
+                         final), a la derecha. --}}
                     <form wire:submit.prevent="$refresh">
-                        <div class="row g-2 align-items-end mb-2">
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>Expediente</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                        <x-filtros>
+                            <x-filtros.campo etiqueta="Expediente" tipo="medio" para="cesados-expediente">
+                                <input type="text" id="cesados-expediente" class="form-control form-control-sm"
                                        wire:model="nexpediente" name="nexpediente" autocomplete="off" placeholder="Numero Expediente">
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>DNI</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="DNI" tipo="medio" para="cesados-documento">
+                                <input type="text" id="cesados-documento" class="form-control form-control-sm"
                                        wire:model="documento" name="documento" autocomplete="off" placeholder="DNI">
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>Nombre</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                            </x-filtros.campo>
+                            <x-filtros.busqueda etiqueta="Nombre" para="cesados-nombre">
+                                <input type="text" id="cesados-nombre" class="form-control form-control-sm"
                                        wire:model="nombre" name="nombre" autocomplete="off" placeholder="Nombres">
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>T.Credito</b></label>
-                                <input type="text" class="form-control form-control-sm"
+                            </x-filtros.busqueda>
+                            <x-filtros.campo etiqueta="T.Credito" tipo="medio" para="cesados-ruta">
+                                <input type="text" id="cesados-ruta" class="form-control form-control-sm"
                                        wire:model="ruta" name="ruta" autocomplete="off" placeholder="Ruta">
-                            </div>
-                            <div class="col-6 col-md-4 col-lg">
-                                <label class="form-label mb-0 small"><b>Asesor</b></label>
-                                <select class="form-select form-select-sm" wire:model="ejecutivo">
+                            </x-filtros.campo>
+                            <x-filtros.campo etiqueta="Asesor" tipo="medio" para="cesados-asesor">
+                                <select id="cesados-asesor" class="form-select form-select-sm" wire:model="ejecutivo">
                                     <option value="">Todos</option>
                                     <option value="Ninguno">Sin Asesor</option>
                                     @foreach($asesores as $asesor)
                                         <option value="{{ $asesor->id }}">{{ $asesor->name }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mb-2">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="ti ti-search f-s-12"></i> Buscar
-                            </button>
-                            <a href="{{ route('exports.clients') }}?nexpediente={{ $nexpediente }}&documento={{ $documento }}&nombre={{ $nombre }}&ruta={{ $ruta }}&ejecutivo={{ $ejecutivo }}&status=inactive"
-                               class="btn btn-sm btn-success" target="_blank">
-                                <i class="ti ti-file-spreadsheet f-s-12"></i> Excel
-                            </a>
+                            </x-filtros.campo>
+
+                            <x-filtros.acciones>
+                                <x-boton accion="buscar" type="submit" />
+                            </x-filtros.acciones>
+
+                            <x-filtros.acciones lado="derecha">
+                                <x-boton accion="excel" target="_blank"
+                                         :href="route('exports.clients').'?nexpediente='.$nexpediente.'&documento='.$documento.'&nombre='.$nombre.'&ruta='.$ruta.'&ejecutivo='.$ejecutivo.'&status=inactive'" />
                                 <x-scroll-bottom-btn />
-                        </div>
+                            </x-filtros.acciones>
+                        </x-filtros>
                     </form>
 
                     {{-- Tabla Desktop / Cards Mobile: solo se renderiza la que se ve

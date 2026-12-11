@@ -43,23 +43,25 @@
                 todos sus préstamos activos.
             </p>
 
-            {{-- Filtros --}}
-            <div class="row g-2 align-items-end mb-2">
-                <div class="col-12 col-md-6 col-lg-4">
-                    <label class="form-label mb-0 small" for="seg-buscar"><b>Buscar cliente</b></label>
+            {{-- Filtros. 11/12 (diseño robusto): la barra es la pieza común <x-filtros>. Aquí solo se dice qué
+                 campos y botones lleva; cuánto mide cada uno, cómo se acomodan y cómo se ven lo decide la pieza
+                 (antes: row g-2 con col-12 col-md-6 col-lg-4, col-12 col-sm-6 col-md-3… y col-12 col-lg-2
+                 text-lg-end para el botón). No hay Buscar: los tres campos filtran al escribir o elegir.
+                 «Nuevo cliente» va a la derecha. Los botones de estado (con su contador) y la leyenda no
+                 tienen pieza: siguen debajo de la barra, en su fila de siempre. --}}
+            <x-filtros>
+                <x-filtros.busqueda etiqueta="Buscar cliente" para="seg-buscar">
                     <input type="search" id="seg-buscar" class="form-control form-control-sm" placeholder="Nombre, DNI/RUC o expediente"
                            wire:model.live.debounce.400ms="buscar" autocomplete="off">
-                </div>
-                <div class="col-12 col-sm-6 col-md-3">
-                    <label class="form-label mb-0 small" for="seg-dias"><b>Período</b></label>
+                </x-filtros.busqueda>
+                <x-filtros.campo etiqueta="Período" tipo="medio" para="seg-dias">
                     <select id="seg-dias" class="form-select form-select-sm" wire:model.live="dias" @disabled($conBusqueda)>
                         @foreach(Seguimiento::PERIODOS as $dias => $nombre)
                             <option value="{{ $dias }}">{{ $nombre }}</option>
                         @endforeach
                     </select>
-                </div>
-                <div class="col-12 col-sm-6 col-md-3">
-                    <label class="form-label mb-0 small" for="seg-paso"><b>Paso que sigue</b></label>
+                </x-filtros.campo>
+                <x-filtros.campo etiqueta="Paso que sigue" tipo="medio" para="seg-paso">
                     <select id="seg-paso" class="form-select form-select-sm" wire:model.live="paso">
                         <option value="">Cualquiera</option>
                         @foreach(Ruta::PASOS as $clave => [$nombre])
@@ -67,13 +69,12 @@
                             <option value="{{ $clave }}">{{ $nombre }} ({{ $porPaso[$clave] ?? 0 }})</option>
                         @endforeach
                     </select>
-                </div>
-                <div class="col-12 col-lg-2 text-lg-end">
-                    <a href="{{ route('clients.create') }}" class="btn btn-sm btn-primary">
-                        <i class="ti ti-user-plus"></i> Nuevo cliente
-                    </a>
-                </div>
-            </div>
+                </x-filtros.campo>
+
+                <x-filtros.acciones lado="derecha">
+                    <x-boton accion="nuevo" icono="user-plus" :href="route('clients.create')">Nuevo cliente</x-boton>
+                </x-filtros.acciones>
+            </x-filtros>
 
             <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
                 <div class="seg-estados" role="group" aria-label="Estado del expediente">
