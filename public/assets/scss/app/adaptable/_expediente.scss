@@ -6,3 +6,117 @@
 // Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
 // de este módulo.
 // ============================================================================
+
+// ---------------------------------------------------------------------------
+// Tarjetas del celular (.tabla-tarjetas, < 768 px). La regla general está en
+// adaptable/_base.scss; aquí solo lo propio de las tablas del expediente.
+// ---------------------------------------------------------------------------
+@media (max-width: $adaptable-movil) {
+    // Préstamos (livewire/clients/prestamos): código y situación juntos en la
+    // cabecera de la tarjeta.
+    table.tabla-prestamos.tabla-tarjetas {
+        > tbody > tr > .celda-titulo {
+            flex: 1 1 auto;
+        }
+
+        > tbody > tr > .celda-situacion {
+            order: -1;
+            flex: 0 0 auto;
+            align-self: center;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        // La segunda «Mora A.» (la pendiente) lleva su etiqueta en rojo, como su
+        // encabezado en la tabla; sin mora pendiente la celda va vacía y en la
+        // tarjeta no se ve: pasa al final, sin ancho ni alto. (Sin display: none,
+        // que en la tabla, si se viera sin las tarjetas, correría las columnas.)
+        > tbody > tr > .celda-mora-pendiente::before {
+            color: red;
+            opacity: 1;
+        }
+
+        > tbody > tr > td:empty {
+            order: 100;
+            flex: 0 0 0;
+            height: 0;
+            margin-top: -6px;
+            overflow: hidden;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        // El préstamo cuyos pasos muestra la ruta: la tarjeta entera en amarillo
+        // (en la tabla el amarillo se pinta celda por celda).
+        > tbody > tr.fila-en-ruta {
+            background-color: #ffff00;
+            border-left-color: rgba(0, 0, 0, 0.28);
+
+            > td {
+                background-color: transparent !important;
+            }
+        }
+    }
+
+    // Botones de Op. (préstamos y vehículos): a la derecha, como en toda tarjeta.
+    // Los de préstamos traen en línea 10 px y 1 px de relleno (en la tabla van
+    // apretados): en la tarjeta, del tamaño de un dedo.
+    // (.celda-acciones > …: gana al <style> de la vista, que va después en la página.)
+    .celda-acciones > .acciones-prestamo,
+    .celda-acciones > .acciones-vehiculo {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    // Préstamos: son a lo más cuatro y caben en un renglón; sin envolver, la
+    // columna tampoco se estira hacia abajo si la tabla se viera sin tarjetas.
+    .celda-acciones > .acciones-prestamo {
+        flex-wrap: nowrap;
+    }
+
+    .acciones-prestamo > .btn {
+        padding: 0.3rem 0.65rem !important;
+        font-size: 13px !important;
+    }
+
+    .acciones-vehiculo > .btn {
+        padding-top: 0.3rem !important;
+        padding-bottom: 0.3rem !important;
+    }
+
+    // Vehículos: marca y modelo, motor y serie (códigos de hasta 30 caracteres)
+    // ocupan cada uno su renglón; año, color y valor van de a dos.
+    table.tabla-vehiculos.tabla-tarjetas > tbody > tr > td:nth-child(2),
+    table.tabla-vehiculos.tabla-tarjetas > tbody > tr > td:nth-child(3),
+    table.tabla-vehiculos.tabla-tarjetas > tbody > tr > td:nth-child(4) {
+        flex-basis: 100%;
+    }
+
+    // Vehículos (livewire/clients/vehiculos): los paneles que se abren debajo de
+    // un vehículo (Vendido, Copropietarios) son una fila de una sola celda con
+    // colspan; la tarjeta de «Sin registros» de la base los centraría con letra
+    // gris de 14 px. Aquí van como una ficha pegada a su vehículo, con el texto
+    // y los campos alineados a la izquierda.
+    table.tabla-tarjetas.tabla-tarjetas > tbody > tr.fila-panel-vehiculo:has(> td[colspan]:only-child) {
+        justify-content: flex-start;
+        margin-top: -6px;
+        padding: 12px;
+        background-color: var(--bs-table-bg);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-left: 4px solid rgba(0, 0, 0, 0.28);
+        box-shadow: none;
+
+        > td {
+            color: inherit;
+            font-size: 12px !important;
+            font-weight: 400;
+            text-align: left !important;
+        }
+    }
+}
