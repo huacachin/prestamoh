@@ -97,7 +97,7 @@
                 </div>
             </div>
 
-            <div class="mt-2 d-flex gap-2">
+            <div class="mt-2 d-flex flex-wrap align-items-center gap-2">
                 <a href="{{ route('credits.schedule', $credit->id) }}" class="btn btn-sm btn-outline-primary">
                     <i class="ti ti-calendar"></i> Cronograma
                 </a>
@@ -286,7 +286,9 @@
                                 {{ $masivo->date?->format('d/m/Y') }}
                                 <small class="text-muted">{{ $masivo->time }}</small>
                             </td>
-                            <td>{{ $textoCuotas !== '' ? $textoCuotas : '—' }}</td>
+                            {{-- <wbr> tras cada coma: una lista larga (1,2,3,…,48) envuelve entre cuotas, sin partir un número.
+                                 El <td> va sin clase (lo busca CobrarMoraAcumuladaTest); su ancho mínimo, en _creditos.scss. --}}
+                            <td>{!! $textoCuotas !== '' ? str_replace(',', ',<wbr>', e($textoCuotas)) : '—' !!}</td>
                             <td class="text-end">{{ number_format($totales['C'], 2) }}</td>
                             <td class="text-end">{{ number_format($totales['I'], 2) }}</td>
                             @if($tieneExc)
