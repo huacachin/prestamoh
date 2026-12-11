@@ -18,6 +18,18 @@
         .seg-cuantos { font-weight: 700; color: #3a4152; }
         .seg-leyenda { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 11px; color: #5b6472; }
         .seg-leyenda > span { display: inline-flex; align-items: center; gap: 4px; }
+        /* 11/12 (responsive): en tableta (576 a 991 px) la tabla no cabe y el avance y el botón del paso que
+           sigue quedaban fuera: cada préstamo va como tarjeta, de a dos por renglón. Por debajo de 576 px
+           la apila la tabla-apilable común (una tarjeta por renglón). */
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            .seg-tabla thead { display: none; }
+            .seg-tabla { display: block; }
+            .seg-tabla > tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .seg-tabla > tbody > tr { display: block; border: 1px solid #dee2e6; border-radius: 6px; padding: 4px 8px; background: #fff; }
+            .seg-tabla > tbody > tr > td { display: block; width: 100%; min-width: 0; border: 0 !important; padding: 2px 0 !important; text-align: left !important; white-space: normal !important; }
+            .seg-tabla > tbody > tr > td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: #6c757d; }
+            .seg-tabla > tbody > tr > td.celda-acciones { text-align: right !important; }
+        }
     </style>
 
     <div class="row">
@@ -114,7 +126,7 @@
                 </div>
             @else
                 <div class="table-responsive">
-                    <table class="table table-sm table-hover seg-tabla tabla-apilable mb-2" style="--celda-texto-min: 8rem;">
+                    <table class="table table-sm table-hover seg-tabla tabla-apilable mb-2" style="--celda-texto-min: 7rem;">
                         <thead>
                             <tr>
                                 <th>Exp.</th>
