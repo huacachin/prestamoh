@@ -55,7 +55,7 @@
 
                     {{-- ════════ Búsqueda por documento ════════ --}}
                     <div class="row g-2 align-items-end mb-2">
-                        <div class="col-md-2">
+                        <div class="col-sm-6 col-md-3 col-lg-2">
                             <label class="form-label mb-0 small fw-semibold" style="color:red;">TIPO DE DOCUMENTO</label>
                             <select class="form-select form-select-sm select2-simple select2-sin-hint" wire:model.live="tipo_documento">
                                 @foreach(\App\Livewire\Clients\Create::TIPOS_DOCUMENTO as $valor => $etiqueta)
@@ -63,7 +63,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-sm-6 col-md-5 col-lg-3">
                             <label class="form-label mb-0 small fw-semibold" style="color:red;">
                                 {{ $tipo_documento === 'RUC' ? 'INGRESE RUC' : ($tipo_documento === 'CE' ? 'INGRESE CARNÉ' : 'INGRESE DNI') }}
                             </label>
@@ -75,7 +75,7 @@
                                    name="docBuscar" autocomplete="off" maxlength="12"
                                    placeholder="{{ $tipo_documento === 'RUC' ? '11 dígitos' : ($tipo_documento === 'CE' ? 'N° de carné' : '8 dígitos') }}">
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-12 col-md-4 col-lg-2">
                             <button type="button" class="btn btn-sm btn-danger w-100"
                                     wire:click="consultarDocumento"
                                     wire:loading.attr="disabled" wire:target="consultarDocumento">
@@ -101,12 +101,12 @@
                     <div class="row g-2 mb-2">
                         {{-- Trello #138 (13/11/2026): la EMPRESA no tiene apellidos; con RUC solo va la razón social. --}}
                         @unless($tipo_documento === 'RUC')
-                        <div class="col-md-3">
+                        <div class="col-md-4 col-lg-3">
                             <label class="form-label mb-0 small fw-semibold">Apellido Paterno</label>
                             <input type="text" class="form-control form-control-sm @error('apellido_pat') is-invalid @enderror @if(in_array('apellido_pat', $autoCliente)) campo-api @endif"
                                    wire:model.defer="apellido_pat" name="apellido_pat" autocomplete="family-name" placeholder="Apellido Paterno">
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-4 col-lg-3">
                             <label class="form-label mb-0 small fw-semibold">
                                 Apellido Materno <span class="text-muted small">(opcional)</span>
                             </label>
@@ -114,7 +114,7 @@
                                    wire:model.defer="apellido_mat" name="apellido_mat" autocomplete="off" placeholder="Apellido Materno">
                         </div>
                         @endunless
-                        <div class="{{ $tipo_documento === 'RUC' ? 'col-md-6' : 'col-md-3' }}">
+                        <div class="{{ $tipo_documento === 'RUC' ? 'col-md-8 col-lg-6' : 'col-md-4 col-lg-3' }}">
                             <label class="form-label mb-0 small fw-semibold">
                                 {{ $tipo_documento === 'RUC' ? 'Razón social' : 'Nombres' }}
                             </label>
@@ -125,7 +125,7 @@
                         {{-- La EMPRESA no tiene datos personales: con RUC estos
                              campos se ocultan y pasan al REPRESENTANTE LEGAL. --}}
                         @unless($tipo_documento === 'RUC')
-                        <div class="col-md-3">
+                        <div class="col-md-4 col-lg-3">
                             <label class="form-label mb-0 small fw-semibold">Nacionalidad <span class="text-danger">*</span></label>
                             {{-- No flexiona: el contrato dice PERUANO / VENEZOLANO
                                  tanto para deudor como para deudora. --}}
@@ -140,7 +140,7 @@
                             @error('nacionalidad') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="col-md-2">
+                        <div class="col-sm-6 col-md-4 col-lg-2">
                             <label class="form-label mb-0 small fw-semibold">Sexo <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm campo-obligatorio @error('sexo') is-invalid @enderror" wire:model.defer="sexo">
                                 <option value="">— Seleccione —</option>
@@ -149,34 +149,34 @@
                             </select>
                             @error('sexo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-sm-6 col-md-4 col-lg-2">
                             <label class="form-label mb-0 small fw-semibold">Nacimiento <span class="text-danger">*</span></label>
                             <input type="text" autocomplete="off" name="fecha_nacimiento" class="form-control form-control-sm dates campo-obligatorio @error('fecha_nacimiento') is-invalid @enderror @if(in_array('fecha_nacimiento', $autoCliente)) campo-api @endif" wire:model.defer="fecha_nacimiento">
                             @error('fecha_nacimiento') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                         @endunless
-                        <div class="col-md-3">
+                        <div class="col-md-4 col-lg-3">
                             <label class="form-label mb-0 small fw-semibold">N° de documento</label>
                             <input type="text" class="form-control form-control-sm @error('documento') is-invalid @enderror @if(in_array('documento', $autoCliente)) campo-api @endif"
                                    wire:model.defer="documento" name="documento" autocomplete="off" placeholder="Número de documento" maxlength="12">
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-6 col-md-4 col-lg-2">
                             <label class="form-label mb-0 small fw-semibold">Expediente <span class="text-muted fw-normal">(automático)</span></label>
                             {{-- 16/10 (Antony): el N° de expediente no se edita; lo asigna el sistema. --}}
                             <input type="number" class="form-control form-control-sm bg-light @error('expediente') is-invalid @enderror"
                                    wire:model.defer="expediente" name="expediente" autocomplete="off" min="1" readonly tabindex="-1" title="Lo asigna el sistema">
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-6 col-md-4 col-lg-3 align-self-end align-self-md-auto">
                             <label class="form-label mb-0 small fw-semibold">Tipo</label>
                             <input type="text" class="form-control form-control-sm bg-light"
                                    value="{{ \App\Livewire\Clients\Create::TIPOS_DOCUMENTO[$tipo_documento] ?? $tipo_documento }}" readonly>
                         </div>
 
                         {{-- Campos obligatorios agregados el 28/08 --}}
-                        <div class="col-md-4">
+                        <div class="col-md-6 col-lg-4">
                             <label class="form-label mb-0 small fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
                             {{-- 16/10 (Antony): solo el usuario del correo; el dominio se elige (Gmail / Hotmail / otro). --}}
-                            <div class="input-group input-group-sm">
+                            <div class="input-group input-group-sm correo-partes">
                                 <input type="text" class="form-control campo-obligatorio @error('emailUsuario') is-invalid @enderror @error('email') is-invalid @enderror"
                                        wire:model.defer="emailUsuario" name="email_usuario" autocomplete="off" placeholder="usuario" maxlength="100">
                                 <span class="input-group-text">@</span>
@@ -197,7 +197,7 @@
                             @error('email') <div class="text-danger small">{{ $message }}</div> @enderror
                         </div>
                         @unless($tipo_documento === 'RUC')
-                        <div class="col-md-4">
+                        <div class="col-md-3 col-lg-4">
                             <label class="form-label mb-0 small fw-semibold">Ocupación <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm select2-tags campo-obligatorio @error('ocupacion') is-invalid @enderror" wire:model.defer="ocupacion">
                                 @foreach(\App\Livewire\Clients\Create::ocupacionesPara($ocupacion) as $valor => $etiqueta)
@@ -205,7 +205,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3 col-lg-4">
                             <label class="form-label mb-0 small fw-semibold">Estado civil <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm select2-tags campo-obligatorio @error('estado_civil') is-invalid @enderror" wire:model.defer="estado_civil">
                                 <option value="">— Seleccione —</option>
@@ -226,7 +226,7 @@
                         <hr class="my-2" style="border-color:#e8e2d5;">
                         <h6 class="mb-1" style="color:red;">Representante legal (Gerente General)</h6>
                         <div class="row g-2">
-                            <div class="col-md-3">
+                            <div class="col-md-4 col-lg-3">
                                 <label class="form-label mb-0 small fw-semibold">Documento *</label>
                                 <div class="input-group input-group-sm">
                                     <select class="form-select form-select-sm campo-obligatorio" style="max-width:4.8rem;"
@@ -245,13 +245,13 @@
                                 </div>
                                 @error('representante.dni') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                             </div>
-                            <div class="col-md-5">
+                            <div class="col-md-8 col-lg-5">
                                 <label class="form-label mb-0 small fw-semibold">Nombre completo *</label>
                                 <input type="text" class="form-control form-control-sm campo-obligatorio @error('representante.nombre') is-invalid @enderror @if(in_array('nombre', $autoRep)) campo-api @endif"
                                        wire:model.blur="representante.nombre">
                                 @error('representante.nombre') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-sm-6 col-md-4 col-lg-2">
                                 <label class="form-label mb-0 small fw-semibold">Sexo *</label>
                                 <select class="form-select form-select-sm campo-obligatorio @error('representante.sexo') is-invalid @enderror @if(in_array('sexo', $autoRep)) campo-api @endif" wire:model.defer="representante.sexo">
                                     <option value="">— Seleccione —</option>
@@ -260,7 +260,7 @@
                                 </select>
                                 @error('representante.sexo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-sm-6 col-md-4 col-lg-2">
                                 <label class="form-label mb-0 small fw-semibold">Nacionalidad *</label>
                                 <select class="form-select form-select-sm campo-obligatorio @error('representante.nacionalidad') is-invalid @enderror @if(in_array('nacionalidad', $autoRep)) campo-api @endif" wire:model.defer="representante.nacionalidad">
                                     <option value="">— Seleccione —</option>
@@ -270,7 +270,7 @@
                                 </select>
                                 @error('representante.nacionalidad') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-4 col-lg-3">
                                 <label class="form-label mb-0 small fw-semibold">Ocupación *</label>
                                 <select class="form-select form-select-sm campo-obligatorio @if(in_array('ocupacion', $autoRep)) campo-api @endif" wire:model.defer="representante.ocupacion">
                                     @foreach(\App\Livewire\Clients\Create::OCUPACIONES as $valor => $etiqueta)
@@ -278,7 +278,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6 col-lg-3">
                                 <label class="form-label mb-0 small fw-semibold">Estado civil *</label>
                                 <select class="form-select form-select-sm campo-obligatorio @error('representante.estado_civil') is-invalid @enderror @if(in_array('estado_civil', $autoRep)) campo-api @endif" wire:model.defer="representante.estado_civil">
                                     <option value="">— Seleccione —</option>
@@ -295,7 +295,7 @@
                                 @error('representante.domicilio') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             {{-- 06/11 (Trello, tarjeta 6): el ubigeo del domicilio se elige, como el de la empresa. --}}
-                            @include('livewire.clients.partials._ubigeo-cascada', ['prop' => 'representante', 'datos' => $representante, 'col' => 'col-md-4', 'amarillo' => '', 'obligatorio' => false])
+                            @include('livewire.clients.partials._ubigeo-cascada', ['prop' => 'representante', 'datos' => $representante, 'col' => 'col-sm-6 col-md-4', 'amarillo' => '', 'obligatorio' => false])
                         </div>
                     @endif
 
@@ -315,7 +315,7 @@
                              Los tres son select2 con búsqueda; el wire:key fuerza nodo
                              nuevo cuando cambia la cascada para que select2 se reinicie
                              limpio tras el morph de Livewire. --}}
-                        <div class="col-md-3" wire:key="ubigeo-dep">
+                        <div class="col-6 col-md-3" wire:key="ubigeo-dep">
                             <label class="form-label mb-0 small fw-semibold">Departamento <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm select2-tags campo-obligatorio @error('departamento') is-invalid @enderror @if(in_array('departamento', $autoCliente ?? [])) campo-api @endif"
                                     wire:model.live="departamento">
@@ -325,7 +325,7 @@
                             </select>
                             @error('departamento') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="col-md-3" wire:key="ubigeo-prov-{{ md5((string) $departamento) }}">
+                        <div class="col-6 col-md-3" wire:key="ubigeo-prov-{{ md5((string) $departamento) }}">
                             <label class="form-label mb-0 small fw-semibold">Provincia <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm select2-tags campo-obligatorio @error('provincia') is-invalid @enderror @if(in_array('provincia', $autoCliente ?? [])) campo-api @endif"
                                     wire:model.live="provincia">
@@ -376,13 +376,13 @@
                                    value="{{ is_numeric($capital) ? number_format((float) $capital * (\App\Models\Client::LINEA_CREDITO_PCT / 100), 2) : '' }}">
                         </div>
 
-                        <div class="col-md-3">
+                        <div class="col-6 col-md-3">
                             <label class="form-label mb-0 small fw-semibold">Celular / Whatsapp <span class="text-danger">*</span></label>
                             <input type="text" class="form-control form-control-sm campo-obligatorio @error('celular1') is-invalid @enderror"
                                    wire:model.defer="celular1" name="celular1" autocomplete="tel" placeholder="999-999-999">
                             @error('celular1') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-6 col-md-3">
                             <label class="form-label mb-0 small fw-semibold">Celular Secundario</label>
                             <input type="text" class="form-control form-control-sm"
                                    wire:model.defer="celular2" name="celular2" autocomplete="tel" placeholder="999-999-999">
@@ -400,7 +400,7 @@
                     </div>
 
                     {{-- Acciones paso 1 --}}
-                    <div class="d-flex gap-2 justify-content-center mt-3">
+                    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
                         <button type="button" class="btn btn-sm btn-dark" wire:click="siguientePaso">
                             Continuar <i class="ti ti-arrow-right"></i>
                         </button>
@@ -453,7 +453,7 @@
                                 </button>
                             </div>
                             <div class="row g-2">
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Placa</label>
                                     <div class="input-group input-group-sm">
                                         <input type="text" class="form-control form-control-sm text-uppercase @error('vehiculos.'.$i.'.placa') is-invalid @enderror"
@@ -485,17 +485,17 @@
                                     $err = fn (string $campo) => $errors->has("vehiculos.{$i}.{$campo}") ? 'is-invalid' : '';
                                     $deApi = fn (string $campo) => in_array($campo, $api, true) ? 'campo-api' : '';
                                 @endphp
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Marca <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm {{ $err('marca') }} {{ $deApi('marca') }}" wire:model.defer="vehiculos.{{ $i }}.marca" placeholder="Toyota">
                                     @error('vehiculos.'.$i.'.marca') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Modelo <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm {{ $err('modelo') }} {{ $deApi('modelo') }}" wire:model.defer="vehiculos.{{ $i }}.modelo" placeholder="Hiace">
                                     @error('vehiculos.'.$i.'.modelo') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Valor del vehículo (S/) <span class="text-danger">*</span></label>
                                     <input type="number" step="0.01" min="0"
                                            class="form-control form-control-sm campo-obligatorio {{ $err('valor') }}"
@@ -503,17 +503,17 @@
                                     @error('vehiculos.'.$i.'.valor') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
 
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">N° de Motor <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm text-uppercase {{ $err('nro_motor') }} {{ $deApi('nro_motor') }}" wire:model.defer="vehiculos.{{ $i }}.nro_motor">
                                     @error('vehiculos.'.$i.'.nro_motor') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">N° de Serie <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm text-uppercase {{ $err('nro_serie') }} {{ $deApi('nro_serie') }}" wire:model.defer="vehiculos.{{ $i }}.nro_serie">
                                     @error('vehiculos.'.$i.'.nro_serie') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Categoría <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm select2-tags campo-obligatorio {{ $err('categoria') }} {{ $deApi('categoria') }}" wire:model.defer="vehiculos.{{ $i }}.categoria"
                                             data-placeholder="— Seleccione —">
@@ -524,13 +524,13 @@
                                     </select>
                                     @error('vehiculos.'.$i.'.categoria') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Año de Modelo <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm campo-obligatorio {{ $err('anio_modelo') }} {{ $deApi('anio_modelo') }}" wire:model.defer="vehiculos.{{ $i }}.anio_modelo" placeholder="2018">
                                     @error('vehiculos.'.$i.'.anio_modelo') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
 
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Carrocería <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm select2-tags campo-obligatorio {{ $err('carroceria') }} {{ $deApi('carroceria') }}" wire:model.defer="vehiculos.{{ $i }}.carroceria"
                                             data-placeholder="— Seleccione —">
@@ -541,7 +541,7 @@
                                     </select>
                                     @error('vehiculos.'.$i.'.carroceria') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Color <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm select2-tags campo-obligatorio {{ $err('color') }} {{ $deApi('color') }}" wire:model.defer="vehiculos.{{ $i }}.color"
                                             data-placeholder="— Seleccione —">
@@ -552,7 +552,7 @@
                                     </select>
                                     @error('vehiculos.'.$i.'.color') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
                                     <label class="form-label mb-0 small fw-semibold">Combustible <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm select2-tags campo-obligatorio {{ $err('combustible') }} {{ $deApi('combustible') }}" wire:model.defer="vehiculos.{{ $i }}.combustible"
                                             data-placeholder="— Seleccione —">
@@ -579,7 +579,7 @@
                     @endforelse
 
                     {{-- Acciones paso 2 --}}
-                    <div class="d-flex gap-2 justify-content-center mt-3">
+                    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
                         <button type="button" class="btn btn-sm btn-secondary" wire:click="pasoAnterior">
                             <i class="ti ti-arrow-left"></i> Atrás
                         </button>

@@ -49,7 +49,7 @@
             {{-- Lista de avales actuales --}}
             <h6 class="mb-1" style="color:red;">Avales registrados</h6>
             <div class="table-responsive mb-3">
-                <table class="table table-bordered table-striped table-hover" style="font-size:12px;">
+                <table class="table table-bordered table-striped table-hover tabla-tarjetas avales-tabla" style="font-size:12px;">
                     <thead class="bg-primary">
                         <tr>
                             <th class="text-center" style="width:60px;">Código</th>
@@ -65,13 +65,13 @@
                     <tbody>
                         @forelse($avales as $a)
                             <tr>
-                                <td class="text-center">{{ $a->id }}</td>
-                                <td>{{ $a->nombre }}</td>
-                                <td class="text-center">{{ $a->dni }}</td>
-                                <td>{{ $a->direccion ?? '—' }}</td>
-                                <td class="text-center">{{ $a->telefono ?? '—' }}</td>
+                                <td class="text-center" data-label="Código">{{ $a->id }}</td>
+                                <td class="celda-texto celda-titulo" data-label="Nombre">{{ $a->nombre }}</td>
+                                <td class="text-center" data-label="DNI">{{ $a->dni }}</td>
+                                <td class="celda-texto celda-ancha" data-label="Dirección">{{ $a->direccion ?? '—' }}</td>
+                                <td class="text-center" data-label="Teléfono">{{ $a->telefono ?? '—' }}</td>
                                 @if($puedeEditar)
-                                    <td class="text-center">
+                                    <td class="text-center celda-acciones">
                                         <button type="button" class="btn btn-xs btn-danger"
                                                 style="padding:2px 8px; font-size:10px;"
                                                 wire:click="questionDelete({{ $a->id }})" @creadoEl($a)>
@@ -82,7 +82,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="{{ $puedeEditar ? 6 : 5 }}" class="text-center text-muted py-3">
+                                <td colspan="{{ $puedeEditar ? 6 : 5 }}" class="text-center text-muted py-3 celda-vacia">
                                     Este cliente aún no tiene avales registrados.
                                 </td>
                             </tr>
@@ -169,7 +169,7 @@
                         </div>
                     </div>
 
-                    <div class="d-flex gap-2 justify-content-center mt-3">
+                    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
                         <button type="submit" class="btn btn-sm btn-dark"
                                 wire:loading.attr="disabled" wire:target="save">
                             <i class="ti ti-device-floppy"></i>

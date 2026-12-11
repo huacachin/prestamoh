@@ -21,27 +21,27 @@
                     {{-- Filtros --}}
                     <form wire:submit.prevent="$refresh">
                         <div class="row g-2 align-items-end mb-2">
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>Expediente</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="nexpediente" name="nexpediente" autocomplete="off" placeholder="Numero Expediente">
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>DNI</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="documento" name="documento" autocomplete="off" placeholder="DNI">
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>Nombre</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="nombre" name="nombre" autocomplete="off" placeholder="Nombres">
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>T.Credito</b></label>
                                 <input type="text" class="form-control form-control-sm"
                                        wire:model="ruta" name="ruta" autocomplete="off" placeholder="Ruta">
                             </div>
-                            <div class="col">
+                            <div class="col-6 col-md-4 col-lg">
                                 <label class="form-label mb-0 small"><b>Asesor</b></label>
                                 <select class="form-select form-select-sm" wire:model="ejecutivo">
                                     <option value="">Todos</option>
@@ -52,7 +52,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="d-flex gap-2 mb-2">
+                        <div class="d-flex flex-wrap gap-2 mb-2">
                             <button type="submit" class="btn btn-sm btn-primary">
                                 <i class="ti ti-search f-s-12"></i> Buscar
                             </button>
@@ -76,14 +76,14 @@
                     @endif
                     @unless($movil)
                     <div class="table-responsive d-none d-md-block">
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px;">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-cesados" style="font-size: 11px; --celda-texto-min: 8.5rem;">
                             <thead class="bg-primary">
                                 <tr>
                                     <th class="text-center">N&deg;</th>
                                     <th class="text-center">Fecha</th>
                                     <th class="text-center">Usuario</th>
                                     <th class="text-center">Exp.</th>
-                                    <th class="text-center" width="220">Apellidos y Nombres</th>
+                                    <th class="text-center celda-texto cesados-nombre">Apellidos y Nombres</th>
                                     <th class="text-center">DNI</th>
                                     <th class="text-center">Movil</th>
                                     <th class="text-center">T.Credito</th>
@@ -107,7 +107,7 @@
                                     <td class="text-center" style="color: inherit;">{{ $client->fecha_registro?->format('Y-m-d') }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->usuario }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->expediente }}</td>
-                                    <td style="color: inherit;">
+                                    <td class="celda-texto cesados-nombre" style="color: inherit;">
                                         <a href="{{ route('clients.edit', $client->id) }}" style="color: black; text-decoration: none;">
                                             {{ $client->apellido_pat }} {{ $client->apellido_mat }} {{ $client->nombre }}
                                         </a>
@@ -118,7 +118,7 @@
                                         </a>
                                     </td>
                                     <td style="color: inherit;">{{ $client->celular1 }}</td>
-                                    <td class="text-center" style="color: inherit;">{{ $client->zona }}</td>
+                                    <td class="text-center celda-texto texto-balanceado" style="color: inherit;">{{ $client->zona }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->giro }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->asesor?->username ?? $client->asesor?->name }}</td>
                                     <td class="text-center text-nowrap">
@@ -177,14 +177,14 @@
 
                     {{-- Cards Mobile --}}
                     @if($movil)
-                    <div class="d-md-none">
+                    <div class="d-md-none lista-tarjetas">
                         @forelse($clients as $client)
                             @php
                                 $hasCredit = isset($clientsWithCredit[$client->id]);
                             @endphp
                             <div class="card mb-2 shadow-sm {{ !$hasCredit ? 'border-danger' : 'border-warning' }}">
                                 <div class="card-body p-3" style="{{ !$hasCredit ? 'color: red;' : '' }}">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h6 class="mb-0">
                                             <a href="{{ route('clients.edit', $client->id) }}" style="{{ !$hasCredit ? 'color: red;' : 'color: black;' }}">
                                                 {{ $client->apellido_pat }} {{ $client->apellido_mat }} {{ $client->nombre }}
@@ -197,9 +197,12 @@
                                             <a href="{{ route('credits.create', $client->id) }}">{{ $client->documento }}</a>
                                         </div>
                                         <div class="col-6"><b>Exp.:</b> {{ $client->expediente }}</div>
-                                        <div class="col-6"><b>Movil:</b> {{ $client->celular1 }}</div>
-                                        <div class="col-6"><b>T.Credito:</b> {{ $client->zona }}</div>
-                                        <div class="col-6"><b>Giro:</b> {{ $client->giro }}</div>
+                                        {{-- 11/12 (responsive): un T.Crédito largo (notas como «Demandado Plan.-Descuento») no cabe en media
+                                             tarjeta y se partía por el guion: ese renglón y el del móvil van a todo el ancho. --}}
+                                        @php $colTcredito = mb_strlen(trim((string) $client->zona)) > 16 ? 'col-12' : 'col-6'; @endphp
+                                        <div class="{{ $colTcredito }}"><b>Movil:</b> {{ $client->celular1 }}</div>
+                                        <div class="{{ $colTcredito }}"><b>T.Credito:</b> <span class="d-inline-block">{{ $client->zona }}</span></div>
+                                        <div class="col-6"><b>Giro:</b> <span class="d-inline-block">{{ $client->giro }}</span></div>
                                         <div class="col-6"><b>Asesor:</b> {{ $client->asesor?->username ?? $client->asesor?->name }}</div>
                                         <div class="col-6"><b>Fecha:</b> {{ $client->fecha_registro?->format('Y-m-d') }}</div>
                                         <div class="col-6"><b>Usuario:</b> {{ $client->usuario }}</div>
@@ -222,10 +225,10 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="d-flex gap-1 mt-2">
-                                        <a href="{{ route('clients.show', $client->id) }}" target="_blank" class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;">Prestamo</a>
-                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-xs {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">Aval</a>
-                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-xs {{ ($client->attachments_count ?? 0) > 0 ? 'btn-info' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">Adjuntos</a>
+                                    <div class="d-flex flex-wrap gap-1 mt-2">
+                                        <a href="{{ route('clients.show', $client->id) }}" target="_blank" class="btn btn-sm btn-primary">Prestamo</a>
+                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-sm {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}">Aval</a>
+                                        <a href="{{ route('clients.show', $client->id) }}" class="btn btn-sm {{ ($client->attachments_count ?? 0) > 0 ? 'btn-info' : 'btn-danger' }}">Adjuntos</a>
                                     </div>
                                 </div>
                             </div>
