@@ -23,8 +23,8 @@
                     {{-- Filtros --}}
                     <div class="row my-2">
                         <div class="col-12">
-                            <div class="d-flex flex-wrap align-items-end gap-2 py-1">
-                                <div class="flex-shrink-0" style="width: 200px;">
+                            <div class="d-flex flex-wrap align-items-end gap-2 py-1 filtros-cobranza">
+                                <div class="flex-shrink-0" style="width: 200px; max-width: 100%;">
                                     <label class="form-label mb-0 small">Ejecutivo</label>
                                     <select class="form-select form-select-sm" wire:model="ejecutivo">
                                         <option value="Todos">Todos</option>
@@ -33,7 +33,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 140px;">
+                                <div class="flex-shrink-0" style="width: 140px; max-width: 100%;">
                                     <label class="form-label mb-0 small">Estado</label>
                                     <select class="form-select form-select-sm" wire:model="eestado">
                                         <option value="Vigente">Vigentes</option>
@@ -41,7 +41,7 @@
                                         <option value="Vencida">Vencida</option>
                                     </select>
                                 </div>
-                                <div class="flex-shrink-0" style="width: 140px;">
+                                <div class="flex-shrink-0" style="width: 140px; max-width: 100%;">
                                     <label class="form-label mb-0 small">Codigo</label>
                                     <input type="text" name="codio1" autocomplete="off" class="form-control form-control-sm" wire:model="codio1" wire:keydown.enter="search">
                                 </div>
@@ -59,7 +59,7 @@
 
                     @include('livewire.partials._tope-filas')
                     <div id="tabla-pagos" class="table-responsive" style="max-height: 650px; overflow:auto;">
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px;">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-fija-1 tabla-cobranza" style="font-size: 11px;">
                             <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
                                 <tr>
                                     <th style="width:40px;">N.</th>
@@ -68,7 +68,7 @@
                                     <th style="width:70px;">COD.</th>
                                     <th style="width:40px;">N.C</th>
                                     <th style="width:90px;">DNI</th>
-                                    <th style="width:200px;">CLIENTE</th>
+                                    <th class="celda-texto" style="width:200px;">CLIENTE</th>
                                     <th style="width:80px;">CAPITAL</th>
                                     <th style="width:40px;">%</th>
                                     <th style="width:70px;">INT.</th>
@@ -100,7 +100,7 @@
                                         </td>
                                         <td>{{ $row['cuotas'] }}</td>
                                         <td>{{ $row['dni'] }}</td>
-                                        <td>{{ $row['cliente'] }}</td>
+                                        <td class="celda-texto">{{ $row['cliente'] }}</td>
                                         <td class="text-end">{{ number_format($row['capital'], 2) }}</td>
                                         <td class="text-end">{{ $row['interes_pct'] }}</td>
                                         <td class="text-end">{{ number_format($row['interes'], 2) }}</td>

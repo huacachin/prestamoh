@@ -58,7 +58,7 @@
                     </div>
 
                     <div class="table-responsive tableFixHead">
-                        <table class="table table-bordered table-striped table-hover table-autofit" >
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas" >
                             <thead class="bg-primary">
                             <tr>
                                 <th>#</th>
@@ -75,27 +75,27 @@
                             <tbody>
                             @forelse($users as $user)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $user->name }}</td>
-                                    <td>{{ $user->username }}</td>
-                                    <td>{{ $user->phone ?: '—' }}</td>
-                                    <td>{{ $user->headquarter?->name ?: '—' }}</td>
-                                    <td>{{ optional($user->roles->first())->name ?: '—' }}</td>
-                                    <td class="text-nowrap">
+                                    <td class="celda-indice">{{ $loop->iteration }}</td>
+                                    <td class="celda-titulo">{{ $user->name }}</td>
+                                    <td data-label="Usuario">{{ $user->username }}</td>
+                                    <td data-label="Teléfono">{{ $user->phone ?: '—' }}</td>
+                                    <td data-label="Sede">{{ $user->headquarter?->name ?: '—' }}</td>
+                                    <td data-label="Rol">{{ optional($user->roles->first())->name ?: '—' }}</td>
+                                    <td class="text-nowrap celda-ancha" data-label="Permisos">
                                         {{-- 16/10 (Antony): antes salía la cuenta de permisos DIRECTOS (los checks de módulos),
                                              igual para todos (27). Ahora: permisos efectivos del rol (+ directos finos) y,
                                              aparte, los módulos del menú que ve. --}}
                                         <span class="badge bg-dark" title="Permisos efectivos: los del rol más los directos">{{ $user->getAllPermissions()->count() }} permisos</span>
                                         <span class="badge bg-secondary" title="Módulos del menú que ve (checks de Permisos; el director los ve todos)">{{ \App\Support\PermisosVista::modulosQueVe($user) }} módulos</span>
                                     </td>
-                                    <td>
+                                    <td data-label="Estado">
                                         @if($user->status === 'active')
                                             <span class="badge bg-success">Activo</span>
                                         @else
                                             <span class="badge bg-warning text-dark">Cesado</span>
                                         @endif
                                     </td>
-                                    <td class="text-nowrap">
+                                    <td class="text-nowrap celda-acciones">
                                         @can('configuracion.usuarios')
                                         <a class="btn btn-sm btn-outline-success me-1" title="Editar datos"
                                            href="{{ route('settings.users.edit', $user->id) }}">
