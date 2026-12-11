@@ -772,9 +772,20 @@
     }
     .tasas-cols { display: flex; gap: 14px; align-items: flex-start; }
     /* 11/12 (responsive): en el celular las dos mitades no caben lado a lado (723 px en 304):
-       van una debajo de la otra y se leen como una sola lista, con el TOTAL al final. */
-    @media (max-width: 767.98px) {
+       van una debajo de la otra y se leen como una sola lista, con el TOTAL al final. Solo en
+       pantalla: en el papel van lado a lado, como en main. */
+    @media screen and (max-width: 767.98px) {
         .tasas-cols { flex-direction: column; gap: 0; }
+    }
+
+    /* 11/12 (responsive): en el papel, filtros y botones como en main: bajo 768 px de hoja cada
+       filtro ocupa su fila (en pantalla van de a dos, col-6) y Buscar, Excel y el menú siguen en
+       una sola fila (en pantalla bajan de renglón por debajo de 1200, flex-wrap). */
+    @media print and (max-width: 767.98px) {
+        .reporte-adaptable form .row > .col-6 { width: 100%; }
+    }
+    @media print {
+        .reporte-adaptable form .row > .flex-xl-nowrap { flex-wrap: nowrap !important; }
     }
     .tasas-cols > table { margin-bottom: 0; width: auto; font-size: 11px; }
     /* Relleno apretado: con 12 columnas (dos mitades de 6) el padding por

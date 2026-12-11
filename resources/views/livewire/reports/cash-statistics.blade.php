@@ -69,6 +69,11 @@
                                     --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
                                 }
                                 .caja-estadistica-dias > tbody > tr.fila-domingo:hover > td { background-color: #CCFF66 !important; }
+                                /* 11/12 (responsive): en el papel, bajo 768 px de hoja, Mes y Año ocupan cada uno su
+                                   fila, como en main (en pantalla van lado a lado, col-6). */
+                                @media print and (max-width: 767.98px) {
+                                    .reporte-adaptable form .row > .col-6 { width: 100%; }
+                                }
                             </style>
                             <table class="table table-bordered table-striped table-hover table-nowrap caja-estadistica-dias tabla-fija-1">
                                 <thead class="bg-primary text-center" style="position: sticky; top: 0; z-index: 2;">
