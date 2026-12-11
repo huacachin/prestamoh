@@ -1,8 +1,9 @@
 // ============================================================================
-// adaptable/_clientes.scss — dueño: agente 2 (clientes y expediente)
+// adaptable/_clientes.scss — dueño: agente de clientes
 // ----------------------------------------------------------------------------
-// Estilos adaptables propios de las pantallas de clientes, la ficha, el
-// expediente (pestañas Datos · Vehículos · Préstamos · Documentos · Adjuntos ·
-// GPS), galería, aval y seguimiento. Usa primero los patrones comunes de
-// app/_adaptable.scss; aquí solo lo que sea de este módulo.
+// Estilos adaptables propios de clientes: listados, cesados, alta, ficha (show),
+// aval, seguimiento y la ventana de notificaciones. El expediente (ficha editable
+// y sus pestañas) va en _expediente.scss.
+// Usa primero los patrones comunes de app/_adaptable.scss; aquí solo lo que sea
+// de este módulo.
 // ============================================================================

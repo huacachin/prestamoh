@@ -8,9 +8,12 @@
 //
 //   adaptable/_base.scss      agente 1 · armazón, tablas, celular (este archivo
 //                             documenta sus piezas; las reglas están allí)
-//   adaptable/_clientes.scss  agente 2 · clientes y expediente
-//   adaptable/_cobranza.scss  agente 3 · créditos y cobranza
-//   adaptable/_caja.scss      agente 4 · caja y reportes
+//   adaptable/_clientes.scss    clientes: listados, alta, ficha, aval, seguimiento
+//   adaptable/_expediente.scss  expediente: pestañas de la ficha editable, galería
+//   adaptable/_creditos.scss    créditos: listado, alta, ficha, cronograma, edición
+//   adaptable/_cobranza.scss    cobranza: pantalla de cobro, listas y pagos
+//   adaptable/_caja.scss        caja: ingresos, egresos, apertura
+//   adaptable/_reportes.scss    reportes y simulador
 //
 // Interfaz: Bootstrap 5.3 + tema AdminX. Tailwind NO está cargado (sm:/md:/lg:
 // no hacen nada). Cortes de Bootstrap: sm 576 · md 768 · lg 992 · xl 1200 ·
@@ -123,7 +126,7 @@
 //
 //    Los reportes anchos NO se apilan: se quedan como tabla con desplazamiento.
 //    Es la misma regla que tenía livewire/clients/gps.blade.php en su <style>
-//    (copiada tal cual); esa copia local ya sobra y la puede quitar el agente 2.
+//    (copiada tal cual); esa copia local ya sobra y la puede quitar el agente del expediente.
 //
 // 5) Barra de filtros: grilla que envuelve, sin anchos fijos en px.
 //
@@ -154,5 +157,8 @@
 
 @import "adaptable/base";
 @import "adaptable/clientes";
+@import "adaptable/expediente";
+@import "adaptable/creditos";
 @import "adaptable/cobranza";
 @import "adaptable/caja";
+@import "adaptable/reportes";
