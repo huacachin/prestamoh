@@ -60,49 +60,52 @@
                 <div class="card-body">
                     {{-- Form --}}
                     <form wire:submit.prevent="simulate">
-                        {{-- 11/12 (responsive): en el celular el nombre ocupa la fila y Capital y % van lado a lado. --}}
+                        {{-- 11/12 (responsive): en el celular el nombre ocupa la fila y Capital y % van lado a lado; los
+                             botones toman el ancho que necesitan (antes, con Excel a la vista, Imprimir caía a otra fila). --}}
                         <div class="row g-2 align-items-end mb-3">
-                            <div class="col-12 col-md-4">
+                            <div class="col-12 col-md-5 col-lg">
                                 <label class="form-label mb-1"><b>Nombre</b></label>
                                 <input type="text" name="nombre" autocomplete="name" class="form-control"
                                        wire:model="nombre" placeholder="Nombres"
                                        style="background-color: yellow; font-weight: 600;">
                                 @error('nombre') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
-                            <div class="col-6 col-md-3">
+                            <div class="col-6 col-md-4 col-lg-3">
                                 <label class="form-label mb-1"><b>Capital</b></label>
                                 <input type="number" step="0.01" min="1" name="capital" autocomplete="off" class="form-control"
                                        wire:model="capital" placeholder="Capital"
                                        style="background-color: yellow; font-weight: 600;">
                                 @error('capital') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
-                            <div class="col-6 col-md-2">
+                            <div class="col-6 col-md-3 col-lg-2">
                                 <label class="form-label mb-1"><b>%</b></label>
                                 <input type="number" step="0.01" min="0" name="interes" autocomplete="off" class="form-control"
                                        wire:model="interes" placeholder="%"
                                        style="background-color: yellow; font-weight: 600;">
                                 @error('interes') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
-                            <div class="col-12 col-md-3">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="ti ti-calculator f-s-14"></i> Procesar
-                                </button>
-                                @if($hasResult)
-                                    <a href="{{ route('exports.reports.simulator', ['capital' => $capital, 'tasa' => $interes, 'nombre' => $nombre, 'meses' => 60]) }}"
-                                       target="_blank"
-                                       class="btn btn-success">
-                                        <i class="ti ti-file-spreadsheet f-s-14"></i> Excel
-                                    </a>
-                                @endif
-                                <button type="button" class="btn btn-secondary" onclick="window.print()">
-                                    <i class="ti ti-printer f-s-14"></i> Imprimir
-                                </button>
+                            <div class="col-12 col-lg-auto">
+                                <div class="d-flex flex-wrap gap-2 sim-acciones">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="ti ti-calculator f-s-14"></i> Procesar
+                                    </button>
+                                    @if($hasResult)
+                                        <a href="{{ route('exports.reports.simulator', ['capital' => $capital, 'tasa' => $interes, 'nombre' => $nombre, 'meses' => 60]) }}"
+                                           target="_blank"
+                                           class="btn btn-success">
+                                            <i class="ti ti-file-spreadsheet f-s-14"></i> Excel
+                                        </a>
+                                    @endif
+                                    <button type="button" class="btn btn-secondary" onclick="window.print()">
+                                        <i class="ti ti-printer f-s-14"></i> Imprimir
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </form>
 
                     @if($hasResult && count($mensual) > 0)
-                        <div id="printme">
+                        <div id="printme" class="sim-resultado">
                             {{-- Header info --}}
                             <div class="row mb-2 px-2">
                                 <div class="col-md-4"><b>Nombre:</b> {{ $nombre ?: '-' }}</div>
@@ -115,44 +118,35 @@
                                 </div>
                             </div>
 
-                            {{-- INTERES MENSUAL. 11/12 (responsive): cada bloque de 12 meses va en su caja con desplazamiento
-                                 (table-responsive): en el celular no caben sus 26 columnas y se cortaban. --}}
+                            {{-- INTERES MENSUAL. 11/12 (responsive, Antony: «se sigue viendo mal»): los 60 meses ya no van en
+                                 tablas de 12 columnas —en el celular, la tablet y las pantallas de menos de 1900 px no
+                                 cabían: o se partían los números o había que deslizar cada tabla de costado—. Cada año
+                                 (bloque de 12) es una rejilla de casillas de mes iguales, y cuántas van por fila sale del
+                                 ancho que hay de verdad: 12 donde caben (la pantalla de siempre), si no 6, 4, 3 o 2. --}}
                             <h5 style="color:red; text-align:center;"><b>INTERES MENSUAL</b></h5>
 
                             @foreach($bloques as $bloque)
                                 @php [$from, $to] = $bloque; @endphp
-                                <div class="table-responsive mb-2">
-                                <table class="table table-bordered table-sm mb-0 sim-table">
-                                    <thead>
-                                        <tr>
-                                            <th colspan="2" class="text-center" style="background-color:#5bc0de;">Monto</th>
-                                            @for($i = $from; $i <= $to; $i++)
-                                                <th colspan="2" class="text-center" style="background-color:#5bc0de;">Mes {{ $i }}</th>
-                                            @endfor
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td colspan="2" rowspan="2" class="text-center align-middle fw-bold">
-                                                {{ number_format((float)$capital, 2) }}
-                                            </td>
-                                            @for($i = $from; $i <= $to; $i++)
-                                                <td class="text-center">Pagar</td>
-                                                <td class="text-center" style="color:red;">Mora</td>
-                                            @endfor
-                                        </tr>
-                                        <tr>
-                                            @for($i = $from; $i <= $to; $i++)
-                                                <td class="text-end">
+                                <div class="sim-bloque">
+                                    <div class="sim-monto">
+                                        <div class="sim-celda sim-cab">Monto</div>
+                                        <div class="sim-celda sim-monto-valor">{{ number_format((float)$capital, 2) }}</div>
+                                    </div>
+                                    <div class="sim-meses">
+                                        @for($i = $from; $i <= $to; $i++)
+                                            <div class="sim-mes">
+                                                <div class="sim-celda sim-cab">Mes {{ $i }}</div>
+                                                <div class="sim-celda text-center">Pagar</div>
+                                                <div class="sim-celda text-center sim-mora">Mora</div>
+                                                <div class="sim-celda sim-val text-end">
                                                     <a href="#" class="text-primary fw-semibold text-decoration-underline"
                                                        @click.prevent="abrir({{ $mensual[$i]['pagar'] }}, {{ $i }}, {{ $mensual[$i]['semanal'] }}, {{ $mensual[$i]['diario'] }}, {{ (float) $capital }})"
                                                        title="Ver detalle (se abre en una ventanita; puedes abrir varias)">{{ number_format($mensual[$i]['pagar'], 2) }}</a>
-                                                </td>
-                                                <td class="text-end" style="color:red;">{{ number_format($mensual[$i]['mora'], 2) }}</td>
-                                            @endfor
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                                </div>
+                                                <div class="sim-celda sim-num sim-mora">{{ number_format($mensual[$i]['mora'], 2) }}</div>
+                                            </div>
+                                        @endfor
+                                    </div>
                                 </div>
                             @endforeach
 
@@ -161,34 +155,22 @@
 
                             @foreach($bloques as $bloque)
                                 @php [$from, $to] = $bloque; @endphp
-                                <div class="table-responsive mb-2">
-                                <table class="table table-bordered table-sm mb-0 sim-table">
-                                    <thead>
-                                        <tr>
-                                            <th colspan="2" class="text-center" style="background-color:#5bc0de;">Monto</th>
-                                            @for($i = $from; $i <= $to; $i++)
-                                                <th colspan="2" class="text-center" style="background-color:#5bc0de;">Mes {{ $i }}</th>
-                                            @endfor
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td colspan="2" rowspan="2" class="text-center align-middle fw-bold">
-                                                {{ number_format((float)$capital, 2) }}
-                                            </td>
-                                            @for($i = $from; $i <= $to; $i++)
-                                                <td class="text-center">Pagar</td>
-                                                <td class="text-center" style="color:red;">Mora</td>
-                                            @endfor
-                                        </tr>
-                                        <tr>
-                                            @for($i = $from; $i <= $to; $i++)
-                                                <td class="text-end">{{ number_format($semanal[$i]['pagar'], 2) }}</td>
-                                                <td class="text-end" style="color:red;">{{ number_format($semanal[$i]['mora'], 2) }}</td>
-                                            @endfor
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                <div class="sim-bloque">
+                                    <div class="sim-monto">
+                                        <div class="sim-celda sim-cab">Monto</div>
+                                        <div class="sim-celda sim-monto-valor">{{ number_format((float)$capital, 2) }}</div>
+                                    </div>
+                                    <div class="sim-meses">
+                                        @for($i = $from; $i <= $to; $i++)
+                                            <div class="sim-mes">
+                                                <div class="sim-celda sim-cab">Mes {{ $i }}</div>
+                                                <div class="sim-celda text-center">Pagar</div>
+                                                <div class="sim-celda text-center sim-mora">Mora</div>
+                                                <div class="sim-celda sim-num">{{ number_format($semanal[$i]['pagar'], 2) }}</div>
+                                                <div class="sim-celda sim-num sim-mora">{{ number_format($semanal[$i]['mora'], 2) }}</div>
+                                            </div>
+                                        @endfor
+                                    </div>
                                 </div>
                             @endforeach
                         </div>
@@ -273,8 +255,67 @@
     .sim-ventana { position: fixed; width: 440px; max-width: 95vw; margin: 0; transition: none !important; }
     .sim-ventana-cabecera { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
     .sim-ventana-cabecera:active { cursor: grabbing; }
+
+    /* Rejilla de meses (11/12, responsive). El bloque de un año: [Monto][casillas de mes]. Los bordes se
+       solapan 1 px (margen negativo) para que se vea como la tabla de antes. Base = celular: 2 por fila,
+       sin la columna Monto (el importe ya está arriba) y con la casilla del monto a pagar cómoda para el dedo. */
+    .sim-resultado { container-type: inline-size; container-name: sim; }
+    /* overflow-x: último recurso; si un importe enorme no cabe ni así, ese bloque se desliza en vez de cortarse. */
+    .sim-bloque { --sim-por-fila: 2; display: flex; align-items: stretch; margin-bottom: .5rem; padding: 0 1px 1px 0; overflow-x: auto; break-inside: avoid; }
+    .sim-monto { display: none; flex: 0 0 76px; flex-direction: column; font-weight: 700; text-align: center; }
+    .sim-monto-valor { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
+    /* 1fr (y no minmax(0, 1fr)): las casillas son iguales, pero si un importe no cabe —un capital de seis
+       cifras en el primer mes— esa columna se ensancha sola, como hacía la tabla, en vez de montarse. */
+    .sim-meses { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(var(--sim-por-fila), 1fr); }
+    .sim-mes { display: grid; grid-template-columns: 5fr 4fr; }
+    .sim-celda { margin: 0 -1px -1px 0; padding: 2px 4px; border: 1px solid var(--bs-border-color, #dee2e6); font-size: 13px; line-height: 18px; white-space: nowrap; }
+    .sim-cab { grid-column: 1 / -1; background-color: #5bc0de; color: #212529; font-weight: 700; text-align: center; }
+    .sim-mora { color: red; }
+    /* Importes a la derecha y centrados en alto (la casilla del monto a pagar es más alta en el celular). */
+    .sim-num { display: flex; align-items: center; justify-content: flex-end; }
+    .sim-val { padding: 0; }
+    .sim-val a { display: block; padding: 7px 4px; }
+    /* Cuántos meses por fila, según el ancho real del resultado (no el de la ventana: el menú lateral
+       puede estar abierto o cerrado). Una casilla necesita ~115 px (importes de cinco cifras) o ~126 (seis). */
+    @container sim (min-width: 378px) { .sim-bloque { --sim-por-fila: 3; } }
+    @container sim (min-width: 580px) {
+        .sim-bloque { --sim-por-fila: 4; }
+        .sim-monto { display: flex; }
+        .sim-celda { padding: 2px 4px; font-size: 12px; }
+        .sim-val { padding: 0; }
+        .sim-val a { padding: 2px 4px; }
+    }
+    @container sim (min-width: 832px) { .sim-bloque { --sim-por-fila: 6; } }
+    @container sim (min-width: 1500px) {
+        .sim-bloque { --sim-por-fila: 12; }
+        .sim-celda, .sim-val a { padding-left: 3px; padding-right: 3px; }
+        .sim-val { padding: 0; }
+    }
+    /* Con el dedo (celular o tablet), la casilla del monto a pagar —la que abre el detalle— va alta. */
+    @media (pointer: coarse) { .sim-val a { padding-top: 7px; padding-bottom: 7px; } }
+    /* Navegadores sin @container (iPad o iPhone con iOS 15 o anterior): lo mismo, por el ancho de la ventana. */
+    @supports not (container-type: inline-size) {
+        @media (min-width: 700px) {
+            .sim-bloque { --sim-por-fila: 4; }
+            .sim-monto { display: flex; }
+            .sim-celda { padding: 2px 4px; font-size: 12px; }
+            .sim-val { padding: 0; }
+            .sim-val a { padding: 2px 4px; }
+        }
+        @media (min-width: 1200px) { .sim-bloque { --sim-por-fila: 6; } }
+    }
+    /* Botones del formulario: en el celular comparten la fila en vez de partirse en dos. */
+    @media (max-width: 575.98px) {
+        .sim-acciones .btn { flex: 1 1 auto; padding-left: 12px; padding-right: 12px; }
+    }
     @media print {
         .breadcrumb, .btn, form, .sim-ventanas { display: none !important; }
         #printme { width: 100%; }
+        /* En la hoja: 6 meses por fila con letra chica (antes eran 12 y los importes salían partidos en dos líneas). */
+        .sim-bloque { --sim-por-fila: 6 !important; }
+        .sim-monto { display: flex !important; flex-basis: 60px; }
+        .sim-celda { padding: 1px 3px !important; font-size: 10px !important; line-height: 14px !important; }
+        .sim-val { padding: 0 !important; }
+        .sim-val a { padding: 1px 3px !important; }
     }
 </style>
