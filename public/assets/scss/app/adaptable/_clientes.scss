@@ -20,6 +20,23 @@ td.celda-texto.texto-balanceado {
     text-wrap: balance;
 }
 
+// Cesados en escritorio: la tabla (letra de 11 px, 13 columnas, tres botones)
+// medía 1303 px en 970 a 1280 y se desplazaba. El nombre y el T.Crédito
+// envuelven (celda-texto, mínimo 8.5rem en la <table>), y el reparto automático
+// le daba más sitio al T.Crédito (notas largas) que al nombre: casi todos los
+// nombres quedaban en dos renglones. Desde 1200 px el nombre pide el 20 % de la
+// tabla. Es un ancho preferido, no un mínimo: si una página trae un RUC o un
+// móvil más largos, el nombre cede antes de que vuelva la barra (un mínimo fijo
+// la devolvía en la página 10). El T.Crédito se queda en 8.5rem: con menos,
+// notas como «Cap.-Minivan» se parten por el guion. Con más del 20 % el
+// T.Crédito se estrecha a 1440 y se parte por el guion en más páginas. Por
+// debajo de 1200 (menú en cajón) no cambia.
+@media (min-width: 1200px) {
+    .tabla-cesados th.cesados-nombre {
+        width: 20%;
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Alta de cliente (livewire/clients/create)
 // ---------------------------------------------------------------------------

@@ -76,14 +76,14 @@
                     @endif
                     @unless($movil)
                     <div class="table-responsive d-none d-md-block">
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px; --celda-texto-min: 8.5rem;">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-cesados" style="font-size: 11px; --celda-texto-min: 8.5rem;">
                             <thead class="bg-primary">
                                 <tr>
                                     <th class="text-center">N&deg;</th>
                                     <th class="text-center">Fecha</th>
                                     <th class="text-center">Usuario</th>
                                     <th class="text-center">Exp.</th>
-                                    <th class="text-center celda-texto">Apellidos y Nombres</th>
+                                    <th class="text-center celda-texto cesados-nombre">Apellidos y Nombres</th>
                                     <th class="text-center">DNI</th>
                                     <th class="text-center">Movil</th>
                                     <th class="text-center">T.Credito</th>
@@ -107,7 +107,7 @@
                                     <td class="text-center" style="color: inherit;">{{ $client->fecha_registro?->format('Y-m-d') }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->usuario }}</td>
                                     <td class="text-center" style="color: inherit;">{{ $client->expediente }}</td>
-                                    <td class="celda-texto" style="color: inherit;">
+                                    <td class="celda-texto cesados-nombre" style="color: inherit;">
                                         <a href="{{ route('clients.edit', $client->id) }}" style="color: black; text-decoration: none;">
                                             {{ $client->apellido_pat }} {{ $client->apellido_mat }} {{ $client->nombre }}
                                         </a>
