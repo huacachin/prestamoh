@@ -46,7 +46,7 @@
 
                     {{-- Paso 1: selector --}}
                     <div class="row g-2 mb-2 align-items-end">
-                        <div class="col-md-2">
+                        <div class="col-12 col-sm-6 col-md-4 col-xl-2">
                             <label class="form-label mb-0 small fw-semibold">Tipo de Egreso</label>
                             <select class="form-select form-select-sm @error('modo') is-invalid @enderror"
                                     wire:model.live="modo"
@@ -64,8 +64,11 @@
                     @if($modo)
                         <hr class="my-2" style="border-color:#e8e2d5;">
 
+                        {{-- 11/12 (responsive): celular una columna; tablet de a dos o tres campos por fila;
+                             escritorio (≥ 1200) una sola fila como antes. La Fecha pasa de 1 a 2 columnas en
+                             escritorio (en 1 se cortaba: «2026-1» a 1280) y el Detalle cede esa columna. --}}
                         <div class="row g-2">
-                            <div class="col-md-1">
+                            <div class="col-12 col-sm-6 col-md-4 col-xl-2">
                                 <label class="form-label mb-0 small fw-semibold">Fecha (*)</label>
                                 <input type="text" autocomplete="off"
                                        class="form-control form-control-sm dates @error('date') is-invalid @enderror @unless($canEditDate) bg-light @endunless"
@@ -73,7 +76,7 @@
                                        @unless($canEditDate) readonly @endunless>
                             </div>
 
-                            <div class="col-md-2">
+                            <div class="col-12 col-sm-6 col-md-8 col-xl-2">
                                 <label class="form-label mb-0 small fw-semibold">A (*)</label>
                                 @if($modo === 'Fijos')
                                     <select class="form-select form-select-sm @error('reason') is-invalid @enderror"
@@ -94,7 +97,7 @@
                                 @endif
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-8 col-xl-3">
                                 <label class="form-label mb-0 small fw-semibold">Detalle (*)</label>
                                 {{-- .live.blur: con el detalle escrito, la lista del Monto pone primero los de ese mismo detalle (02/10) --}}
                                 <input type="text" name="detail" autocomplete="on"
@@ -104,7 +107,7 @@
                                        maxlength="500">
                             </div>
 
-                            <div class="col-md-1">
+                            <div class="col-12 col-sm-6 col-md-4 col-xl-1">
                                 <label class="form-label mb-0 small fw-semibold">Monto (*)</label>
                                 {{-- list=: desplegable nativo con los montos usados antes para este motivo
                                      (02/10, Antony), como las sugerencias del navegador en A y Detalle, pero
@@ -127,7 +130,7 @@
                             </div>
 
                             {{-- Campos exclusivos del legacy de gastos --}}
-                            <div class="col-md-2">
+                            <div class="col-12 col-sm-6 col-md-6 col-xl-2">
                                 <label class="form-label mb-0 small fw-semibold">T.Comp.</label>
                                 <input type="text" name="document_type" autocomplete="on"
                                        class="form-control form-control-sm @error('document_type') is-invalid @enderror"
@@ -136,7 +139,7 @@
                                        maxlength="100">
                             </div>
 
-                            <div class="col-md-2">
+                            <div class="col-12 col-md-6 col-xl-2">
                                 <label class="form-label mb-0 small fw-semibold">Respons.</label>
                                 <input type="text" name="in_charge" autocomplete="name"
                                        class="form-control form-control-sm @error('in_charge') is-invalid @enderror"
