@@ -67,7 +67,7 @@
                     </div>
 
                     {{-- Acciones --}}
-                    <div class="d-flex gap-2 mt-3">
+                    <div class="d-flex flex-wrap gap-2 mt-3">
                         @php
                             $esDeHoy = $record->date && $record->date->format('Y-m-d') === now()->format('Y-m-d');
                         @endphp

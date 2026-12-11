@@ -21,9 +21,9 @@
                     {{-- Filtros --}}
                     <form wire:submit.prevent="$refresh">
                         <div class="row g-2 align-items-end mb-2">
-                            <div class="col-md-5">
+                            <div class="col-12 col-md-5">
                                 <label class="form-label mb-0 small"><b>BUSCAR X</b></label>
-                                <div class="d-flex gap-3 mb-1">
+                                <div class="d-flex flex-wrap gap-3 mb-1">
                                     <div class="form-check">
                                         <input class="form-check-input me-1" type="radio" wire:model="tipo" value="1" id="tipoCodigo">
                                         <label class="form-check-label small" for="tipoCodigo">Código</label>
@@ -44,17 +44,17 @@
 <datalist id="hist_mass_delete" wire:ignore></datalist>
                             </div>
 
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small"><b>Fecha Inicio</b></label>
                                 <input type="text" name="fei" autocomplete="off" class="form-control form-control-sm dates" wire:model="fei">
                             </div>
 
-                            <div class="col-md-2">
+                            <div class="col-6 col-md-2">
                                 <label class="form-label mb-0 small"><b>Fecha Fin</b></label>
                                 <input type="text" name="fef" autocomplete="off" class="form-control form-control-sm dates" wire:model="fef">
                             </div>
                         </div>
-                        <div class="d-flex gap-2 mb-2">
+                        <div class="d-flex flex-wrap gap-2 mb-2">
                             <button type="submit" class="btn btn-sm btn-primary">
                                 <i class="ti ti-search f-s-12"></i> Buscar
                             </button>
@@ -106,7 +106,7 @@
                                     <td class="text-center">{{ $record->time }}</td>
                                     <td>{{ \App\Support\Usernames::de($record->performed_by ?? $record->user) }}</td>
                                     <td>{{ \App\Support\Usernames::de($record->advisor) }}</td>
-                                    <td>{{ trim($record->credit?->client?->apellido_pat . ' ' . $record->credit?->client?->apellido_mat . ' ' . $record->credit?->client?->nombre) }}</td>
+                                    <td class="celda-texto">{{ trim($record->credit?->client?->apellido_pat . ' ' . $record->credit?->client?->apellido_mat . ' ' . $record->credit?->client?->nombre) }}</td>
                                     <td class="text-center">
                                         @if($record->credit_id)
                                             <a href="{{ route('credits.show', $record->credit_id) }}">
