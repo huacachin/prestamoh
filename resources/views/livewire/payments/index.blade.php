@@ -131,7 +131,8 @@
 
                     {{-- Cards Mobile --}}
                     @if($movil)
-                    <div class="d-md-none">
+                    {{-- lista-tarjetas (base): las .card de abajo toman el marco de TaxiVan sin cambiar su marcado. --}}
+                    <div class="d-md-none lista-tarjetas">
                         @forelse($credits as $credit)
                             <div class="card mb-2 shadow-sm">
                                 <div class="card-body p-3">
