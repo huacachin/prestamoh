@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE GENERAL CAJA 1</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE GENERAL CAJA 1</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -111,16 +111,16 @@
                             @foreach($kpis as $kpi)
                                 <div class="col-6 col-lg-3">
                                     <div class="border rounded p-2 h-100" style="background:#fafbfc;">
-                                        <div class="text-muted" style="font-size:10px; letter-spacing:.5px;">{{ $kpi['titulo'] }}</div>
+                                        <div class="text-muted letra-10" style="letter-spacing:.5px">{{ $kpi['titulo'] }}</div>
                                         <div class="fw-bold" style="font-size:17px; color:{{ $kpi['color'] }};">S/ {{ number_format($kpi['valor'], 2) }}</div>
                                         @if($kpi['delta'] !== null)
-                                            <div style="font-size:10px;" class="{{ $kpi['delta'] >= 0 ? 'text-success' : 'text-danger' }}">
+                                            <div class="{{ $kpi['delta'] >= 0 ? 'text-success' : 'text-danger' }} letra-10">
                                                 <i class="ti ti-trending-{{ $kpi['delta'] >= 0 ? 'up' : 'down' }}"></i>
                                                 {{ $kpi['delta'] >= 0 ? '+' : '' }}{{ number_format($kpi['delta'], 1) }}%
                                                 <span class="text-muted">vs {{ $prevStats['label'] }}</span>
                                             </div>
                                         @else
-                                            <div class="text-muted" style="font-size:10px;">sin datos de {{ $prevStats['label'] ?? 'mes anterior' }}</div>
+                                            <div class="text-muted letra-10">sin datos de {{ $prevStats['label'] ?? 'mes anterior' }}</div>
                                         @endif
                                     </div>
                                 </div>
@@ -129,13 +129,13 @@
 
                         {{-- Gráfico por día (ApexCharts): columnas ingresos/egresos + línea de interés --}}
                         @if(count($days) > 0)
-                        <div class="border rounded p-2 mb-2" style="background:#fff;">
+                        <div class="border rounded p-2 mb-2 fondo-blanco">
                             <div class="d-flex justify-content-between align-items-center flex-wrap">
-                                <span class="text-muted" style="font-size:10px; letter-spacing:.5px;">
+                                <span class="text-muted letra-10" style="letter-spacing:.5px">
                                     MOVIMIENTO DIARIO — click en una columna para ver el detalle del día
                                 </span>
                                 @if($mejorDia)
-                                    <span style="font-size:10px;" class="text-muted">
+                                    <span class="text-muted letra-10">
                                         Mejor día: <b>{{ ucfirst(\Carbon\Carbon::parse($mejorDia['date'])->translatedFormat('D d/m')) }}</b>
                                         · S/ {{ number_format($totalDia($mejorDia), 2) }}
                                         &nbsp;|&nbsp; Promedio: S/ {{ number_format($toff1 / max(count($days), 1), 2) }}/día
@@ -177,11 +177,11 @@
 
                                         {{-- Cabecera: día + badges --}}
                                         <div class="d-flex justify-content-between align-items-center">
-                                            <span class="fw-bold" style="font-size:13px;">
+                                            <span class="fw-bold letra-13">
                                                 {{ ucfirst($carbonDia->translatedFormat('l d')) }}
-                                                @if($esMejor)<i class="ti ti-trophy" style="color:#b8860b;" title="Mejor día del mes"></i>@endif
+                                                @if($esMejor)<i class="ti ti-trophy texto-ocre" title="Mejor día del mes"></i>@endif
                                             </span>
-                                            <span class="badge bg-light text-muted border" style="font-size:9px;">
+                                            <span class="badge bg-light text-muted border letra-9">
                                                 {{ count($day['ingresos']) }} {{ count($day['ingresos']) === 1 ? 'pago' : 'pagos' }}
                                             </span>
                                         </div>
@@ -198,13 +198,13 @@
                                             <div class="col-4"><small>INTERÉS</small><span>{{ number_format($day['sub_interes'], 2) }}</span></div>
                                             <div class="col-4"><small>EXCED.</small><span>{{ $day['sub_excedente'] != 0 ? number_format($day['sub_excedente'], 2) : '—' }}</span></div>
                                             <div class="col-4"><small>MORA</small><span>{{ $day['sub_mora'] != 0 ? number_format($day['sub_mora'], 2) : '—' }}</span></div>
-                                            <div class="col-4"><small>M. ACUM.</small><span style="color:#b8860b;">{{ $day['sub_mora_acum'] != 0 ? number_format($day['sub_mora_acum'], 2) : '—' }}</span></div>
+                                            <div class="col-4"><small>M. ACUM.</small><span class="texto-ocre">{{ $day['sub_mora_acum'] != 0 ? number_format($day['sub_mora_acum'], 2) : '—' }}</span></div>
                                             <div class="col-4"><small>ACUM. MES</small><span class="text-muted">{{ number_format($acum, 2) }}</span></div>
                                         </div>
 
                                         {{-- Egresos + neto --}}
                                         <div class="d-flex justify-content-between align-items-center border-top mt-2 pt-1">
-                                            <span style="font-size:10px; color:#fd7e14;">
+                                            <span class="letra-10" style="color:#fd7e14">
                                                 <i class="ti ti-arrow-up-right"></i>
                                                 @if(count($day['egresos']) > 0)
                                                     {{ count($day['egresos']) }} créd. · S/ {{ number_format($day['sub_egresos'], 2) }}
@@ -212,7 +212,7 @@
                                                     Sin egresos
                                                 @endif
                                             </span>
-                                            <span class="badge {{ $neto >= 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }}" style="font-size:10px;">
+                                            <span class="badge {{ $neto >= 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} letra-10">
                                                 Neto {{ $neto >= 0 ? '+' : '' }}{{ number_format($neto, 2) }}
                                             </span>
                                         </div>
@@ -226,7 +226,7 @@
                         {{-- Franja TOTAL MES --}}
                         @if(count($days) > 0)
                             <div class="caja1-totalmes mt-2 p-2 rounded d-flex flex-wrap align-items-center gap-3">
-                                <span class="fw-bold" style="font-size:12px;">TOTAL MES</span>
+                                <span class="fw-bold letra-12">TOTAL MES</span>
                                 <span><small>CAPITAL</small> {{ number_format($Tcpi2, 2) }}</span>
                                 <span><small>INTERÉS</small> {{ number_format($Tint, 2) }}</span>
                                 <span><small>EXCED.</small> {{ number_format($Texc, 2) }}</span>
@@ -245,12 +245,12 @@
                     @else
                     {{-- ═══ VISTA DETALLE: tabla completa homóloga al legacy ═══ --}}
                     <div id="printme">
-                        <div id="tabla-caja-1" class="table-responsive" style="max-height: 70vh; overflow: auto;">
+                        <div id="tabla-caja-1" class="table-responsive alto-max-70vh overflow-auto">
                             {{-- Montos en azul (#0000FF) y totales generales/rótulos en rojo (#FF0000): los <font color=blue|red> del legacy, no el celeste/rojo del tema. 25/09 --}}
                             {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo hacen la 2.ª y
                                  3.ª fila de la cabecera ni los totales generales con colspan="5". --}}
                             <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
-                                <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                                <thead class="bg-primary position-sticky top-0 z-2">
                                     <tr>
                                         <th rowspan="3" class="align-middle text-center">N°</th>
                                         <th colspan="10" class="text-center">INGRESOS</th>
@@ -295,7 +295,7 @@
 
                                     @if($maxRows === 0)
                                         <tr>
-                                            <td colspan="21"><span style="color:red;">SIN MOVIMIENTOS</span></td>
+                                            <td colspan="21"><span class="texto-rojo">SIN MOVIMIENTOS</span></td>
                                         </tr>
                                     @else
                                         @for($i = 0; $i < $maxRows; $i++)
@@ -333,10 +333,10 @@
                                                             {{ $ing['nro_cuotas'] }}
                                                         @endif
                                                     </td>
-                                                    <td class="text-end"><span style="color:#0000FF;">{{ number_format($ing['total'], 2) }}</span></td>
-                                                    <td class="text-end"><span style="color:#0000FF;">{{ number_format($ing['capital'], 2) }}</span></td>
+                                                    <td class="text-end"><span class="texto-azul">{{ number_format($ing['total'], 2) }}</span></td>
+                                                    <td class="text-end"><span class="texto-azul">{{ number_format($ing['capital'], 2) }}</span></td>
                                                     <td class="text-end">
-                                                        <span style="color:#0000FF;">{{ number_format($ing['interes'], 2) }}</span>
+                                                        <span class="texto-azul">{{ number_format($ing['interes'], 2) }}</span>
                                                         @if(!empty($ing['obs_interes']))
                                                             <span class="caja1-obs-int"
                                                                   data-bs-toggle="tooltip" data-bs-placement="top"
@@ -345,9 +345,9 @@
                                                             </span>
                                                         @endif
                                                     </td>
-                                                    <td class="text-end"><span style="color:#0000FF;">{{ number_format($ing['excedente'] ?? 0, 2) }}</span></td>
-                                                    <td class="text-end"><span style="color:#0000FF;">{{ number_format($ing['mora'] - $ing['mora_acum'], 2) }}</span></td>
-                                                    <td class="text-end"><span style="color:#b8860b;">{{ number_format($ing['mora_acum'], 2) }}</span></td>
+                                                    <td class="text-end"><span class="texto-azul">{{ number_format($ing['excedente'] ?? 0, 2) }}</span></td>
+                                                    <td class="text-end"><span class="texto-azul">{{ number_format($ing['mora'] - $ing['mora_acum'], 2) }}</span></td>
+                                                    <td class="text-end"><span class="texto-ocre">{{ number_format($ing['mora_acum'], 2) }}</span></td>
                                                     <td>{{ $ing['asesor'] }}</td>
                                                     <td class="text-center fw-bold">{{ $tcLabels[$ing['tipo_planilla']] ?? '?' }}</td>
                                                 @else
@@ -362,16 +362,16 @@
                                                     <td class="text-center" style="{{ $egrRowStyle }}">
                                                         <a href="{{ route('credits.show', $egr['credit_id']) }}" target="_blank">{{ $egr['credit_id'] }}</a>
                                                     </td>
-                                                    <td class="col-cliente" style="{{ $egrRowStyle }}" title="{{ $egr['cliente'] }}"><span class="ellip">@if($puedeVerFicha && ! empty($egr['client_id']))<a href="{{ route('clients.show', $egr['client_id']) }}" target="_blank" class="caja1-ficha">{{ $egr['cliente'] }}</a>@else{{ $egr['cliente'] }}@endif</span>@if($egr['cod_rem'])<span style="color:red;font-size:9px;"> ({{ $egr['cod_rem'] }})</span>@endif</td>
-                                                    <td class="text-end" style="{{ $egrRowStyle }}"><span style="color:#0000FF;">{{ number_format($egr['monto'], 2) }}</span></td>
-                                                    <td class="text-end" style="color: red;">
+                                                    <td class="col-cliente" style="{{ $egrRowStyle }}" title="{{ $egr['cliente'] }}"><span class="ellip">@if($puedeVerFicha && ! empty($egr['client_id']))<a href="{{ route('clients.show', $egr['client_id']) }}" target="_blank" class="caja1-ficha">{{ $egr['cliente'] }}</a>@else{{ $egr['cliente'] }}@endif</span>@if($egr['cod_rem'])<span class="texto-rojo letra-9"> ({{ $egr['cod_rem'] }})</span>@endif</td>
+                                                    <td class="text-end" style="{{ $egrRowStyle }}"><span class="texto-azul">{{ number_format($egr['monto'], 2) }}</span></td>
+                                                    <td class="text-end texto-rojo">
                                                         @if((int)$egr['interes_pct'] == (float)$egr['interes_pct'])
                                                             {{ (int) $egr['interes_pct'] }}
                                                         @else
                                                             {{ number_format($egr['interes_pct'], 2) }}
                                                         @endif
                                                     </td>
-                                                    <td class="text-end" style="{{ $egrRowStyle }}"><span style="color:#0000FF;">{{ number_format($egr['interes_monto'], 2) }}</span></td>
+                                                    <td class="text-end" style="{{ $egrRowStyle }}"><span class="texto-azul">{{ number_format($egr['interes_monto'], 2) }}</span></td>
                                                     <td style="{{ $egrRowStyle }}">{{ $egr['usuario'] }}</td>
                                                     <td style="{{ $egrRowStyle }}">{{ $egr['asesor'] }}</td>
                                                     <td class="text-center fw-bold" style="{{ $egrRowStyle }}">{{ $tcLabels[$egr['tipo_planilla']] ?? '?' }}</td>
@@ -383,7 +383,7 @@
                                     @endif
 
                                     {{-- SUB TOTAL del día --}}
-                                    <tr style="background-color: #f0f0f0;">
+                                    <tr class="fondo-gris">
                                         <td></td>
                                         <td colspan="4"><strong>SUB TOTAL</strong></td>
                                         <td class="text-end"><strong>{{ number_format($day['sub_ingresos'], 2) }}</strong></td>
@@ -391,7 +391,7 @@
                                         <td class="text-end"><strong>{{ number_format($day['sub_interes'], 2) }}</strong></td>
                                         <td class="text-end"><strong>{{ number_format($day['sub_excedente'], 2) }}</strong></td>
                                         <td class="text-end"><strong>{{ number_format($day['sub_mora'], 2) }}</strong></td>
-                                        <td class="text-end" style="color:#b8860b;"><strong>{{ number_format($day['sub_mora_acum'], 2) }}</strong></td>
+                                        <td class="text-end texto-ocre"><strong>{{ number_format($day['sub_mora_acum'], 2) }}</strong></td>
                                         <td colspan="4"></td>
                                         <td class="text-end"><strong>{{ number_format($day['sub_egresos'], 2) }}</strong></td>
                                         <td></td>
@@ -400,7 +400,7 @@
                                     </tr>
 
                                     {{-- TOTAL del día --}}
-                                    <tr style="background-color: #CEE7FF;">
+                                    <tr class="fondo-celeste-claro">
                                         <td></td>
                                         <td colspan="5"><strong>TOTAL</strong></td>
                                         <td></td>
@@ -420,32 +420,32 @@
                                 @if(count($days) > 0)
                                     <tfoot>
                                         {{-- Sub Total General --}}
-                                        <tr style="background-color: #ffffff;">
-                                            <td colspan="5" class="text-end" style="color:#000;"><strong>Sub Total General</strong></td>
-                                            <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tcpi, 2) }}</strong></td>
-                                            <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tcpi2, 2) }}</strong></td>
-                                            <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tint, 2) }}</strong></td>
-                                            <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Texc, 2) }}</strong></td>
-                                            <td class="text-end" style="color:#0000FF;"><strong>{{ number_format($Tmor4, 2) }}</strong></td>
-                                            <td class="text-end" style="color:#b8860b;"><strong>{{ number_format($TmorAcum, 2) }}</strong></td>
+                                        <tr class="fondo-blanco">
+                                            <td colspan="5" class="text-end texto-negro"><strong>Sub Total General</strong></td>
+                                            <td class="text-end texto-azul"><strong>{{ number_format($Tcpi, 2) }}</strong></td>
+                                            <td class="text-end texto-azul"><strong>{{ number_format($Tcpi2, 2) }}</strong></td>
+                                            <td class="text-end texto-azul"><strong>{{ number_format($Tint, 2) }}</strong></td>
+                                            <td class="text-end texto-azul"><strong>{{ number_format($Texc, 2) }}</strong></td>
+                                            <td class="text-end texto-azul"><strong>{{ number_format($Tmor4, 2) }}</strong></td>
+                                            <td class="text-end texto-ocre"><strong>{{ number_format($TmorAcum, 2) }}</strong></td>
                                             <td colspan="4"></td>
-                                            <td class="text-end" style="color:#000;"><strong>{{ number_format($toff, 2) }}</strong></td>
+                                            <td class="text-end texto-negro"><strong>{{ number_format($toff, 2) }}</strong></td>
                                             <td></td>
-                                            <td class="text-end" style="color:#000;"><strong>{{ number_format($toff2, 2) }}</strong></td>
+                                            <td class="text-end texto-negro"><strong>{{ number_format($toff2, 2) }}</strong></td>
                                             <td colspan="3"></td>
                                         </tr>
                                         {{-- TOTAL GENERAL --}}
-                                        <tr style="background-color: #ffffff;">
-                                            <td colspan="5" class="text-end" style="color:#000;">
-                                                <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 1 -</span> TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
+                                        <tr class="fondo-blanco">
+                                            <td colspan="5" class="text-end texto-negro">
+                                                <strong>REPORTE GENERAL <span class="texto-rojo">CAJA 1 -</span> TOTAL <span class="texto-rojo">GENERAL</span></strong>
                                             </td>
-                                            <td class="text-end" style="color:#FF0000;">
+                                            <td class="text-end texto-rojo">
                                                 <strong>{{ number_format($toff1, 2) }}</strong>
                                             </td>
                                             <td colspan="9"></td>
-                                            <td class="text-end" style="color:#FF0000;"><strong>{{ number_format($toff, 2) }}</strong></td>
+                                            <td class="text-end texto-rojo"><strong>{{ number_format($toff, 2) }}</strong></td>
                                             <td></td>
-                                            <td class="text-end" style="color:#FF0000;"><strong>{{ number_format($toff2, 2) }}</strong></td>
+                                            <td class="text-end texto-rojo"><strong>{{ number_format($toff2, 2) }}</strong></td>
                                             <td colspan="3"></td>
                                         </tr>
                                     </tfoot>

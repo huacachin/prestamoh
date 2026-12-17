@@ -1,7 +1,7 @@
 <div class="container-fluid" x-data x-init="if (window.matchMedia('(max-width: 767.98px)').matches) $wire.set('movil', true)">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">PAGO/CREDITO</h4>
+            <h4 class="main-title title-modules texto-rojo">PAGO/CREDITO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -64,18 +64,18 @@
                     @endif
                     @unless($movil)
                     <div class="table-responsive d-none d-md-block">
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px;">
+                        <table class="table table-bordered table-striped table-hover table-autofit letra-11">
                             <thead class="bg-primary">
                                 <tr>
-                                    <th class="text-center" width="40">N°</th>
-                                    <th class="text-center" width="60">Exp.</th>
-                                    <th class="text-center" width="80">Código</th>
+                                    <th class="text-center ancho-40">N°</th>
+                                    <th class="text-center ancho-60">Exp.</th>
+                                    <th class="text-center ancho-80">Código</th>
                                     <th class="celda-texto">Nombre</th>
-                                    <th class="text-center" width="80">Moneda</th>
-                                    <th class="text-end" width="100">Capital</th>
-                                    <th class="text-center" width="50">%</th>
-                                    <th class="text-center" width="50">C.</th>
-                                    <th class="text-center" width="200">Op.</th>
+                                    <th class="text-center ancho-80">Moneda</th>
+                                    <th class="text-end ancho-100">Capital</th>
+                                    <th class="text-center ancho-50">%</th>
+                                    <th class="text-center ancho-50">C.</th>
+                                    <th class="text-center ancho-200">Op.</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -86,13 +86,13 @@
                                     <td class="text-center">{{ $credits->firstItem() + $loop->index }}</td>
                                     <td class="text-center">
                                         @if($credit->client?->id)
-                                            <a href="{{ route('clients.show', $credit->client->id) }}" target="_blank" style="color:inherit; text-decoration:none;">{{ $credit->client?->expediente }}</a>
+                                            <a href="{{ route('clients.show', $credit->client->id) }}" target="_blank" class="texto-heredado text-decoration-none">{{ $credit->client?->expediente }}</a>
                                         @else
                                             {{ $credit->client?->expediente }}
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <a href="{{ route('credits.show', $credit->id) }}" style="color: black;">
+                                        <a href="{{ route('credits.show', $credit->id) }}" class="texto-negro">
                                             {{ $credit->id }}
                                         </a>
                                     </td>
@@ -103,12 +103,12 @@
                                     <td class="text-center">{{ $credit->cuotas }}</td>
                                     <td class="text-center text-nowrap">
                                         <a href="{{ route('payments.create', $credit->id) }}" target="_blank" rel="noopener"
-                                           class="btn btn-xs btn-danger" style="padding: 2px 8px; font-size: 10px;">
+                                           class="btn btn-xs btn-danger relleno-2-8 letra-10">
                                             Masivo
                                         </a>
                                         @if($credit->tipo_planilla == 3 && $credit->cuotas == 1)
                                             <a href="{{ route('payments.refinance', $credit->id) }}" target="_blank" rel="noopener"
-                                               class="btn btn-xs btn-danger" style="padding: 2px 8px; font-size: 10px;">
+                                               class="btn btn-xs btn-danger relleno-2-8 letra-10">
                                                 Refinanciar
                                             </a>
                                         @endif
@@ -140,13 +140,13 @@
                                 <div class="card-body p-3">
                                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h6 class="mb-0">
-                                            <a href="{{ route('credits.show', $credit->id) }}" style="color: black;">
+                                            <a href="{{ route('credits.show', $credit->id) }}" class="texto-negro">
                                                 #{{ $credit->id }} - {{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}
                                             </a>
                                         </h6>
                                         <span class="badge bg-primary">S/ {{ number_format($credit->importe, 2) }}</span>
                                     </div>
-                                    <div class="row g-1" style="font-size: 12px;">
+                                    <div class="row g-1 letra-12">
                                         <div class="col-6"><b>Exp.:</b> {{ $credit->client?->expediente }}</div>
                                         <div class="col-6"><b>Moneda:</b> {{ $credit->moneda }}</div>
                                         <div class="col-6"><b>%:</b> {{ round($credit->interes, 0) }}</div>

@@ -1,7 +1,7 @@
 <div class="container-fluid" x-data x-init="if (window.matchMedia('(max-width: 767.98px)').matches) $wire.set('movil', true)">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">PRESTAMOS</h4>
+            <h4 class="main-title title-modules texto-rojo">PRESTAMOS</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -93,27 +93,27 @@
                         </div>
                     @endif
                     @unless($movil)
-                    <div id="tabla-creditos" class="table-responsive d-none d-md-block" style="max-height: 70vh; overflow: auto;">
+                    <div id="tabla-creditos" class="table-responsive d-none d-md-block alto-max-70vh overflow-auto">
                         {{-- data-captura="fila" (23/10): la foto de auditoría de Eliminar lleva la cabecera y SOLO esa fila,
                              no las 100 del listado (html2canvas congelaba el navegador de la oficina). --}}
-                        <table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px;" data-captura="fila">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                        <table class="table table-bordered table-striped table-hover table-autofit letra-11" data-captura="fila">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
-                                    <th class="text-center" width="40">N°</th>
-                                    <th class="text-center" width="80">Fecha</th>
-                                    <th class="text-center" width="80">Usuario</th>
-                                    <th class="text-center" width="60">Código</th>
-                                    <th class="text-center" width="220">Nombre</th>
-                                    <th class="text-end" width="80">Capital</th>
-                                    <th class="text-center" width="40">%</th>
-                                    <th class="text-end" width="80">S/</th>
-                                    <th class="text-center" width="40">C.</th>
-                                    <th class="text-end" width="80">Total</th>
-                                    <th class="text-end" width="80">Pago</th>
-                                    <th class="text-end" width="80">Saldo</th>
-                                    <th class="text-center" width="80">Asesor</th>
-                                    <th class="text-center" width="40">T.C.</th>
-                                    <th class="text-center" width="80">Op.</th>
+                                    <th class="text-center ancho-40">N°</th>
+                                    <th class="text-center ancho-80">Fecha</th>
+                                    <th class="text-center ancho-80">Usuario</th>
+                                    <th class="text-center ancho-60">Código</th>
+                                    <th class="text-center ancho-220">Nombre</th>
+                                    <th class="text-end ancho-80">Capital</th>
+                                    <th class="text-center ancho-40">%</th>
+                                    <th class="text-end ancho-80">S/</th>
+                                    <th class="text-center ancho-40">C.</th>
+                                    <th class="text-end ancho-80">Total</th>
+                                    <th class="text-end ancho-80">Pago</th>
+                                    <th class="text-end ancho-80">Saldo</th>
+                                    <th class="text-center ancho-80">Asesor</th>
+                                    <th class="text-center ancho-40">T.C.</th>
+                                    <th class="text-center ancho-80">Op.</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -140,7 +140,7 @@
                                     <td class="text-center">{{ $credit->fecha_prestamo?->format('d/m/Y') }}</td>
                                     <td class="text-center">{{ $credit->user?->username ?? $credit->user?->name }}</td>
                                     <td class="text-center">
-                                        <a href="{{ route('credits.show', $credit->id) }}" style="color: black;">
+                                        <a href="{{ route('credits.show', $credit->id) }}" class="texto-negro">
                                             {{ $credit->id }}
                                         </a>
                                     </td>
@@ -162,7 +162,7 @@
                                     <td class="text-center fw-bold">{{ $tcLabel }}</td>
                                     <td class="text-center">
                                         @if($canDelete)
-                                            <button class="btn btn-xs btn-danger" style="padding: 2px 8px; font-size: 10px;"
+                                            <button class="btn btn-xs btn-danger relleno-2-8 letra-10"
                                                     data-confirmar="¿Está seguro de eliminar este Préstamo? Este proceso no es reversible."
                                                     x-on:click="$captura('delete', {{ $credit->id }})" @creadoEl($credit)>
                                                 Eliminar
@@ -215,13 +215,13 @@
                                 <div class="card-body p-3">
                                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h6 class="mb-0">
-                                            <a href="{{ route('credits.show', $credit->id) }}" style="color: black;">
+                                            <a href="{{ route('credits.show', $credit->id) }}" class="texto-negro">
                                                 #{{ $credit->id }} - {{ trim($credit->client?->apellido_pat . ' ' . $credit->client?->apellido_mat . ' ' . $credit->client?->nombre) }}
                                             </a>
                                         </h6>
                                         <span class="badge bg-primary">{{ $tcLabel }}</span>
                                     </div>
-                                    <div class="row g-1" style="font-size: 12px;">
+                                    <div class="row g-1 letra-12">
                                         <div class="col-6"><b>Capital:</b> {{ number_format($credit->importe, 2) }}</div>
                                         <div class="col-6"><b>%:</b> {{ $credit->interes }}</div>
                                         <div class="col-6"><b>Cuotas:</b> {{ $credit->cuotas }}</div>
@@ -232,7 +232,7 @@
                                         <div class="col-6"><b>Asesor:</b> {{ $credit->client?->asesor?->username ?? '-' }}</div>
                                     </div>
                                     @if($canDelete)
-                                        <button class="btn btn-xs btn-danger w-100 mt-2" style="font-size: 10px;"
+                                        <button class="btn btn-xs btn-danger w-100 mt-2 letra-10"
                                                 data-confirmar="¿Está seguro de eliminar este Préstamo?"
                                                 x-on:click="$captura('delete', {{ $credit->id }})" @creadoEl($credit)>
                                             <i class="ti ti-trash"></i> Eliminar

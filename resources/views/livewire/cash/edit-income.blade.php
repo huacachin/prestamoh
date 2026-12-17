@@ -35,7 +35,7 @@
 
                     {{-- 27/11 (Antony: "que tenga la misma restricción"): igual que en el alta, asesor y cobranza no cambian el motivo. --}}
                     @unless($canChangeReason)
-                        <div class="alert alert-info py-1 px-2 mb-2" style="font-size:11px;">
+                        <div class="alert alert-info py-1 px-2 mb-2 letra-11">
                             <i class="ti ti-info-circle"></i>
                             Como Asesor / Cobranza no puedes cambiar el motivo (campo <strong>A</strong>) del ingreso.
                         </div>

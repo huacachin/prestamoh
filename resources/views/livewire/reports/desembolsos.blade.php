@@ -97,9 +97,9 @@
             {{-- 11/12 (responsive): el # queda fijo al desplazar (tabla-fija-1), la cabecera se pega arriba
                  de la caja (tableFixHead no tenía estilos) y el nombre del cliente envuelve entre palabras
                  (celda-texto). La fila de totales, con colspan="6", se desplaza con la tabla. --}}
-            <div class="table-responsive tableFixHead" style="max-height: 640px; overflow:auto;">
+            <div class="table-responsive tableFixHead overflow-auto" style="max-height: 640px">
                 <table class="table table-bordered table-striped table-hover table-sm align-middle tabla-fija-1">
-                    <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                    <thead class="bg-primary position-sticky top-0 z-2">
                     <tr>
                         <th>#</th>
                         <th class="text-center">Exp.</th>
@@ -173,7 +173,7 @@
                     </tbody>
                     @if($creditos->isNotEmpty())
                         <tfoot>
-                            <tr class="fw-bold" style="background:#f0f0f0;">
+                            <tr class="fw-bold fondo-gris">
                                 <td colspan="6" class="text-end">Totales ({{ $creditos->count() }} créditos)</td>
                                 <td class="text-end">{{ $fmt($creditos->sum('importe')) }}</td>
                                 <td colspan="6"></td>

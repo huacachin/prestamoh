@@ -4,7 +4,7 @@
     @unless($embebido)
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">NUEVO PRÉSTAMO</h4>
+            <h4 class="main-title title-modules texto-rojo">NUEVO PRÉSTAMO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -23,7 +23,7 @@
     <form x-on:submit.prevent="$captura('save')" data-captura>
 
         @if ($errors->any())
-            <div class="alert alert-danger py-2 px-3 mb-2" style="font-size:12px;">
+            <div class="alert alert-danger py-2 px-3 mb-2 letra-12">
                 <ul class="mb-0 ps-3">
                     @foreach ($errors->all() as $e) <li>{{ $e }}</li> @endforeach
                 </ul>
@@ -40,9 +40,8 @@
                         @if($embebido)
                             <input type="text" class="form-control form-control-sm bg-light" value="{{ $codigoc }}" readonly>
                         @else
-                            <input type="text" name="codigoc" autocomplete="off" class="form-control form-control-sm @error('codigoc') is-invalid @enderror @error('codigod') is-invalid @enderror"
-                                   wire:model.live.debounce.500ms="codigoc"
-                                   style="background-color:yellow;" maxlength="11" required>
+                            <input type="text" name="codigoc" autocomplete="off" class="form-control form-control-sm @error('codigoc') is-invalid @enderror @error('codigod') is-invalid @enderror fondo-amarillo"
+                                   wire:model.live.debounce.500ms="codigoc" maxlength="11" required>
                         @endif
                     </div>
                     <div class="col-12 col-md-4">
@@ -50,8 +49,7 @@
                         <input type="text" class="form-control form-control-sm bg-light"
                                value="{{ $nombreb }}" readonly>
                         @if($dniMsg)
-                            <span class="small {{ $dniMsgType === 'ok' ? 'text-success' : 'text-danger' }}"
-                                  style="font-size:11px;">
+                            <span class="small {{ $dniMsgType === 'ok' ? 'text-success' : 'text-danger' }} letra-11">
                                 <i class="ti {{ $dniMsgType === 'ok' ? 'ti-circle-check' : 'ti-alert-circle' }}"></i>
                                 {{ $dniMsg }}
                             </span>
@@ -90,9 +88,8 @@
                     {{-- ─── Capital y Periodo ─── --}}
                     <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Capital</label>
-                        <input type="number" name="impopres" autocomplete="off" class="form-control form-control-sm @error('impopres') is-invalid @enderror"
-                               wire:model.live.debounce.500ms="impopres"
-                               style="background-color:yellow;" min="0" step="0.01" required>
+                        <input type="number" name="impopres" autocomplete="off" class="form-control form-control-sm @error('impopres') is-invalid @enderror fondo-amarillo"
+                               wire:model.live.debounce.500ms="impopres" min="0" step="0.01" required>
                     </div>
                     <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Periodo</label>
@@ -108,9 +105,8 @@
                     </div>
                     <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Tipo</label>
-                        <select class="form-select form-select-sm @error('seletipl') is-invalid @enderror"
-                                wire:model.live="seletipl"
-                                style="background-color:yellow;" required>
+                        <select class="form-select form-select-sm @error('seletipl') is-invalid @enderror fondo-amarillo"
+                                wire:model.live="seletipl" required>
                             <option value="">Seleccione</option>
                             <option value="1">Semanal</option>
                             <option value="3">Mensual</option>
@@ -119,16 +115,14 @@
                     </div>
                     <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Cuotas</label>
-                        <input type="number" name="cuot" autocomplete="off" class="form-control form-control-sm @error('cuot') is-invalid @enderror"
-                               wire:model.live.debounce.500ms="cuot"
-                               style="background-color:yellow;" min="1" required
+                        <input type="number" name="cuot" autocomplete="off" class="form-control form-control-sm @error('cuot') is-invalid @enderror fondo-amarillo"
+                               wire:model.live.debounce.500ms="cuot" min="1" required
                                @if($seletipl === '4') readonly @endif>
                     </div>
                     <div class="col-6 col-md-2">
                         <label class="form-label mb-0 small fw-semibold">Interés</label>
-                        <input type="number" name="inte" autocomplete="off" class="form-control form-control-sm @error('inte') is-invalid @enderror"
-                               wire:model.live.debounce.500ms="inte"
-                               style="background-color:yellow;" min="0" step="0.01" required>
+                        <input type="number" name="inte" autocomplete="off" class="form-control form-control-sm @error('inte') is-invalid @enderror fondo-amarillo"
+                               wire:model.live.debounce.500ms="inte" min="0" step="0.01" required>
                     </div>
 
                     {{-- ─── Mora calculada y fechas ─── --}}
@@ -152,9 +146,8 @@
                     </div>
                     <div class="col-12 col-md-4">
                         <label class="form-label mb-0 small fw-semibold">Asesor</label>
-                        <select class="form-select form-select-sm @error('nomasesores') is-invalid @enderror"
-                                wire:model="nomasesores"
-                                style="background-color:yellow;" required>
+                        <select class="form-select form-select-sm @error('nomasesores') is-invalid @enderror fondo-amarillo"
+                                wire:model="nomasesores" required>
                             <option value="">Seleccione</option>
                             @foreach($asesores as $a)
                                 <option value="{{ $a->username }}">{{ $a->name }}</option>

@@ -14,7 +14,7 @@
      }">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">AUDITORÍA</h4>
+            <h4 class="main-title title-modules texto-rojo">AUDITORÍA</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -110,15 +110,15 @@
                                 {{-- Mismas columnas que el listado de newtaxivan (26/09): la acción va en
                                      su propia columna como badge, separada de la descripción. --}}
                                 <tr>
-                                    <th style="width:50px;" class="text-center">Nº</th>
-                                    <th style="width:140px;">Fecha / Hora</th>
+                                    <th class="text-center ancho-50">Nº</th>
+                                    <th class="ancho-140">Fecha / Hora</th>
                                     <th style="width:260px;" class="celda-texto">Usuario</th>
-                                    <th style="width:100px;">Rol</th>
+                                    <th class="ancho-100">Rol</th>
                                     <th style="width:105px;" class="text-center">Acción</th>
                                     <th style="width:130px;">Módulo</th>
-                                    <th style="width:90px;">Registro</th>
+                                    <th class="ancho-90">Registro</th>
                                     <th class="celda-texto">Descripción</th>
-                                    <th style="width:90px;" class="text-center">Ver</th>
+                                    <th class="text-center ancho-90">Ver</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -181,7 +181,7 @@
                                             <i class="ti ti-list-details text-primary ms-1" title="Tiene detalle de campos (antes / después)"></i>
                                         @endif
                                     </td>
-                                    <td class="text-center celda-acciones" style="white-space:nowrap;">
+                                    <td class="text-center celda-acciones linea-unica">
                                         <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2"
                                                 wire:click="ver({{ $log->id }})" wire:loading.attr="disabled" wire:target="ver"
                                                 title="Ver detalle del registro">
@@ -234,7 +234,7 @@
                 </div>
                 <div class="modal-body">
                     @if($detalle)
-                        <div class="row g-2 mb-2" style="font-size:13px;">
+                        <div class="row g-2 mb-2 letra-13">
                             <div class="col-md-6">
                                 <div><b>Fecha y hora:</b> {{ $detalle['fecha'] }}</div>
                                 <div>
@@ -278,18 +278,18 @@
                         </div>
 
                         @if($detalle['modo'] === 'updated')
-                            <h6 class="mb-1" style="font-size:13px;"><i class="ti ti-arrows-exchange"></i> Campos modificados</h6>
+                            <h6 class="mb-1 letra-13"><i class="ti ti-arrows-exchange"></i> Campos modificados</h6>
                             <div class="table-responsive">
-                                <table class="table table-bordered table-sm mb-2" style="font-size:12px;">
+                                <table class="table table-bordered table-sm mb-2 letra-12">
                                     <thead class="table-light">
-                                        <tr><th style="width:30%;">Campo</th><th style="width:35%;">Antes</th><th style="width:35%;">Después</th></tr>
+                                        <tr><th class="ancho-30p">Campo</th><th class="ancho-35p">Antes</th><th class="ancho-35p">Después</th></tr>
                                     </thead>
                                     <tbody>
                                     @forelse($detalle['cambios'] as $cambio)
                                         <tr>
                                             <td>{{ $cambio['campo'] }}</td>
-                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace" style="font-size:12px;">{{ $cambio['antes'] }}</pre></td>
-                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace" style="font-size:12px;">{{ $cambio['despues'] }}</pre></td>
+                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace letra-12">{{ $cambio['antes'] }}</pre></td>
+                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace letra-12">{{ $cambio['despues'] }}</pre></td>
                                         </tr>
                                     @empty
                                         <tr><td colspan="3" class="text-center text-muted">Sin campos registrados</td></tr>
@@ -298,20 +298,20 @@
                                 </table>
                             </div>
                         @elseif($detalle['modo'] === 'created' || $detalle['modo'] === 'deleted')
-                            <h6 class="mb-1" style="font-size:13px;">
+                            <h6 class="mb-1 letra-13">
                                 <i class="ti ti-file-description"></i>
                                 {{ $detalle['modo'] === 'created' ? 'Valores registrados' : 'Valores de la fila eliminada' }}
                             </h6>
                             <div class="table-responsive">
-                                <table class="table table-bordered table-sm mb-2" style="font-size:12px;">
+                                <table class="table table-bordered table-sm mb-2 letra-12">
                                     <thead class="table-light">
-                                        <tr><th style="width:30%;">Campo</th><th>Valor</th></tr>
+                                        <tr><th class="ancho-30p">Campo</th><th>Valor</th></tr>
                                     </thead>
                                     <tbody>
                                     @forelse($detalle['valores'] as $fila)
                                         <tr>
                                             <td>{{ $fila['campo'] }}</td>
-                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace" style="font-size:12px;">{{ $fila['valor'] }}</pre></td>
+                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace letra-12">{{ $fila['valor'] }}</pre></td>
                                         </tr>
                                     @empty
                                         <tr><td colspan="2" class="text-center text-muted">Sin campos registrados</td></tr>
@@ -323,10 +323,10 @@
 
                         {{-- 08/10: captura de pantalla tomada al confirmar la acción (solo formularios importantes) --}}
                         @if($detalle['captura'])
-                            <h6 class="mb-1" style="font-size:13px;"><i class="ti ti-camera"></i> Pantalla al confirmar</h6>
+                            <h6 class="mb-1 letra-13"><i class="ti ti-camera"></i> Pantalla al confirmar</h6>
                             @if($detalle['captura_existe'])
                                 <a href="{{ $detalle['captura_url'] }}" title="Ver en grande"
-                                   @click.prevent="openLightbox({{ \Illuminate\Support\Js::from([['url' => $detalle['captura_url'], 'name' => $detalle['fecha'].' · '.$detalle['descripcion']]]) }})" style="cursor: zoom-in;">
+                                   @click.prevent="openLightbox({{ \Illuminate\Support\Js::from([['url' => $detalle['captura_url'], 'name' => $detalle['fecha'].' · '.$detalle['descripcion']]]) }})" class="cursor-lupa">
                                     <img src="{{ $detalle['captura_url'] }}" alt="Captura de pantalla de la acción" class="img-fluid border rounded mb-2" style="max-height:420px;">
                                 </a>
                             @else
@@ -335,17 +335,17 @@
                         @endif
 
                         @if(count($detalle['propiedades']))
-                            <h6 class="mb-1" style="font-size:13px;"><i class="ti ti-tags"></i> Propiedades</h6>
+                            <h6 class="mb-1 letra-13"><i class="ti ti-tags"></i> Propiedades</h6>
                             <div class="table-responsive">
-                                <table class="table table-bordered table-sm mb-0" style="font-size:12px;">
+                                <table class="table table-bordered table-sm mb-0 letra-12">
                                     <thead class="table-light">
-                                        <tr><th style="width:30%;">Propiedad</th><th>Valor</th></tr>
+                                        <tr><th class="ancho-30p">Propiedad</th><th>Valor</th></tr>
                                     </thead>
                                     <tbody>
                                     @foreach($detalle['propiedades'] as $prop)
                                         <tr>
                                             <td>{{ $prop['campo'] }}</td>
-                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace" style="font-size:12px;">{{ $prop['valor'] }}</pre></td>
+                                            <td class="text-break"><pre class="mb-0 text-wrap font-monospace letra-12">{{ $prop['valor'] }}</pre></td>
                                         </tr>
                                     @endforeach
                                     </tbody>

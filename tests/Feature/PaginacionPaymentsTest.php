@@ -22,7 +22,7 @@ class PaginacionPaymentsTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TABLA = '<table class="table table-bordered table-striped table-hover table-autofit" style="font-size: 11px;">';
+    private const TABLA = '<table class="table table-bordered table-striped table-hover table-autofit letra-11">';
 
     private function mundo(int $creditos): void
     {

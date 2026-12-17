@@ -29,7 +29,7 @@
             {{-- Header con datos del ingreso --}}
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
-                    <h6 class="mb-0" style="color:red;">
+                    <h6 class="mb-0 texto-rojo">
                         Ingreso #{{ $income->id }} · {{ $income->reason }}
                     </h6>
                     <small class="text-muted">
@@ -46,7 +46,7 @@
             @endif
 
             @unless($puedeEditar)
-                <div class="alert alert-info py-1 px-2 mb-2" style="font-size:11px;">
+                <div class="alert alert-info py-1 px-2 mb-2 letra-11">
                     <i class="ti ti-info-circle"></i>
                     @if($puedeEliminar)
                         Puedes eliminar los adjuntos de este ingreso porque es de hoy; subir, solo en los tuyos.
@@ -81,13 +81,13 @@
                 </form>
 
 
-                <hr class="my-2" style="border-color:#e8e2d5;">
+                <hr class="my-2 borde-arena">
             @endif
 
             {{-- Galería con lightbox --}}
             @if($attachments->isEmpty())
                 <div class="text-center py-5 text-muted">
-                    <i class="ti ti-photo-off" style="font-size:48px; opacity:.4;"></i>
+                    <i class="ti ti-photo-off letra-48 opacidad-40"></i>
                     <p class="mt-2 mb-0">No hay adjuntos para este ingreso.</p>
                     @if($puedeEditar)
                         <small>{{ $embedded ? 'Elige las imágenes en el formulario de arriba y pulsa "Guardar cambios".' : 'Sube la primera imagen usando el formulario de arriba.' }}</small>
@@ -114,19 +114,16 @@
                     <div class="row g-2">
                         @foreach($attachments as $i => $att)
                             <div class="col-6 col-sm-4 col-md-4 col-lg-4">
-                                <div class="border rounded p-1 h-100 d-flex flex-column"
-                                     style="background:#fafafa;">
+                                <div class="border rounded p-1 h-100 d-flex flex-column fondo-gris-tenue">
                                     <button type="button"
-                                            class="border-0 bg-transparent p-0"
+                                            class="border-0 bg-transparent p-0 cursor-lupa"
                                             @click="show({{ $i }})"
-                                            title="{{ $att->original_name }}"
-                                            style="cursor: zoom-in;">
+                                            title="{{ $att->original_name }}">
                                         <img src="{{ $att->thumbUrl() }}" alt=""
-                                             class="w-100 rounded"
-                                             style="height:280px; object-fit:contain; background:#fff;">
+                                             class="w-100 rounded object-fit-contain fondo-blanco"
+                                             style="height:280px">
                                     </button>
-                                    <div class="d-flex justify-content-between align-items-center mt-1"
-                                         style="font-size:10px;">
+                                    <div class="d-flex justify-content-between align-items-center mt-1 letra-10">
                                         <span class="text-muted text-truncate" title="{{ $att->original_name }}">
                                             {{ \Illuminate\Support\Str::limit($att->original_name, 18) }}
                                         </span>

@@ -6,8 +6,8 @@
            title="Alertas legales">
             <i class="ti ti-gavel"></i>
             @if($rojos + $naranjas > 0)
-                <span class="badge rounded-pill {{ $rojos > 0 ? 'bg-danger' : 'bg-warning text-dark' }} position-absolute"
-                      style="top: 1px; right: -3px; font-size: 9px; padding: 2px 5px;">
+                <span class="badge rounded-pill {{ $rojos > 0 ? 'bg-danger' : 'bg-warning text-dark' }} position-absolute letra-9"
+                      style="top: 1px; right: -3px; padding: 2px 5px">
                     {{ $rojos + $naranjas }}
                 </span>
             @endif
@@ -21,7 +21,7 @@
                         <span class="float-end"><i class="ti ti-scale text-white"></i></span>
                     </h5>
                 </div>
-                <div class="card-body p-0" style="max-height: 360px; overflow-y: auto;">
+                <div class="card-body p-0 overflow-y-auto" style="max-height: 360px">
                     @if($items->isEmpty())
                         <div class="hidden-massage py-4 px-3 text-center">
                             <div>
@@ -35,7 +35,7 @@
                             <a href="{{ $item->url }}"
                                class="d-flex align-items-start gap-2 px-3 py-2 border-bottom text-decoration-none legal-row legal-row--{{ $item->clase }}">
                                 <i class="ti {{ $item->icono }} f-s-18 flex-shrink-0 mt-1 {{ $item->clase === 'rojo' ? 'text-danger' : 'text-warning' }}"></i>
-                                <div class="flex-grow-1" style="min-width: 0;">
+                                <div class="flex-grow-1 ancho-min-0">
                                     <span class="d-block text-truncate fw-semibold f-s-13 text-dark"
                                           title="{{ $item->titulo }}">
                                         {{ $item->titulo }}

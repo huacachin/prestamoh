@@ -179,8 +179,8 @@ th.celda-texto {
         --bs-table-bg: #fff;
     }
 
-    &:not(.table-striped) > tbody > tr[style*="background"] > :first-child:not([colspan]),
-    &.table-striped > tbody > tr:nth-of-type(even)[style*="background"] > :first-child:not([colspan]) {
+    &:not(.table-striped) > tbody > tr:is([style*="background"], [class*="fondo-"]) > :first-child:not([colspan]),
+    &.table-striped > tbody > tr:nth-of-type(even):is([style*="background"], [class*="fondo-"]) > :first-child:not([colspan]) {
         background-color: inherit;
     }
 
@@ -244,7 +244,7 @@ th.celda-texto {
 // línea (no rompe las cabeceras pegajosas). Calendarios y select2 cuelgan del
 // <body>: no se recortan. Un .dropdown-menu dentro de ese contenedor sí se
 // recortaría, igual que dentro de un .table-responsive.
-:where(.card-body, .modal-body, .tab-pane, .accordion-body, .offcanvas-body, [class^="col-"], [class*=" col-"]):has(> table):not(.table-responsive *, [style*="overflow"]) {
+:where(.card-body, .modal-body, .tab-pane, .accordion-body, .offcanvas-body, [class^="col-"], [class*=" col-"]):has(> table):not(.table-responsive *, [style*="overflow"], [class*="overflow-"]) {
     overflow-x: auto;
 }
 
@@ -320,6 +320,7 @@ th.celda-texto {
         }
 
         > tbody > tr[style*="background"],
+        > tbody > tr[class*="fondo-"],
         > tbody > tr[class*="table-"] {
             border-left-color: rgba(0, 0, 0, 0.28);
         }
@@ -331,7 +332,7 @@ th.celda-texto {
         //    el toque lo dispara y se quedaba pegado hasta tocar otra cosa.
         // .fila-sel (fila marcada por estado, p. ej. la de las fotos abiertas
         // en caja) sí se respeta: conserva el fondo que le dé la vista.
-        > tbody > tr:not(.fila-sel):is([style*="#ffffff" i], [style*="#fff;" i], [style*="#fff " i], [style*="#f2f2ec" i], [style*="rgb(255, 255, 255)"], [style*="rgb(242, 242, 236)"], [style*="#ccff66" i], [style*="rgb(204, 255, 102)"]) {
+        > tbody > tr:not(.fila-sel):is(.fondo-blanco, [style*="#ffffff" i], [style*="#fff;" i], [style*="#fff " i], [style*="#f2f2ec" i], [style*="rgb(255, 255, 255)"], [style*="rgb(242, 242, 236)"], [style*="#ccff66" i], [style*="rgb(204, 255, 102)"]) {
             background-color: #fff !important;
             border-left-color: #009bdc;
         }
@@ -405,7 +406,7 @@ th.celda-texto {
 
         // Fuera el fondo de cada celda (rayado, hover): manda el de la tarjeta.
         // Una celda con fondo en línea lo conserva.
-        > tbody > tr > :not([style*="background"]) {
+        > tbody > tr > :not([style*="background"], [class*="fondo-"]) {
             background-color: transparent;
         }
 
@@ -469,12 +470,12 @@ th.celda-texto {
             }
         }
 
-        > tbody > tr:is([style*="background"], [class*="table-"], .fila-sel) > .celda-indice {
+        > tbody > tr:is([style*="background"], [class*="fondo-"], [class*="table-"], .fila-sel) > .celda-indice {
             background-color: rgba(0, 0, 0, 0.1);
             color: inherit;
         }
 
-        > tbody > tr:not(.fila-sel):is([style*="#ffffff" i], [style*="#fff;" i], [style*="#fff " i], [style*="#f2f2ec" i], [style*="rgb(255, 255, 255)"], [style*="rgb(242, 242, 236)"], [style*="#ccff66" i], [style*="rgb(204, 255, 102)"]) > .celda-indice {
+        > tbody > tr:not(.fila-sel):is(.fondo-blanco, [style*="#ffffff" i], [style*="#fff;" i], [style*="#fff " i], [style*="#f2f2ec" i], [style*="rgb(255, 255, 255)"], [style*="rgb(242, 242, 236)"], [style*="#ccff66" i], [style*="rgb(204, 255, 102)"]) > .celda-indice {
             background-color: rgba(0, 155, 220, 0.12);
             color: #0369a1;
         }
@@ -735,7 +736,7 @@ th.celda-texto {
         }
     }
 
-    > .card[style*="background"] {
+    > .card:is([style*="background"], [class*="fondo-"]) {
         border-left-color: rgba(0, 0, 0, 0.28);
     }
 

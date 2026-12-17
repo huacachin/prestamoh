@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE DE ASESORES DE CREDITO</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE DE ASESORES DE CREDITO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -64,9 +64,9 @@
                     {{-- TABLA DIARIA. 11/12 (responsive), en las dos tablas: el N° queda fijo al desplazar
                          (tabla-fija-1); no lo hacen la 2.ª fila de la cabecera ni la de promedios, que empiezan en otra
                          columna por los rowspan (fila-sin-fija). --}}
-                    <div id="tabla-diaria" class="table-responsive" style="max-height: 650px; overflow:auto;">
+                    <div id="tabla-diaria" class="table-responsive alto-max-650 overflow-auto">
                         <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
                                     <th rowspan="2" class="align-middle text-center">N°</th>
                                     <th rowspan="2" class="align-middle text-center">FECHA</th>
@@ -107,7 +107,7 @@
                                 @endforeach
 
                                 {{-- Total --}}
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td colspan="2" rowspan="2" class="text-center">Total</td>
                                     <td class="text-end">{{ number_format($tot['nuevo'], 2) }}</td>
                                     <td class="text-end">{{ number_format($tot['renov'], 2) }}</td>
@@ -120,7 +120,7 @@
                                     <td class="text-end">{{ number_format($tot['noc_cnt'], 2) }}</td>
                                     <td class="text-end">{{ number_format($tot['noc_imp'], 2) }}</td>
                                 </tr>
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fila-sin-fija fondo-gris fw-medium">
                                     <td class="text-end">{{ number_format($avg['nuevo'], 2) }}</td>
                                     <td class="text-end">{{ number_format($avg['renov'], 2) }}</td>
                                     <td class="text-end">{{ number_format($avg['canc'], 2) }}</td>
@@ -139,9 +139,9 @@
                     <br>
 
                     {{-- TABLA MENSUAL DEL AÑO --}}
-                    <div class="table-responsive" style="max-height: 650px; overflow:auto;">
+                    <div class="table-responsive alto-max-650 overflow-auto">
                         <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
                                     <th rowspan="2" class="align-middle text-center">N°</th>
                                     <th rowspan="2" class="align-middle text-center">MES</th>
@@ -181,7 +181,7 @@
                                 @endforeach
 
                                 {{-- Totales --}}
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td colspan="2" rowspan="2" class="text-center">Totales</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['tot']['nuevo'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['tot']['renov'], 2) }}</td>
@@ -194,7 +194,7 @@
                                     <td class="text-end">{{ number_format($monthlyHistory['tot']['noc_cnt'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['tot']['noc_imp'], 2) }}</td>
                                 </tr>
-                                <tr class="fila-sin-fija" style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fila-sin-fija fondo-gris fw-medium">
                                     <td class="text-end">{{ number_format($monthlyHistory['avg']['nuevo'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['avg']['renov'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyHistory['avg']['canc'], 2) }}</td>

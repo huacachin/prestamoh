@@ -9,7 +9,7 @@
         .placa-gps table { font-size: 12px; margin-bottom: 0; }
     </style>
 
-    <h6 class="mb-2" style="color:red;">
+    <h6 class="mb-2 texto-rojo">
         Ubicaciones GPS de los vehículos
         <span class="text-muted small fw-normal d-block d-sm-inline">(dónde estaba cada vehículo en garantía y cuándo)</span>
     </h6>
@@ -43,7 +43,7 @@
                         $delPrestamo = $ruta['credito'] !== null && ($enRuta['del_prestamo'] ?? false);
                     @endphp
                     @if($delPrestamo)
-                        <span class="badge {{ $enRuta['gps'] ? 'bg-success' : 'bg-warning text-dark' }} ms-1" style="font-size:10px;">
+                        <span class="badge {{ $enRuta['gps'] ? 'bg-success' : 'bg-warning text-dark' }} ms-1 letra-10">
                             préstamo #{{ $ruta['credito'] }} · {{ $enRuta['gps'] ? 'GPS listo' : ($enRuta['cuenta'] ? 'falta confirmar el GPS' : 'falta la cuenta GPS') }}
                         </span>
                     @endif

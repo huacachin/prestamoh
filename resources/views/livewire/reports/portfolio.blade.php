@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">RESUMEN DE CREDITOS</h4>
+            <h4 class="main-title title-modules texto-rojo">RESUMEN DE CREDITOS</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -249,13 +249,13 @@
                                 {{-- Vigentes/Vencidas --}}
                                 <div class="resumen-tabla">
                                     {{-- Montos en azul del legacy (#0000FF, el <font color=blue>), no el celeste del tema. 25/09 --}}
-                                    <table class="table table-bordered table-sm text-center" style="font-size: 12px;">
+                                    <table class="table table-bordered table-sm text-center letra-12">
                                         <thead class="bg-primary">
                                             <tr><th>Tipo</th><th>Total</th></tr>
                                         </thead>
                                         <tbody>
-                                            <tr><td style="color:green;"><b>Vigente</b></td><td style="color:green;"><b>{{ $vignt }}</b></td></tr>
-                                            <tr><td style="color:red;"><b>Vencidas</b></td><td style="color:red;"><b>{{ $venc }}</b></td></tr>
+                                            <tr><td class="texto-verde"><b>Vigente</b></td><td class="texto-verde"><b>{{ $vignt }}</b></td></tr>
+                                            <tr><td class="texto-rojo"><b>Vencidas</b></td><td class="texto-rojo"><b>{{ $venc }}</b></td></tr>
                                             <tr><td><b>Total</b></td><td><b>{{ $vignt + $venc }}</b></td></tr>
                                         </tbody>
                                     </table>
@@ -263,7 +263,7 @@
 
                                 {{-- Por Tipo Planilla --}}
                                 <div class="resumen-tabla">
-                                    <table class="table table-bordered table-sm text-center" style="font-size: 12px;">
+                                    <table class="table table-bordered table-sm text-center letra-12">
                                         <thead class="bg-primary">
                                             <tr>
                                                 <th>Tipo</th><th>Cnt.</th><th>Capital</th>
@@ -272,7 +272,7 @@
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td><b style="color:blue;">Semanal</b></td>
+                                                <td><b class="texto-azul">Semanal</b></td>
                                                 <td><b>{{ $tipoTotals['sempo'] }}</b></td>
                                                 <td><b>{{ number_format($tipoTotals['totsem'], 2) }}</b></td>
                                                 <td><b>{{ number_format($tipoTotals['totintesem'], 2) }}</b></td>
@@ -281,7 +281,7 @@
                                                 <td><b>{{ number_format($tipoTotals['totintesem'] / 4, 2) }}</b></td>
                                             </tr>
                                             <tr>
-                                                <td><b style="color:red;">Mensual</b></td>
+                                                <td><b class="texto-rojo">Mensual</b></td>
                                                 <td><b>{{ $tipoTotals['mempo'] }}</b></td>
                                                 <td><b>{{ number_format($tipoTotals['totmen'], 2) }}</b></td>
                                                 <td><b>{{ number_format($tipoTotals['totintemen'], 2) }}</b></td>
@@ -303,7 +303,7 @@
                                                 $totCap = $tipoTotals['totsem'] + $tipoTotals['totmen'] + $tipoTotals['totdia'];
                                                 $totInt = $tipoTotals['totintesem'] + $tipoTotals['totintemen'] + $tipoTotals['totintdiario'];
                                             @endphp
-                                            <tr style="background-color:#CEE7FF;">
+                                            <tr class="fondo-celeste-claro">
                                                 <td><b>Total</b></td>
                                                 <td><b>{{ $totCnt }}</b></td>
                                                 <td><b>{{ number_format($totCap, 2) }}</b></td>
@@ -353,7 +353,7 @@
                                 <div class="tasas-titulo">CRÉDITO · por % de interés</div>
                                 <div class="tasas-cols">
                                     @foreach($bloques as $bloque)
-                                        <table class="table table-bordered table-sm text-center" style="font-size: 12px;">
+                                        <table class="table table-bordered table-sm text-center letra-12">
                                             <thead class="bg-primary">
                                                 <tr>
                                                     <th>%</th><th>Cnt.</th><th>Capital</th>
@@ -384,7 +384,7 @@
                                                      sus columnas y quede alineado. Suma TODAS las tasas,
                                                      no solo las de esta mitad: de ahi el rotulo. --}}
                                                 @if($loop->last)
-                                                    <tr style="background-color:#CEE7FF;">
+                                                    <tr class="fondo-celeste-claro">
                                                         <td><b>TOTAL</b></td>
                                                         <td><b>{{ $sumCnt }}</b></td>
                                                         <td><b>{{ number_format($sumCap, 2) }}</b></td>
@@ -405,34 +405,34 @@
                     {{-- El detalle va al final: es consulta, no resumen. --}}
                     {{-- TABLA DETALLE. 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo
                          hacen la 2.ª fila de la cabecera ni los totales con colspan. --}}
-                    <div id="tabla-cartera" class="table-responsive" style="max-height: 70vh; overflow: auto;">
+                    <div id="tabla-cartera" class="table-responsive alto-max-70vh overflow-auto">
                         <table class="table table-bordered table-striped table-hover table-nowrap cartera-detalle tabla-fija-1">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
-                                    <th rowspan="2" class="text-center align-middle" width="40">N°</th>
-                                    <th rowspan="2" class="text-center align-middle" width="50">Exp</th>
-                                    <th rowspan="2" class="text-center align-middle" width="60">Código</th>
-                                    <th rowspan="2" class="text-center align-middle" width="80">DNI</th>
-                                    <th rowspan="2" width="200" class="text-center align-middle">Nombre y Apellidos</th>
-                                    <th rowspan="2" class="text-center align-middle" width="50">Dt.</th>
-                                    <th rowspan="2" class="text-center align-middle" width="80">Capital</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-40">N°</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-50">Exp</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-60">Código</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-80">DNI</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-200">Nombre y Apellidos</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-50">Dt.</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-80">Capital</th>
                                     <th colspan="4" class="text-center">Interés</th>
-                                    <th rowspan="2" class="text-center align-middle" width="80">Total</th>
-                                    <th rowspan="2" class="text-center align-middle" width="80">Pago</th>
-                                    <th rowspan="2" class="text-center align-middle" width="80">Saldo</th>
-                                    <th rowspan="2" class="text-center align-middle" width="90">Fec/Cred</th>
-                                    <th rowspan="2" class="text-center align-middle" width="90">Fec/Venc</th>
-                                    <th rowspan="2" class="text-center align-middle" width="90">Fec/Ult/Pag</th>
-                                    <th rowspan="2" class="text-center align-middle" width="80">Cel/Titu</th>
-                                    <th rowspan="2" class="text-center align-middle" width="70">Estado</th>
-                                    <th rowspan="2" class="text-center align-middle" width="100">Tiempo</th>
-                                    <th rowspan="2" class="text-center align-middle" width="70">Asesor</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-80">Total</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-80">Pago</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-80">Saldo</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-90">Fec/Cred</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-90">Fec/Venc</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-90">Fec/Ult/Pag</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-80">Cel/Titu</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-70">Estado</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-100">Tiempo</th>
+                                    <th rowspan="2" class="text-center align-middle ancho-70">Asesor</th>
                                 </tr>
                                 <tr>
-                                    <th class="text-center" width="35">TC</th>
-                                    <th class="text-center" width="35">%</th>
-                                    <th class="text-center" width="60">S/</th>
-                                    <th class="text-center" width="30">C.</th>
+                                    <th class="text-center ancho-35">TC</th>
+                                    <th class="text-center ancho-35">%</th>
+                                    <th class="text-center ancho-60">S/</th>
+                                    <th class="text-center ancho-30">C.</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -450,7 +450,7 @@
                                     <td class="text-center">{{ $r['n'] }}</td>
                                     <td class="text-center">
                                         @if($r['client_id'])
-                                            <a href="{{ route('clients.show', $r['client_id']) }}" target="_blank" style="color:inherit; text-decoration:none;">{{ $r['exp'] }}</a>
+                                            <a href="{{ route('clients.show', $r['client_id']) }}" target="_blank" class="texto-heredado text-decoration-none">{{ $r['exp'] }}</a>
                                         @else
                                             {{ $r['exp'] }}
                                         @endif
@@ -462,7 +462,7 @@
                                     {{-- title: el nombre se recorta con puntos suspensivos, asi que
                                          el completo queda disponible al pasar el cursor. --}}
                                     <td class="col-cliente" title="{{ $r['cliente'] }}">{{ $r['cliente'] }}</td>
-                                    <td><span style="color:red;">{{ $r['cod_rem'] }}</span></td>
+                                    <td><span class="texto-rojo">{{ $r['cod_rem'] }}</span></td>
                                     <td class="text-end">{{ number_format($r['capital'], 2) }}</td>
                                     <td class="text-center fw-bold" style="{{ $tcStyle }}">{{ $r['tc_label'] }}</td>
                                     <td class="text-center">
@@ -493,77 +493,77 @@
                             </tbody>
                             @if(count($rows) > 0)
                                 <tfoot>
-                                    <tr style="background-color:#ffffff;">
-                                        <td colspan="5" class="text-end" style="color:#000;"><b>Total Soles</b></td>
+                                    <tr class="fondo-blanco">
+                                        <td colspan="5" class="text-end texto-negro"><b>Total Soles</b></td>
                                         <td></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['capital'], 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['capital'], 2) }}</b></td>
                                         <td colspan="2"></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['interes'], 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['interes'], 2) }}</b></td>
                                         <td></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['total'], 2) }}</b></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['pago'], 2) }}</b></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['saldo'], 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['total'], 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['pago'], 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['saldo'], 2) }}</b></td>
                                         <td colspan="7"></td>
                                     </tr>
-                                    <tr style="background-color:#ffffff;">
-                                        <td colspan="5" class="text-end" style="color:#000;"><b>Total Dólares</b></td>
+                                    <tr class="fondo-blanco">
+                                        <td colspan="5" class="text-end texto-negro"><b>Total Dólares</b></td>
                                         <td></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['capital'] / $tc, 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['capital'] / $tc, 2) }}</b></td>
                                         <td colspan="2"></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['interes'] / $tc, 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['interes'] / $tc, 2) }}</b></td>
                                         <td></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['total'] / $tc, 2) }}</b></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['pago'] / $tc, 2) }}</b></td>
-                                        <td class="text-end" style="color:#0000FF;"><b>{{ number_format($totals['saldo'] / $tc, 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['total'] / $tc, 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['pago'] / $tc, 2) }}</b></td>
+                                        <td class="text-end texto-azul"><b>{{ number_format($totals['saldo'] / $tc, 2) }}</b></td>
                                         <td colspan="7"></td>
                                     </tr>
                                     {{-- MORA --}}
                                     <tr>
-                                        <td style="color:red;text-align:center;"><b>{{ number_format($morisidad['mora_pct'], 2) }}%</b></td>
-                                        <td style="background-color:red;color:white;text-align:center;">MORA</td>
-                                        <td style="background-color:#005F8C;color:white;text-align:center;">{{ $morisidad['mora_count'] }}</td>
-                                        <td colspan="2" style="background-color:#005F8C;color:white;text-align:center;">TOTAL MORA</td>
+                                        <td class="texto-rojo text-center"><b>{{ number_format($morisidad['mora_pct'], 2) }}%</b></td>
+                                        <td class="fondo-rojo texto-blanco text-center">MORA</td>
+                                        <td class="fondo-petroleo texto-blanco text-center">{{ $morisidad['mora_count'] }}</td>
+                                        <td colspan="2" class="fondo-petroleo texto-blanco text-center">TOTAL MORA</td>
                                         <td></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['mora_capital'], 2) }}</b></td>
-                                        <td colspan="2" style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;"><b>{{ number_format($morisidad['mora_interes'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['mora_total'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['mora_saldo'], 2) }}</b></td>
-                                        <td colspan="7" style="background-color:yellow;"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['mora_capital'], 2) }}</b></td>
+                                        <td colspan="2" class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo"><b>{{ number_format($morisidad['mora_interes'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['mora_total'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['mora_saldo'], 2) }}</b></td>
+                                        <td colspan="7" class="fondo-amarillo"></td>
                                     </tr>
                                     {{-- ACTIVOS --}}
                                     <tr>
-                                        <td style="color:green;text-align:center;"><b>{{ number_format($morisidad['activos_pct'], 2) }}%</b></td>
-                                        <td style="background-color:green;color:white;text-align:center;">ACTIVOS</td>
-                                        <td style="background-color:#005F8C;color:white;text-align:center;">{{ $morisidad['activos_count'] }}</td>
-                                        <td colspan="2" style="background-color:#005F8C;color:white;text-align:center;">TOTAL ACTIVOS</td>
+                                        <td class="texto-verde text-center"><b>{{ number_format($morisidad['activos_pct'], 2) }}%</b></td>
+                                        <td class="fondo-verde texto-blanco text-center">ACTIVOS</td>
+                                        <td class="fondo-petroleo texto-blanco text-center">{{ $morisidad['activos_count'] }}</td>
+                                        <td colspan="2" class="fondo-petroleo texto-blanco text-center">TOTAL ACTIVOS</td>
                                         <td></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['activos_capital'], 2) }}</b></td>
-                                        <td colspan="2" style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;"><b>{{ number_format($morisidad['activos_interes'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['activos_total'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['activos_saldo'], 2) }}</b></td>
-                                        <td colspan="7" style="background-color:yellow;"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['activos_capital'], 2) }}</b></td>
+                                        <td colspan="2" class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo"><b>{{ number_format($morisidad['activos_interes'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['activos_total'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['activos_saldo'], 2) }}</b></td>
+                                        <td colspan="7" class="fondo-amarillo"></td>
                                     </tr>
                                     {{-- TOTAL --}}
                                     <tr>
-                                        <td style="color:#005F8C;text-align:center;"><b>100.00%</b></td>
-                                        <td style="background-color:#005F8C;color:white;text-align:center;">TOTAL</td>
-                                        <td style="background-color:#005F8C;color:white;text-align:center;">{{ $morisidad['total_count'] }}</td>
-                                        <td colspan="2" style="background-color:#005F8C;color:white;text-align:center;">TOTAL</td>
+                                        <td class="text-center" style="color:#005F8C"><b>100.00%</b></td>
+                                        <td class="fondo-petroleo texto-blanco text-center">TOTAL</td>
+                                        <td class="fondo-petroleo texto-blanco text-center">{{ $morisidad['total_count'] }}</td>
+                                        <td colspan="2" class="fondo-petroleo texto-blanco text-center">TOTAL</td>
                                         <td></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['total_capital'], 2) }}</b></td>
-                                        <td colspan="2" style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;"><b>{{ number_format($morisidad['total_interes'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['total_total'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td style="background-color:yellow;color:red;"><b>{{ number_format($morisidad['total_saldo'], 2) }}</b></td>
-                                        <td colspan="7" style="background-color:yellow;"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['total_capital'], 2) }}</b></td>
+                                        <td colspan="2" class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo"><b>{{ number_format($morisidad['total_interes'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['total_total'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="fondo-amarillo texto-rojo"><b>{{ number_format($morisidad['total_saldo'], 2) }}</b></td>
+                                        <td colspan="7" class="fondo-amarillo"></td>
                                     </tr>
                                 </tfoot>
                             @endif

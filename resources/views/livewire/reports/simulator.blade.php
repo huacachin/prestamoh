@@ -39,7 +39,7 @@
      x-on:simulacion-nueva.window="cerrarTodas()">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">SIMULACRO DE CREDITO</h4>
+            <h4 class="main-title title-modules texto-rojo">SIMULACRO DE CREDITO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -65,23 +65,20 @@
                         <div class="row g-2 align-items-end mb-3">
                             <div class="col-12 col-md-5 col-lg">
                                 <label class="form-label mb-1"><b>Nombre</b></label>
-                                <input type="text" name="nombre" autocomplete="name" class="form-control"
-                                       wire:model="nombre" placeholder="Nombres"
-                                       style="background-color: yellow; font-weight: 600;">
+                                <input type="text" name="nombre" autocomplete="name" class="form-control fondo-amarillo fw-semibold"
+                                       wire:model="nombre" placeholder="Nombres">
                                 @error('nombre') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
                             <div class="col-6 col-md-4 col-lg-3">
                                 <label class="form-label mb-1"><b>Capital</b></label>
-                                <input type="number" step="0.01" min="1" name="capital" autocomplete="off" class="form-control"
-                                       wire:model="capital" placeholder="Capital"
-                                       style="background-color: yellow; font-weight: 600;">
+                                <input type="number" step="0.01" min="1" name="capital" autocomplete="off" class="form-control fondo-amarillo fw-semibold"
+                                       wire:model="capital" placeholder="Capital">
                                 @error('capital') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
                             <div class="col-6 col-md-3 col-lg-2">
                                 <label class="form-label mb-1"><b>%</b></label>
-                                <input type="number" step="0.01" min="0" name="interes" autocomplete="off" class="form-control"
-                                       wire:model="interes" placeholder="%"
-                                       style="background-color: yellow; font-weight: 600;">
+                                <input type="number" step="0.01" min="0" name="interes" autocomplete="off" class="form-control fondo-amarillo fw-semibold"
+                                       wire:model="interes" placeholder="%">
                                 @error('interes') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
                             <div class="col-12 col-lg-auto">
@@ -111,7 +108,7 @@
                                 <div class="col-md-4"><b>Nombre:</b> {{ $nombre ?: '-' }}</div>
                                 <div class="col-md-4"><b>Importe:</b> S/ {{ number_format((float)$capital, 2) }}</div>
                                 <div class="col-md-4"><b>Interés:</b> {{ $interes }}%
-                                    <button type="button" class="btn btn-xs btn-outline-secondary ms-2" style="padding: 2px 8px; font-size: 10px;"
+                                    <button type="button" class="btn btn-xs btn-outline-secondary ms-2 relleno-2-8 letra-10"
                                             x-show="ventanas.length > 0" x-cloak @click="cerrarTodas()">
                                         <i class="ti ti-x"></i> Cerrar ventanas (<span x-text="ventanas.length"></span>)
                                     </button>
@@ -123,7 +120,7 @@
                                  cabían: o se partían los números o había que deslizar cada tabla de costado—. Cada año
                                  (bloque de 12) es una rejilla de casillas de mes iguales, y cuántas van por fila sale del
                                  ancho que hay de verdad: 12 donde caben (la pantalla de siempre), si no 6, 4, 3 o 2. --}}
-                            <h5 style="color:red; text-align:center;"><b>INTERES MENSUAL</b></h5>
+                            <h5 class="texto-rojo text-center"><b>INTERES MENSUAL</b></h5>
 
                             @foreach($bloques as $bloque)
                                 @php [$from, $to] = $bloque; @endphp
@@ -151,7 +148,7 @@
                             @endforeach
 
                             {{-- INTERES SEMANAL --}}
-                            <h5 style="color:red; text-align:center; margin-top:20px;"><b>INTERES SEMANAL</b></h5>
+                            <h5 class="texto-rojo text-center" style="margin-top:20px"><b>INTERES SEMANAL</b></h5>
 
                             @foreach($bloques as $bloque)
                                 @php [$from, $to] = $bloque; @endphp
@@ -188,35 +185,34 @@
             <template x-for="v in ventanas" :key="v.id">
                 <div x-data="ventanaLibre({ x: v.x, y: v.y, w: 440 })" class="card shadow sim-ventana"
                      :style="{ zIndex: v.z }" x-on:pointerdown="alFrente(v)">
-                    <div class="card-header d-flex justify-content-between align-items-center py-2 sim-ventana-cabecera"
-                         style="background:#009bdc; color:#fff;"
+                    <div class="card-header d-flex justify-content-between align-items-center py-2 sim-ventana-cabecera fondo-celeste texto-blanco"
                          x-on:pointerdown="iniciarArrastre($event)" x-on:pointermove="arrastrar($event)"
                          x-on:pointerup="soltar($event)" x-on:pointercancel="soltar($event)">
                         {{-- 04/12 (Antony): el título destaca el capital simulado y el plazo. --}}
-                        <b style="font-size:13px;">Capital <span style="font-size:15px;">S/ <span x-text="fmt(v.capital)"></span></span> · <span x-text="v.meses"></span> <span x-text="v.meses === 1 ? 'mes' : 'meses'"></span></b>
-                        <a href="#" x-on:click.prevent="cerrar(v.id)" title="Cerrar (Esc cierra la de arriba)" style="color:#fff; text-decoration:none; font-size:20px; line-height:1;">&times;</a>
+                        <b class="letra-13">Capital <span style="font-size:15px;">S/ <span x-text="fmt(v.capital)"></span></span> · <span x-text="v.meses"></span> <span x-text="v.meses === 1 ? 'mes' : 'meses'"></span></b>
+                        <a href="#" x-on:click.prevent="cerrar(v.id)" title="Cerrar (Esc cierra la de arriba)" class="texto-blanco text-decoration-none lh-1" style="font-size:20px">&times;</a>
                     </div>
                     <div class="card-body p-2">
-                        <table class="table table-bordered table-sm mb-0 text-center sim-table" style="font-size:12px;">
+                        <table class="table table-bordered table-sm mb-0 text-center sim-table letra-12">
                             <thead>
                                 <tr>
-                                    <th colspan="2" style="background:#009bdc;color:#fff;">MENSUAL</th>
-                                    <th colspan="2" style="background:#999191;color:#fff;">SEMANAL</th>
-                                    <th colspan="2" style="background:#009bdc;color:#fff;">DIARIO</th>
+                                    <th colspan="2" class="fondo-celeste texto-blanco">MENSUAL</th>
+                                    <th colspan="2" class="fondo-gris-topo texto-blanco">SEMANAL</th>
+                                    <th colspan="2" class="fondo-celeste texto-blanco">DIARIO</th>
                                 </tr>
                                 <tr>
-                                    <th style="background:#009bdc;color:#fff;">Nº</th><th style="background:#009bdc;color:#fff;">S/</th>
-                                    <th style="background:#999191;color:#fff;">Nº</th><th style="background:#999191;color:#fff;">S/</th>
-                                    <th style="background:#009bdc;color:#fff;">Nº</th><th style="background:#009bdc;color:#fff;">S/</th>
+                                    <th class="fondo-celeste texto-blanco">Nº</th><th class="fondo-celeste texto-blanco">S/</th>
+                                    <th class="fondo-gris-topo texto-blanco">Nº</th><th class="fondo-gris-topo texto-blanco">S/</th>
+                                    <th class="fondo-celeste texto-blanco">Nº</th><th class="fondo-celeste texto-blanco">S/</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><b style="color:red;" x-text="v.meses"></b></td>
+                                    <td><b class="texto-rojo" x-text="v.meses"></b></td>
                                     <td><b x-text="fmt(v.monto)"></b></td>
-                                    <td><b style="color:red;" x-text="4*v.meses"></b></td>
+                                    <td><b class="texto-rojo" x-text="4*v.meses"></b></td>
                                     <td><b x-text="fmt(v.semanal)"></b></td>
-                                    <td><b style="color:red;" x-text="4*v.meses*6"></b></td>
+                                    <td><b class="texto-rojo" x-text="4*v.meses*6"></b></td>
                                     <td><b x-text="fmt(v.diario)"></b></td>
                                 </tr>
                                 {{-- 04/12: cada total es la cuota que se ve por el número de cuotas (lo que cobra el cajero). --}}
@@ -229,7 +225,7 @@
                                 <tr>
                                     @foreach(['mensual', 'semanal', 'diario'] as $tipo)
                                         <td colspan="2">
-                                            <button type="button" class="btn btn-xs btn-outline-primary copiar-cuotas" style="padding: 2px 8px; font-size: 10px;"
+                                            <button type="button" class="btn btn-xs btn-outline-primary copiar-cuotas relleno-2-8 letra-10"
                                                     x-on:click="copiar(v, '{{ $tipo }}')" :title="cuotas(v, '{{ $tipo }}')">
                                                 <i class="ti" :class="copiado === v.id + ':{{ $tipo }}' ? 'ti-check' : 'ti-copy'"></i>
                                                 <span x-text="copiado === v.id + ':{{ $tipo }}' ? 'Copiado' : 'Copiar'"></span>

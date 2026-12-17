@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE ESTADISTICO DE CREDITO MENSUAL - SEMANAL - DIARIO - DEL MES SIGUIENTE</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE ESTADISTICO DE CREDITO MENSUAL - SEMANAL - DIARIO - DEL MES SIGUIENTE</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -84,13 +84,13 @@
 
                     {{-- TABLA DIARIA del mes seleccionado. 11/12 (responsive), en las dos tablas: la Fecha queda fija al
                          desplazar (tabla-fija-1); la 2.ª fila de la cabecera (Cap./Int.) no se fija. --}}
-                    <div id="tabla-cred-1" class="table-responsive" style="max-height: 650px; overflow:auto;">
+                    <div id="tabla-cred-1" class="table-responsive alto-max-650 overflow-auto">
                         <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
                                     <th rowspan="2" class="text-center align-middle">Fecha</th>
-                                    <th rowspan="2" class="text-center align-middle" style="white-space: normal; padding: 4px 12px;">Ingresos<br>Créditos</th>
-                                    <th rowspan="2" class="text-center align-middle" style="white-space: normal; padding: 4px 12px;">Egresos<br>Capital</th>
+                                    <th rowspan="2" class="text-center align-middle linea-libre relleno-4-12">Ingresos<br>Créditos</th>
+                                    <th rowspan="2" class="text-center align-middle linea-libre relleno-4-12">Egresos<br>Capital</th>
                                     @foreach($dailyRates as $rate)
                                         <th colspan="2" class="text-center">{{ $rate }}%</th>
                                     @endforeach
@@ -116,25 +116,25 @@
                                                 $cell = $row['rates'][(string) $rate];
                                             @endphp
                                             <td class="text-end">{{ $cell['cap'] != 0 ? rtrim(rtrim(number_format($cell['cap'], 2, '.', ''), '0'), '.') : '' }}</td>
-                                            <td class="text-end" style="color:red; font-weight:bold;">
+                                            <td class="text-end texto-rojo fw-bold">
                                                 {{ $cell['int'] != 0 ? number_format($cell['int'], 2) : '' }}
                                             </td>
                                         @endforeach
-                                        <td class="text-end" style="color:red; font-weight:bold;">
+                                        <td class="text-end texto-rojo fw-bold">
                                             {{ number_format($row['total_int'], 2) }}
                                         </td>
                                     </tr>
                                 @endforeach
                                 {{-- Totales --}}
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td>Total</td>
                                     <td class="text-end">{{ number_format($dailyTotals['ingresos'], 2) }}</td>
                                     <td class="text-end">{{ number_format($dailyTotals['egresos'], 2) }}</td>
                                     @foreach($dailyRates as $rate)
                                         <td class="text-end">{{ number_format($dailyTotals['rates_cap'][(string) $rate], 2) }}</td>
-                                        <td class="text-end" style="color:red; font-weight:bold;">{{ number_format($dailyTotals['rates_int'][(string) $rate], 2) }}</td>
+                                        <td class="text-end texto-rojo fw-bold">{{ number_format($dailyTotals['rates_int'][(string) $rate], 2) }}</td>
                                     @endforeach
-                                    <td class="text-end" style="color:red; font-weight:bold;">{{ number_format($dailyTotals['total_inter'], 2) }}</td>
+                                    <td class="text-end texto-rojo fw-bold">{{ number_format($dailyTotals['total_inter'], 2) }}</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -143,13 +143,13 @@
                     <br>
 
                     {{-- TABLA MENSUAL del año --}}
-                    <div class="table-responsive" style="max-height: 650px; overflow:auto;">
+                    <div class="table-responsive alto-max-650 overflow-auto">
                         <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
                                     <th rowspan="2" class="text-center align-middle">Fecha</th>
-                                    <th rowspan="2" class="text-center align-middle" style="white-space: normal; padding: 4px 12px;">Ingresos<br>Créditos</th>
-                                    <th rowspan="2" class="text-center align-middle" style="white-space: normal; padding: 4px 12px;">Egresos<br>Capital</th>
+                                    <th rowspan="2" class="text-center align-middle linea-libre relleno-4-12">Ingresos<br>Créditos</th>
+                                    <th rowspan="2" class="text-center align-middle linea-libre relleno-4-12">Egresos<br>Capital</th>
                                     @foreach($monthlyRates as $rate)
                                         <th colspan="2" class="text-center">{{ $rate }}%</th>
                                     @endforeach
@@ -173,24 +173,24 @@
                                                 $cell = $row['rates'][(string) $rate];
                                             @endphp
                                             <td class="text-end">{{ $cell['cap'] != 0 ? rtrim(rtrim(number_format($cell['cap'], 2, '.', ''), '0'), '.') : '' }}</td>
-                                            <td class="text-end" style="color:red; font-weight:bold;">
+                                            <td class="text-end texto-rojo fw-bold">
                                                 {{ $cell['int'] != 0 ? number_format($cell['int'], 2) : '' }}
                                             </td>
                                         @endforeach
-                                        <td class="text-end" style="color:red; font-weight:bold;">
+                                        <td class="text-end texto-rojo fw-bold">
                                             {{ number_format($row['total_int'], 2) }}
                                         </td>
                                     </tr>
                                 @endforeach
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td>Total</td>
                                     <td class="text-end">{{ number_format($monthlyTotals['ingresos'], 2) }}</td>
                                     <td class="text-end">{{ number_format($monthlyTotals['egresos'], 2) }}</td>
                                     @foreach($monthlyRates as $rate)
                                         <td class="text-end">{{ number_format($monthlyTotals['rates_cap'][(string) $rate], 2) }}</td>
-                                        <td class="text-end" style="color:red; font-weight:bold;">{{ number_format($monthlyTotals['rates_int'][(string) $rate], 2) }}</td>
+                                        <td class="text-end texto-rojo fw-bold">{{ number_format($monthlyTotals['rates_int'][(string) $rate], 2) }}</td>
                                     @endforeach
-                                    <td class="text-end" style="color:red; font-weight:bold;">{{ number_format($monthlyTotals['total_inter'], 2) }}</td>
+                                    <td class="text-end texto-rojo fw-bold">{{ number_format($monthlyTotals['total_inter'], 2) }}</td>
                                 </tr>
                             </tbody>
                         </table>

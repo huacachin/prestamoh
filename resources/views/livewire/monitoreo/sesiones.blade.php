@@ -56,7 +56,7 @@
 
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">MONITOREO</h4>
+            <h4 class="main-title title-modules texto-rojo">MONITOREO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -156,7 +156,7 @@
                     {{ $iniciales }}
                     <span class="mon-punto {{ $enLinea ? 'activa' : '' }}"></span>
                 </div>
-                <div class="flex-grow-1" style="min-width:0;">
+                <div class="flex-grow-1 ancho-min-0">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="mon-nombre">{{ $u->username }}</span>
                         @if($b['rol'])<span class="mon-chip">{{ ucfirst($b['rol']) }}</span>@endif

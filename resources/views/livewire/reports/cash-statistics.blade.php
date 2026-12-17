@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE ESTADISTICO DE CAJA M.A.</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE ESTADISTICO DE CAJA M.A.</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -58,7 +58,7 @@
                         {{-- TABLA PRINCIPAL. 11/12 (responsive), en las tres tablas: la primera columna (Fecha, Mes, Año)
                              queda fija al desplazar (tabla-fija-1); las filas 2.ª a 5.ª de la cabecera empiezan en otra columna
                              por el rowspan y no se fijan. --}}
-                        <div id="tabla-mensual" class="table-responsive" style="max-height: 70vh; overflow: auto;">
+                        <div id="tabla-mensual" class="table-responsive alto-max-70vh overflow-auto">
                             <style>
                                 /* Domingos en rosado sobre las CELDAS: la cebra de Bootstrap pinta los <td>
                                    (box-shadow con --bs-table-bg-type), así que el fondo puesto en el <tr>
@@ -72,7 +72,7 @@
                                 .caja-estadistica-dias > tbody > tr.fila-domingo:hover > td { background-color: #CCFF66 !important; }
                             </style>
                             <table class="table table-bordered table-striped table-hover table-nowrap caja-estadistica-dias tabla-fija-1">
-                                <thead class="bg-primary text-center" style="position: sticky; top: 0; z-index: 2;">
+                                <thead class="bg-primary text-center position-sticky top-0 z-2">
                                     <tr>
                                         <th rowspan="5" class="align-middle">Fecha</th>
                                         <th rowspan="5" class="align-middle">Capital T.</th>
@@ -137,10 +137,10 @@
                                         <td class="text-end">{{ number_format($r['diario_s'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['diario_mora'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['excedente'], 2) }}</td>
-                                        <td class="text-end" style="color:red;">{{ number_format($r['total_credito'], 2) }}</td>
+                                        <td class="text-end texto-rojo">{{ number_format($r['total_credito'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['otros_ing'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['otros_egr'], 2) }}</td>
-                                        <td class="text-end" style="color:red;">{{ number_format($r['utilidad_caja3'], 2) }}</td>
+                                        <td class="text-end texto-rojo">{{ number_format($r['utilidad_caja3'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['ing_fijos'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['ing_otros'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['ing_total'], 2) }}</td>
@@ -151,8 +151,8 @@
                                 @endforeach
                                 </tbody>
                                 <tfoot>
-                                    <tr style="background-color:#ffffff;">
-                                        <td style="color:#000;"><b>Total</b></td>
+                                    <tr class="fondo-blanco">
+                                        <td class="texto-negro"><b>Total</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['capital_t'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['capital_cobrado'], 2) }}</b></td>
                                         <td class="text-center"><b>{{ $totals['mensual_n'] }}</b></td>
@@ -165,10 +165,10 @@
                                         <td class="text-end"><b>{{ number_format($totals['diario_s'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['diario_mora'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['excedente'], 2) }}</b></td>
-                                        <td class="text-end" style="color:red;"><b>{{ number_format($totals['total_credito'], 2) }}</b></td>
+                                        <td class="text-end texto-rojo"><b>{{ number_format($totals['total_credito'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['otros_ing'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['otros_egr'], 2) }}</b></td>
-                                        <td class="text-end" style="color:red;"><b>{{ number_format($totals['utilidad_caja3'], 2) }}</b></td>
+                                        <td class="text-end texto-rojo"><b>{{ number_format($totals['utilidad_caja3'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['ing_fijos'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['ing_otros'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($totals['ing_total'], 2) }}</b></td>
@@ -181,10 +181,10 @@
                         </div>
 
                         {{-- TABLA 4: RESUMEN MENSUAL (Enero..mes seleccionado) --}}
-                        <h6 class="mt-4 mb-2 fw-bold" style="color:red;">RESUMEN MENSUAL ({{ $year }})</h6>
+                        <h6 class="mt-4 mb-2 fw-bold texto-rojo">RESUMEN MENSUAL ({{ $year }})</h6>
                         <div class="table-responsive">
                             <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
-                                <thead class="bg-primary text-center" style="position: sticky; top: 0;">
+                                <thead class="bg-primary text-center position-sticky top-0">
                                     <tr>
                                         <th rowspan="5" class="align-middle">Mes</th>
                                         <th rowspan="5" class="align-middle">Capital T.</th>
@@ -241,14 +241,14 @@
                                         <td class="text-end">{{ number_format($r['diario'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['mora4'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['excedente'], 2) }}</td>
-                                        <td class="text-end" style="color:red;">{{ number_format($r['total'], 2) }}</td>
+                                        <td class="text-end texto-rojo">{{ number_format($r['total'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['otros2'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['egresov'], 2) }}</td>
-                                        <td class="text-end" style="color:red;">
+                                        <td class="text-end texto-rojo">
                                             {{-- Homólogo del legacy: Utilidad2 linkea al Reporte General
                                                  Caja 3 del mes (reporte2a3.php). --}}
                                             <a href="{{ route('reports.cash-general-3', ['mes' => str_pad($r['idmes'], 2, '0', STR_PAD_LEFT), 'anio' => $year]) }}"
-                                               target="_blank" style="color:red;">{{ number_format($r['utilidad2'], 2) }}</a>
+                                               target="_blank" class="texto-rojo">{{ number_format($r['utilidad2'], 2) }}</a>
                                         </td>
                                         <td class="text-end">{{ number_format($r['fijoi'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['otrosi'], 2) }}</td>
@@ -260,7 +260,7 @@
                                 @endforeach
                                 </tbody>
                                 <tfoot>
-                                    <tr style="background-color:#ffffff;">
+                                    <tr class="fondo-blanco">
                                         <td><b>Total</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['capineto_sum'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['capital'], 2) }}</b></td>
@@ -274,10 +274,10 @@
                                         <td class="text-end"><b>{{ number_format($monthTotals['diario'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['mora4'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['excedente'], 2) }}</b></td>
-                                        <td class="text-end" style="color:red;"><b>{{ number_format($monthTotals['total'], 2) }}</b></td>
+                                        <td class="text-end texto-rojo"><b>{{ number_format($monthTotals['total'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['otros2'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['egresov'], 2) }}</b></td>
-                                        <td class="text-end" style="color:red;"><b>{{ number_format($monthTotals['utilidad2'], 2) }}</b></td>
+                                        <td class="text-end texto-rojo"><b>{{ number_format($monthTotals['utilidad2'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['fijoi'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['otrosi'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['fijoi'] + $monthTotals['otrosi'], 2) }}</b></td>
@@ -285,7 +285,7 @@
                                         <td class="text-end"><b>{{ number_format($monthTotals['otrose'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($monthTotals['fijoe'] + $monthTotals['otrose'], 2) }}</b></td>
                                     </tr>
-                                    <tr style="background-color:#f0f0f0;">
+                                    <tr class="fondo-gris">
                                         <td><b>Promedio</b></td>
                                         <td class="text-end">{{ number_format($monthTotals['capineto_sum'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format($monthTotals['capital'] / $monthsCount, 2) }}</td>
@@ -299,10 +299,10 @@
                                         <td class="text-end">{{ number_format($monthTotals['diario'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format($monthTotals['mora4'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format($monthTotals['excedente'] / $monthsCount, 2) }}</td>
-                                        <td class="text-end" style="color:red;">{{ number_format($monthTotals['total'] / $monthsCount, 2) }}</td>
+                                        <td class="text-end texto-rojo">{{ number_format($monthTotals['total'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format($monthTotals['otros2'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format($monthTotals['egresov'] / $monthsCount, 2) }}</td>
-                                        <td class="text-end" style="color:red;">{{ number_format($monthTotals['utilidad2'] / $monthsCount, 2) }}</td>
+                                        <td class="text-end texto-rojo">{{ number_format($monthTotals['utilidad2'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format($monthTotals['fijoi'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format($monthTotals['otrosi'] / $monthsCount, 2) }}</td>
                                         <td class="text-end">{{ number_format(($monthTotals['fijoi'] + $monthTotals['otrosi']) / $monthsCount, 2) }}</td>
@@ -315,10 +315,10 @@
                         </div>
 
                         {{-- TABLA: RESUMEN ANUAL --}}
-                        <h6 class="mt-4 mb-2 fw-bold" style="color:red;">RESUMEN ANUAL</h6>
+                        <h6 class="mt-4 mb-2 fw-bold texto-rojo">RESUMEN ANUAL</h6>
                         <div class="table-responsive">
                             <table class="table table-bordered table-striped table-hover table-nowrap tabla-fija-1">
-                                <thead class="bg-primary text-center" style="position: sticky; top: 0;">
+                                <thead class="bg-primary text-center position-sticky top-0">
                                     <tr>
                                         <th rowspan="5" class="align-middle">Año</th>
                                         <th rowspan="5" class="align-middle">Capital T.</th>
@@ -372,10 +372,10 @@
                                         <td class="text-end">{{ number_format($r['diario'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['mora4'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['excedente'], 2) }}</td>
-                                        <td class="text-end" style="color:red;">{{ number_format($r['total'], 2) }}</td>
+                                        <td class="text-end texto-rojo">{{ number_format($r['total'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['otros2'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['egresov'], 2) }}</td>
-                                        <td class="text-end" style="color:red;">{{ number_format($r['utilidad2'], 2) }}</td>
+                                        <td class="text-end texto-rojo">{{ number_format($r['utilidad2'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['fijoi'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['otrosi'], 2) }}</td>
                                         <td class="text-end">{{ number_format($r['ingT'], 2) }}</td>
@@ -386,7 +386,7 @@
                                 @endforeach
                                 </tbody>
                                 <tfoot>
-                                    <tr style="background-color:#ffffff;">
+                                    <tr class="fondo-blanco">
                                         <td><b>Total</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['capineto'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['capital'], 2) }}</b></td>
@@ -400,10 +400,10 @@
                                         <td class="text-end"><b>{{ number_format($yearTotals['diario'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['mora4'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['excedente'], 2) }}</b></td>
-                                        <td class="text-end" style="color:red;"><b>{{ number_format($yearTotals['total'], 2) }}</b></td>
+                                        <td class="text-end texto-rojo"><b>{{ number_format($yearTotals['total'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['otros2'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['egresov'], 2) }}</b></td>
-                                        <td class="text-end" style="color:red;"><b>{{ number_format($yearTotals['utilidad2'], 2) }}</b></td>
+                                        <td class="text-end texto-rojo"><b>{{ number_format($yearTotals['utilidad2'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['fijoi'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['otrosi'], 2) }}</b></td>
                                         <td class="text-end"><b>{{ number_format($yearTotals['fijoi'] + $yearTotals['otrosi'], 2) }}</b></td>

@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">CONCEPTOS FIJOS</h4>
+            <h4 class="main-title title-modules texto-rojo">CONCEPTOS FIJOS</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -62,17 +62,17 @@
                     {{-- Tabla. 11/12/2026 (responsive): una sola versión. En celular la misma tabla se ve como tarjetas
                          (.tabla-tarjetas); antes había un bloque de tarjetas aparte (d-md-none) con los mismos datos. --}}
                     <div class="table-responsive">
-                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas" style="font-size: 11px;">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas letra-11">
                             <thead class="bg-primary">
                                 <tr>
-                                    <th class="text-center" width="40">Estado</th>
-                                    <th class="text-center" width="50">N°</th>
-                                    <th class="text-center" width="80">Código</th>
+                                    <th class="text-center ancho-40">Estado</th>
+                                    <th class="text-center ancho-50">N°</th>
+                                    <th class="text-center ancho-80">Código</th>
                                     <th>Nombre</th>
-                                    <th class="text-center" width="100">Tipo</th>
-                                    <th class="text-end" width="80">ING. S/</th>
-                                    <th class="text-end" width="80">EGR. S/</th>
-                                    <th class="text-center" width="100">Opciones</th>
+                                    <th class="text-center ancho-100">Tipo</th>
+                                    <th class="text-end ancho-80">ING. S/</th>
+                                    <th class="text-end ancho-80">EGR. S/</th>
+                                    <th class="text-center ancho-100">Opciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -99,7 +99,7 @@
                                     </td>
                                     <td class="text-center" data-label="Código">
                                         @can('configuracion.conceptos')
-                                            <a href="{{ route('settings.concepts.edit', $concept->id) }}" style="color: black;">
+                                            <a href="{{ route('settings.concepts.edit', $concept->id) }}" class="texto-negro">
                                                 {{ $concept->code }}
                                             </a>
                                         @else
@@ -109,9 +109,9 @@
                                     <td class="celda-titulo">{{ $concept->name }}</td>
                                     <td class="text-center" data-label="Tipo">
                                         @if($isIngreso)
-                                            <b style="color: black;">INGRESO</b>
+                                            <b class="texto-negro">INGRESO</b>
                                         @else
-                                            <span style="color: red;">EGRESO</span>
+                                            <span class="texto-rojo">EGRESO</span>
                                         @endif
                                     </td>
                                     <td class="text-end" data-label="ING. S/">{{ number_format($concept->factor_ingreso, 2) }}</td>
@@ -119,7 +119,7 @@
                                     <td class="text-center celda-acciones">
                                         @can('configuracion.conceptos')
                                             <a href="{{ route('settings.concepts.edit', $concept->id) }}"
-                                               class="btn btn-xs btn-success" style="padding: 2px 8px; font-size: 10px;">
+                                               class="btn btn-xs btn-success relleno-2-8 letra-10">
                                                 Editar
                                             </a>
                                         @endcan

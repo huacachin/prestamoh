@@ -3,7 +3,7 @@
      x-on:monto-usado.window="const el = document.getElementById('monto-a-pagar'); if (!el) return; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); const tarjeta = el.closest('.saldo-kpi'); tarjeta.classList.remove('saldo-resaltado'); void tarjeta.offsetWidth; tarjeta.classList.add('saldo-resaltado'); setTimeout(() => tarjeta.classList.remove('saldo-resaltado'), 2600)">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">PAGO DE CRÉDITO MASIVO</h4>
+            <h4 class="main-title title-modules texto-rojo">PAGO DE CRÉDITO MASIVO</h4>
         </div>
         {{-- 04/12 (Antony, pestaña Préstamos: "en el enlace de cobrar también debería haber un regresar porque se
              pierde"): "Regresar" también arriba, a la vista al entrar, como en el cronograma. Va al mismo sitio que
@@ -122,9 +122,9 @@
                          VISUAL MÁS BAJO de la pantalla: son datos de contexto, no
                          cifras de acción. Sin borde de color ni número grande —
                          etiqueta pequeña arriba y valor sobrio debajo. --}}
-                    <h6 class="mb-1" style="color:red;">Datos del Crédito</h6>
+                    <h6 class="mb-1 texto-rojo">Datos del Crédito</h6>
                     <div class="dato-band">
-                        <div class="dato" style="grid-column: span 2;">
+                        <div class="dato columna-doble">
                             <div class="dato-top">Expediente</div>
                             <div class="dato-val">{{ $credit->client?->expediente }}</div>
                         </div>
@@ -132,7 +132,7 @@
                             <div class="dato-top">Cliente</div>
                             <div class="dato-val">{{ $credit->id }}-{{ $credit->client?->fullName() }}</div>
                         </div>
-                        <div class="dato" style="grid-column: span 2;">
+                        <div class="dato columna-doble">
                             <div class="dato-top">DNI</div>
                             <div class="dato-val">{{ $credit->client?->documento }}</div>
                         </div>
@@ -145,7 +145,7 @@
                             <div class="dato-val">{{ $credit->moneda ?: 'Soles' }}</div>
                         </div>
 
-                        <div class="dato" style="grid-column: span 2;">
+                        <div class="dato columna-doble">
                             <div class="dato-top">Capital</div>
                             <div class="dato-val">{{ number_format($c['importe'], 2) }}</div>
                         </div>
@@ -153,11 +153,11 @@
                             <div class="dato-top">Int. %</div>
                             <div class="dato-val">{{ number_format($c['interes_pct'], 0) }}</div>
                         </div>
-                        <div class="dato" style="grid-column: span 2;">
+                        <div class="dato columna-doble">
                             <div class="dato-top">Interés</div>
                             <div class="dato-val">{{ number_format($c['interes_total'], 2) }}</div>
                         </div>
-                        <div class="dato" style="grid-column: span 2;">
+                        <div class="dato columna-doble">
                             <div class="dato-top">Total</div>
                             <div class="dato-val fw-bold">{{ number_format($c['total_credito'], 2) }}</div>
                         </div>
@@ -165,11 +165,11 @@
                             <div class="dato-top">Mor. %</div>
                             <div class="dato-val">{{ \App\Models\Credit::TASA_MORA_PCT }}%</div>
                         </div>
-                        <div class="dato" style="grid-column: span 2;">
+                        <div class="dato columna-doble">
                             <div class="dato-top">Pago x día</div>
                             <div class="dato-val text-danger">{{ number_format($c['mora_rate'], 2) }}</div>
                         </div>
-                        <div class="dato" style="grid-column: span 2;">
+                        <div class="dato columna-doble">
                             <div class="dato-top">Vencimiento</div>
                             <div class="dato-val">{{ $c['fecha_venc'] }}</div>
                         </div>
@@ -181,7 +181,7 @@
                          acumulada, rojo la vigente) pero como tinte suave y cifra
                          mediana, para que "Registrar Pago" siga mandando. Antes eran
                          barras saturadas que le ganaban a los saldos. --}}
-                    <h6 class="mb-1 mt-3" style="color:red;">Atraso</h6>
+                    <h6 class="mb-1 mt-3 texto-rojo">Atraso</h6>
                     @php
                         // Mora acumulada de cuotas ya pagadas: igual al total de la columna
                         // Mora Exon. del cronograma. Solo entra en el cobro con "Cobrar mora
@@ -241,7 +241,7 @@
                             </div>
                             @if($cancel && $quitarMora)
                                 {{-- Condonada por el switch: manda sobre el campo (editable o no) --}}
-                                <div class="atraso-val" style="text-decoration: line-through;"
+                                <div class="atraso-val text-decoration-line-through"
                                      title="Mora exonerada al cancelar (switch Exonerar mora)">0.00</div>
                                 <div class="atraso-pie">exonerada</div>
                             @elseif($puedeMora)
@@ -272,7 +272,7 @@
                                     $acumTexto = 'Se cobra la mora acumulada de '.($acumElegida->count() === 1 ? 'la cuota ' : 'las cuotas ')
                                         .\App\Support\RangoCuotas::texto($acumElegida->keys()->all()).': S/ '.number_format($acumElegida->sum(), 2);
                                 @endphp
-                                <span class="fw-semibold" style="color:#b8860b;"><i class="ti ti-check"></i> {{ $acumTexto }}</span>
+                                <span class="fw-semibold texto-ocre"><i class="ti ti-check"></i> {{ $acumTexto }}</span>
                                 <button type="button" class="btn btn-sm btn-link p-0" wire:click.prevent="abrirMoraAcumulada">Cambiar</button>
                                 <button type="button" class="btn btn-sm btn-link p-0 text-danger" wire:click="quitarMoraAcumulada">Quitar</button>
                                 {{-- 20/11 (Antony, 29404): sin Monto a Pagar se cobra SOLO la acumulada;
@@ -323,7 +323,7 @@
                     {{-- ── Registrar Pago ──
                          (El legacy tenía "Mora ¿?" para la mora extra al sobrepagar; aquí el
                          sobrepago está bloqueado —Monto ≤ Saldo— y la mora va en Total Mora.) --}}
-                    <h6 class="mb-1 mt-3" style="color:red;">Registrar Pago</h6>
+                    <h6 class="mb-1 mt-3 texto-rojo">Registrar Pago</h6>
                     <div class="row g-2">
                         {{-- Los dos saldos NO son campos: son las cifras que el cajero
                              tiene que leer de un vistazo. Van como tarjetas KPI, el
@@ -412,7 +412,7 @@
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" role="switch"
                                    wire:model.live="ckmora" id="ckmora">
-                            <label class="form-check-label fw-semibold ms-1" for="ckmora" style="color:red;">
+                            <label class="form-check-label fw-semibold ms-1 texto-rojo" for="ckmora">
                                 Reserva Mora
                             </label>
                         </div>
@@ -439,7 +439,7 @@
                                  mismo flag que "Cancelar hasta la última cuota" de la tarjeta. --}}
                             <input class="form-check-input" type="checkbox" role="switch"
                                    wire:model.live="cancelUltimaCuota" id="interesCompleto">
-                            <label class="form-check-label fw-semibold ms-1" for="interesCompleto" style="color:#b8860b;">
+                            <label class="form-check-label fw-semibold ms-1 texto-ocre" for="interesCompleto">
                                 Interés completo
                                 <small class="text-muted">(al cancelar cobra todo el cronograma: {{ number_format($cancelarTodo, 2) }})</small>
                             </label>
@@ -447,7 +447,7 @@
                     </div>
 
                     {{-- ── Método de pago ── --}}
-                    <h6 class="mb-1 mt-3" style="color:red;">Método de pago</h6>
+                    <h6 class="mb-1 mt-3 texto-rojo">Método de pago</h6>
                     <div class="btn-group btn-group-sm" role="group" aria-label="Método de pago">
                         <button type="button" wire:click="$set('metodoPago', 'efectivo')"
                                 class="btn {{ $metodoPago === 'efectivo' ? 'btn-dark' : 'btn-outline-dark' }}">
@@ -511,9 +511,9 @@
                                                 <img src="{{ $voucherFoto->temporaryUrl() }}" alt="Voucher"
                                                      style="height:64px; border-radius:8px; border:1px solid #cfe0f5;">
                                                 <button type="button" wire:click="$set('voucherFoto', null)"
-                                                        class="btn btn-sm btn-danger p-0 position-absolute top-0 start-100 translate-middle rounded-circle"
-                                                        style="width:20px; height:20px; line-height:1;" title="Quitar foto">
-                                                    <i class="ti ti-x" style="font-size:12px;"></i>
+                                                        class="btn btn-sm btn-danger p-0 position-absolute top-0 start-100 translate-middle rounded-circle lh-1"
+                                                        style="width:20px; height:20px" title="Quitar foto">
+                                                    <i class="ti ti-x letra-12"></i>
                                                 </button>
                                             </div>
                                             <span class="small text-success"><i class="ti ti-circle-check"></i> Voucher listo — quedará adjunto al egreso</span>
@@ -533,7 +533,7 @@
                                     <span class="small">
                                         <i class="ti ti-circle-check text-primary"></i>
                                         Egreso automático al cobrar:
-                                        <code style="background:#fff; padding:2px 8px; border-radius:5px; border:1px solid #cfe0f5; color:#1d4ed8;">Dep. {{ $depBanco }} {{ $depCuenta === 'Otra' ? ($depCuentaOtra ?: '…') : $depCuenta }} {{ $credit->client?->fullName() }} ({{ $depCanal }}){{ $depFecha !== '' && $depFecha !== $fecpag ? ' '.\Carbon\Carbon::parse($depFecha)->format('d/m') : '' }}</code>
+                                        <code class="fondo-blanco relleno-2-8" style="border-radius:5px; border:1px solid #cfe0f5; color:#1d4ed8">Dep. {{ $depBanco }} {{ $depCuenta === 'Otra' ? ($depCuentaOtra ?: '…') : $depCuenta }} {{ $credit->client?->fullName() }} ({{ $depCanal }}){{ $depFecha !== '' && $depFecha !== $fecpag ? ' '.\Carbon\Carbon::parse($depFecha)->format('d/m') : '' }}</code>
                                         por el total cobrado.
                                     </span>
                                 </div>
@@ -615,7 +615,7 @@
              (misma regla que el modal de cobro: si se condiciona, el
              backdrop puede quedar huérfano en un morph de Livewire). --}}
         <div class="modal fade" id="cancelarModal" tabindex="-1" aria-hidden="true" wire:ignore.self>
-            <div class="modal-dialog modal-dialog-centered" style="max-width:420px;">
+            <div class="modal-dialog modal-dialog-centered ancho-max-420">
                 <div class="modal-content">
                     <div class="modal-header py-2">
                         <h6 class="modal-title mb-0">
@@ -815,22 +815,22 @@
                             <p class="text-muted mb-0 py-2 text-center">No hay cuotas pendientes.</p>
                         @else
                             {{-- En el celular cada cuota es una tarjeta de dos renglones (tabla-apilable + data-label). --}}
-                            <div style="max-height: 320px; overflow:auto;">
+                            <div class="overflow-auto" style="max-height: 320px">
                                 <table class="table table-sm table-striped mb-0 align-middle tabla-apilable tabla-elegir-cuotas">
-                                    <thead style="position: sticky; top: 0; background: var(--bs-body-bg); z-index: 1;">
+                                    <thead class="position-sticky top-0 z-1" style="background: var(--bs-body-bg)">
                                         <tr>
-                                            <th style="width:34px;"></th>
+                                            <th class="ancho-34"></th>
                                             <th class="text-center">Cuota</th>
                                             <th>Vencimiento</th>
                                             <th class="text-end">Saldo</th>
                                             <th class="text-center">Días</th>
                                             <th class="text-end">Mora calc.</th>
-                                            <th class="text-end" style="width:110px;">Mora</th>
+                                            <th class="text-end ancho-110">Mora</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach($moraCuotas as $i => $fila)
-                                            <tr class="{{ $fila['sel'] ? '' : 'opacity-50' }}" style="cursor:pointer;"
+                                            <tr class="{{ $fila['sel'] ? '' : 'opacity-50' }} cursor-mano"
                                                 wire:key="mora-cuota-{{ $fila['num'] }}">
                                                 <td class="text-center celda-check">
                                                     {{-- wire:model (no wire:click): el checkbox debe ser CONTROLADO
@@ -918,15 +918,15 @@
                         @if(count($moraAcumFilas) === 0)
                             <p class="text-muted mb-0 py-2 text-center">No hay mora acumulada por cobrar.</p>
                         @else
-                            <div style="max-height: 320px; overflow:auto;">
+                            <div class="overflow-auto" style="max-height: 320px">
                                 <table class="table table-sm table-striped mb-0 align-middle tabla-apilable tabla-mora-acum">
-                                    <thead style="position: sticky; top: 0; background: var(--bs-body-bg); z-index: 1;">
+                                    <thead class="position-sticky top-0 z-1" style="background: var(--bs-body-bg)">
                                         <tr>
-                                            <th style="width:34px;"></th>
+                                            <th class="ancho-34"></th>
                                             <th class="text-center">Cuota</th>
                                             <th class="text-center">Días de atraso</th>
                                             <th class="text-end">Debe</th>
-                                            <th class="text-end" style="width:110px;">A cobrar</th>
+                                            <th class="text-end ancho-110">A cobrar</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1087,7 +1087,7 @@
                             </div>
 
                             @if($preview['cancela'])
-                                <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small text-center" style="color:#000;">
+                                <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small text-center texto-negro">
                                     <i class="ti ti-alert-triangle"></i> Este cobro <strong>cancela</strong> el crédito.
                                     @if(! empty($preview['cancelacion_hasta']))
                                         <div class="mt-1">Con interés hasta la cuota <strong>{{ $preview['cancelacion_hasta']['cuota'] }}</strong>.</div>
@@ -1105,7 +1105,7 @@
                                 </div>
                             @endif
                             @if(($preview['condonada_vigente'] ?? 0) > 0.001 || ($preview['condonada_acum'] ?? 0) > 0.001)
-                        <div class="alert alert-info d-flex align-items-start gap-2 py-2 mx-3 mt-2 mb-0" style="font-size: 12px;">
+                        <div class="alert alert-info d-flex align-items-start gap-2 py-2 mx-3 mt-2 mb-0 letra-12">
                             <i class="ti ti-eraser f-s-16 mt-1"></i>
                             <div>
                                 <b>Exoneración al cancelar:</b>
@@ -1133,7 +1133,7 @@
                             @endif
                             @if($preview['mora_ajustada'] ?? false)
                                 @php $pd = $preview['mora_ajuste_final'] - $preview['mora_calculada']; @endphp
-                                <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small" style="color:#000;">
+                                <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small texto-negro">
                                     <i class="ti ti-alert-triangle"></i>
                                     <strong>Mora ajustada a mano.</strong>
                                     Calculada S/ {{ number_format($preview['mora_calculada'], 2) }} →
@@ -1207,13 +1207,13 @@
                                  anidar modales de Bootstrap deja backdrops huérfanos. --}}
                             <div x-data="{ det: false }">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
-                                    <div class="small" style="color:#000;">
+                                    <div class="small texto-negro">
                                         <div><b>Si cancela:</b> S/ {{ number_format($sMontoSi, 2) }}{{ $sRecorta ? ' (de S/ '.number_format($sMontoNo, 2).' tecleados)' : '' }}</div>
                                         <div><b>Si lo deja vigente:</b> S/ {{ number_format($sMontoNo, 2) }}{{ $sQuedaNo > 0.001 ? ' · quedan S/ '.number_format($sQuedaNo, 2) : ' · queda pagado' }}</div>
                                         @if($sMorasCobra > 0.001)
-                                            <div style="color:#c0392b;">+ moras S/ {{ number_format($sMorasCobra, 2) }} (ya en el TOTAL)</div>
+                                            <div class="texto-granate">+ moras S/ {{ number_format($sMorasCobra, 2) }} (ya en el TOTAL)</div>
                                         @elseif($sMorasExon > 0.001)
-                                            <div style="color:#6b7280;">Las moras se exoneran</div>
+                                            <div class="texto-gris">Las moras se exoneran</div>
                                         @endif
                                     </div>
                                     <button type="button" class="btn btn-sm btn-link p-0 text-nowrap" style="font-size:.72rem;"
@@ -1226,7 +1226,7 @@
                                 <div x-show="det" style="display:none;" class="mt-2 pt-2">
                                     @if(! empty($preview['cancelacion_hasta']))
                                         @php $sCuenta = $preview['cancelacion_hasta']; @endphp
-                                        <div class="small mb-1" style="color:#000; border-top:1px dashed #ffb74d; padding-top:6px;">
+                                        <div class="small mb-1 texto-negro" style="border-top:1px dashed #ffb74d; padding-top:6px">
                                             Interés hasta la cuota {{ $sCuenta['cuota'] }} (S/ {{ number_format($sCuenta['interes_cuota'], 2) }} × {{ $sCuenta['cuota'] }})
                                             <b>S/ {{ number_format($sCuenta['interes'], 2) }}</b>
                                             + capital del crédito <b>S/ {{ number_format($sCuenta['capital'], 2) }}</b>
@@ -1234,7 +1234,7 @@
                                             = <b>S/ {{ number_format($sCuenta['total'], 2) }}</b>
                                         </div>
                                     @else
-                                        <div class="small mb-1" style="color:#000; border-top:1px dashed #ffb74d; padding-top:6px;">
+                                        <div class="small mb-1 texto-negro" style="border-top:1px dashed #ffb74d; padding-top:6px">
                                             Capital pendiente <b>S/ {{ number_format($preview['cap_pendiente_total'] ?? 0, 2) }}</b>
                                             + interés {{ $sUltima ? 'hasta la última cuota' : 'al '.$preview['fecha'] }}
                                             <b>S/ {{ number_format($sIntCancelar, 2) }}</b>
@@ -1245,7 +1245,7 @@
                                         </div>
                                     @endif
                                     @if($sCondonaSi > 0.001 || $sQuedaNo > 0.001)
-                                        <div class="small mb-1" style="color:#6b7280;">
+                                        <div class="small mb-1 texto-gris">
                                             El saldo del cronograma es <b>S/ {{ number_format($sSaldo, 2) }}</b> porque incluye interés futuro.
                                             {{-- Texto condicional con ternarios, no con directivas: Blade
                                                  NO compila una directiva pegada al final de una palabra
@@ -1258,25 +1258,25 @@
                                             </div>
                                         </div>
                                     @else
-                                        <div class="small mb-1" style="color:#6b7280;">Con este monto se paga el cronograma completo.</div>
+                                        <div class="small mb-1 texto-gris">Con este monto se paga el cronograma completo.</div>
                                     @endif
                                     @if($vCobra > 0.001 || $vVig > 0.001 || $vCondVig > 0.001)
                                         <div class="small mb-1">
                                             @if($vCobra > 0.001)
-                                                <span style="color:#c0392b;">Mora: se cobra <b>S/ {{ number_format($vCobra, 2) }}</b>{{ ($preview['mora_ajustada'] ?? false) ? ' (ajustada a mano)' : '' }}</span>
+                                                <span class="texto-granate">Mora: se cobra <b>S/ {{ number_format($vCobra, 2) }}</b>{{ ($preview['mora_ajustada'] ?? false) ? ' (ajustada a mano)' : '' }}</span>
                                             @elseif($preview['reserva_mora'] ?? false)
-                                                <span style="color:#b8860b;">Mora: reservada — queda como deuda <b>S/ {{ number_format($vVig, 2) }}</b></span>
+                                                <span class="texto-ocre">Mora: reservada — queda como deuda <b>S/ {{ number_format($vVig, 2) }}</b></span>
                                             @else
-                                                <span style="color:#6b7280;">Mora: se exonera al cancelar <b style="text-decoration: line-through;">S/ {{ number_format($vCondVig > 0.001 ? $vCondVig : $vVig, 2) }}</b></span>
+                                                <span class="texto-gris">Mora: se exonera al cancelar <b class="text-decoration-line-through">S/ {{ number_format($vCondVig > 0.001 ? $vCondVig : $vVig, 2) }}</b></span>
                                             @endif
                                         </div>
                                     @endif
                                     @if($vAcumCobra > 0.001 || $vCondAcum > 0.001)
                                         <div class="small mb-2">
                                             @if($vCondAcum > 0.001)
-                                                <span style="color:#6b7280;">Mora acumulada: se exonera al cancelar <b style="text-decoration: line-through;">S/ {{ number_format($vCondAcum, 2) }}</b></span>
+                                                <span class="texto-gris">Mora acumulada: se exonera al cancelar <b class="text-decoration-line-through">S/ {{ number_format($vCondAcum, 2) }}</b></span>
                                             @else
-                                                <span style="color:#c0392b;">Mora acumulada: se cobra <b>S/ {{ number_format($vAcumCobra, 2) }}</b></span>
+                                                <span class="texto-granate">Mora acumulada: se cobra <b>S/ {{ number_format($vAcumCobra, 2) }}</b></span>
                                             @endif
                                         </div>
                                     @endif
@@ -1308,7 +1308,7 @@
                                 <div class="form-check mt-2">
                                     <input class="form-check-input" type="checkbox" id="decInteresCompleto"
                                            wire:model.live="cancelUltimaCuota">
-                                    <label class="form-check-label small fw-semibold" for="decInteresCompleto" style="color:#b8860b;">
+                                    <label class="form-check-label small fw-semibold texto-ocre" for="decInteresCompleto">
                                         Cobrar el interés completo del cronograma
                                         {{ $sUltima
                                             ? '(total S/ '.number_format($sMontoSi, 2).')'
@@ -1497,7 +1497,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <label class="form-label mb-0 small fw-semibold">Calcular al:</label>
                         <input type="text" autocomplete="off" readonly
-                               class="form-control form-control-sm bg-light dates-dyn" style="width:110px;"
+                               class="form-control form-control-sm bg-light dates-dyn ancho-110"
                                wire:model.live="fecsim" data-mindate="{{ $fecsimMin }}"
                                title="Se puede retroceder hasta el último pago registrado ({{ \Carbon\Carbon::parse($fecsimMin)->format('d/m/Y') }})">
                     </div>
@@ -1514,11 +1514,11 @@
                             @endif
                             <div class="d-flex justify-content-between small">
                                 <span>{{ $etqMoraSim }}</span>
-                                <span style="color:red;">{{ number_format($sim['mora'], 2) }}</span>
+                                <span class="texto-rojo">{{ number_format($sim['mora'], 2) }}</span>
                             </div>
                             <div class="d-flex justify-content-between fw-bold border-top mt-1 pt-1"><span>Total</span><span>{{ number_format($sim['total_hoy'], 2) }}</span></div>
 
-                            <div class="rounded p-2 mt-2 mb-2 small text-muted" style="background:#f2f4f7;">
+                            <div class="rounded p-2 mt-2 mb-2 small text-muted fondo-gris-azulado">
                                 {{ $sim['cuotas_vencidas'] }} cuota(s) vencida(s)
                                 @if($sim['dias_adic'] > 0)
                                     + {{ $sim['dias_adic'] }} día(s) del período en curso ({{ number_format($sim['cap_dia'] + $sim['int_dia'], 2) }}/día)
@@ -1553,11 +1553,11 @@
                             @endif
                             <div class="d-flex justify-content-between small">
                                 <span>{{ $etqMoraSim }}</span>
-                                <span style="color:red;">{{ number_format($sim['mora'], 2) }}</span>
+                                <span class="texto-rojo">{{ number_format($sim['mora'], 2) }}</span>
                             </div>
                             <div class="d-flex justify-content-between fw-bold border-top mt-1 pt-1"><span>Total</span><span>{{ number_format($sim['total_prox'], 2) }}</span></div>
 
-                            <div class="rounded p-2 mt-2 mb-2 small text-muted" style="background:#f2f4f7;">
+                            <div class="rounded p-2 mt-2 mb-2 small text-muted fondo-gris-azulado">
                                 {{ $sim['cuotas_vencidas'] }} cuota(s) vencida(s)
                                 @if($sim['periodos'] > 0)
                                     + {{ $sim['periodos'] }} cuota(s) completa(s) del período en curso
@@ -1625,7 +1625,7 @@
                                 $descuentoInt = round(($sim['saldo_credito'] - $sim['cap_pendiente_total']) - $sim['int_cancelar'], 2);
                             @endphp
                             @if(!$cancelUltimaCuota && $sim['dias_adelanto'] > 0 && $descuentoInt > 0)
-                                <div class="rounded p-2 mt-2 small" style="background:#e7f4ea; color:#1e7b34;">
+                                <div class="rounded p-2 mt-2 small fondo-verde-claro texto-verde-oscuro">
                                     <i class="ti ti-discount-2 f-s-12"></i>
                                     @if($sim['cuotas_vencidas'] === 0 && $sim['int_cancelar'] <= 0.001)
                                         {{-- Antes del primer vencimiento no hay interés devengado (30/09):
@@ -1643,7 +1643,7 @@
                             @endif
 
                             {{-- Opciones de la cotización --}}
-                            <div class="rounded p-2 mt-2 mb-2" style="background:#f2f4f7;">
+                            <div class="rounded p-2 mt-2 mb-2 fondo-gris-azulado">
                                 {{-- Exoneración desglosada (26/08): cada mora con su switch (default ON),
                                      con el monto en la etiqueta y motivo obligatorio. --}}
                                 @if($sim['mora'] > 0.005)
@@ -1813,7 +1813,7 @@
                                 <div class="small text-muted mb-2" x-text="'Crédito #' + p.credito + ' · ' + p.total_cuotas + ' cuotas · ' + p.pagadas + ' pagadas'"></div>
 
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="input-group input-group-sm cancelacion-paso" style="width: 150px;">
+                                    <div class="input-group input-group-sm cancelacion-paso ancho-150">
                                         <button type="button" class="btn btn-outline-secondary" x-on:click="mover(-1)" :disabled="n <= p.minimo" aria-label="Una cuota menos">−</button>
                                         <input type="number" id="cancelacion-hasta" class="form-control text-center fw-bold"
                                                x-model.number="n" :min="p.minimo" :max="p.maximo" step="1"
@@ -2247,8 +2247,8 @@
                     /* Abonos de cuotas ya pagadas: plegados hasta que se activa el interruptor. */
                     #tabla-cronograma.historial-plegado tr.abono-pagada { display: none; }
                 </style>
-                <div id="tabla-cronograma" class="table-responsive tableFixHead historial-plegado"
-                     :class="{ 'historial-plegado': ! verTodo }" style="max-height: 500px; overflow:auto;">
+                <div id="tabla-cronograma" class="table-responsive tableFixHead historial-plegado overflow-auto"
+                     :class="{ 'historial-plegado': ! verTodo }" style="max-height: 500px">
                     {{-- En el celular (< 576 px) cada cuota es una tarjeta (tabla-apilable + data-label): un solo marcado. --}}
                     <table class="table table-bordered table-hover tabla-apilable cronograma-cobro">
                         <thead class="bg-primary">
@@ -2307,7 +2307,7 @@
                                     $mc = $moraCelda[$inst->id] ?? null;
                                     $mPag = $mc['monto'] ?? 0;
                                 @endphp
-                                <td class="text-end" style="white-space:nowrap;" data-label="Mora">
+                                <td class="text-end linea-unica" data-label="Mora">
                                     {{-- 04/12: la parte acumulada, aparte y en ámbar (como en /credits/{id}/schedule). --}}
                                     @include('livewire.payments.partials._mora-pagada', [
                                         'pagada' => $mPag, 'acumulada' => $moraAcum['por_cuota'][$inst->id] ?? 0, 'detalle' => $mc['detalle'] ?? null,
@@ -2341,12 +2341,12 @@
                                             $listaAb = implode("\n", $lineasAb);
                                         @endphp
                                         {{-- 23/10 (Antony): el clic abre el modal #abonosModal con el crédito, el cliente y la misma lista --}}
-                                        <span class="badge bg-light text-dark border ms-1" role="button" style="cursor:pointer;" title="{{ $listaAb }}"
+                                        <span class="badge bg-light text-dark border ms-1 cursor-mano" role="button" title="{{ $listaAb }}"
                                               x-on:click="$dispatch('ver-abonos', @js(['credito' => $credit->id, 'cliente' => $credit->client?->fullName() ?? '', 'cuota' => $inst->num_cuota, 'abonos' => $lineasAb]))">{{ $nAb }} {{ $nAb === 1 ? 'abono' : 'abonos' }}</span>
                                     @endif
                                 </td>
                                 <td data-label="Fecha Pago">{{ $inst->pagado ? $inst->fecha_pago?->format('d/m/Y') : '' }}</td>
-                                <td class="text-center celda-acciones" style="white-space:nowrap;">
+                                <td class="text-center celda-acciones linea-unica">
                                     {{-- 17/10 (Antony): con varios abonos el recibo va en cada fila del desglose;
                                          con un solo pago, aquí, en la fila de la cuota. --}}
                                     @php $rec = isset($abonos[$inst->id]) ? null : ($recibos[$inst->id] ?? null); @endphp
@@ -2392,7 +2392,7 @@
                             $tMoraPag = $credit->installments->sum(fn ($i) => $i->importe_mora + $i->mora_interes);
                         @endphp
                         <tfoot>
-                            <tr class="fw-bold fila-totales" style="background:#f0f0f0;">
+                            <tr class="fw-bold fila-totales fondo-gris">
                                 <td colspan="2" class="text-end">Totales</td>
                                 <td class="text-end" data-label="Capital">{{ number_format($tCap, 2) }}</td>
                                 <td class="text-end" data-label="Interés">{{ number_format($tInt, 2) }}</td>
@@ -2425,7 +2425,7 @@
                                 @endphp
                                 {{-- Total Mora: pagada y exonerada juntas (la exonerada es
                                      informativa, no suma a los demás totales) --}}
-                                <td class="text-end celda-mora" style="white-space:nowrap;" data-label="Mora">
+                                <td class="text-end celda-mora linea-unica" data-label="Mora">
                                     @if($tMoraPag > 0)
                                         @include('livewire.payments.partials._mora-pagada', [
                                             'pagada' => $tMoraPag, 'acumulada' => array_sum($moraAcum['por_cuota']), 'detalle' => $tipMoraPagTotal,
@@ -2457,10 +2457,10 @@
                                     ? 'Cuota S/ '.number_format($montoCuotaVenc, 2).' × '.$nVencRetraso.' cuota(s) vencida(s) = S/ '.number_format($tRetraso, 2)
                                     : $nVencRetraso.' cuota(s) vencida(s) con saldo pendiente = S/ '.number_format($tRetraso, 2);
                             @endphp
-                            <tr class="fw-bold" style="background:#f0f0f0;">
-                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger"
-                                    data-bs-toggle="tooltip" title="{{ $tipRetraso }}" style="cursor:help;">Retraso</td>
-                                <td class="text-end text-danger" data-bs-toggle="tooltip" title="{{ $tipRetraso }}" style="cursor:help;">{{ number_format($tRetraso, 2) }}</td>
+                            <tr class="fw-bold fondo-gris">
+                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger cursor-ayuda"
+                                    data-bs-toggle="tooltip" title="{{ $tipRetraso }}">Retraso</td>
+                                <td class="text-end text-danger cursor-ayuda" data-bs-toggle="tooltip" title="{{ $tipRetraso }}">{{ number_format($tRetraso, 2) }}</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
@@ -2475,7 +2475,7 @@
                                 $capPendiente = round($tCap - $tPagCap, 2);
                             @endphp
                             @if($moraPagadaCaja > 0)
-                                <tr class="fw-bold" style="background:#f0f0f0;">
+                                <tr class="fw-bold fondo-gris">
                                     <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end">Total pagado + mora</td>
                                     <td class="text-end">{{ number_format($tPagadoTotal + $moraPagadaCaja, 2) }}</td>
                                     <td></td>
@@ -2484,7 +2484,7 @@
                                     <td></td>
                                 </tr>
                             @endif
-                            <tr class="fw-bold" style="background:#f0f0f0;">
+                            <tr class="fw-bold fondo-gris">
                                 <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger">Saldo</td>
                                 <td class="text-end text-danger">{{ number_format($tSaldo, 2) }}</td>
                                 <td></td>
@@ -2492,7 +2492,7 @@
                                 <td></td>
                                 <td></td>
                             </tr>
-                            <tr class="fw-bold" style="background:#f0f0f0;">
+                            <tr class="fw-bold fondo-gris">
                                 <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger">Capital pendiente total</td>
                                 <td class="text-end text-danger">{{ number_format($capPendiente, 2) }}</td>
                                 <td></td>
@@ -2505,10 +2505,10 @@
                                 $tIntPend = round($tInt - $tPagInt, 2);
                                 $tipIntPend = 'Interés '.number_format($tInt, 2).' − pagado '.number_format($tPagInt, 2).' = '.number_format($tIntPend, 2);
                             @endphp
-                            <tr class="fw-bold" style="background:#f0f0f0;">
-                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger"
-                                    data-bs-toggle="tooltip" title="{{ $tipIntPend }}" style="cursor:help;">Interés pendiente</td>
-                                <td class="text-end text-danger" data-bs-toggle="tooltip" title="{{ $tipIntPend }}" style="cursor:help;">{{ number_format($tIntPend, 2) }}</td>
+                            <tr class="fw-bold fondo-gris">
+                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger cursor-ayuda"
+                                    data-bs-toggle="tooltip" title="{{ $tipIntPend }}">Interés pendiente</td>
+                                <td class="text-end text-danger cursor-ayuda" data-bs-toggle="tooltip" title="{{ $tipIntPend }}">{{ number_format($tIntPend, 2) }}</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
@@ -2519,9 +2519,9 @@
                                  de cuotas), el residuo sale aquí para cuadrar con Caja 1. --}}
                             @php $moraSinCuota = round($moraPagadaCaja - $tMoraPag, 2); @endphp
                             @if($moraSinCuota > 0.01)
-                                <tr class="fw-bold" style="background:#f0f0f0;">
+                                <tr class="fw-bold fondo-gris">
                                     <td colspan="{{ $tieneExc ? 9 : 8 }}" class="text-end">Mora sin cuota asignada</td>
-                                    <td class="text-end" style="white-space:nowrap;">
+                                    <td class="text-end linea-unica">
                                         @include('livewire.payments.partials._mora-pagada', [
                                             'pagada' => $moraSinCuota, 'acumulada' => $moraAcum['sin_cuota'], 'detalle' => null,
                                         ])

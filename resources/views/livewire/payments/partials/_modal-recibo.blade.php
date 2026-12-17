@@ -19,20 +19,19 @@
             <template x-for="v in ventanas" :key="v.id">
                 <div x-data="ventanaLibre({ x: v.x, y: v.y, w: 430 })" class="card shadow recibo-ventana"
                      :style="{ zIndex: v.z }" x-on:pointerdown="alFrente(v)">
-                    <div class="card-header d-flex justify-content-between align-items-center gap-2 py-2 recibo-ventana-cabecera"
-                         style="background:#009bdc; color:#fff;"
+                    <div class="card-header d-flex justify-content-between align-items-center gap-2 py-2 recibo-ventana-cabecera fondo-celeste texto-blanco"
                          x-on:pointerdown="iniciarArrastre($event)" x-on:pointermove="arrastrar($event)"
                          x-on:pointerup="soltar($event)" x-on:pointercancel="soltar($event)">
-                        <b style="font-size:13px;" x-text="v.titulo"></b>
+                        <b class="letra-13" x-text="v.titulo"></b>
                         <span class="d-flex align-items-center gap-2">
                             <a href="#" x-show="ventanas.length > 1" x-on:click.prevent="cerrarTodas()"
-                               style="color:#fff; font-size:11px; text-decoration:underline;" x-text="'Cerrar todos (' + ventanas.length + ')'"></a>
+                               class="texto-blanco letra-11" style="text-decoration:underline" x-text="'Cerrar todos (' + ventanas.length + ')'"></a>
                             <a href="#" x-on:click.prevent="cerrar(v.id)" title="Cerrar (Esc cierra la de arriba)"
-                               style="color:#fff; text-decoration:none; font-size:20px; line-height:1;">&times;</a>
+                               class="texto-blanco text-decoration-none lh-1" style="font-size:20px">&times;</a>
                         </span>
                     </div>
                     <div class="card-body p-0">
-                        <iframe :src="v.url" allow="clipboard-write" style="width:100%; height:62vh; border:0; display:block;"></iframe>
+                        <iframe :src="v.url" allow="clipboard-write" class="w-100" style="height:62vh; border:0; display:block"></iframe>
                     </div>
                 </div>
             </template>

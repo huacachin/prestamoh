@@ -105,9 +105,9 @@ class ObservacionesLegalBloqueBTest extends TestCase
 
         $this->assertSame($nuevo->id, $c->get('creditoId'), 'se preselecciona el vigente');
         $html = $c->html();
-        $this->assertMatchesRegularExpression('/credito-vigente"[^>]*wire:key="anx-cred-'.$nuevo->id.'"/', $html);
-        $this->assertMatchesRegularExpression('/credito-contratado"[^>]*wire:key="anx-cred-'.$contratado->id.'"/', $html);
-        $this->assertMatchesRegularExpression('/credito-anterior"[^>]*wire:key="anx-cred-'.$viejo->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/credito-vigente[ "][^>]*wire:key="anx-cred-'.$nuevo->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/credito-contratado[ "][^>]*wire:key="anx-cred-'.$contratado->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/credito-anterior[ "][^>]*wire:key="anx-cred-'.$viejo->id.'"/', $html);
         $c->assertSee('Vigente del día')->assertSee('Con contrato')->assertSee('Anterior')
             ->assertDontSeeHtml('wire:model.live="creditoId"><option');
 
@@ -116,8 +116,8 @@ class ObservacionesLegalBloqueBTest extends TestCase
         Credit::whereKey($nuevo->id)->update(['created_at' => now()->subDay()]);
         $ayer = Livewire::test(Documentos::class, ['id' => $this->client->id])->call('abrirModalAnexo1');
         $this->assertNull($ayer->get('creditoId'));
-        $this->assertMatchesRegularExpression('/credito-anterior"[^>]*wire:key="anx-cred-'.$nuevo->id.'"/', $ayer->html());
-        $this->assertDoesNotMatchRegularExpression('/credito-vigente"[^>]*wire:key/', $ayer->html());
+        $this->assertMatchesRegularExpression('/credito-anterior[ "][^>]*wire:key="anx-cred-'.$nuevo->id.'"/', $ayer->html());
+        $this->assertDoesNotMatchRegularExpression('/credito-vigente[ "][^>]*wire:key/', $ayer->html());
 
         // Todos con contrato y más de uno: no hay "vigente" y no se preselecciona.
         $this->contratoEmitido($viejo);
@@ -125,7 +125,7 @@ class ObservacionesLegalBloqueBTest extends TestCase
         $c2 = Livewire::test(Documentos::class, ['id' => $this->client->id])->call('abrirModalAnexo1');
         $this->assertNull($c2->get('creditoId'));
         // (la clase existe en el <style>; lo que no debe haber es una fila con ella)
-        $this->assertDoesNotMatchRegularExpression('/credito-vigente"[^>]*wire:key/', $c2->html());
+        $this->assertDoesNotMatchRegularExpression('/credito-vigente[ "][^>]*wire:key/', $c2->html());
     }
 
     /**

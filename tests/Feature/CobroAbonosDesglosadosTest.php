@@ -176,7 +176,7 @@ class CobroAbonosDesglosadosTest extends TestCase
         // Plegado por defecto: los abonos de la 14 (pagada) llevan abono-pagada y el contenedor
         // historial-plegado los oculta. Un solo interruptor Alpine.
         $this->assertSame(2, substr_count($html, 'class="fila-abono abono-pagada"'));
-        $this->assertStringContainsString('class="table-responsive tableFixHead historial-plegado"', $html);
+        $this->assertStringContainsString('class="table-responsive tableFixHead historial-plegado overflow-auto"', $html);
         $this->assertStringContainsString('x-data="{ verTodo: false }"', $html);
         $this->assertStringContainsString('#tabla-cronograma.historial-plegado tr.abono-pagada { display: none; }', $html);
         $this->assertStringContainsString('Ver abonos de cuotas pagadas', $html);

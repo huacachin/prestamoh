@@ -241,5 +241,7 @@
 @import "app/responsive";
 // Piezas comunes de la interfaz (barra de filtros…). Ver app/_piezas.scss.
 @import "app/piezas";
+// Utilidades: los colores, letras y anchos que antes se escribían en línea en cada vista. Ver app/_utilidades.scss.
+@import "app/utilidades";
 // Capa adaptable (responsive): siempre la última. Ver app/_adaptable.scss.
 @import "app/adaptable";

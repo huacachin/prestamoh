@@ -53,7 +53,7 @@
             @else
                 <p class="small text-muted mb-2">Equipos y navegadores donde tu cuenta está abierta ahora. Si ves alguno que no reconoces, cierra las otras sesiones y cambia tu contraseña.</p>
                 <div class="table-responsive">
-                    <table class="table table-sm table-bordered align-middle mb-2 tabla-sesiones tabla-tarjetas" style="font-size:12px;">
+                    <table class="table table-sm table-bordered align-middle mb-2 tabla-sesiones tabla-tarjetas letra-12">
                         <thead class="table-secondary">
                             <tr>
                                 <th>Dispositivo</th>
@@ -72,7 +72,7 @@
                                 </td>
                                 <td data-label="Navegador">{{ $s['agente']['navegador'] }}</td>
                                 <td class="font-monospace" data-label="Dirección IP">{{ $s['ip'] ?: '—' }}</td>
-                                <td style="white-space:nowrap;" title="{{ $s['ultima']->format('d/m/Y H:i:s') }}" data-label="Última actividad">{{ $s['ultima']->diffForHumans() }}</td>
+                                <td class="linea-unica" title="{{ $s['ultima']->format('d/m/Y H:i:s') }}" data-label="Última actividad">{{ $s['ultima']->diffForHumans() }}</td>
                                 <td>@if($s['actual'])<span class="badge bg-success">Esta sesión</span>@endif</td>
                             </tr>
                         @empty
@@ -93,7 +93,7 @@
                             @if($otras === 0) disabled title="No hay otras sesiones abiertas" @endif>
                         <i class="ti ti-logout"></i> Cerrar las otras sesiones
                     </button>
-                    <div class="border rounded p-2 confirmar-cierre-sesiones" style="max-width:520px; background:#fcfcfa;" x-show="confirmando" x-cloak>
+                    <div class="border rounded p-2 confirmar-cierre-sesiones fondo-hueso" style="max-width:520px" x-show="confirmando" x-cloak>
                         <label for="clave-cerrar-sesiones" class="form-label small fw-semibold mb-1">
                             <i class="ti ti-shield-lock"></i> Confirma con tu contraseña para cerrar {{ $otras === 1 ? 'la otra sesión' : "las otras {$otras} sesiones" }}
                         </label>

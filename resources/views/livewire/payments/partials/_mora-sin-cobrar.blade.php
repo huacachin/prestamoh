@@ -5,4 +5,4 @@
      va en ámbar (_mora-pagada). Compartido por /credits/{id}/schedule y /payments/create.
      Recibe: $monto y $dias (días de atraso; 0 = no se muestran).
      «- D. n» va junto (text-nowrap): en las tarjetas del celular, si no cabe, baja entero después de «acum.». --}}
-<span class="text-danger mora-sin-cobrar" data-bs-toggle="tooltip" title="Mora acumulada sin cobrar: la cuota se pagó con atraso y esta mora no se cobró" style="cursor:help;">{{ number_format($monto, 2) }} acum.@if($dias > 0) <span class="text-nowrap">- D. {{ $dias }}</span>@endif</span>
+<span class="text-danger mora-sin-cobrar cursor-ayuda" data-bs-toggle="tooltip" title="Mora acumulada sin cobrar: la cuota se pagó con atraso y esta mora no se cobró">{{ number_format($monto, 2) }} acum.@if($dias > 0) <span class="text-nowrap">- D. {{ $dias }}</span>@endif</span>

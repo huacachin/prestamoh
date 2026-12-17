@@ -282,7 +282,7 @@
         <div class="col-12 col-md-6">
             <div class="card dashx-tile h-100" wire:loading.class="opacity-50">
                 <div class="card-body py-3 d-flex align-items-center gap-3">
-                    <div class="dashx-ico" style="background:rgba(12,163,12,.12); color:#0ca30c;">
+                    <div class="dashx-ico texto-verde-vivo" style="background:rgba(12,163,12,.12)">
                         <i class="ti ti-percentage"></i>
                     </div>
                     <div>
@@ -298,7 +298,7 @@
         <div class="col-12 col-md-6">
             <div class="card dashx-tile h-100" wire:loading.class="opacity-50">
                 <div class="card-body py-3 d-flex align-items-center gap-3">
-                    <div class="dashx-ico" style="background:rgba(208,59,59,.12); color:#d03b3b;">
+                    <div class="dashx-ico texto-rojo-suave" style="background:rgba(208,59,59,.12)">
                         <i class="ti ti-alert-triangle"></i>
                     </div>
                     <div>
@@ -345,7 +345,7 @@
         <div class="col-12 col-lg-4">
             <div class="card dashx-tile h-100">
                 <div class="card-body py-3 d-flex align-items-center gap-3">
-                    <div class="dashx-ico" style="background:rgba(12,163,12,.12); color:#0ca30c;">
+                    <div class="dashx-ico texto-verde-vivo" style="background:rgba(12,163,12,.12)">
                         <i class="ti ti-circle-check"></i>
                     </div>
                     <div>
@@ -361,7 +361,7 @@
         <div class="col-12 col-lg-4">
             <div class="card dashx-tile h-100">
                 <div class="card-body py-3 d-flex align-items-center gap-3">
-                    <div class="dashx-ico" style="background:rgba(208,59,59,.12); color:#d03b3b;">
+                    <div class="dashx-ico texto-rojo-suave" style="background:rgba(208,59,59,.12)">
                         <i class="ti ti-clock"></i>
                     </div>
                     <div>
@@ -397,11 +397,11 @@
                 <div class="seg-mora" style="width: {{ $moraPct }}%;"></div>
             </div>
             <div class="d-flex justify-content-between mt-1 dashx-sub flex-wrap">
-                <span><span style="color:#0ca30c;">●</span> Al día S/ {{ $fmt($morosidad['activos_saldo']) }}</span>
-                <span class="fw-semibold" style="color:#0b0b0b;">
+                <span><span class="texto-verde-vivo">●</span> Al día S/ {{ $fmt($morosidad['activos_saldo']) }}</span>
+                <span class="fw-semibold texto-casi-negro">
                     Total S/ {{ $fmt($morosidad['total_saldo']) }}
                 </span>
-                <span><span style="color:#d03b3b;">●</span> En mora S/ {{ $fmt($morosidad['mora_saldo']) }}</span>
+                <span><span class="texto-rojo-suave">●</span> En mora S/ {{ $fmt($morosidad['mora_saldo']) }}</span>
             </div>
         </div>
     </div>
@@ -437,15 +437,15 @@
                             <div class="flex-grow-1" style="background:#f4f2ef; border-radius:5px; height:22px; overflow:hidden;">
                                 <div style="width:{{ max($w, $b['saldo'] > 0 ? 1.5 : 0) }}%; height:100%; background:{{ $rampa[$i] }}; border-radius:5px;"></div>
                             </div>
-                            <span class="dashx-sub text-end" style="width:158px; font-variant-numeric:tabular-nums; white-space:nowrap;">
+                            <span class="dashx-sub text-end linea-unica" style="width:158px; font-variant-numeric:tabular-nums">
                                 S/ {{ $fmt($b['saldo']) }}
-                                <strong style="color:#0b0b0b;">{{ $pctB }}%</strong>
+                                <strong class="texto-casi-negro">{{ $pctB }}%</strong>
                                 <span style="color:#a8a49c;">({{ $b['n'] }})</span>
                             </span>
                         </div>
                     @endforeach
                     <div class="dashx-sub mt-1">
-                        Total: <strong style="color:#0b0b0b;">S/ {{ $fmt(array_sum(array_column($agingBuckets, 'saldo'))) }}</strong>
+                        Total: <strong class="texto-casi-negro">S/ {{ $fmt(array_sum(array_column($agingBuckets, 'saldo'))) }}</strong>
                         en {{ $fmt0(array_sum(array_column($agingBuckets, 'n'))) }} créditos — cuadra con el medidor.
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE CREDITO MENSUAL</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE CREDITO MENSUAL</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -60,30 +60,30 @@
                     </x-filtros>
 
                     @include('livewire.partials._tope-filas')
-                    <div id="tabla-pagos" class="table-responsive" style="max-height: 650px; overflow:auto;">
-                        <table class="table table-bordered table-striped table-hover table-autofit tabla-fija-1 tabla-cobranza" style="font-size: 11px;">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                    <div id="tabla-pagos" class="table-responsive alto-max-650 overflow-auto">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-fija-1 tabla-cobranza letra-11">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
-                                    <th style="width:40px;">N.</th>
-                                    <th style="width:90px;">F.Cr.</th>
-                                    <th style="width:90px;">F.Ve.</th>
-                                    <th style="width:60px;">EXP.</th>
-                                    <th style="width:70px;">COD.</th>
-                                    <th style="width:40px;">N.C</th>
-                                    <th style="width:90px;">DNI</th>
-                                    <th class="celda-texto" style="width:200px;">CLIENTE</th>
-                                    <th style="width:80px;">CAPITAL</th>
-                                    <th style="width:40px;">%</th>
-                                    <th style="width:80px;">INT.</th>
-                                    <th style="width:90px;">T.P</th>
-                                    <th style="width:80px;">C.</th>
+                                    <th class="ancho-40">N.</th>
+                                    <th class="ancho-90">F.Cr.</th>
+                                    <th class="ancho-90">F.Ve.</th>
+                                    <th class="ancho-60">EXP.</th>
+                                    <th class="ancho-70">COD.</th>
+                                    <th class="ancho-40">N.C</th>
+                                    <th class="ancho-90">DNI</th>
+                                    <th class="celda-texto ancho-200">CLIENTE</th>
+                                    <th class="ancho-80">CAPITAL</th>
+                                    <th class="ancho-40">%</th>
+                                    <th class="ancho-80">INT.</th>
+                                    <th class="ancho-90">T.P</th>
+                                    <th class="ancho-80">C.</th>
                                     @for($d = 1; $d <= 12; $d++)
-                                        <th style="width:90px;">{{ $d }}</th>
+                                        <th class="ancho-90">{{ $d }}</th>
                                     @endfor
-                                    <th style="width:90px;">TOTAL</th>
-                                    <th style="width:80px;">MORA</th>
-                                    <th style="width:80px;">OTROS</th>
-                                    <th style="width:90px;">SALDOS</th>
+                                    <th class="ancho-90">TOTAL</th>
+                                    <th class="ancho-80">MORA</th>
+                                    <th class="ancho-80">OTROS</th>
+                                    <th class="ancho-90">SALDOS</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -94,7 +94,7 @@
                                         <td>{{ $row['fecha_venc'] }}</td>
                                         <td style="{{ !$row['has_imagen'] ? 'background-color:yellow;' : '' }}">
                                             @if($row['client_id'])
-                                                <a href="{{ route('clients.show', $row['client_id']) }}" target="_blank" style="color:inherit; text-decoration:none;">{{ $row['expediente'] }}</a>
+                                                <a href="{{ route('clients.show', $row['client_id']) }}" target="_blank" class="texto-heredado text-decoration-none">{{ $row['expediente'] }}</a>
                                             @else
                                                 {{ $row['expediente'] }}
                                             @endif
@@ -118,7 +118,7 @@
                                             @endphp
                                             <td style="{{ $style }}">
                                                 @if($cuota['fecha'])
-                                                    <small style="font-size:9px;">{{ $cuota['fecha'] }}</small><br>
+                                                    <small class="letra-9">{{ $cuota['fecha'] }}</small><br>
                                                     {{ number_format($cuota['monto'], 2) }}
                                                 @endif
                                             </td>
@@ -130,13 +130,13 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="29" class="text-center text-muted" style="padding:8px;">No se encontraron créditos</td>
+                                        <td colspan="29" class="text-center text-muted relleno-8">No se encontraron créditos</td>
                                     </tr>
                                 @endforelse
 
                                 @if(count($rows) > 0)
                                     {{-- Total --}}
-                                    <tr style="background-color:#f0f0f0; font-weight:500;">
+                                    <tr class="fondo-gris fw-medium">
                                         <td colspan="8">Total</td>
                                         <td class="text-end">{{ number_format($tot['capital'], 2) }}</td>
                                         <td></td>
@@ -152,56 +152,56 @@
 
                                     {{-- MORA --}}
                                     <tr>
-                                        <td colspan="3" style="color:red; text-align:center;"><b>{{ number_format($morosidadPct, 2) }}%</b></td>
-                                        <td style="background-color:red; color:white;">MORA</td>
-                                        <td style="background-color:#005F8C; color:white;">{{ $sub['mora']['n'] }}</td>
-                                        <td colspan="3" style="background-color:#005F8C; color:white;">TOTAL MORA</td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($sub['mora']['capital'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['mora']['interes'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($sub['mora']['apagar'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['mora']['cuota'], 2) }}</b></td>
-                                        <td colspan="12" style="background-color:yellow;"></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['mora']['pagado'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['mora']['mora'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['mora']['otros'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($sub['mora']['saldo'], 2) }}</b></td>
+                                        <td colspan="3" class="texto-rojo text-center"><b>{{ number_format($morosidadPct, 2) }}%</b></td>
+                                        <td class="fondo-rojo texto-blanco">MORA</td>
+                                        <td class="fondo-petroleo texto-blanco">{{ $sub['mora']['n'] }}</td>
+                                        <td colspan="3" class="fondo-petroleo texto-blanco">TOTAL MORA</td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($sub['mora']['capital'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['mora']['interes'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($sub['mora']['apagar'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['mora']['cuota'], 2) }}</b></td>
+                                        <td colspan="12" class="fondo-amarillo"></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['mora']['pagado'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['mora']['mora'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['mora']['otros'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($sub['mora']['saldo'], 2) }}</b></td>
                                     </tr>
 
                                     {{-- ACTIVOS --}}
                                     <tr>
-                                        <td colspan="3" style="color:green; text-align:center;"><b>{{ number_format($activosPct, 2) }}%</b></td>
-                                        <td style="background-color:green; color:white;">ACTIVOS</td>
-                                        <td style="background-color:#005F8C; color:white;">{{ $sub['activo']['n'] }}</td>
-                                        <td colspan="3" style="background-color:#005F8C; color:white;">TOTAL ACTIVOS</td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($sub['activo']['capital'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['activo']['interes'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($sub['activo']['apagar'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['activo']['cuota'], 2) }}</b></td>
-                                        <td colspan="12" style="background-color:yellow;"></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['activo']['pagado'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['activo']['mora'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($sub['activo']['otros'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($sub['activo']['saldo'], 2) }}</b></td>
+                                        <td colspan="3" class="texto-verde text-center"><b>{{ number_format($activosPct, 2) }}%</b></td>
+                                        <td class="fondo-verde texto-blanco">ACTIVOS</td>
+                                        <td class="fondo-petroleo texto-blanco">{{ $sub['activo']['n'] }}</td>
+                                        <td colspan="3" class="fondo-petroleo texto-blanco">TOTAL ACTIVOS</td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($sub['activo']['capital'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['activo']['interes'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($sub['activo']['apagar'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['activo']['cuota'], 2) }}</b></td>
+                                        <td colspan="12" class="fondo-amarillo"></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['activo']['pagado'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['activo']['mora'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($sub['activo']['otros'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($sub['activo']['saldo'], 2) }}</b></td>
                                     </tr>
 
                                     {{-- TOTAL --}}
                                     <tr>
-                                        <td colspan="3" style="color:blue; text-align:center;"><b>100.00%</b></td>
-                                        <td style="background-color:#005F8C; color:white;">TOTAL</td>
-                                        <td style="background-color:#005F8C; color:white;">{{ $sub['mora']['n'] + $sub['activo']['n'] }}</td>
-                                        <td colspan="3" style="background-color:#005F8C; color:white;">TOTAL</td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($tot['capital'], 2) }}</b></td>
-                                        <td style="background-color:yellow;"></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($tot['interes'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($tot['apagar'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($tot['cuota'], 2) }}</b></td>
-                                        <td colspan="12" style="background-color:yellow;"></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($tot['pagado'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($tot['mora'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow;"><b>{{ number_format($tot['otros'], 2) }}</b></td>
-                                        <td class="text-end" style="background-color:yellow; color:red;"><b>{{ number_format($tot['saldo'], 2) }}</b></td>
+                                        <td colspan="3" class="texto-azul text-center"><b>100.00%</b></td>
+                                        <td class="fondo-petroleo texto-blanco">TOTAL</td>
+                                        <td class="fondo-petroleo texto-blanco">{{ $sub['mora']['n'] + $sub['activo']['n'] }}</td>
+                                        <td colspan="3" class="fondo-petroleo texto-blanco">TOTAL</td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($tot['capital'], 2) }}</b></td>
+                                        <td class="fondo-amarillo"></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($tot['interes'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($tot['apagar'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($tot['cuota'], 2) }}</b></td>
+                                        <td colspan="12" class="fondo-amarillo"></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($tot['pagado'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($tot['mora'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo"><b>{{ number_format($tot['otros'], 2) }}</b></td>
+                                        <td class="text-end fondo-amarillo texto-rojo"><b>{{ number_format($tot['saldo'], 2) }}</b></td>
                                     </tr>
                                 @endif
                             </tbody>

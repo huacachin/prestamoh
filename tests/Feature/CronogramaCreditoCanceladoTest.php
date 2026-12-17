@@ -68,7 +68,7 @@ class CronogramaCreditoCanceladoTest extends TestCase
         $this->assertStringNotContainsString('>Pendiente</span>', $html);
         $this->assertSame(2, substr_count($html, '>Pagado</span>'));
         $this->assertStringContainsString('Crédito cancelado el 13/08/2026: la cuota quedó sin marcar como pagada en el sistema anterior.', $html);
-        $this->assertMatchesRegularExpression('/<span class="badge bg-secondary"[^>]*>Cancelado<\/span>/', $html);
+        $this->assertMatchesRegularExpression('/<span class="badge bg-secondary cursor-ayuda"[^>]*>Cancelado<\/span>/', $html);
         $this->assertStringNotContainsString('no se cobraron', $html, 'se cobró todo');
 
         $cuota3 = $c->viewData('rows')[2];
@@ -88,7 +88,7 @@ class CronogramaCreditoCanceladoTest extends TestCase
 
         $this->assertStringNotContainsString('>Vencida</span>', $html);
         $this->assertStringNotContainsString('>Pendiente</span>', $html);
-        $this->assertStringContainsString('title="Crédito cancelado el 13/08/2026: la cuota quedó sin marcar como pagada en el sistema anterior." style="cursor:help;">Cancelado</span>', $html);
+        $this->assertStringContainsString('class="badge bg-secondary cursor-ayuda" data-bs-toggle="tooltip" title="Crédito cancelado el 13/08/2026: la cuota quedó sin marcar como pagada en el sistema anterior.">Cancelado</span>', $html);
         $this->assertStringContainsString('title="Crédito cancelado el 13/08/2026."', $html, 'saldo pendiente en 0, se cobró todo');
         // Cuota 3: pagado capital 250 e interés 60 (lo que cobró caja), saldo 0; totales 750 / 180 / 0.
         $texto = preg_replace('/\s+/', ' ', strip_tags($html));

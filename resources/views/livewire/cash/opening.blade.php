@@ -6,7 +6,7 @@
      x-on:apertura-guardada.window="editando = null">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">APERTURA DE CAJA</h4>
+            <h4 class="main-title title-modules texto-rojo">APERTURA DE CAJA</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -29,8 +29,8 @@
                 <div class="card-body">
 
                     {{-- Encabezado: APERTURA DE CAJA FECHA - X Hora - Y --}}
-                    <div class="alert alert-light border mb-2" style="background: #fff;">
-                        <div class="d-flex flex-wrap align-items-center gap-2" style="color: red; font-weight: bold;">
+                    <div class="alert alert-light border mb-2 fondo-blanco">
+                        <div class="d-flex flex-wrap align-items-center gap-2 texto-rojo fw-bold">
                             <span>APERTURA DE CAJA FECHA -</span>
                             <input type="text" name="fechaera" autocomplete="off" class="form-control form-control-sm d-inline-block @error('fechaera') is-invalid @enderror dates2"
                                    style="width: 160px;" wire:model="fechaera">
@@ -40,7 +40,7 @@
 
                     {{-- Errores --}}
                     @if ($errors->any())
-                        <div class="alert alert-danger py-2 px-3 mb-2" style="font-size:12px;">
+                        <div class="alert alert-danger py-2 px-3 mb-2 letra-12">
                             <ul class="mb-0 ps-3">
                                 @foreach ($errors->all() as $e) <li>{{ $e }}</li> @endforeach
                             </ul>
@@ -49,7 +49,7 @@
 
                     {{-- Banner informativo cuando ya hay apertura del mes --}}
                     @if($currentMonth)
-                        <div class="alert alert-info py-2 px-3 mb-3" style="font-size:12px;">
+                        <div class="alert alert-info py-2 px-3 mb-3 letra-12">
                             <i class="ti ti-info-circle"></i>
                             Ya hay apertura para <strong>{{ \Carbon\Carbon::parse($currentMonth->fecha)->locale('es')->translatedFormat('F Y') }}</strong>
                             · abierta por <strong>{{ $currentMonth->user?->username ?? $currentMonth->user?->name ?? '—' }}</strong>
@@ -65,7 +65,7 @@
                     {{-- Form principal --}}
                     <form wire:submit.prevent="save">
                         <div class="row g-2 align-items-center mb-2">
-                            <div class="col-auto" style="width: 70px;">
+                            <div class="col-auto ancho-70">
                                 <h5 class="mb-0 fw-bold">S/</h5>
                             </div>
                             {{-- 11/12 (responsive): en celular S/ y el importe van en la misma fila y los botones debajo. --}}
@@ -94,7 +94,7 @@
 
                         @if($currentMonth)
                             <div class="row g-2 align-items-center mb-2">
-                                <div class="col-auto" style="width: 70px;">
+                                <div class="col-auto ancho-70">
                                     <b>Usuario</b>
                                 </div>
                                 <div class="col col-md-3">
@@ -111,19 +111,19 @@
                     <div class="d-none d-md-flex justify-content-end mb-1">
                         <x-scroll-bottom-btn scrollable="#tabla-apertura" />
                     </div>
-                    <div class="table-responsive d-none d-md-block"
-                         id="tabla-apertura" style="max-height: 500px; overflow-y: auto;">
+                    <div class="table-responsive d-none d-md-block overflow-y-auto"
+                         id="tabla-apertura" style="max-height: 500px">
                         <table class="table table-bordered table-striped table-hover">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
-                                    <th class="text-center" width="50">Id</th>
-                                    <th class="text-center" width="100">Fecha</th>
-                                    <th class="text-center" width="80">Hora</th>
+                                    <th class="text-center ancho-50">Id</th>
+                                    <th class="text-center ancho-100">Fecha</th>
+                                    <th class="text-center ancho-80">Hora</th>
                                     <th class="text-center">Usuario</th>
-                                    <th class="text-end" width="150">Importe</th>
-                                    <th class="text-center" width="80">Moneda</th>
+                                    <th class="text-end ancho-150">Importe</th>
+                                    <th class="text-center ancho-80">Moneda</th>
                                     @if($puedeEditar)
-                                        <th class="text-center" width="120">Opciones</th>
+                                        <th class="text-center ancho-120">Opciones</th>
                                     @endif
                                 </tr>
                             </thead>
@@ -151,19 +151,19 @@
                                     @if($puedeEditar)
                                         <td class="text-center text-nowrap">
                                             <span x-show="editando === {{ $row->id }}" x-cloak>
-                                                <button class="btn btn-xs btn-success" style="padding: 2px 8px; font-size: 10px;"
+                                                <button class="btn btn-xs btn-success relleno-2-8 letra-10"
                                                         x-on:click="$wire.updateInline({{ $row->id }}, valor)"
                                                         wire:loading.attr="disabled" wire:target="updateInline">
                                                     <i class="ti ti-check"></i>
                                                     <span wire:loading.remove wire:target="updateInline">Guardar</span>
                                                     <span wire:loading wire:target="updateInline">Guardando…</span>
                                                 </button>
-                                                <button class="btn btn-xs btn-secondary" style="padding: 2px 8px; font-size: 10px;"
+                                                <button class="btn btn-xs btn-secondary relleno-2-8 letra-10"
                                                         x-on:click="editando = null" title="Cancelar (Esc)">
                                                     <i class="ti ti-x"></i>
                                                 </button>
                                             </span>
-                                            <button class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;"
+                                            <button class="btn btn-xs btn-primary relleno-2-8 letra-10"
                                                     x-show="editando !== {{ $row->id }}"
                                                     x-on:click="editando = {{ $row->id }}; valor = '{{ $row->saldo_inicial }}'; $nextTick(() => $refs['importe{{ $row->id }}'].focus())"
                                                     title="Editar importe">
@@ -201,7 +201,7 @@
                                         <h6 class="mb-0">{{ $row->fecha?->format('d/m/Y') }} - {{ $row->hora ?: '-' }}</h6>
                                         <span class="badge bg-primary">{{ $row->moneda }}</span>
                                     </div>
-                                    <div class="row g-1" style="font-size: 12px;">
+                                    <div class="row g-1 letra-12">
                                         <div class="col-6"><b>Usuario:</b> {{ $row->user?->username ?? '-' }}</div>
                                         <div class="col-6 text-end"><b>S/</b> {{ number_format($row->saldo_inicial, 2) }}</div>
                                     </div>
@@ -217,7 +217,7 @@
                                             </button>
                                             <button class="btn btn-secondary" x-on:click="editando = null"><i class="ti ti-x"></i></button>
                                         </div>
-                                        <button class="btn btn-xs btn-primary w-100 mt-2" style="font-size: 10px;"
+                                        <button class="btn btn-xs btn-primary w-100 mt-2 letra-10"
                                                 x-show="editando !== {{ $row->id }}"
                                                 x-on:click="editando = {{ $row->id }}; valor = '{{ $row->saldo_inicial }}'; $nextTick(() => $refs['importe{{ $row->id }}'].focus())">
                                             <i class="ti ti-edit"></i> Editar

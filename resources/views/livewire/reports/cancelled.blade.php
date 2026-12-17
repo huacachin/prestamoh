@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">RESUMEN DE CANCELADOS</h4>
+            <h4 class="main-title title-modules texto-rojo">RESUMEN DE CANCELADOS</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -121,7 +121,7 @@
 
                     {{-- Tabla principal --}}
                     @include('livewire.partials._tope-filas')
-                    <div id="tabla-cancelados" class="table-responsive" style="max-height: 650px; overflow:auto;">
+                    <div id="tabla-cancelados" class="table-responsive alto-max-650 overflow-auto">
                         {{-- Zebra en las filas limpias; las filas con estado (verde
                              refinanciado / amarillo pendiente / rojo capital pendiente) y los
                              totales imponen su background-color inline gracias al CSS de más
@@ -131,7 +131,7 @@
                              El N° de la cabecera abarca las dos columnas de numeración (colspan): esquina-fija lo fija
                              igual, para que no se vaya con el resto de la cabecera (adaptable/_reportes.scss). --}}
                         <table class="table table-striped table-bordered table-hover table-nowrap tabla-fija-1">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
                                     <th rowspan="2" colspan="2" class="text-center esquina-fija">N°</th>
                                     <th rowspan="2" class="text-center">Exp</th>
@@ -169,13 +169,13 @@
                                         <td class="text-center" style="color: {{ $row['st_color'] }};">{{ $row['tot2'] }}</td>
                                         <td>
                                             @if($row['client_id'])
-                                                <a href="{{ route('clients.show', $row['client_id']) }}" target="_blank" style="color:inherit; text-decoration:none;">{{ $row['exp'] }}</a>
+                                                <a href="{{ route('clients.show', $row['client_id']) }}" target="_blank" class="texto-heredado text-decoration-none">{{ $row['exp'] }}</a>
                                             @else
                                                 {{ $row['exp'] }}
                                             @endif
                                         </td>
                                         <td class="text-center">
-                                            <a href="{{ route('credits.show', $row['codigo']) }}" target="_blank" style="color: inherit;">{{ $row['codigo'] }}</a>
+                                            <a href="{{ route('credits.show', $row['codigo']) }}" target="_blank" class="texto-heredado">{{ $row['codigo'] }}</a>
                                         </td>
                                         <td>{{ $row['dni'] }}</td>
                                         <td>
@@ -217,7 +217,7 @@
                                 @endforelse
 
                                 {{-- Total General --}}
-                                <tr style="background-color: #f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td rowspan="2"></td>
                                     <td colspan="5" rowspan="2">Total General</td>
                                     <td class="text-end">{{ number_format($totals['cancecapi'], 2) }}</td>
@@ -231,7 +231,7 @@
                                     <td class="text-end">{{ number_format($totals['montomorxdia'], 2) }}</td>
                                     <td colspan="7"></td>
                                 </tr>
-                                <tr style="background-color: #f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td colspan="5"></td>
                                     <td colspan="3" class="text-end">{{ number_format($totals['distribution_base'], 2) }}</td>
                                     <td colspan="10"></td>
@@ -258,7 +258,7 @@
      background, así que además se anula esa variable: ni la franja ni el hover
      tiñen las filas con color propio. La zebra corre solo por las filas limpias. --}}
 <style>
-    #tabla-cancelados tbody tr[style*="background-color"] > * {
+    #tabla-cancelados tbody tr:is([style*="background-color"], [class*="fondo-"]) > * {
         background-color: inherit !important;
         color: inherit !important;
         --bs-table-accent-bg: transparent;

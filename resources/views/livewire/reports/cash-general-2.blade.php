@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE GENERAL CAJA 2</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE GENERAL CAJA 2</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -62,12 +62,12 @@
                     </x-filtros>
 
                     <div id="printme">
-                        <div id="tabla-caja-2" class="table-responsive" style="max-height: 650px; overflow: auto;">
+                        <div id="tabla-caja-2" class="table-responsive alto-max-650 overflow-auto">
                             {{-- Azul de ingresos/TOTAL/SALDO (#0000FF) y rojo de egresos y rótulos (#FF0000): los <font color=blue|red> del legacy, no el celeste/rojo del tema. 25/09 --}}
                             {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); el total general, con
                                  colspan="4", se desplaza con la tabla. --}}
                             <table class="table table-bordered table-striped table-hover table-sm caja2-legacy tabla-fija-1">
-                                <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                                <thead class="bg-primary position-sticky top-0 z-2">
                                     <tr>
                                         <th class="text-center">N&deg;</th>
                                         <th class="text-center">FECHA</th>
@@ -97,12 +97,12 @@
                                                 </td>
                                                 <td class="text-end text-nowrap">
                                                     @if($item['ingreso'] > 0)
-                                                        <span style="color:#0000FF;">{{ number_format($item['ingreso'], 2) }}</span>
+                                                        <span class="texto-azul">{{ number_format($item['ingreso'], 2) }}</span>
                                                     @endif
                                                 </td>
                                                 <td class="text-end text-nowrap">
                                                     @if($item['egreso'] > 0)
-                                                        <span style="color:#FF0000;">{{ number_format($item['egreso'], 2) }}</span>
+                                                        <span class="texto-rojo">{{ number_format($item['egreso'], 2) }}</span>
                                                     @endif
                                                 </td>
                                             </tr>
@@ -114,19 +114,19 @@
                                             <td></td>
                                             <td><strong>TOTAL</strong></td>
                                             <td class="text-end text-nowrap">
-                                                <strong><span style="color:#0000FF;">{{ number_format($day['total_ingreso'], 2) }}</span></strong>
+                                                <strong><span class="texto-azul">{{ number_format($day['total_ingreso'], 2) }}</span></strong>
                                             </td>
                                             <td class="text-end text-nowrap">
-                                                <strong><span style="color:#FF0000;">{{ number_format($day['total_egreso'], 2) }}</span></strong>
+                                                <strong><span class="texto-rojo">{{ number_format($day['total_egreso'], 2) }}</span></strong>
                                             </td>
                                         </tr>
                                         <tr class="table-light">
                                             <td></td>
                                             <td></td>
                                             <td></td>
-                                            <td><strong>SALDO <span style="color:#FF0000;">FINAL-INICIAL</span></strong></td>
+                                            <td><strong>SALDO <span class="texto-rojo">FINAL-INICIAL</span></strong></td>
                                             <td class="text-end text-nowrap">
-                                                <strong><span style="color:#0000FF;">{{ number_format($day['saldo'], 2) }}</span></strong>
+                                                <strong><span class="texto-azul">{{ number_format($day['saldo'], 2) }}</span></strong>
                                             </td>
                                             <td></td>
                                         </tr>
@@ -142,9 +142,9 @@
                                 </tbody>
                                 @if(count($report['days']) > 0)
                                     <tfoot>
-                                        <tr style="background-color:#ffffff;">
-                                            <td colspan="4" style="color:#000;">
-                                                <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 2 - </span>TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
+                                        <tr class="fondo-blanco">
+                                            <td colspan="4" class="texto-negro">
+                                                <strong>REPORTE GENERAL <span class="texto-rojo">CAJA 2 - </span>TOTAL <span class="texto-rojo">GENERAL</span></strong>
                                                 {{-- 11/12 (Antony): este total es la apertura del mes siguiente. --}}
                                                 <div class="small fw-normal text-muted">{{ $report['nota_cierre'] }}</div>
                                                 {{-- 11/12 (Antony): cuánto excedente lleva ese saldo al mes siguiente. --}}
@@ -152,7 +152,7 @@
                                                     <div class="small fw-normal text-muted">{{ $report['nota_excedente'] }}</div>
                                                 @endif
                                             </td>
-                                            <td class="text-end text-nowrap" colspan="2" style="color:#0000FF;">
+                                            <td class="text-end text-nowrap texto-azul" colspan="2">
                                                 <strong>{{ number_format($report['balance_general'], 2) }}</strong>
                                             </td>
                                         </tr>

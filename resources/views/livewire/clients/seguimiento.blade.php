@@ -102,7 +102,7 @@
 
             @if($filas->isEmpty())
                 <div class="text-center py-5 text-muted">
-                    <i class="ti ti-clipboard-check" style="font-size:48px; opacity:.4;"></i>
+                    <i class="ti ti-clipboard-check letra-48 opacidad-40"></i>
                     <p class="mt-2 mb-0">
                         @if($conBusqueda)
                             Ningún cliente activo coincide con la búsqueda.

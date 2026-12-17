@@ -187,7 +187,7 @@ class AuditoriaCapturaTest extends TestCase
             'resources/views/livewire/cash/create-income.blade.php' => ["\$captura('save')", 'data-captura'],
             'resources/views/livewire/cash/edit-expense.blade.php' => ["\$captura('update')"],
             'resources/views/livewire/cash/edit-income.blade.php' => ["\$captura('update')"],
-            'resources/views/livewire/clients/documentos.blade.php' => ["\$captura('generar')", "\$captura('generarContrato')", "\$captura('generarAnexo2')", "\$captura('anular', {{ \$doc->id }})", 'style="font-size:11px;" data-captura>'],
+            'resources/views/livewire/clients/documentos.blade.php' => ["\$captura('generar')", "\$captura('generarContrato')", "\$captura('generarAnexo2')", "\$captura('anular', {{ \$doc->id }})", 'tabla-tarjetas letra-11" data-captura>'],
             'resources/views/livewire/credits/index.blade.php' => ["\$captura('delete', {{ \$credit->id }})", 'data-captura="fila"', '<div class="card mb-2 shadow-sm" data-captura>'],
             'resources/views/livewire/credits/create.blade.php' => ["x-on:submit.prevent=\"\$captura('save')\" data-captura"],
             'resources/views/livewire/credits/edit.blade.php' => ["\$captura('update')"],

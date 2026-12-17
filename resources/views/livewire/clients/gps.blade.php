@@ -11,7 +11,7 @@
         .tabla-direcciones-gps { font-size: 12px; margin-bottom: 0; }
     </style>
 
-    <h6 class="mb-2" style="color:red;">
+    <h6 class="mb-2 texto-rojo">
         Ubicaciones GPS
         <span class="text-muted small fw-normal d-block d-sm-inline">
             (pega las coordenadas o el enlace de Google Maps)
@@ -28,7 +28,7 @@
         </div>
     @endif
 
-    <div class="border rounded px-2 py-2 mb-2 lista-direcciones-gps" style="background:#fcfcfa;"
+    <div class="border rounded px-2 py-2 mb-2 lista-direcciones-gps fondo-hueso"
          x-data="{ agregando: false }"
          x-on:gps-guardado.window="agregando = false">
 
@@ -82,11 +82,11 @@
             <table class="table table-sm table-bordered table-hover tabla-direcciones-gps tabla-apilable">
                 <thead class="table-secondary">
                     <tr>
-                        @if($puedeEditar)<th class="text-center" width="40">Op.</th>@endif
-                        <th class="text-center" width="40">N°</th>
-                        <th class="text-center" width="120">Fecha</th>
-                        <th class="text-center" width="100">Usuario</th>
-                        <th width="180">Dirección</th>
+                        @if($puedeEditar)<th class="text-center ancho-40">Op.</th>@endif
+                        <th class="text-center ancho-40">N°</th>
+                        <th class="text-center ancho-120">Fecha</th>
+                        <th class="text-center ancho-100">Usuario</th>
+                        <th class="ancho-180">Dirección</th>
                         <th>Coordenadas</th>
                     </tr>
                 </thead>
@@ -109,7 +109,7 @@
                         @endif
                         <td class="text-center" data-label="N°">{{ $i + 1 }}</td>
                         {{-- 14/10 (Antony): último registro de coordenadas, fecha y usuario (de la auditoría). --}}
-                        <td class="text-center" style="white-space:nowrap;" data-label="Fecha">
+                        <td class="text-center linea-unica" data-label="Fecha">
                             @if($d['url'] && $d['fecha'])
                                 {{ $d['fecha']->format('d/m/Y') }} <span class="text-muted">{{ $d['fecha']->format('H:i') }}</span>
                             @else
@@ -121,11 +121,11 @@
                         <td data-label="Coordenadas">
                             @if($d['url'])
                                 <span class="font-monospace text-nowrap">{{ $d['lat'] }}, {{ $d['lng'] }}</span>
-                                <a href="{{ $d['url'] }}" target="_blank" rel="noopener" class="btn btn-success btn-sm py-0 ms-1" style="font-size:11px;" title="Ver en el mapa (pestaña nueva)">
+                                <a href="{{ $d['url'] }}" target="_blank" rel="noopener" class="btn btn-success btn-sm py-0 ms-1 letra-11" title="Ver en el mapa (pestaña nueva)">
                                     <i class="ti ti-map-pin"></i> Mapa
                                 </a>
                             @else
-                                <span class="badge bg-secondary" style="font-size:10px;"><i class="ti ti-map-pin-off"></i> Sin ubicación</span>
+                                <span class="badge bg-secondary letra-10"><i class="ti ti-map-pin-off"></i> Sin ubicación</span>
                                 @if($puedeEditar)
                                     <a href="#" class="small ms-1" wire:click.prevent="editar('{{ $d['clave'] }}')">pegar coordenadas</a>
                                 @endif
@@ -140,7 +140,7 @@
         {{-- ═══ Agregar dirección (Alpine: el formulario aparece sin viaje al servidor) ═══ --}}
         @if($puedeEditar)
             <div class="pt-2" wire:key="dir-nueva">
-                <button type="button" class="btn btn-outline-primary btn-sm py-0" style="font-size:11px;"
+                <button type="button" class="btn btn-outline-primary btn-sm py-0 letra-11"
                         x-show="!agregando" x-on:click="agregando = true; $nextTick(() => $refs.nuevoNombre.focus())">
                     <i class="ti ti-plus"></i> Agregar dirección
                 </button>
@@ -170,11 +170,11 @@
 
     {{-- Cambios de ubicación (10/10): qué dirección, de qué a qué, quién y cuándo. Sale de la auditoría.
          13/10 (Antony): la tabla va escondida tras "Ver movimientos" (Alpine, sin viaje al servidor). --}}
-    <div class="border rounded px-2 py-2 mb-2" style="background:#fcfcfa;" x-data="{ verCambios: false }">
+    <div class="border rounded px-2 py-2 mb-2 fondo-hueso" x-data="{ verCambios: false }">
         <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
             <span class="fw-semibold small"><i class="ti ti-history f-s-16"></i> Cambios de ubicación</span>
             @if($historial->isNotEmpty())
-                <button type="button" class="btn btn-outline-secondary btn-sm py-0" style="font-size:11px;" x-on:click="verCambios = !verCambios">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 letra-11" x-on:click="verCambios = !verCambios">
                     <i class="ti" :class="verCambios ? 'ti-eye-off' : 'ti-eye'"></i>
                     <span x-text="verCambios ? 'Ocultar movimientos' : 'Ver movimientos ({{ $historial->count() }})'">Ver movimientos ({{ $historial->count() }})</span>
                 </button>
@@ -184,15 +184,15 @@
             <div class="small text-muted">Todavía no hay cambios registrados.</div>
         @else
             <div class="table-responsive" x-show="verCambios" x-cloak x-transition.opacity>
-                <table class="table table-sm table-bordered align-middle mb-0 tabla-cambios-gps tabla-apilable" style="font-size:11px;">
+                <table class="table table-sm table-bordered align-middle mb-0 tabla-cambios-gps tabla-apilable letra-11">
                     <thead class="bg-primary">
                         <tr>
-                            <th class="text-center" width="120">Fecha</th>
-                            <th width="90">Acción</th>
+                            <th class="text-center ancho-120">Fecha</th>
+                            <th class="ancho-90">Acción</th>
                             <th>Dirección</th>
                             <th>Antes</th>
                             <th>Después</th>
-                            <th width="110">Quién</th>
+                            <th class="ancho-110">Quién</th>
                         </tr>
                     </thead>
                     <tbody>

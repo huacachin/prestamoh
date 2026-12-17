@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REFINANCIAR CRÉDITO</h4>
+            <h4 class="main-title title-modules texto-rojo">REFINANCIAR CRÉDITO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -19,7 +19,7 @@
     <form wire:submit.prevent="refinance">
 
         @if ($errors->any())
-            <div class="alert alert-danger py-2 px-3 mb-2" style="font-size:12px;">
+            <div class="alert alert-danger py-2 px-3 mb-2 letra-12">
                 <ul class="mb-0 ps-3">
                     @foreach ($errors->all() as $e) <li>{{ $e }}</li> @endforeach
                 </ul>
@@ -29,7 +29,7 @@
         {{-- Información del Préstamo (datos originales + asesor editable) --}}
         <div class="card shadow-sm">
             <div class="card-body">
-                <h6 style="color:red;">Información del Préstamo</h6>
+                <h6 class="texto-rojo">Información del Préstamo</h6>
                 <div class="row g-2 align-items-end">
                     <div class="col-12 col-md-4">
                         <label class="form-label mb-0 small fw-semibold">Cliente</label>
@@ -68,9 +68,8 @@
                     </div>
                     <div class="col-12 col-md-4">
                         <label class="form-label mb-0 small fw-semibold">Asesor</label>
-                        <select class="form-select form-select-sm @error('nomasesores') is-invalid @enderror"
-                                wire:model="nomasesores"
-                                style="background-color:yellow;" required>
+                        <select class="form-select form-select-sm @error('nomasesores') is-invalid @enderror fondo-amarillo"
+                                wire:model="nomasesores" required>
                             <option value="">Seleccione</option>
                             @foreach($asesores as $a)
                                 <option value="{{ $a->username }}">{{ $a->name }}</option>
@@ -84,9 +83,9 @@
         {{-- Cronograma del crédito original --}}
         <div class="card shadow-sm mt-2">
             <div class="card-body pb-2">
-                <div class="table-responsive" style="max-height: 350px; overflow:auto;">
-                    <table class="table table-bordered table-sm" style="font-size: 11px;">
-                        <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                <div class="table-responsive overflow-auto" style="max-height: 350px">
+                    <table class="table table-bordered table-sm letra-11">
+                        <thead class="bg-primary position-sticky top-0 z-2">
                             <tr>
                                 <th class="text-center">N° Cuota</th>
                                 <th class="text-center">Periodo</th>
@@ -176,7 +175,7 @@
                 <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center">
                     @if($bloqueoCliente)
                         {{-- 06/11 (Antony): a un cliente cesado no se le presta; primero hay que darlo de alta. --}}
-                        <div class="alert alert-danger mb-0" style="font-size: 12px; padding: 6px 12px;">
+                        <div class="alert alert-danger mb-0 letra-12 relleno-6-12">
                             <i class="ti ti-ban"></i> {{ $bloqueoCliente }}
                         </div>
                     @elseif($importePagadoAlgo > 0)
@@ -184,7 +183,7 @@
                             <i class="ti ti-coin"></i> Refinanciar
                         </button>
                     @else
-                        <div class="alert alert-warning mb-0" style="font-size: 12px; padding: 6px 12px;">
+                        <div class="alert alert-warning mb-0 letra-12 relleno-6-12">
                             <i class="ti ti-alert-triangle"></i>
                             No se puede refinanciar: este crédito no tiene pagos previos.
                         </div>

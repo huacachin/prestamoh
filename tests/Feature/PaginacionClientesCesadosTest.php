@@ -43,13 +43,13 @@ class PaginacionClientesCesadosTest extends TestCase
         $this->mundo(3);
 
         $comp = Livewire::test(Ceased::class);
-        $comp->assertSeeHtml('<table class="table table-bordered table-striped table-hover table-autofit tabla-cesados" style="font-size: 11px; --celda-texto-min: 8.5rem;">')
+        $comp->assertSeeHtml('<table class="table table-bordered table-striped table-hover table-autofit tabla-cesados letra-11" style="--celda-texto-min: 8.5rem">')
             ->assertDontSeeHtml('class="card mb-2')     // sin tarjetas
             ->assertSee('CESADO1');
 
         $comp->set('movil', true)
             ->assertSeeHtml('class="card mb-2')
-            ->assertDontSeeHtml('<table class="table table-bordered table-striped table-hover table-autofit tabla-cesados" style="font-size: 11px; --celda-texto-min: 8.5rem;">')
+            ->assertDontSeeHtml('<table class="table table-bordered table-striped table-hover table-autofit tabla-cesados letra-11" style="--celda-texto-min: 8.5rem">')
             ->assertSee('CESADO1');
     }
 

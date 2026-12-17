@@ -207,13 +207,13 @@
                                             {{-- El tooltip sale al pasar por el nombre o por el icono; el icono va del color del nombre. --}}
                                             <span class="copro-icono" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="right" data-bs-custom-class="tip-copro"
                                                   title="{{ \App\Models\Client::textoCopropietarios($copros) }}">
-                                                <a href="{{ route('clients.edit', $client->id) }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">
+                                                <a href="{{ route('clients.edit', $client->id) }}" target="_blank" rel="noopener" class="texto-heredado text-decoration-none">
                                                     {{ $client->apellido_pat }} {{ $client->apellido_mat }} {{ $client->nombre }}
                                                 </a>
                                                 <i class="ti ti-users ms-1"></i>
                                             </span>
                                         @else
-                                            <a href="{{ route('clients.edit', $client->id) }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">
+                                            <a href="{{ route('clients.edit', $client->id) }}" target="_blank" rel="noopener" class="texto-heredado text-decoration-none">
                                                 {{ $client->apellido_pat }} {{ $client->apellido_mat }} {{ $client->nombre }}
                                             </a>
                                         @endif
@@ -222,7 +222,7 @@
                                         {{-- 10/10: el DNI también lleva a la ficha (antes abría el alta de crédito);
                                              cae en la pestaña Préstamos, donde está "Nuevo préstamo".
                                              12/10 (Antony): nombre y DNI abren la ficha en otra pestaña. --}}
-                                        <a href="{{ route('clients.edit', ['id' => $client->id, 'tab' => 'prestamos']) }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">
+                                        <a href="{{ route('clients.edit', ['id' => $client->id, 'tab' => 'prestamos']) }}" target="_blank" rel="noopener" class="texto-heredado text-decoration-none">
                                             {{ $client->documento }}
                                         </a>
                                     </td>
@@ -234,7 +234,7 @@
                                     <td class="text-center">{{ $client->asesor?->username ?? $client->asesor?->name }}</td>
                                     <td class="text-center text-nowrap">
                                         <a href="{{ route('clients.show', $client->id) }}" target="_blank"
-                                           class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;">
+                                           class="btn btn-xs btn-primary relleno-2-8 letra-10">
                                             Prestamo
                                         </a>
                                     </td>
@@ -246,7 +246,7 @@
                                     @if(false)
                                     <td class="text-center">
                                         <a href="{{ route('clients.aval', $client->id) }}"
-                                           class="btn btn-xs {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">
+                                           class="btn btn-xs {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }} relleno-2-8 letra-10">
                                             Aval
                                         </a>
                                     </td>
@@ -302,7 +302,7 @@
                                             @if($copros->isNotEmpty())
                                                 <span class="copro-icono" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="bottom" data-bs-custom-class="tip-copro"
                                                       title="{{ \App\Models\Client::textoCopropietarios($copros) }}" style="{{ $sinVigente ? 'color: #FF0000;' : 'color: black;' }}">
-                                                    <a href="{{ route('clients.edit', $client->id) }}" target="_blank" rel="noopener" style="color: inherit;">
+                                                    <a href="{{ route('clients.edit', $client->id) }}" target="_blank" rel="noopener" class="texto-heredado">
                                                         {{ $client->apellido_pat }} {{ $client->apellido_mat }} {{ $client->nombre }}
                                                     </a>
                                                     <i class="ti ti-users ms-1"></i>
@@ -315,9 +315,9 @@
                                         </h6>
                                         <span class="badge bg-secondary">#{{ $loop->iteration }}</span>
                                     </div>
-                                    <div class="row g-1" style="font-size: 12px;">
+                                    <div class="row g-1 letra-12">
                                         <div class="col-6"><b>DNI:</b>
-                                            <a href="{{ route('clients.edit', ['id' => $client->id, 'tab' => 'prestamos']) }}" target="_blank" rel="noopener" style="color: inherit;">{{ $client->documento }}</a>
+                                            <a href="{{ route('clients.edit', ['id' => $client->id, 'tab' => 'prestamos']) }}" target="_blank" rel="noopener" class="texto-heredado">{{ $client->documento }}</a>
                                         </div>
                                         <div class="col-6"><b>Exp.:</b> {{ $client->expediente }}</div>
                                         {{-- 11/12 (responsive): un T.Crédito largo (notas como «Demandado Plan.-Descuento») no cabe en media
@@ -397,7 +397,7 @@
     /* Filas por estado (2 vencidas → naranja, 3+ → rojo, Ejecución → verde) y hover:
        el fondo inline del <tr> debe ganarle al zebra, que Bootstrap pinta con
        box-shadow inset EN CADA CELDA (se superpondría al color de la fila). */
-    .clients-legacy tbody tr[style*="background-color"] > * {
+    .clients-legacy tbody tr:is([style*="background-color"], [class*="fondo-"]) > * {
         box-shadow: none !important;
         background-color: inherit !important;
     }

@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">ELIMINAR MASIVO</h4>
+            <h4 class="main-title title-modules texto-rojo">ELIMINAR MASIVO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -62,18 +62,18 @@
                     {{-- Una sola tabla: por debajo de 768 px cada fila es una tarjeta (tabla-tarjetas, estilos de la base) --}}
                     @include('livewire.partials._tope-filas')
                     <div class="table-responsive">
-                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas" style="font-size: 11px;">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-tarjetas letra-11">
                             <thead class="bg-primary">
                                 <tr>
-                                    <th class="text-center" width="50">Op</th>
-                                    <th class="text-center" width="50">N°</th>
-                                    <th class="text-center" width="100">Fecha</th>
-                                    <th class="text-center" width="80">Hora</th>
+                                    <th class="text-center ancho-50">Op</th>
+                                    <th class="text-center ancho-50">N°</th>
+                                    <th class="text-center ancho-100">Fecha</th>
+                                    <th class="text-center ancho-80">Hora</th>
                                     <th class="text-center">Usuario</th>
                                     <th class="text-center">Asesor</th>
-                                    <th class="text-center" width="220">Cliente</th>
-                                    <th class="text-center" width="100">Código</th>
-                                    <th class="text-end" width="100">Total</th>
+                                    <th class="text-center ancho-220">Cliente</th>
+                                    <th class="text-center ancho-100">Código</th>
+                                    <th class="text-end ancho-100">Total</th>
                                 </tr>
                             </thead>
                             <tbody>

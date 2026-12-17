@@ -1,7 +1,7 @@
 <div class="container-fluid" x-data x-init="if (window.matchMedia('(max-width: 767.98px)').matches) $wire.set('movil', true)">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">CLIENTES CESADOS</h4>
+            <h4 class="main-title title-modules texto-rojo">CLIENTES CESADOS</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -76,7 +76,7 @@
                     @endif
                     @unless($movil)
                     <div class="table-responsive d-none d-md-block">
-                        <table class="table table-bordered table-striped table-hover table-autofit tabla-cesados" style="font-size: 11px; --celda-texto-min: 8.5rem;">
+                        <table class="table table-bordered table-striped table-hover table-autofit tabla-cesados letra-11" style="--celda-texto-min: 8.5rem">
                             <thead class="bg-primary">
                                 <tr>
                                     <th class="text-center">N&deg;</th>
@@ -103,39 +103,39 @@
                                 <tr style="color: {{ $textColor }};"
                                     onmouseover="this.style.backgroundColor='#CCFF66'"
                                     onmouseout="this.style.backgroundColor=''">
-                                    <td class="text-center" style="color: inherit;">{{ $loop->iteration }}</td>
-                                    <td class="text-center" style="color: inherit;">{{ $client->fecha_registro?->format('Y-m-d') }}</td>
-                                    <td class="text-center" style="color: inherit;">{{ $client->usuario }}</td>
-                                    <td class="text-center" style="color: inherit;">{{ $client->expediente }}</td>
-                                    <td class="celda-texto cesados-nombre" style="color: inherit;">
-                                        <a href="{{ route('clients.edit', $client->id) }}" style="color: black; text-decoration: none;">
+                                    <td class="text-center texto-heredado">{{ $loop->iteration }}</td>
+                                    <td class="text-center texto-heredado">{{ $client->fecha_registro?->format('Y-m-d') }}</td>
+                                    <td class="text-center texto-heredado">{{ $client->usuario }}</td>
+                                    <td class="text-center texto-heredado">{{ $client->expediente }}</td>
+                                    <td class="celda-texto cesados-nombre texto-heredado">
+                                        <a href="{{ route('clients.edit', $client->id) }}" class="texto-negro text-decoration-none">
                                             {{ $client->apellido_pat }} {{ $client->apellido_mat }} {{ $client->nombre }}
                                         </a>
                                     </td>
-                                    <td style="color: inherit;">
-                                        <a href="{{ route('credits.create', $client->id) }}" style="color: inherit; text-decoration: none;">
+                                    <td class="texto-heredado">
+                                        <a href="{{ route('credits.create', $client->id) }}" class="texto-heredado text-decoration-none">
                                             {{ $client->documento }}
                                         </a>
                                     </td>
-                                    <td style="color: inherit;">{{ $client->celular1 }}</td>
-                                    <td class="text-center celda-texto texto-balanceado" style="color: inherit;">{{ $client->zona }}</td>
-                                    <td class="text-center" style="color: inherit;">{{ $client->giro }}</td>
-                                    <td class="text-center" style="color: inherit;">{{ $client->asesor?->username ?? $client->asesor?->name }}</td>
+                                    <td class="texto-heredado">{{ $client->celular1 }}</td>
+                                    <td class="text-center celda-texto texto-balanceado texto-heredado">{{ $client->zona }}</td>
+                                    <td class="text-center texto-heredado">{{ $client->giro }}</td>
+                                    <td class="text-center texto-heredado">{{ $client->asesor?->username ?? $client->asesor?->name }}</td>
                                     <td class="text-center text-nowrap">
                                         <a href="{{ route('clients.show', $client->id) }}" target="_blank"
-                                           class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;">
+                                           class="btn btn-xs btn-primary relleno-2-8 letra-10">
                                             Prestamo
                                         </a>
                                     </td>
                                     <td class="text-center">
                                         <a href="{{ route('clients.show', $client->id) }}"
-                                           class="btn btn-xs {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">
+                                           class="btn btn-xs {{ ($client->avales_count ?? 0) > 0 ? 'btn-primary' : 'btn-danger' }} relleno-2-8 letra-10">
                                             Aval
                                         </a>
                                     </td>
                                     <td class="text-center">
                                         <a href="{{ route('clients.show', $client->id) }}"
-                                           class="btn btn-xs {{ ($client->attachments_count ?? 0) > 0 ? 'btn-info' : 'btn-danger' }}" style="padding: 2px 8px; font-size: 10px;">
+                                           class="btn btn-xs {{ ($client->attachments_count ?? 0) > 0 ? 'btn-info' : 'btn-danger' }} relleno-2-8 letra-10">
                                             Adjuntos
                                         </a>
                                     </td>
@@ -192,7 +192,7 @@
                                         </h6>
                                         <span class="badge bg-secondary">#{{ $loop->iteration }}</span>
                                     </div>
-                                    <div class="row g-1" style="font-size: 12px;">
+                                    <div class="row g-1 letra-12">
                                         <div class="col-6"><b>DNI:</b>
                                             <a href="{{ route('credits.create', $client->id) }}">{{ $client->documento }}</a>
                                         </div>

@@ -27,7 +27,7 @@
             {{-- Header con cliente --}}
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
-                    <h6 class="mb-0" style="color:red;">{{ $client->fullName() }}</h6>
+                    <h6 class="mb-0 texto-rojo">{{ $client->fullName() }}</h6>
                     <small class="text-muted">
                         Exp. {{ $client->expediente }} · DNI/RUC {{ $client->documento }}
                     </small>
@@ -40,25 +40,25 @@
             </div>
 
             @unless($puedeEditar)
-                <div class="alert alert-info py-1 px-2 mb-2" style="font-size:11px;">
+                <div class="alert alert-info py-1 px-2 mb-2 letra-11">
                     <i class="ti ti-info-circle"></i>
                     Como Asesor solo puedes ver los avales. No puedes agregar ni eliminar.
                 </div>
             @endunless
 
             {{-- Lista de avales actuales --}}
-            <h6 class="mb-1" style="color:red;">Avales registrados</h6>
+            <h6 class="mb-1 texto-rojo">Avales registrados</h6>
             <div class="table-responsive mb-3">
-                <table class="table table-bordered table-striped table-hover tabla-tarjetas avales-tabla" style="font-size:12px;">
+                <table class="table table-bordered table-striped table-hover tabla-tarjetas avales-tabla letra-12">
                     <thead class="bg-primary">
                         <tr>
-                            <th class="text-center" style="width:60px;">Código</th>
+                            <th class="text-center ancho-60">Código</th>
                             <th>Nombre</th>
-                            <th class="text-center" style="width:120px;">DNI</th>
+                            <th class="text-center ancho-120">DNI</th>
                             <th>Dirección</th>
-                            <th class="text-center" style="width:120px;">Teléfono</th>
+                            <th class="text-center ancho-120">Teléfono</th>
                             @if($puedeEditar)
-                                <th class="text-center" style="width:80px;">Op.</th>
+                                <th class="text-center ancho-80">Op.</th>
                             @endif
                         </tr>
                     </thead>
@@ -72,8 +72,7 @@
                                 <td class="text-center" data-label="Teléfono">{{ $a->telefono ?? '—' }}</td>
                                 @if($puedeEditar)
                                     <td class="text-center celda-acciones">
-                                        <button type="button" class="btn btn-xs btn-danger"
-                                                style="padding:2px 8px; font-size:10px;"
+                                        <button type="button" class="btn btn-xs btn-danger relleno-2-8 letra-10"
                                                 wire:click="questionDelete({{ $a->id }})" @creadoEl($a)>
                                             <i class="ti ti-trash"></i> Eliminar
                                         </button>
@@ -92,13 +91,13 @@
             </div>
 
             @if($puedeEditar)
-                <hr class="my-2" style="border-color:#e8e2d5;">
+                <hr class="my-2 borde-arena">
 
                 {{-- Form para agregar nuevo aval --}}
-                <h6 class="mb-1" style="color:red;">Nuevo aval</h6>
+                <h6 class="mb-1 texto-rojo">Nuevo aval</h6>
 
                 @if ($errors->any())
-                    <div class="alert alert-danger py-2 px-3 mb-2" style="font-size:12px;">
+                    <div class="alert alert-danger py-2 px-3 mb-2 letra-12">
                         <ul class="mb-0 ps-3">
                             @foreach ($errors->all() as $e) <li>{{ $e }}</li> @endforeach
                         </ul>
@@ -144,7 +143,7 @@
                                         default => 'ti-info-circle',
                                     };
                                 @endphp
-                                <div class="alert {{ $alertClass }} mb-0 py-1 px-2" style="font-size:12px;">
+                                <div class="alert {{ $alertClass }} mb-0 py-1 px-2 letra-12">
                                     <i class="ti {{ $icon }}"></i> {{ $dniMsg }}
                                 </div>
                             @endif

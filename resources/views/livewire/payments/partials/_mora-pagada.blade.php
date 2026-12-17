@@ -11,12 +11,12 @@
 @endphp
 @if($moraNormal > 0)
     @if($detalle)
-        <span data-bs-toggle="tooltip" data-bs-html="true" title="{{ $detalle }}" style="cursor:help;">{{ number_format($moraNormal, 2) }}</span>
+        <span data-bs-toggle="tooltip" data-bs-html="true" title="{{ $detalle }}" class="cursor-ayuda">{{ number_format($moraNormal, 2) }}</span>
     @else
         {{ number_format($moraNormal, 2) }}
     @endif
 @endif
 @if($moraAcumulada > 0)
     @if($moraNormal > 0)<br>@endif
-    <span class="mora-acumulada" data-bs-toggle="tooltip" title="Mora acumulada: mora de una cuota ya pagada, cobrada aparte" style="cursor:help; color:#b8860b;">{{ number_format($moraAcumulada, 2) }} acum.</span>
+    <span class="mora-acumulada cursor-ayuda texto-ocre" data-bs-toggle="tooltip" title="Mora acumulada: mora de una cuota ya pagada, cobrada aparte">{{ number_format($moraAcumulada, 2) }} acum.</span>
 @endif

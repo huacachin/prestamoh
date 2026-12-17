@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">TIPO DE CAMBIO</h4>
+            <h4 class="main-title title-modules texto-rojo">TIPO DE CAMBIO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -42,7 +42,7 @@
                         {{-- TC vigente en grande --}}
                         <div class="col-lg-5">
                             <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                                <h5 class="mb-0 fw-bold" style="color:#2874A6;">
+                                <h5 class="mb-0 fw-bold texto-azul-acero">
                                     <i class="ti ti-currency-dollar"></i> Tipo de cambio vigente
                                 </h5>
                                 <span class="badge {{ $esDeHoy ? 'bg-success' : 'bg-warning text-dark' }}">
@@ -68,18 +68,18 @@
                             </div>
                             <div class="row g-2">
                                 <div class="col-6">
-                                    <div class="rounded text-center py-3" style="background:#e7f4ea;">
-                                        <div class="small fw-semibold" style="color:#1e7b34;">COMPRA</div>
-                                        <div class="fw-bold" style="font-size:2rem; line-height:1.1; color:#1e7b34;">
+                                    <div class="rounded text-center py-3 fondo-verde-claro">
+                                        <div class="small fw-semibold texto-verde-oscuro">COMPRA</div>
+                                        <div class="fw-bold texto-verde-oscuro" style="font-size:2rem; line-height:1.1">
                                             {{ is_numeric($compra) ? number_format((float) $compra, 4) : '—' }}
                                         </div>
                                         <div class="small text-muted">te compran US$</div>
                                     </div>
                                 </div>
                                 <div class="col-6">
-                                    <div class="rounded text-center py-3" style="background:#fdecea;">
-                                        <div class="small fw-semibold" style="color:#c0392b;">VENTA</div>
-                                        <div class="fw-bold" style="font-size:2rem; line-height:1.1; color:#c0392b;">
+                                    <div class="rounded text-center py-3 fondo-rosa-claro">
+                                        <div class="small fw-semibold texto-granate">VENTA</div>
+                                        <div class="fw-bold texto-granate" style="font-size:2rem; line-height:1.1">
                                             {{ is_numeric($venta) ? number_format((float) $venta, 4) : '—' }}
                                         </div>
                                         <div class="small text-muted">te venden US$</div>
@@ -90,8 +90,8 @@
 
                         {{-- Formulario de actualización --}}
                         <div class="col-lg-7">
-                            <div class="rounded p-3" style="background:#f2f4f7;">
-                                <h6 class="fw-bold mb-2" style="color:#2874A6;">
+                            <div class="rounded p-3 fondo-gris-azulado">
+                                <h6 class="fw-bold mb-2 texto-azul-acero">
                                     <i class="ti ti-pencil"></i> Actualizar tipo de cambio
                                 </h6>
                                 <form wire:submit.prevent="save">
@@ -146,7 +146,7 @@
         <div class="col-xl-7">
             <div class="card shadow-sm h-100" x-data="tcConverter({{ (float)($compra ?: 0) }}, {{ (float)($venta ?: 0) }})">
                 <div class="card-body">
-                    <h5 class="mb-3 fw-bold" style="color:#2874A6;">
+                    <h5 class="mb-3 fw-bold texto-azul-acero">
                         <i class="ti ti-arrows-exchange"></i> Conversor de Moneda
                     </h5>
 
@@ -182,17 +182,17 @@
 
                     <div class="row g-2">
                         <div class="col-6">
-                            <div class="rounded p-3 text-center h-100" style="background:#e7f4ea;">
-                                <div class="small fw-semibold" style="color:#1e7b34;">AL TIPO COMPRA</div>
-                                <div class="fw-bold" style="font-size: 1.6rem; color:#1e7b34;"
+                            <div class="rounded p-3 text-center h-100 fondo-verde-claro">
+                                <div class="small fw-semibold texto-verde-oscuro">AL TIPO COMPRA</div>
+                                <div class="fw-bold texto-verde-oscuro" style="font-size: 1.6rem"
                                      x-text="result(compra)"></div>
                                 <div class="small text-muted">1 US$ = <span x-text="compra.toFixed(4)"></span></div>
                             </div>
                         </div>
                         <div class="col-6">
-                            <div class="rounded p-3 text-center h-100" style="background:#fdecea;">
-                                <div class="small fw-semibold" style="color:#c0392b;">AL TIPO VENTA</div>
-                                <div class="fw-bold" style="font-size: 1.6rem; color:#c0392b;"
+                            <div class="rounded p-3 text-center h-100 fondo-rosa-claro">
+                                <div class="small fw-semibold texto-granate">AL TIPO VENTA</div>
+                                <div class="fw-bold texto-granate" style="font-size: 1.6rem"
                                      x-text="result(venta)"></div>
                                 <div class="small text-muted">1 US$ = <span x-text="venta.toFixed(4)"></span></div>
                             </div>
@@ -213,7 +213,7 @@
         <div class="col-xl-5 mt-3 mt-xl-0">
             <div class="card shadow-sm h-100" x-data="calc()">
                 <div class="card-body">
-                    <h5 class="mb-2 fw-bold" style="color:#2874A6;">
+                    <h5 class="mb-2 fw-bold texto-azul-acero">
                         <i class="ti ti-calculator"></i> Calculadora
                     </h5>
 

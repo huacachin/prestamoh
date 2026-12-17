@@ -205,8 +205,8 @@
 // Cada cuota es una tarjeta de dos renglones con la casilla a la izquierda; así
 // la columna editable de la mora no queda fuera de la vista.
 @media screen and (max-width: $adaptable-sm) {
-    #moraCuotasModal .modal-body > div[style*="max-height"],
-    #moraAcumModal .modal-body > div[style*="max-height"] {
+    #moraCuotasModal .modal-body > div:is([style*="max-height"], [class*="alto-max-"]),
+    #moraAcumModal .modal-body > div:is([style*="max-height"], [class*="alto-max-"]) {
         max-height: 55vh !important;
     }
 

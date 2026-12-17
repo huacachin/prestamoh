@@ -12,7 +12,7 @@
                         <i class="ti ti-brand-whatsapp text-success"></i>
                         Notificaciones — {{ $clientName }}
                         @if($vencidas > 0)
-                            <span class="badge {{ $vencidas >= 3 ? 'bg-danger' : 'bg-warning text-dark' }}" style="font-size:10px;">
+                            <span class="badge {{ $vencidas >= 3 ? 'bg-danger' : 'bg-warning text-dark' }} letra-10">
                                 {{ $vencidas }} cuotas vencidas
                             </span>
                         @endif
@@ -81,14 +81,14 @@
                         <p class="text-muted small mb-0">Aún no se han enviado notificaciones a este cliente.</p>
                     @else
                         <div class="table-responsive">
-                            <table class="table table-sm table-bordered align-middle tabla-tarjetas" style="font-size:12px;">
+                            <table class="table table-sm table-bordered align-middle tabla-tarjetas letra-12">
                                 <thead class="bg-primary">
                                     <tr>
-                                        <th class="text-center" style="width:34px;">#</th>
-                                        <th class="text-center" style="width:110px;">Enviada</th>
+                                        <th class="text-center ancho-34">#</th>
+                                        <th class="text-center ancho-110">Enviada</th>
                                         <th>Mensaje</th>
-                                        <th class="text-center" style="width:90px;">Usuario</th>
-                                        <th style="width:220px;">Compromiso de pago</th>
+                                        <th class="text-center ancho-90">Usuario</th>
+                                        <th class="ancho-220">Compromiso de pago</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -96,7 +96,7 @@
                                     <tr>
                                         <td class="text-center fw-bold" data-label="#">
                                             {{ $n->numero }}
-                                            <span class="badge bg-secondary d-block mx-auto mt-1" style="font-size:9px; width:fit-content;"
+                                            <span class="badge bg-secondary d-block mx-auto mt-1 letra-9" style="width:fit-content"
                                                   title="Crédito de la notificación">
                                                 {{ $n->credit_id ? '#'.$n->credit_id : 'General' }}
                                             </span>
@@ -104,8 +104,8 @@
                                         <td class="text-center" data-label="Enviada">
                                             {{ \Carbon\Carbon::parse($n->created_at)->format('d/m/Y H:i') }}
                                             @if($n->cuotas_vencidas !== null)
-                                                <span class="badge {{ $n->cuotas_vencidas >= 3 ? 'bg-danger' : 'bg-warning text-dark' }} d-block mx-auto mt-1"
-                                                      style="font-size: 9px; width: fit-content;"
+                                                <span class="badge {{ $n->cuotas_vencidas >= 3 ? 'bg-danger' : 'bg-warning text-dark' }} d-block mx-auto mt-1 letra-9"
+                                                      style="width: fit-content"
                                                       title="Cuotas vencidas al momento del envío">
                                                     {{ $n->cuotas_vencidas }} venc.
                                                 </span>
@@ -115,7 +115,7 @@
                                             @if(mb_strlen($n->mensaje) > 50)
                                                 <span data-bs-toggle="tooltip" data-bs-placement="top"
                                                       data-bs-custom-class="notif-tooltip"
-                                                      data-bs-title="{{ $n->mensaje }}" style="cursor: help;">
+                                                      data-bs-title="{{ $n->mensaje }}" class="cursor-ayuda">
                                                     {{ mb_substr($n->mensaje, 0, 50) }}…
                                                 </span>
                                             @else
@@ -131,13 +131,13 @@
                                                     <div class="d-flex flex-column gap-1 mb-1 border rounded p-1">
                                                         <input type="date" class="form-control form-control-sm @error('compFecha') is-invalid @enderror"
                                                                wire:model="compFecha">
-                                                        @error('compFecha') <div class="text-danger" style="font-size:10px;">{{ $message }}</div> @enderror
+                                                        @error('compFecha') <div class="text-danger letra-10">{{ $message }}</div> @enderror
                                                         <input type="text" class="form-control form-control-sm" placeholder="Detalle (ej. paga 2 cuotas)"
                                                                wire:model="compDetalle" maxlength="5000">
                                                         <div class="d-flex gap-1">
-                                                            <button type="button" class="btn btn-xs btn-dark" style="padding:2px 8px; font-size:10px;"
+                                                            <button type="button" class="btn btn-xs btn-dark relleno-2-8 letra-10"
                                                                     wire:click="guardarCompromiso">Guardar</button>
-                                                            <button type="button" class="btn btn-xs btn-secondary" style="padding:2px 8px; font-size:10px;"
+                                                            <button type="button" class="btn btn-xs btn-secondary relleno-2-8 letra-10"
                                                                     wire:click="$set('compEditId', null)">Cancelar</button>
                                                         </div>
                                                     </div>
@@ -151,10 +151,10 @@
                                                         <div class="flex-grow-1">
                                                             <b style="color: {{ $cfColor }};"><i class="ti ti-calendar-event"></i> {{ $cf->format('d/m/Y') }}</b>
                                                             @if($comp->cumplido_at)
-                                                                <span class="badge bg-success" style="font-size:9px;">cumplido</span>
+                                                                <span class="badge bg-success letra-9">cumplido</span>
                                                             @endif
                                                             @if($comp->detalle)
-                                                                <div class="text-muted" style="font-size:11px;">{{ $comp->detalle }}</div>
+                                                                <div class="text-muted letra-11">{{ $comp->detalle }}</div>
                                                             @endif
                                                         </div>
                                                         <a href="#" wire:click.prevent="toggleCumplido({{ $comp->id }})"
@@ -172,18 +172,18 @@
                                                 <div class="d-flex flex-column gap-1 border rounded p-1">
                                                     <input type="date" class="form-control form-control-sm @error('compFecha') is-invalid @enderror"
                                                            wire:model="compFecha">
-                                                    @error('compFecha') <div class="text-danger" style="font-size:10px;">{{ $message }}</div> @enderror
+                                                    @error('compFecha') <div class="text-danger letra-10">{{ $message }}</div> @enderror
                                                     <input type="text" class="form-control form-control-sm" placeholder="Detalle (ej. paga 2 cuotas)"
                                                            wire:model="compDetalle" maxlength="5000">
                                                     <div class="d-flex gap-1">
-                                                        <button type="button" class="btn btn-xs btn-dark" style="padding:2px 8px; font-size:10px;"
+                                                        <button type="button" class="btn btn-xs btn-dark relleno-2-8 letra-10"
                                                                 wire:click="guardarCompromiso">Guardar</button>
-                                                        <button type="button" class="btn btn-xs btn-secondary" style="padding:2px 8px; font-size:10px;"
+                                                        <button type="button" class="btn btn-xs btn-secondary relleno-2-8 letra-10"
                                                                 wire:click="$set('compNotifId', null)">Cancelar</button>
                                                     </div>
                                                 </div>
                                             @else
-                                                <button type="button" class="btn btn-xs btn-outline-dark" style="padding:2px 8px; font-size:10px;"
+                                                <button type="button" class="btn btn-xs btn-outline-dark relleno-2-8 letra-10"
                                                         wire:click="abrirCompromiso({{ $n->id }})">
                                                     <i class="ti ti-calendar-plus"></i> {{ isset($compromisos[$n->id]) ? 'Agregar' : 'Compromiso' }}
                                                 </button>

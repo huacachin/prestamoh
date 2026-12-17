@@ -23,7 +23,7 @@
                 <div class="card-body">
 
                     @if ($errors->any())
-                        <div class="alert alert-danger py-2 px-3 mb-2" style="font-size:12px;">
+                        <div class="alert alert-danger py-2 px-3 mb-2 letra-12">
                             <ul class="mb-0 ps-3">
                                 @foreach ($errors->all() as $error) <li>{{ $error }}</li> @endforeach
                             </ul>
@@ -31,14 +31,14 @@
                     @endif
 
                     @unless($canEditDate)
-                        <div class="alert alert-info py-1 px-2 mb-2" style="font-size:11px;">
+                        <div class="alert alert-info py-1 px-2 mb-2 letra-11">
                             <i class="ti ti-info-circle"></i>
                             La fecha queda fija en hoy. Solo SuperUsuario / Administrador / Director pueden modificarla.
                         </div>
                     @endunless
 
                     @unless($canChooseOtros)
-                        <div class="alert alert-info py-1 px-2 mb-2" style="font-size:11px;">
+                        <div class="alert alert-info py-1 px-2 mb-2 letra-11">
                             <i class="ti ti-info-circle"></i>
                             Como Asesor / Cobranza solo puedes registrar ingresos tipo <strong>Fijos</strong> con motivo <strong>Diario</strong>.
                         </div>
@@ -62,7 +62,7 @@
 
                     {{-- Paso 2: form principal (visible solo cuando hay modo elegido) --}}
                     @if($modo)
-                        <hr class="my-2" style="border-color:#e8e2d5;">
+                        <hr class="my-2 borde-arena">
 
                         {{-- 11/12 (responsive): celular una columna; tablet Fecha + A en una fila y Detalle + Monto
                              en otra; escritorio (≥ 1200) una sola fila como antes. La Fecha pasa de 1 a 2 columnas
@@ -137,11 +137,10 @@
                                 {{-- Igual que egresos (02/10): texto numérico con la lista de montos usados antes
                                      para este motivo (datalist); con type=number Chrome no abre la lista. --}}
                                 <input type="text" inputmode="decimal" name="total" autocomplete="off"
-                                       class="form-control form-control-sm @error('total') is-invalid @enderror"
+                                       class="form-control form-control-sm @error('total') is-invalid @enderror fondo-amarillo"
                                        wire:model.defer="total"
                                        list="montos-previos-ingreso"
                                        placeholder="0.00"
-                                       style="background:yellow;"
                                        title="Montos usados antes{{ $reason !== '' ? ' para «'.$reason.'»' : '' }}: abre la lista con ▼ o empieza a escribir">
                                 <datalist id="montos-previos-ingreso">
                                     @foreach($montosSugeridos as $m)
@@ -149,7 +148,7 @@
                                     @endforeach
                                 </datalist>
                                 @if($usaCantidad && $precio_unitario > 0)
-                                    <small class="text-muted" style="font-size:10px;">
+                                    <small class="text-muted letra-10">
                                         Auto: {{ $cantidad }} × {{ number_format((float)$precio_unitario, 2) }}. Editable.
                                     </small>
                                 @endif
@@ -200,7 +199,7 @@
                                                wire:model="files"
                                                accept="image/jpeg,image/png,image/gif,image/webp">
                                         <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
-                                            <i class="ti ti-cloud-upload" style="font-size:22px; color:#9aa0aa;"></i>
+                                            <i class="ti ti-cloud-upload letra-22 texto-gris-claro"></i>
                                             <span class="fw-semibold small">Arrastrá imágenes aquí</span>
                                             <span class="text-muted small">
                                                 o <span class="text-primary text-decoration-underline">click para seleccionar</span>
@@ -223,14 +222,13 @@
                                                                 try { $tmpUrl = $f?->temporaryUrl(); } catch (\Throwable $e) {}
                                                             @endphp
                                                             @if($tmpUrl)
-                                                                <img src="{{ $tmpUrl }}" alt="Preview" class="rounded"
-                                                                     style="width:auto; max-width:75%; height:auto; max-height:52vh; display:block; margin:0 auto; background:#fff;">
+                                                                <img src="{{ $tmpUrl }}" alt="Preview" class="rounded w-auto h-auto alto-max-52vh margen-centrado fondo-blanco"
+                                                                     style="max-width:75%; display:block">
                                                             @else
-                                                                <div class="d-flex align-items-center justify-content-center small text-muted bg-light rounded"
-                                                                     style="height:160px;"><i class="ti ti-photo"></i></div>
+                                                                <div class="d-flex align-items-center justify-content-center small text-muted bg-light rounded alto-160"><i class="ti ti-photo"></i></div>
                                                             @endif
-                                                            <button type="button" class="btn btn-danger position-absolute"
-                                                                    style="top:2px; right:2px; padding:0 6px; font-size:10px; line-height:18px;"
+                                                            <button type="button" class="btn btn-danger position-absolute relleno-0-6 letra-10 interlinea-18"
+                                                                    style="top:2px; right:2px"
                                                                     wire:click="removeFile({{ $i }})" title="Quitar">
                                                                 <i class="ti ti-x"></i>
                                                             </button>
@@ -267,7 +265,7 @@
                                     <i class="ti ti-arrow-back"></i> Regresar
                                 </a>
                             </div>
-                            <small class="text-muted" style="font-size:11px;">
+                            <small class="text-muted letra-11">
                                 <i class="ti ti-info-circle"></i>
                                 El ingreso y sus imágenes se guardan en un solo paso.
                             </small>

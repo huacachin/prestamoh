@@ -53,7 +53,7 @@
                                    wire:model="{{ $modelo }}"
                                    accept="image/jpeg,image/png,image/gif,image/webp">
                             <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
-                                <i class="ti ti-cloud-upload" style="font-size:22px; color:#9aa0aa;"></i>
+                                <i class="ti ti-cloud-upload letra-22 texto-gris-claro"></i>
                                 <span class="fw-semibold small">Arrastra imágenes aquí</span>
                                 <span class="text-muted small">
                                     o <span class="text-primary text-decoration-underline">click para seleccionar</span> · JPG/PNG/GIF/WebP · máx. 10 MB c/u
@@ -77,17 +77,16 @@
                                                 @endphp
                                                 @if($tmpUrl)
                                                     <img src="{{ $tmpUrl }}" alt="Preview"
-                                                         class="rounded"
-                                                         style="width:auto; max-width:75%; height:auto; max-height:52vh; display:block; margin:0 auto; background:#fff;">
+                                                         class="rounded w-auto h-auto alto-max-52vh margen-centrado fondo-blanco"
+                                                         style="max-width:75%; display:block">
                                                 @else
-                                                    <div class="d-flex align-items-center justify-content-center small text-muted bg-light rounded"
-                                                         style="height:160px;">
+                                                    <div class="d-flex align-items-center justify-content-center small text-muted bg-light rounded alto-160">
                                                         <i class="ti ti-photo"></i>
                                                     </div>
                                                 @endif
                                                 <button type="button"
-                                                        class="btn btn-danger position-absolute"
-                                                        style="top:2px; right:2px; padding:0 6px; font-size:10px; line-height:18px;"
+                                                        class="btn btn-danger position-absolute relleno-0-6 letra-10 interlinea-18"
+                                                        style="top:2px; right:2px"
                                                         wire:click="{{ $quitar }}({{ $i }})"
                                                         title="Quitar">
                                                     <i class="ti ti-x"></i>

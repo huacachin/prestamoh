@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">CRONOGRAMA DE PAGOS #{{ $credit->id }}</h4>
+            <h4 class="main-title title-modules texto-rojo">CRONOGRAMA DE PAGOS #{{ $credit->id }}</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -41,32 +41,32 @@
     <div class="card shadow-sm">
         <div class="card-body p-0">
             <div class="table-responsive">
-            <table class="table table-bordered mb-0" style="font-size: 13px;">
+            <table class="table table-bordered mb-0 letra-13">
                 <tr>
-                    <td colspan="4" class="bg-primary text-white" style="font-weight:500; padding:6px 12px;">
-                        <span style="color:red;">Reporte de Pago</span>
+                    <td colspan="4" class="bg-primary text-white fw-medium relleno-6-12">
+                        <span class="texto-rojo">Reporte de Pago</span>
                     </td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0; width:15%;">Cliente</td>
-                    <td class="text-wrap" style="width:35%;">{{ $credit->client?->fullName() }}</td>
-                    <td style="background-color:#f0f0f0; width:15%;">Asesor</td>
+                    <td class="fondo-gris ancho-15p">Cliente</td>
+                    <td class="text-wrap ancho-35p">{{ $credit->client?->fullName() }}</td>
+                    <td class="fondo-gris ancho-15p">Asesor</td>
                     <td class="text-wrap">{{ $credit->asesor ?: $credit->client?->asesor?->name }}</td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0;">DNI</td>
+                    <td class="fondo-gris">DNI</td>
                     <td>{{ $credit->client?->documento }}</td>
-                    <td style="background-color:#f0f0f0;">INT. %</td>
+                    <td class="fondo-gris">INT. %</td>
                     <td>{{ round($credit->interes, 2) }}</td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0;">N° Expediente</td>
+                    <td class="fondo-gris">N° Expediente</td>
                     <td>
                         <a href="{{ route('clients.show', $credit->client_id) }}" target="_blank">
                             {{ $credit->client?->expediente }}
                         </a>
                     </td>
-                    <td style="background-color:#f0f0f0;">MOR. %</td>
+                    <td class="fondo-gris">MOR. %</td>
                     <td class="text-wrap">
                         @php
                             $cuotaRef = count($rows) ? $rows[0]['total'] : 0.0;
@@ -82,11 +82,11 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="background-color:#f0f0f0;">N° Cred.</td>
+                    <td class="fondo-gris">N° Cred.</td>
                     <td class="text-wrap">
                         <strong>{{ $credit->id }}</strong> - <b>{{ $credit->fecha_prestamo?->format('d/m/Y') }}</b>
                     </td>
-                    <td style="background-color:#f0f0f0;">Capital</td>
+                    <td class="fondo-gris">Capital</td>
                     <td>{{ number_format($credit->importe, 2) }}</td>
                 </tr>
             </table>
@@ -97,10 +97,10 @@
     {{-- Tabla cronograma --}}
     <div class="card shadow-sm mt-2">
         <div class="card-body pb-2">
-            <div class="table-responsive" style="max-height: 650px; overflow:auto;">
+            <div class="table-responsive alto-max-650 overflow-auto">
                 @php $tieneExc = ($totals['excedente'] ?? 0) > 0; @endphp
-                <table class="table table-bordered table-hover tabla-fija-1 cronograma-credito" style="font-size: 11px;">
-                    <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                <table class="table table-bordered table-hover tabla-fija-1 cronograma-credito letra-11">
+                    <thead class="bg-primary position-sticky top-0 z-2">
                         {{-- Columnas homologadas con /payments/create --}}
                         <tr>
                             <th class="text-center">Cuota</th>
@@ -160,7 +160,7 @@
                                     $mc = $moraCelda[$row['installment_id']] ?? null;
                                     $mPagFila = $mc['monto'] ?? 0;
                                 @endphp
-                                <td class="text-end" style="white-space:nowrap;">
+                                <td class="text-end linea-unica">
                                     {{-- 04/12: la parte acumulada, aparte y en ámbar. --}}
                                     @include('livewire.payments.partials._mora-pagada', [
                                         'pagada' => $mPagFila, 'acumulada' => $row['mora_acum'], 'detalle' => $mc['detalle'] ?? null,
@@ -177,7 +177,7 @@
                                     @if($row['flag_pagado'])
                                         <span class="badge bg-success">Pagado</span>
                                     @elseif($row['cerrada'])
-                                        <span class="badge bg-secondary" data-bs-toggle="tooltip" title="{{ $tipCerrada }}" style="cursor:help;">Cancelado</span>
+                                        <span class="badge bg-secondary cursor-ayuda" data-bs-toggle="tooltip" title="{{ $tipCerrada }}">Cancelado</span>
                                     @elseif($vencida)
                                         <span class="badge bg-danger">Vencida</span>
                                     @else
@@ -194,7 +194,7 @@
                                         <small>{{ $row['hora'] }}</small>
                                     @endif
                                 </td>
-                                <td class="text-center" style="white-space:nowrap;">
+                                <td class="text-center linea-unica">
                                     {{-- 17/10 (Antony): con varios abonos el recibo va en cada fila del desglose;
                                          con un solo pago, aquí, en la fila de la cuota. --}}
                                     @php $rec = isset($abonos[$row['installment_id']]) ? null : ($recibos[$row['installment_id']] ?? null); @endphp
@@ -240,7 +240,7 @@
                                 <td class="text-center"><b>0.00</b></td>
                                 <td class="text-end"><b>{{ number_format($row['pagado'], 2) }}</b></td>
                                 <td></td>
-                                <td class="text-end" style="white-space:nowrap;">
+                                <td class="text-end linea-unica">
                                     @if($row['mora'] > 0)
                                         {{-- 17/09: mora que entró a caja por encima de lo anotado en
                                              las cuotas (p. ej. MORA ACUM. al cancelar). Misma fila que
@@ -279,7 +279,7 @@
                                 // 30/10: un crédito cancelado no debe nada (aunque el legacy dejara una cuota con saldo negativo).
                                 $tSaldoCol = $creditoCerrado ? 0.0 : collect($rows)->sum('saldo');
                             @endphp
-                            <tr style="background-color:#f0f0f0; font-weight:500;">
+                            <tr class="fondo-gris fw-medium">
                                 <td colspan="2" class="text-center"><b>Totales</b></td>
                                 <td class="text-end"><b>{{ number_format($totals['capital'], 2) }}</b></td>
                                 <td class="text-end"><b>{{ number_format($totals['interes'], 2) }}</b></td>
@@ -308,7 +308,7 @@
                                         .'<br>Total: '.number_format($moraGlobal, 2)
                                         .($itemsMoraTotal->sum('dias') ? ' - D. '.$itemsMoraTotal->sum('dias') : '');
                                 @endphp
-                                <td class="text-end" style="white-space:nowrap;">
+                                <td class="text-end linea-unica">
                                     @if($moraGlobal > 0)
                                         <b>@include('livewire.payments.partials._mora-pagada', [
                                             'pagada' => $moraGlobal, 'acumulada' => $totals['mora_acum'] + $sumOtrosMoraAcum, 'detalle' => $tipMoraPagTotal,
@@ -338,10 +338,10 @@
                                     ? 'Cuota S/ '.number_format($montoCuotaVenc, 2).' × '.$nVencRetraso.' cuota(s) vencida(s) = S/ '.number_format($tRetraso, 2)
                                     : $nVencRetraso.' cuota(s) vencida(s) con saldo pendiente = S/ '.number_format($tRetraso, 2);
                             @endphp
-                            <tr style="background-color:#f0f0f0; font-weight:500;">
-                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger"
-                                    data-bs-toggle="tooltip" title="{{ $tipRetraso }}" style="cursor:help;"><b>Retraso</b></td>
-                                <td class="text-end text-danger" data-bs-toggle="tooltip" title="{{ $tipRetraso }}" style="cursor:help;"><b>{{ number_format($tRetraso, 2) }}</b></td>
+                            <tr class="fondo-gris fw-medium">
+                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-end text-danger cursor-ayuda"
+                                    data-bs-toggle="tooltip" title="{{ $tipRetraso }}"><b>Retraso</b></td>
+                                <td class="text-end text-danger cursor-ayuda" data-bs-toggle="tooltip" title="{{ $tipRetraso }}"><b>{{ number_format($tRetraso, 2) }}</b></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
@@ -349,7 +349,7 @@
                             </tr>
                             {{-- Total recibido: solo aporta cuando hay mora (pagos + mora) --}}
                             @if($moraGlobal > 0)
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-center"><b>Total pagado + mora</b></td>
                                     <td colspan="2" class="text-center">
                                         <b>{{ number_format($totalGeneral, 2) }}</b>
@@ -363,9 +363,9 @@
                                  no debe nada (30/10): lo que del cronograma no entró a caja ($saldo, por crédito y no
                                  por cuota: el legacy a veces anotó en una cuota lo de la siguiente) va en el tooltip. --}}
                             @php $tipSaldo = $creditoCerrado ? \App\Support\CreditoCancelado::motivoSaldo($credit, (float) $saldo) : ''; @endphp
-                            <tr style="background-color:#f0f0f0; font-weight:500;">
-                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-center" style="color:red;"><b>Saldo</b></td>
-                                <td colspan="2" class="text-center" style="color:red;" @if($tipSaldo !== '') data-bs-toggle="tooltip" title="{{ $tipSaldo }}" @endif>
+                            <tr class="fondo-gris fw-medium">
+                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-center texto-rojo"><b>Saldo</b></td>
+                                <td colspan="2" class="text-center texto-rojo" @if($tipSaldo !== '') data-bs-toggle="tooltip" title="{{ $tipSaldo }}" @endif>
                                     <b @if($tipSaldo !== '') style="cursor:help;" @endif>{{ number_format($creditoCerrado ? 0 : abs($saldo), 2) }}</b>
                                 </td>
                                 <td></td>
@@ -373,9 +373,9 @@
                                 <td></td>
                             </tr>
                             {{-- Capital pendiente total (misma fórmula que /payments/create) --}}
-                            <tr style="background-color:#f0f0f0; font-weight:500;">
-                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-center" style="color:red;"><b>Capital pendiente total</b></td>
-                                <td colspan="2" class="text-center" style="color:red;">
+                            <tr class="fondo-gris fw-medium">
+                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-center texto-rojo"><b>Capital pendiente total</b></td>
+                                <td colspan="2" class="text-center texto-rojo">
                                     <b>{{ number_format($capPendienteTotal, 2) }}</b>
                                 </td>
                                 <td></td>
@@ -389,12 +389,12 @@
                                     ? 'Crédito cancelado: no tiene interés pendiente.'
                                     : 'Interés '.number_format($totals['interes'], 2).' − pagado '.number_format($tPagInt, 2).' = '.number_format($intPendienteTotal, 2);
                             @endphp
-                            <tr style="background-color:#f0f0f0; font-weight:500;">
-                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-center" style="color:red;"
-                                    data-bs-toggle="tooltip" title="{{ $tipIntPend }}"><b style="cursor:help;">Interés pendiente total</b></td>
-                                <td colspan="2" class="text-center" style="color:red;"
+                            <tr class="fondo-gris fw-medium">
+                                <td colspan="{{ $tieneExc ? 8 : 7 }}" class="text-center texto-rojo"
+                                    data-bs-toggle="tooltip" title="{{ $tipIntPend }}"><b class="cursor-ayuda">Interés pendiente total</b></td>
+                                <td colspan="2" class="text-center texto-rojo"
                                     data-bs-toggle="tooltip" title="{{ $tipIntPend }}">
-                                    <b style="cursor:help;">{{ number_format($intPendienteTotal, 2) }}</b>
+                                    <b class="cursor-ayuda">{{ number_format($intPendienteTotal, 2) }}</b>
                                 </td>
                                 <td></td>
                                 <td></td>

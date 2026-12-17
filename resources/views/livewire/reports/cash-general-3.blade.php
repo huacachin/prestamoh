@@ -1,7 +1,7 @@
 <div class="container-fluid reporte-adaptable">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE GENERAL CAJA 3</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE GENERAL CAJA 3</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -63,12 +63,12 @@
 
                     <div id="printme">
                         {{-- Daily detail table --}}
-                        <div id="tabla-caja-3" class="table-responsive" style="max-height: 650px; overflow: auto;">
+                        <div id="tabla-caja-3" class="table-responsive alto-max-650 overflow-auto">
                             {{-- Azul de ingresos/TOTAL/SALDO (#0000FF) y rojo de egresos y rótulos (#FF0000): los <font color=blue|red> del legacy, no el celeste/rojo del tema. 25/09 --}}
                             {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); el total general, con
                                  colspan="4", se desplaza con la tabla. --}}
                             <table class="table table-bordered table-striped table-hover table-sm caja3-legacy tabla-fija-1" style="min-width: 900px;">
-                                <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                                <thead class="bg-primary position-sticky top-0 z-2">
                                     <tr>
                                         <th class="text-center text-nowrap">N&deg;</th>
                                         <th class="text-center text-nowrap">FECHA</th>
@@ -88,35 +88,35 @@
                                                 <td class="text-start col-wrap">{{ $item['detalle'] }}</td>
                                                 <td class="text-end">
                                                     @if($item['ingreso'] > 0)
-                                                        <span style="color:#0000FF;">{{ number_format($item['ingreso'], 2) }}</span>
+                                                        <span class="texto-azul">{{ number_format($item['ingreso'], 2) }}</span>
                                                     @endif
                                                 </td>
                                                 <td class="text-end">
                                                     @if($item['egreso'] > 0)
-                                                        <span style="color:#FF0000;">{{ number_format($item['egreso'], 2) }}</span>
+                                                        <span class="texto-rojo">{{ number_format($item['egreso'], 2) }}</span>
                                                     @endif
                                                 </td>
                                             </tr>
                                         @endforeach
                                         {{-- Daily total --}}
-                                        <tr style="background-color:#f0f0f0;">
+                                        <tr class="fondo-gris">
                                             <td></td>
                                             <td></td>
                                             <td></td>
                                             <td><strong>TOTAL</strong></td>
-                                            <td class="text-end" style="color:#0000FF;">
+                                            <td class="text-end texto-azul">
                                                 <strong>{{ number_format($day['total_ingreso'], 2) }}</strong>
                                             </td>
-                                            <td class="text-end" style="color:#FF0000;">
+                                            <td class="text-end texto-rojo">
                                                 <strong>{{ number_format($day['total_egreso'], 2) }}</strong>
                                             </td>
                                         </tr>
-                                        <tr style="background-color:#CEE7FF;">
+                                        <tr class="fondo-celeste-claro">
                                             <td></td>
                                             <td></td>
                                             <td></td>
-                                            <td><strong>SALDO <span style="color:#FF0000;">FINAL-INICIAL</span></strong></td>
-                                            <td class="text-end" style="color:#0000FF;">
+                                            <td><strong>SALDO <span class="texto-rojo">FINAL-INICIAL</span></strong></td>
+                                            <td class="text-end texto-azul">
                                                 <strong>{{ number_format($day['saldo'], 2) }}</strong>
                                             </td>
                                             <td></td>
@@ -128,7 +128,7 @@
                                             <td></td>
                                             <td></td>
                                             <td></td>
-                                            <td><strong>UTILIDAD <span style="color:#FF0000;">DEL DÍA</span></strong></td>
+                                            <td><strong>UTILIDAD <span class="texto-rojo">DEL DÍA</span></strong></td>
                                             <td class="text-end" style="color:{{ $day['utilidad_dia'] < 0 ? '#FF0000' : '#0000FF' }};">
                                                 <strong>{{ number_format($day['utilidad_dia'], 2) }}</strong>
                                             </td>
@@ -142,14 +142,14 @@
                                 </tbody>
                                 @if(count($report['days']) > 0)
                                     <tfoot>
-                                        <tr style="background-color:#ffffff;">
-                                            <td colspan="4" style="color:#000;">
-                                                <strong>REPORTE GENERAL <span style="color:#FF0000;">CAJA 3 - </span>TOTAL <span style="color:#FF0000;">GENERAL</span></strong>
+                                        <tr class="fondo-blanco">
+                                            <td colspan="4" class="texto-negro">
+                                                <strong>REPORTE GENERAL <span class="texto-rojo">CAJA 3 - </span>TOTAL <span class="texto-rojo">GENERAL</span></strong>
                                             </td>
-                                            <td class="text-end" style="color:#0000FF;">
+                                            <td class="text-end texto-azul">
                                                 <strong>{{ number_format($report['total_ingresos'], 2) }}</strong>
                                             </td>
-                                            <td class="text-end" style="color:#FF0000;">
+                                            <td class="text-end texto-rojo">
                                                 <strong>{{ number_format($report['total_egresos'], 2) }}</strong>
                                             </td>
                                         </tr>
@@ -181,8 +181,8 @@
                                                 <tr>
                                                     <td><strong>{{ $sCount }}</strong></td>
                                                     <td><strong>INTERES</strong></td>
-                                                    <td class="text-end" style="color:#0000FF;">0.00</td>
-                                                    <td class="text-end" style="color:#0000FF;">{{ number_format($report['total_interes'], 2) }}</td>
+                                                    <td class="text-end texto-azul">0.00</td>
+                                                    <td class="text-end texto-azul">{{ number_format($report['total_interes'], 2) }}</td>
                                                     <td class="text-end align-middle" rowspan="4">
                                                         {{ number_format($report['total_interes'] + $report['total_mora'] + $report['total_mora_acum'] + $report['total_excedente'], 2) }}
                                                     </td>
@@ -192,24 +192,24 @@
                                                 <tr>
                                                     <td><strong>{{ $sCount }}</strong></td>
                                                     <td><strong>EXCEDENTE</strong></td>
-                                                    <td class="text-end" style="color:#0000FF;">0.00</td>
-                                                    <td class="text-end" style="color:#0000FF;">{{ number_format($report['total_excedente'], 2) }}</td>
+                                                    <td class="text-end texto-azul">0.00</td>
+                                                    <td class="text-end texto-azul">{{ number_format($report['total_excedente'], 2) }}</td>
                                                 </tr>
                                                 {{-- Mora (vigente) --}}
                                                 @php $sCount++; @endphp
                                                 <tr>
                                                     <td><strong>{{ $sCount }}</strong></td>
                                                     <td><strong>MORA</strong></td>
-                                                    <td class="text-end" style="color:#0000FF;">0.00</td>
-                                                    <td class="text-end" style="color:#0000FF;">{{ number_format($report['total_mora'], 2) }}</td>
+                                                    <td class="text-end texto-azul">0.00</td>
+                                                    <td class="text-end texto-azul">{{ number_format($report['total_mora'], 2) }}</td>
                                                 </tr>
                                                 {{-- Mora acumulada (cobrada al cancelar) --}}
                                                 @php $sCount++; @endphp
                                                 <tr>
                                                     <td><strong>{{ $sCount }}</strong></td>
                                                     <td><strong>MORA ACUMULADA</strong></td>
-                                                    <td class="text-end" style="color:#b8860b;">0.00</td>
-                                                    <td class="text-end" style="color:#b8860b;">{{ number_format($report['total_mora_acum'], 2) }}</td>
+                                                    <td class="text-end texto-ocre">0.00</td>
+                                                    <td class="text-end texto-ocre">{{ number_format($report['total_mora_acum'], 2) }}</td>
                                                 </tr>
                                                 {{-- Por asesor (huaca_ingreso3) --}}
                                                 @php
@@ -221,8 +221,8 @@
                                                     <tr>
                                                         <td><strong>{{ $sCount }}</strong></td>
                                                         <td><strong>{{ trim(($row->aa ?? '') . ' ' . ($row->asesores ?? '')) }}</strong></td>
-                                                        <td class="text-end" style="color:#0000FF;">{{ number_format($row->tm ?? 0, 2) }}</td>
-                                                        <td class="text-end" style="color:#0000FF;">{{ number_format($row->gm, 2) }}</td>
+                                                        <td class="text-end texto-azul">{{ number_format($row->tm ?? 0, 2) }}</td>
+                                                        <td class="text-end texto-azul">{{ number_format($row->gm, 2) }}</td>
                                                         @if($advisorIdx === 1)
                                                             <td class="text-end align-middle" rowspan="{{ $advisorCount }}">
                                                                 {{ number_format($report['total_advisor'], 2) }}
@@ -231,12 +231,12 @@
                                                     </tr>
                                                 @endforeach
                                             </tbody>
-                                            <tfoot style="background-color: #CEE7FF;">
+                                            <tfoot class="fondo-celeste-claro">
                                                 <tr>
                                                     <td></td>
                                                     <td><strong>Total General</strong></td>
-                                                    <td class="text-end" style="color:#0000FF;"><strong>0.00</strong></td>
-                                                    <td class="text-center" colspan="2" style="color:#0000FF;">
+                                                    <td class="text-end texto-azul"><strong>0.00</strong></td>
+                                                    <td class="text-center texto-azul" colspan="2">
                                                         <strong>{{ number_format($report['total_resumen'], 2) }}</strong>
                                                     </td>
                                                 </tr>

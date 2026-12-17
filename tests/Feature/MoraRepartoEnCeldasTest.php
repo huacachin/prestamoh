@@ -206,7 +206,7 @@ class MoraRepartoEnCeldasTest extends TestCase
     /** Veces que un número aparece como CELDA de mora pagada (no en tooltips ni totales de otra forma). */
     private function celdas(string $html, string $monto): int
     {
-        return substr_count($html, 'style="cursor:help;">'.$monto.'</span>');
+        return substr_count($html, 'class="cursor-ayuda">'.$monto.'</span>');
     }
 
     // ─── El reparto ────────────────────────────────────────────────────────

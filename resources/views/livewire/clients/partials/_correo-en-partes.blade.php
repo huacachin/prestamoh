@@ -8,7 +8,7 @@
         <input type="text" class="form-control campo-obligatorio @error($prop.'.email_usuario') is-invalid @enderror @error($prop.'.email') is-invalid @enderror"
                wire:model="{{ $prop }}.email_usuario" autocomplete="off" placeholder="usuario" maxlength="100">
         <span class="input-group-text">@</span>
-        <select class="form-select campo-obligatorio @error($prop.'.email_dominio') is-invalid @enderror" wire:model.live="{{ $prop }}.email_dominio" style="max-width: 150px;">
+        <select class="form-select campo-obligatorio @error($prop.'.email_dominio') is-invalid @enderror ancho-max-150" wire:model.live="{{ $prop }}.email_dominio">
             <option value="">— dominio —</option>
             @foreach(\App\Livewire\Clients\Create::EMAIL_DOMINIOS as $valor => $etiqueta)
                 <option value="{{ $valor }}">{{ $etiqueta }}</option>

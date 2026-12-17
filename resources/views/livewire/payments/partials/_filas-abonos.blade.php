@@ -27,7 +27,7 @@
         @if($ab['tarde']) style="background-color:#fff3cd;" @endif>
         {{-- data-label y clases: en el celular la pantalla de cobro apila el cronograma en tarjetas (tabla-apilable). --}}
         <td style="{{ $stAb }}" class="text-center celda-cuota" data-label="Abono">{{ $n }}.{{ $i + 1 }}{!! $marcaN !!}</td>
-        <td colspan="{{ $tieneExc ? 4 : 3 }}" class="text-muted celda-nota" style="white-space:normal; font-size:.9em;">{{ $nota }}</td>
+        <td colspan="{{ $tieneExc ? 4 : 3 }}" class="text-muted celda-nota linea-libre" style="font-size:.9em">{{ $nota }}</td>
         <td style="{{ $stAb }}" class="text-end" data-label="Pagado Cap.">{{ number_format($ab['cap'], 2) }}</td>
         <td style="{{ $stAb }}" class="text-end" data-label="Pagado Int.">{{ number_format($ab['int'], 2) }}</td>
         <td style="{{ $stAb }}" class="text-end" data-label="Pagado">{{ number_format($ab['monto'], 2) }}</td>
@@ -40,7 +40,7 @@
                 <small>{{ $ab['hora'] }}</small>
             @endif
         </td>
-        <td class="text-center celda-acciones" style="white-space:nowrap;">
+        <td class="text-center celda-acciones linea-unica">
             @if($ab['recibo'])
                 <button type="button" class="btn btn-sm btn-secondary py-0 px-1"
                         title="Ver recibo" onclick="abrirRecibo(@js($ab['recibo']), @js(trim('Recibo · abono '.$fechaAb.' '.($ab['hora'] ?? ''))))">

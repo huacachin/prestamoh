@@ -113,7 +113,7 @@
             <form x-on:submit.prevent="$captura('update')" data-captura>
 
                 @if ($errors->any())
-                    <div class="alert alert-danger py-2 px-3 mb-2" style="font-size:12px;">
+                    <div class="alert alert-danger py-2 px-3 mb-2 letra-12">
                         <ul class="mb-0 ps-3">
                             @foreach ($errors->all() as $e) <li>{{ $e }}</li> @endforeach
                         </ul>
@@ -121,14 +121,14 @@
                 @endif
 
                 @unless($puedeEditarIdentidad)
-                    <div class="alert alert-info py-1 px-2 mb-2" style="font-size:11px;">
+                    <div class="alert alert-info py-1 px-2 mb-2 letra-11">
                         <i class="ti ti-info-circle"></i>
                         Apellidos, nombres, documento, sexo, nacimiento y nacionalidad solo pueden ser editados por SuperUsuario.
                     </div>
                 @endunless
 
                 {{-- ════════ Datos Personales ════════ --}}
-                <h6 class="mb-1" style="color:red;">Datos Personales</h6>
+                <h6 class="mb-1 texto-rojo">Datos Personales</h6>
                 <div class="row g-2 mb-2">
                     <div class="col-md-3">
                         <label class="form-label mb-0 small fw-semibold">
@@ -257,11 +257,11 @@
                     </div>
                 </div>
 
-                <hr class="my-2" style="border-color:#e8e2d5;">
+                <hr class="my-2 borde-arena">
 
 
                 {{-- ════════ Dirección Principal ════════ --}}
-                <h6 class="mb-1" style="color:red;">Dirección Principal</h6>
+                <h6 class="mb-1 texto-rojo">Dirección Principal</h6>
                 <div class="row g-2">
                     <div class="col-md-5">
                         <label class="form-label mb-0 small fw-semibold">Dirección</label>
@@ -318,8 +318,7 @@
 
                     <div class="col-md-3">
                         <label class="form-label mb-0 small fw-semibold">Capital</label>
-                        <input type="number" step="0.01" min="0" class="form-control form-control-sm"
-                               style="background-color:#fff9db;"
+                        <input type="number" step="0.01" min="0" class="form-control form-control-sm fondo-crema"
                                wire:model.live="capital" name="capital" autocomplete="off" placeholder="0.00">
                     </div>
                     <div class="col-md-3">
@@ -365,11 +364,11 @@
 
                 </div>
 
-                <hr class="my-2" style="border-color:#e8e2d5;">
+                <hr class="my-2 borde-arena">
 
                 {{-- ════════ Copropietarios (10/10, Antony): acordeón con el nombre de cada uno y, al pulsar +,
                      el formulario para editar SOLO los datos que piden los documentos (contrato/anexos). ════════ --}}
-                <h6 class="mb-1 seccion-copropietarios" style="color:red;">Copropietarios</h6>
+                <h6 class="mb-1 seccion-copropietarios texto-rojo">Copropietarios</h6>
                 @if($copropietarios->isEmpty())
                     <div class="small mb-2"><span class="text-muted">ninguno</span>
                         <a href="#" class="ms-1" wire:click.prevent="$set('tab', 'vehiculos')">agregar desde Vehículos</a>
@@ -380,9 +379,9 @@
                         @foreach($copropietarios as $c)
                             @php $p = $c['persona']; $abierto = $coproAbierto === $p->id; @endphp
                             <div class="border rounded mb-1" wire:key="copro-{{ $p->id }}">
-                                <div class="d-flex flex-wrap align-items-center gap-2 px-2 py-1 copro-cabecera" style="background:#f8f9fa; cursor:pointer;"
+                                <div class="d-flex flex-wrap align-items-center gap-2 px-2 py-1 copro-cabecera cursor-mano" style="background:#f8f9fa"
                                      wire:click="abrirCopro({{ $p->id }})">
-                                    <button type="button" class="btn btn-xs {{ $abierto ? 'btn-dark' : 'btn-outline-dark' }}" style="padding: 0 6px; font-size: 11px; line-height: 18px;"
+                                    <button type="button" class="btn btn-xs {{ $abierto ? 'btn-dark' : 'btn-outline-dark' }} relleno-0-6 letra-11 interlinea-18"
                                             title="{{ $abierto ? 'Cerrar' : 'Editar datos para los documentos' }}">
                                         <i class="ti {{ $abierto ? 'ti-minus' : 'ti-plus' }}"></i>
                                     </button>
@@ -392,7 +391,7 @@
                                 </div>
                                 @if($abierto)
                                     @php $identidad = $puedeEditarIdentidad || $p->es_relacionado; @endphp
-                                    <div class="p-2 border-top" style="background:#fcfcfa;">
+                                    <div class="p-2 border-top fondo-hueso">
                                         @unless($identidad)
                                             <div class="small text-muted mb-1"><i class="ti ti-lock"></i> Es cliente titular: su documento, nombres, sexo y nacionalidad se editan desde su ficha (identidad).</div>
                                         @endunless

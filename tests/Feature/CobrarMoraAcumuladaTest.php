@@ -210,7 +210,7 @@ class CobrarMoraAcumuladaTest extends TestCase
     public function test_la_mora_acumulada_sin_cobrar_va_en_rojo_con_su_rotulo(): void
     {
         $enRojo = function (string $html): array {
-            preg_match_all('~class="text-danger mora-sin-cobrar"[^>]*>(.*?)</span>~s', $html, $m);
+            preg_match_all('~class="text-danger mora-sin-cobrar[ "][^>]*>(.*?)</span>~s', $html, $m);
 
             // Livewire mete marcas de bloque (comentarios) dentro del texto: se quitan.
             return array_map(fn (string $texto): string => trim((string) preg_replace('/\s+/', ' ', strip_tags($texto))), $m[1]);
@@ -247,7 +247,7 @@ class CobrarMoraAcumuladaTest extends TestCase
         // Cuotas 1 y 2 pagadas con atraso sin cobrarles mora: 6.02 de mora acumulada, nada pagado todavía.
         $antes = $ficha();
         $this->assertEquals(['mora' => 0.0, 'mora_acum' => 0.0, 'mora_sin_cobrar' => 6.02, 'excedente' => 0.0], $fila($antes));
-        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exce\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Saldo Capital</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>\s*<th[^>]*>S/</th>~', $antes->html());
+        $this->assertMatchesRegularExpression('~>Mora</th>\s*<th(?![^>]*texto-rojo)[^>]*>Mora A\.</th>\s*<th[^>]*>Exce\.</th>\s*<th[^>]*>Total</th>\s*<th[^>]*>Saldo Capital</th>\s*<th[^>]*class="[^"]*texto-rojo"[^>]*>Mora A\.</th>\s*<th[^>]*>S/</th>~', $antes->html());
         $this->assertStringNotContainsString('>MAP</th>', $antes->html());
         // La "Mora A." pagada en 0.00 y la de título rojo con los 6.02, detrás del saldo: en la fila y en el Total.
         $this->assertSame(2, preg_match_all('~>0\.00</td>\s*<td[^>]*>0\.00</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*>\s*[\d,.]+\s*</td>\s*<td[^>]*>6\.02</td>~', $antes->html()));
@@ -279,7 +279,7 @@ class CobrarMoraAcumuladaTest extends TestCase
             ['mora' => 5.16, 'mora_acum' => 4.30, 'excedente' => 0.40, 'mora_sin_cobrar' => 1.72, 'mora_acum_total' => 6.02],
             $pestana->viewData('mora')[$this->credit->id]
         );
-        $this->assertMatchesRegularExpression('~>Pagado</th>.*?>Mora</th>\s*<th(?![^>]*color:red)[^>]*>Mora A\.</th>\s*<th[^>]*>Exce\.</th>\s*<th[^>]*>Saldo</th>\s*<th[^>]*style="color:red;"[^>]*>Mora A\.</th>~s', $pestana->html());
+        $this->assertMatchesRegularExpression('~>Pagado</th>.*?>Mora</th>\s*<th(?![^>]*texto-rojo)[^>]*>Mora A\.</th>\s*<th[^>]*>Exce\.</th>\s*<th[^>]*>Saldo</th>\s*<th[^>]*class="[^"]*texto-rojo"[^>]*>Mora A\.</th>~s', $pestana->html());
         $this->assertMatchesRegularExpression('~>5\.16</td>\s*<td[^>]*>4\.30</td>\s*<td[^>]*>0\.40</td>\s*<td[^>]*>[\d,.]+</td>\s*<td[^>]*data-bs-toggle="tooltip" title="Total acumulado: S/ 6\.02"[^>]*>1\.72</td>~', $pestana->html());
 
         // La pendiente solo se calcula en préstamos activos o cerrados después de la migración: en uno que cerró

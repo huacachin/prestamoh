@@ -1,6 +1,6 @@
 <div class="container-fluid">    <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">FICHA DE CLIENTE</h4>
+            <h4 class="main-title title-modules texto-rojo">FICHA DE CLIENTE</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -71,36 +71,36 @@
             {{-- Responsive: en pantallas angostas la tabla scrollea dentro de su
                  contenedor en vez de estrujar las celdas hasta hacerlas ilegibles. --}}
             <div class="table-responsive">
-            <table class="table table-bordered mb-0 ficha-personal" style="font-size: 13px; min-width: 640px;">
+            <table class="table table-bordered mb-0 ficha-personal letra-13" style="min-width: 640px">
                 <tr>
-                    <td colspan="4" class="bg-primary text-white" style="font-weight:500; padding:6px 12px;">Ficha Personal</td>
+                    <td colspan="4" class="bg-primary text-white fw-medium relleno-6-12">Ficha Personal</td>
                 </tr>
                 <tr>
-                    <td colspan="4" style="background-color:#e9ecef; font-weight:500; padding:6px 12px;">Datos Personales</td>
+                    <td colspan="4" class="fw-medium relleno-6-12" style="background-color:#e9ecef">Datos Personales</td>
                 </tr>
                 <tr>
-                    <td class="fp-etq" style="background-color:#f0f0f0; width:15%;">Nombres :</td>
-                    <td class="celda-texto" style="width:35%;">{{ $client->fullName() }}</td>
-                    <td class="fp-etq" style="background-color:#f0f0f0; width:15%;">Fecha Nacimiento</td>
+                    <td class="fp-etq fondo-gris ancho-15p">Nombres :</td>
+                    <td class="celda-texto ancho-35p">{{ $client->fullName() }}</td>
+                    <td class="fp-etq fondo-gris ancho-15p">Fecha Nacimiento</td>
                     <td>{{ $client->fecha_nacimiento ? $client->fecha_nacimiento->format('d/m/Y') : '' }}</td>
                 </tr>
                 <tr>
-                    <td class="fp-etq" style="background-color:#f0f0f0;">N° Expediente</td>
+                    <td class="fp-etq fondo-gris">N° Expediente</td>
                     {{-- 26/09: ya no enlaza a los adjuntos; para eso está el botón "Imágenes" --}}
                     <td>{{ $client->expediente }}</td>
-                    <td class="fp-etq" style="background-color:#f0f0f0;">Nacionalidad</td>
+                    <td class="fp-etq fondo-gris">Nacionalidad</td>
                     <td>Peruano</td>
                 </tr>
                 <tr>
-                    <td class="fp-etq" style="background-color:#f0f0f0;">Dirección</td>
+                    <td class="fp-etq fondo-gris">Dirección</td>
                     <td class="celda-texto">{{ $client->direccion }}</td>
-                    <td class="fp-etq" style="background-color:#f0f0f0;">Móvil</td>
+                    <td class="fp-etq fondo-gris">Móvil</td>
                     <td>{{ $client->celular1 }} {{ $client->celular2 }}</td>
                 </tr>
                 <tr>
-                    <td class="fp-etq" style="background-color:#f0f0f0;">Registrado el</td>
+                    <td class="fp-etq fondo-gris">Registrado el</td>
                     <td>{{ $client->fecha_registro ? $client->fecha_registro->format('d/m/Y') : '' }}</td>
-                    <td class="fp-etq" style="background-color:#f0f0f0;">DNI</td>
+                    <td class="fp-etq fondo-gris">DNI</td>
                     <td>
                         <a href="{{ route('credits.create', $client->id) }}"
                            title="Crear nuevo crédito"
@@ -110,13 +110,13 @@
                     </td>
                 </tr>
                 <tr>
-                    <td class="fp-etq" style="background-color:#f0f0f0;"><b>Capital</b></td>
-                    <td style="background-color:#fff9db; font-weight:600;">{{ $client->capital !== null ? number_format($client->capital, 2) : '—' }}</td>
-                    <td class="fp-etq" style="background-color:#f0f0f0;"><b>Crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}%)</b></td>
-                    <td style="background-color:#fff9db; font-weight:600;">{{ $lineaCredito !== null ? number_format($lineaCredito, 2) : '—' }}</td>
+                    <td class="fp-etq fondo-gris"><b>Capital</b></td>
+                    <td class="fondo-crema fw-semibold">{{ $client->capital !== null ? number_format($client->capital, 2) : '—' }}</td>
+                    <td class="fp-etq fondo-gris"><b>Crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}%)</b></td>
+                    <td class="fondo-crema fw-semibold">{{ $lineaCredito !== null ? number_format($lineaCredito, 2) : '—' }}</td>
                 </tr>
                 <tr>
-                    <td colspan="4" style="background-color:#e9ecef; font-weight:500; padding:6px 12px;">Historial de Pagos</td>
+                    <td colspan="4" class="fw-medium relleno-6-12" style="background-color:#e9ecef">Historial de Pagos</td>
                 </tr>
             </table>
             </div>
@@ -127,7 +127,7 @@
     <div class="card shadow-sm mt-2">
         <div class="card-body pb-2">
             <div class="d-flex justify-content-end mb-1"><x-scroll-bottom-btn scrollable="#tabla-cliente" /></div>
-                    <div id="tabla-cliente" class="table-responsive" style="max-height: 650px; overflow:auto;">
+                    <div id="tabla-cliente" class="table-responsive alto-max-650 overflow-auto">
                 {{-- min-width: con 27 columnas y width:100% (table-autofit), sin un piso
                      el navegador estruja las celdas en vez de activar el scroll del
                      table-responsive. Bajo 1300px la tabla desborda y scrollea.
@@ -143,8 +143,8 @@
                     }
                     .ficha-historial > tbody td { white-space: nowrap !important; }
                 </style>
-                <table class="table table-bordered table-striped table-hover table-autofit ficha-historial" style="font-size: 11px; min-width: 1300px;">
-                    <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                <table class="table table-bordered table-striped table-hover table-autofit ficha-historial letra-11" style="min-width: 1300px">
+                    <thead class="bg-primary position-sticky top-0 z-2">
                         <tr>
                             <th class="text-center">N°</th>
                             <th class="text-center">Usuario</th>
@@ -166,10 +166,10 @@
                             <th class="text-center">Exce.</th>
                             <th class="text-center">Total</th>
                             <th class="text-center">Saldo Capital</th>
-                            <th class="text-center" style="color:red;">Mora A.</th>
-                            <th class="text-center" style="color:red;">S/</th>
-                            <th class="text-center" style="color:red;">MxD</th>
-                            <th class="text-center" style="color:red;">Días</th>
+                            <th class="text-center texto-rojo">Mora A.</th>
+                            <th class="text-center texto-rojo">S/</th>
+                            <th class="text-center texto-rojo">MxD</th>
+                            <th class="text-center texto-rojo">Días</th>
                             <th class="text-center">Asesor</th>
                             <th class="text-center">Op.</th>
                             <th class="text-center">Pago</th>
@@ -185,13 +185,13 @@
                                 <td style="{{ $tdStyle }}">{{ $row['usuario'] }}</td>
                                 <td style="{{ $tdStyle }}" class="text-center">
                                     @if($row['estado_activado'])
-                                        <span class="badge bg-success" style="font-size:9px;">A</span>
+                                        <span class="badge bg-success letra-9">A</span>
                                     @else
-                                        <span class="badge bg-secondary" style="font-size:9px;">D</span>
+                                        <span class="badge bg-secondary letra-9">D</span>
                                     @endif
                                     {{-- 23/10: clic en el código → resumen de cobranza para copiar --}}
                                     <a href="#" wire:click.prevent="verResumen({{ $row['codigo'] }})" title="Ver resumen del crédito"
-                                       style="color:inherit; font-weight:600; text-decoration:underline dotted;">{{ $row['codigo'] }}</a>
+                                       class="texto-heredado fw-semibold" style="text-decoration:underline dotted">{{ $row['codigo'] }}</a>
                                 </td>
                                 <td style="{{ $tdStyle }}" class="text-center">{{ $row['cod_ant'] }}</td>
                                 <td style="{{ $tdStyle }}" class="text-center">{{ $row['f_credito'] }}</td>
@@ -240,12 +240,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="27" class="text-center text-muted" style="padding:8px;">Sin créditos registrados</td>
+                                <td colspan="27" class="text-center text-muted relleno-8">Sin créditos registrados</td>
                             </tr>
                         @endforelse
 
                         @if(count($rows) > 0)
-                            <tr style="background-color:#f0f0f0; font-weight:500;">
+                            <tr class="fondo-gris fw-medium">
                                 <td colspan="3" class="text-center">Total</td>
                                 <td colspan="5"></td>
                                 <td class="text-end">{{ number_format($totals['capital'], 2) }}</td>
@@ -266,7 +266,7 @@
                             </tr>
                             {{-- Línea de crédito (informativa): 25% del capital declarado.
                                  Usado = capital de créditos Activos. Rojo si ya excedió. --}}
-                            <tr style="background-color:#fff9db; font-weight:600; font-size:12px;">
+                            <tr class="fondo-crema fw-semibold letra-12">
                                 @if($lineaCredito !== null)
                                     <td colspan="27" class="text-end" style="padding:8px 12px;">
                                         Crédito ({{ \App\Models\Client::LINEA_CREDITO_PCT }}% del capital):
@@ -277,7 +277,7 @@
                                             {{ number_format($disponibleCredito, 2) }}
                                         </b>
                                         @if($disponibleCredito < 0)
-                                            <span style="color:red;"><b>(EXCEDIDO)</b></span>
+                                            <span class="texto-rojo"><b>(EXCEDIDO)</b></span>
                                         @endif
                                     </td>
                                 @else

@@ -1,0 +1,250 @@
+// =============================================================================
+// UTILIDADES — lo que antes se escribía en duro en cada pantalla (style="…")
+// =============================================================================
+// Fase 3 del «diseño robusto» (17/12/2026). Cada pantalla repetía a mano los mismos colores,
+// tamaños de letra y anchos (color:red 150 veces, background-color:yellow 104…). Ahora la vista
+// pone una clase y el valor vive AQUÍ, en un solo lugar:
+//
+//     <td class="texto-rojo fondo-amarillo letra-10">      antes: style="color:red; background-color:yellow; font-size:10px"
+//
+// Cómo se usa
+//   · Color de texto ....... texto-<nombre>     (rojo, azul, negro, verde…)      valor: --texto-<nombre>
+//   · Color de fondo ....... fondo-<nombre>     (amarillo, gris, petroleo…)      valor: --fondo-<nombre>
+//   · Tamaño de letra ...... letra-<px>         (letra-9 … letra-13)
+//   · Anchos y altos ....... ancho-<px> · ancho-<n>p (por ciento) · ancho-max-<px> · alto-<px> · alto-max-<px|vh>
+//   · Relleno .............. relleno-<vertical>-<horizontal> en px   (relleno-2-8)
+//   · Renglón .............. linea-unica (no parte el texto) · linea-libre (lo deja partir)
+//   · Otros ................ cursor-ayuda|mano|lupa · opacidad-40|60 · interlinea-18 · margen-centrado ·
+//                            borde-arena · borde-gris · columna-doble
+//   Para lo demás se usan las utilidades de Bootstrap que ya hacen lo mismo: text-center,
+//   fw-bold, fw-medium, fw-semibold, overflow-auto, position-sticky, top-0, z-2, w-100, mw-100, lh-1…
+//
+// Para cambiar un color en TODO el sistema se cambia su variable aquí abajo (no las vistas).
+// Si hace falta un valor nuevo: se agrega a la lista que corresponda; no se vuelve a escribir style="…".
+//
+// Por qué :where() + !important
+//   Una clase tiene que mandar igual que mandaba el estilo en línea: por encima de las reglas normales
+//   del tema (de ahí el !important, como las utilidades de Bootstrap) pero SIN ganarle a ninguna otra
+//   regla !important (de ahí :where(), que no suma peso). Así el cambio no altera lo que se ve.
+//
+// Se queda en línea a propósito: `display` (lo cambian jQuery y Alpine), los estilos que arma PHP
+// ({{ $tdStyle }}), las variables por pieza (--celda-texto-min) y los valores de uso único.
+// Vale también en papel: nada de esto va dentro de @media screen.
+// =============================================================================
+
+:root {
+    // Texto
+    --texto-rojo: #ff0000;
+    --texto-azul: #0000ff;
+    --texto-blanco: #ffffff;
+    --texto-negro: #000000;
+    --texto-casi-negro: #0b0b0b;
+    --texto-ocre: #b8860b;
+    --texto-granate: #c0392b;
+    --texto-rojo-suave: #d03b3b;
+    --texto-verde: #008000;
+    --texto-verde-oscuro: #1e7b34;
+    --texto-verde-vivo: #0ca30c;
+    --texto-gris: #6b7280;
+    --texto-gris-claro: #9aa0aa;
+    --texto-gris-oscuro: #555555;
+    --texto-azul-acero: #2874a6;
+
+    // Fondo
+    --fondo-amarillo: #ffff00;
+    --fondo-gris: #f0f0f0;
+    --fondo-gris-tenue: #fafafa;
+    --fondo-gris-azulado: #f2f4f7;
+    --fondo-gris-medio: #949696;
+    --fondo-gris-topo: #999191;
+    --fondo-blanco: #ffffff;
+    --fondo-hueso: #fcfcfa;
+    --fondo-crema: #fff9db;
+    --fondo-petroleo: #005f8c;
+    --fondo-celeste: #009bdc;
+    --fondo-celeste-claro: #cee7ff;
+    --fondo-rosa-claro: #fdecea;
+    --fondo-verde-claro: #e7f4ea;
+    --fondo-rojo: #ff0000;
+    --fondo-verde: #008000;
+}
+
+// --- Color de texto ---------------------------------------------------------
+$textos: rojo, azul, blanco, negro, casi-negro, ocre, granate, rojo-suave, verde, verde-oscuro, verde-vivo, gris, gris-claro, gris-oscuro, azul-acero;
+@each $nombre in $textos {
+    :where(.texto-#{$nombre}) { color: var(--texto-#{$nombre}) !important; }
+}
+// El color del elemento que lo contiene (enlaces que no deben verse azules).
+:where(.texto-heredado) { color: inherit !important; }
+
+// --- Color de fondo ---------------------------------------------------------
+$fondos: amarillo, gris, gris-tenue, gris-azulado, gris-medio, gris-topo, blanco, hueso, crema, petroleo, celeste, celeste-claro, rosa-claro, verde-claro, rojo, verde;
+@each $nombre in $fondos {
+    :where(.fondo-#{$nombre}) { background-color: var(--fondo-#{$nombre}) !important; }
+}
+
+// --- Tamaño de letra (px) ----------------------------------------------------
+$letras: (
+    '9': 9px,
+    '10': 10px,
+    '11': 11px,
+    '12': 12px,
+    '13': 13px,
+    '14': 14px,
+    '22': 22px,
+    '48': 48px,
+);
+@each $sufijo, $valor in $letras {
+    :where(.letra-#{$sufijo}) { font-size: $valor !important; }
+}
+
+// --- Ancho: px y por ciento (sufijo p) ---------------------------------------
+$anchos: (
+    '10': 10px,
+    '30': 30px,
+    '34': 34px,
+    '35': 35px,
+    '40': 40px,
+    '50': 50px,
+    '60': 60px,
+    '70': 70px,
+    '80': 80px,
+    '90': 90px,
+    '95': 95px,
+    '100': 100px,
+    '110': 110px,
+    '120': 120px,
+    '140': 140px,
+    '150': 150px,
+    '170': 170px,
+    '180': 180px,
+    '190': 190px,
+    '200': 200px,
+    '210': 210px,
+    '220': 220px,
+    '15p': 15%,
+    '30p': 30%,
+    '35p': 35%,
+);
+@each $sufijo, $valor in $anchos {
+    :where(.ancho-#{$sufijo}) { width: $valor !important; }
+}
+
+// --- Ancho máximo ------------------------------------------------------------
+$ancho_maxs: (
+    '150': 150px,
+    '420': 420px,
+);
+@each $sufijo, $valor in $ancho_maxs {
+    :where(.ancho-max-#{$sufijo}) { max-width: $valor !important; }
+}
+
+// --- Ancho mínimo ------------------------------------------------------------
+$ancho_mins: (
+    '0': 0,
+);
+@each $sufijo, $valor in $ancho_mins {
+    :where(.ancho-min-#{$sufijo}) { min-width: $valor !important; }
+}
+
+// --- Alto --------------------------------------------------------------------
+$altos: (
+    '160': 160px,
+);
+@each $sufijo, $valor in $altos {
+    :where(.alto-#{$sufijo}) { height: $valor !important; }
+}
+
+// --- Alto máximo (cajas con desplazamiento) ----------------------------------
+$alto_maxs: (
+    '150': 150px,
+    '650': 650px,
+    '52vh': 52vh,
+    '65vh': 65vh,
+    '70vh': 70vh,
+);
+@each $sufijo, $valor in $alto_maxs {
+    :where(.alto-max-#{$sufijo}) { max-height: $valor !important; }
+}
+
+// --- Relleno: vertical-horizontal en px --------------------------------------
+$rellenos: (
+    '8': 8px,
+    '0-6': 0 6px,
+    '1-4': 1px 4px,
+    '1-6': 1px 6px,
+    '2-8': 2px 8px,
+    '4-12': 4px 12px,
+    '6-12': 6px 12px,
+);
+@each $sufijo, $valor in $rellenos {
+    :where(.relleno-#{$sufijo}) { padding: $valor !important; }
+}
+
+// --- Interlínea --------------------------------------------------------------
+$interlineas: (
+    '18': 18px,
+);
+@each $sufijo, $valor in $interlineas {
+    :where(.interlinea-#{$sufijo}) { line-height: $valor !important; }
+}
+
+// --- Opacidad (por ciento) ---------------------------------------------------
+$opacidads: (
+    '40': .4,
+    '60': .6,
+);
+@each $sufijo, $valor in $opacidads {
+    :where(.opacidad-#{$sufijo}) { opacity: $valor !important; }
+}
+
+// --- Cursor ------------------------------------------------------------------
+$cursors: (
+    'ayuda': help,
+    'mano': pointer,
+    'lupa': zoom-in,
+);
+@each $sufijo, $valor in $cursors {
+    :where(.cursor-#{$sufijo}) { cursor: $valor !important; }
+}
+
+// --- Renglón: el texto en una sola línea o libre -----------------------------
+$lineas: (
+    'unica': nowrap,
+    'libre': normal,
+);
+@each $sufijo, $valor in $lineas {
+    :where(.linea-#{$sufijo}) { white-space: $valor !important; }
+}
+
+// --- Margen ------------------------------------------------------------------
+$margens: (
+    'centrado': 0 auto,
+);
+@each $sufijo, $valor in $margens {
+    :where(.margen-#{$sufijo}) { margin: $valor !important; }
+}
+
+// --- Color de borde ----------------------------------------------------------
+$borde_colors: (
+    'arena': #e8e2d5,
+);
+@each $sufijo, $valor in $borde_colors {
+    :where(.borde-#{$sufijo}) { border-color: $valor !important; }
+}
+
+// --- Borde completo ----------------------------------------------------------
+$bordes: (
+    'gris': 1px solid #ccc,
+);
+@each $sufijo, $valor in $bordes {
+    :where(.borde-#{$sufijo}) { border: $valor !important; }
+}
+
+// --- Columnas de una rejilla (grid) ------------------------------------------
+$columnas: (
+    'doble': span 2,
+);
+@each $sufijo, $valor in $columnas {
+    :where(.columna-#{$sufijo}) { grid-column: $valor !important; }
+}

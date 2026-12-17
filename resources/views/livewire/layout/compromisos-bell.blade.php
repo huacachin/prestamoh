@@ -6,8 +6,8 @@
            title="Compromisos de pago">
             <i class="ti ti-bell"></i>
             @if($rojos + $naranjas > 0)
-                <span class="badge rounded-pill {{ $rojos > 0 ? 'bg-danger' : 'bg-warning text-dark' }} position-absolute"
-                      style="top: 1px; right: -3px; font-size: 9px; padding: 2px 5px;">
+                <span class="badge rounded-pill {{ $rojos > 0 ? 'bg-danger' : 'bg-warning text-dark' }} position-absolute letra-9"
+                      style="top: 1px; right: -3px; padding: 2px 5px">
                     {{ $rojos + $naranjas }}
                 </span>
             @endif
@@ -21,7 +21,7 @@
                         <span class="float-end"><i class="ti ti-calendar-time text-white"></i></span>
                     </h5>
                 </div>
-                <div class="card-body p-0" style="max-height: 360px; overflow-y: auto;">
+                <div class="card-body p-0 overflow-y-auto" style="max-height: 360px">
                     @if($compromisos->isEmpty())
                         <div class="hidden-massage py-4 px-3 text-center">
                             <div>
@@ -33,7 +33,7 @@
                     @else
                         @foreach($compromisos as $comp)
                             <div class="d-flex align-items-start gap-2 px-3 py-2 border-bottom comp-row comp-row--{{ $comp->estado }}">
-                                <div class="flex-grow-1" style="min-width: 0;">
+                                <div class="flex-grow-1 ancho-min-0">
                                     <a href="{{ route('clients.index', ['documento' => $comp->documento]) }}"
                                        class="d-block text-truncate fw-semibold f-s-13 text-dark text-decoration-none"
                                        title="{{ $comp->cliente }}">

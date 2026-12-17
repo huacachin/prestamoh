@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">ELIMINAR : MASIVO</h4>
+            <h4 class="main-title title-modules texto-rojo">ELIMINAR : MASIVO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -21,7 +21,7 @@
             <div class="card shadow-sm" data-captura>
                 <div class="card-body">
                     {{-- Contexto compacto (no estaba en legacy, agregado para confirmar antes de revertir) --}}
-                    <div class="row mb-3" style="font-size: 13px;">
+                    <div class="row mb-3 letra-13">
                         <div class="col-md-4"><b>Crédito:</b> #{{ $record->credit_id }}</div>
                         <div class="col-md-5"><b>Cliente:</b>
                             {{ trim(($record->credit?->client?->apellido_pat ?? '') . ' ' . ($record->credit?->client?->apellido_mat ?? '') . ' ' . ($record->credit?->client?->nombre ?? '')) }}
@@ -31,12 +31,12 @@
 
                     {{-- Detalle (1:1 con legacy editmasivo.php) --}}
                     <div class="table-responsive">
-                        <table class="table table-bordered table-striped mb-0" style="font-size: 13px;">
+                        <table class="table table-bordered table-striped mb-0 letra-13">
                             <thead class="bg-primary">
                                 <tr>
-                                    <th class="text-center" width="60">Item</th>
-                                    <th class="text-center" width="80">Cuota</th>
-                                    <th class="text-end" width="140">Monto</th>
+                                    <th class="text-center ancho-60">Item</th>
+                                    <th class="text-center ancho-80">Cuota</th>
+                                    <th class="text-end ancho-140">Monto</th>
                                     <th class="text-center">Fecha</th>
                                 </tr>
                             </thead>

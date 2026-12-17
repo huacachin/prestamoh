@@ -12,7 +12,7 @@
         .campo-obligatorio.campo-api { background-color: #ffeccc !important; }
     </style>
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-        <h6 class="mb-0" style="color:red;">
+        <h6 class="mb-0 texto-rojo">
             Vehículos <span class="text-muted small fw-normal">({{ $listado->count() }})</span>
         </h6>
         @if($puedeEditar && ! $creando && ! $editandoId)
@@ -38,7 +38,7 @@
 
     {{-- ── Formulario de alta / edición ── --}}
     @if($creando || $editandoId)
-        <div class="border rounded p-2 mb-3" style="background:#fcfcfa;">
+        <div class="border rounded p-2 mb-3 fondo-hueso">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="badge bg-dark">
                     {{ $editandoId ? 'Editando vehículo' : 'Nuevo vehículo' }}
@@ -211,18 +211,18 @@
             @media screen and (max-width: 575.98px) { .panel-en-fila .input-group > select.form-select { max-width: 6.5rem !important; } }
         </style>
         <div class="table-responsive tabla-vehiculos-caja">
-            <table class="table table-bordered table-striped table-hover table-autofit mb-0 tabla-vehiculos tabla-tarjetas" style="font-size: 12px;">
+            <table class="table table-bordered table-striped table-hover table-autofit mb-0 tabla-vehiculos tabla-tarjetas letra-12">
                 <thead class="bg-primary">
                     {{-- Motor y serie son códigos largos (hasta 30 car.): van sin
                          cortar y con ancho propio; marca/modelo y color ceden espacio. --}}
                     <tr>
-                        <th class="text-center" width="80">Placa</th>
-                        <th width="190">Marca / Modelo</th>
-                        <th class="text-center" width="180">N° Motor</th>
-                        <th class="text-center" width="180">N° Serie</th>
-                        <th class="text-center" width="60">Año</th>
-                        <th width="120">Color</th>
-                        <th class="text-end" width="95">Valor (S/)</th>
+                        <th class="text-center ancho-80">Placa</th>
+                        <th class="ancho-190">Marca / Modelo</th>
+                        <th class="text-center ancho-180">N° Motor</th>
+                        <th class="text-center ancho-180">N° Serie</th>
+                        <th class="text-center ancho-60">Año</th>
+                        <th class="ancho-120">Color</th>
+                        <th class="text-end ancho-95">Valor (S/)</th>
                         @if($puedeEditar)<th class="text-center" style="min-width:300px;">Op.</th>@endif
                     </tr>
                 </thead>
@@ -237,14 +237,14 @@
                             <td class="text-center fw-bold celda-titulo" data-label="Placa">
                                 {{ $v->placa }}
                                 @if($vendido)
-                                    <div><span class="badge bg-secondary" style="font-size:9px;">Vendido{{ $v->vendido_el ? ' el '.$v->vendido_el->format('d/m/Y') : '' }}</span></div>
+                                    <div><span class="badge bg-secondary letra-9">Vendido{{ $v->vendido_el ? ' el '.$v->vendido_el->format('d/m/Y') : '' }}</span></div>
                                 @elseif($prestamoRuta !== null && $enRuta['del_prestamo'])
-                                    <div><span class="badge bg-primary" style="font-size:9px;" title="Este vehículo garantiza el préstamo #{{ $prestamoRuta }}">préstamo #{{ $prestamoRuta }}</span></div>
+                                    <div><span class="badge bg-primary letra-9" title="Este vehículo garantiza el préstamo #{{ $prestamoRuta }}">préstamo #{{ $prestamoRuta }}</span></div>
                                 @endif
                             </td>
                             <td class="celda-texto" style="--celda-texto-min: 7rem;" data-label="Marca / Modelo">{{ trim($v->marca.' '.$v->modelo) ?: '—' }}</td>
-                            <td class="text-center" style="white-space:nowrap;" data-label="N° Motor">{{ $v->nro_motor ?: '—' }}</td>
-                            <td class="text-center" style="white-space:nowrap;" data-label="N° Serie">{{ $v->nro_serie ?: '—' }}</td>
+                            <td class="text-center linea-unica" data-label="N° Motor">{{ $v->nro_motor ?: '—' }}</td>
+                            <td class="text-center linea-unica" data-label="N° Serie">{{ $v->nro_serie ?: '—' }}</td>
                             <td class="text-center" data-label="Año">{{ $v->anio_modelo ?: '—' }}</td>
                             <td class="celda-texto" style="--celda-texto-min: 6rem;" data-label="Color">{{ $v->color ?: '—' }}</td>
                             <td class="text-end" data-label="Valor (S/)">{{ $v->valor !== null ? number_format((float) $v->valor, 2) : '—' }}</td>
@@ -313,8 +313,7 @@
                                         <span><i class="ti ti-tag"></i> Marcar <b>{{ $v->placa }}</b> como vendido. Queda en esta ficha como historial,
                                             ya no se puede usar en sus préstamos y la placa se podrá registrar en la ficha del comprador.</span>
                                         <label class="mb-0 fw-semibold" for="fecha-venta-{{ $v->id }}">Día de la venta</label>
-                                        <input type="date" id="fecha-venta-{{ $v->id }}" class="form-control form-control-sm @error('fechaVenta') is-invalid @enderror"
-                                               style="width:100%; max-width:150px;" max="{{ now()->toDateString() }}" wire:model="fechaVenta">
+                                        <input type="date" id="fecha-venta-{{ $v->id }}" class="form-control form-control-sm @error('fechaVenta') is-invalid @enderror w-100 ancho-max-150" max="{{ now()->toDateString() }}" wire:model="fechaVenta">
                                         <button type="button" class="btn btn-sm btn-secondary py-0" wire:click="confirmarVenta">
                                             <i class="ti ti-check"></i> Confirmar venta
                                         </button>
@@ -342,10 +341,10 @@
                                             <thead class="table-secondary">
                                                 <tr>
                                                     <th>Nombre</th>
-                                                    <th class="text-center" width="95">DNI</th>
-                                                    <th class="text-center" width="120">Celular</th>
-                                                    <th width="220">Correo</th>
-                                                    @if($puedeEditar)<th class="text-center" width="170"></th>@endif
+                                                    <th class="text-center ancho-95">DNI</th>
+                                                    <th class="text-center ancho-120">Celular</th>
+                                                    <th class="ancho-220">Correo</th>
+                                                    @if($puedeEditar)<th class="text-center ancho-170"></th>@endif
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -362,7 +361,7 @@
                                                     </td>
                                                     <td class="text-start">{{ $cop->email ?: '—' }}</td>
                                                     @if($puedeEditar)
-                                                        <td class="text-center" style="white-space:nowrap;">
+                                                        <td class="text-center linea-unica">
                                                             {{-- Editar sus datos sin pasar por el listado; el analista
                                                                  solo si la persona es de su cartera (la ficha lo exige). --}}
                                                             @if(! auth()->user()->can('clientes.scope-propio') || (int) $cop->asesor_id === (int) auth()->id())
@@ -395,13 +394,13 @@
                                         {{-- Resultados EN FLUJO NORMAL (la fila crece), nunca
                                              position-absolute: el overflow del .table-responsive
                                              recortaba el desplegable al escribir. --}}
-                                        <div class="mt-1" style="max-width: 420px;">
+                                        <div class="mt-1 ancho-max-420">
                                             <input type="text" class="form-control form-control-sm"
                                                    placeholder="Buscar cliente por nombre o DNI (mín. 2 caracteres)…"
                                                    wire:model.live.debounce.300ms="buscarCopro">
                                             @if($coproCandidatos->isNotEmpty())
-                                                <div class="list-group mt-1 shadow-sm"
-                                                     style="max-height:200px; overflow:auto;">
+                                                <div class="list-group mt-1 shadow-sm overflow-auto"
+                                                     style="max-height:200px">
                                                     @foreach($coproCandidatos as $cand)
                                                         <button type="button" class="list-group-item list-group-item-action py-1 small"
                                                                 wire:key="copro-cand-{{ $v->id }}-{{ $cand->id }}"

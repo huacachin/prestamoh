@@ -53,12 +53,12 @@
         }
     </style>
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-        <h6 class="mb-0" style="color:red;">
+        <h6 class="mb-0 texto-rojo">
             Préstamos <span class="text-muted small fw-normal">({{ $conteo }})</span>
         </h6>
         @if($puedeCrear && $bloqueoPrestamo)
             {{-- 06/11 (Antony): a un cliente cesado no se le presta; primero hay que darlo de alta. --}}
-            <div class="small rounded px-2 py-1" style="background:#fdecea; color:#a1271b;">
+            <div class="small rounded px-2 py-1 fondo-rosa-claro" style="color:#a1271b">
                 <i class="ti ti-ban"></i> {{ $bloqueoPrestamo }}
                 @can('registro.cesados')
                     <a href="{{ route('clients.ceased', ['documento' => $client->documento]) }}" class="ms-1">Ir a Cliente Cesados</a>
@@ -77,7 +77,7 @@
         <div class="border rounded p-2 mb-3 alta-prestamo" x-ref="alta" style="display:none;"
              x-show="abierto" x-transition.opacity.duration.300ms>
             <div class="d-flex justify-content-between align-items-center mb-1">
-                <span class="fw-semibold small" style="color:red;"><i class="ti ti-plus"></i> Nuevo préstamo para {{ $client->fullName() }}</span>
+                <span class="fw-semibold small texto-rojo"><i class="ti ti-plus"></i> Nuevo préstamo para {{ $client->fullName() }}</span>
             </div>
             <livewire:credits.create :clientId="$clientId" :embebido="true" :key="'alta-'.$clientId" />
         </div>
@@ -87,9 +87,9 @@
     @if($credits->isEmpty())
         <p class="text-muted small mb-0">Este cliente aún no tiene préstamos.</p>
     @else
-        <div class="table-responsive" style="max-height: 60vh; overflow: auto;">
-            <table class="table table-bordered table-striped table-hover table-sm mb-0 tabla-prestamos tabla-tarjetas" style="font-size: 11px;">
-                <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+        <div class="table-responsive overflow-auto" style="max-height: 60vh">
+            <table class="table table-bordered table-striped table-hover table-sm mb-0 tabla-prestamos tabla-tarjetas letra-11">
+                <thead class="bg-primary position-sticky top-0 z-2">
                     <tr>
                         <th class="text-center">N°</th>
                         <th class="text-center">Código</th>
@@ -107,7 +107,7 @@
                         <th class="text-end">Mora A.</th>
                         <th class="text-end">Exce.</th>
                         <th class="text-end">Saldo</th>
-                        <th class="text-end" style="color:red;">Mora A.</th>
+                        <th class="text-end texto-rojo">Mora A.</th>
                         <th class="text-center">Situación</th>
                         <th class="text-center">Asesor</th>
                         <th class="text-center">Usuario</th>
@@ -140,11 +140,11 @@
                             <td class="text-center celda-indice" data-label="N°">{{ $loop->iteration }}</td>
                             <td class="text-center fw-bold celda-titulo" data-label="Código">
                                 @if($puedeVerCreditos)
-                                    <a href="{{ route('credits.show', $credit->id) }}" style="color: black;">{{ $credit->id }}</a>
+                                    <a href="{{ route('credits.show', $credit->id) }}" class="texto-negro">{{ $credit->id }}</a>
                                 @else
                                     {{ $credit->id }}
                                 @endif
-                                @if($esNuevo)<span class="badge bg-success ms-1" style="font-size:9px;">nuevo</span>@endif
+                                @if($esNuevo)<span class="badge bg-success ms-1 letra-9">nuevo</span>@endif
                             </td>
                             <td class="text-center" data-label="Fecha">{{ $credit->fecha_prestamo?->format('d/m/Y') }}</td>
                             <td class="text-center" data-label="Vence">{{ $credit->fecha_vencimiento?->format('d/m/Y') }}</td>
@@ -161,7 +161,7 @@
                             <td class="text-end {{ $saldo > 0 ? 'fw-bold text-danger' : '' }}" data-label="Saldo">{{ number_format($saldo, 2) }}</td>
                             {{-- La pendiente en la celda; el total acumulado (pagada + pendiente) en el tooltip de Bootstrap. --}}
                             <td class="text-end text-nowrap celda-mora-pendiente" data-label="Mora A." @if($m['mora_acum_total'] > 0) data-bs-toggle="tooltip" title="Total acumulado: S/ {{ number_format($m['mora_acum_total'], 2) }}" style="cursor:help;" @endif>{{ $m['mora_sin_cobrar'] > 0 ? number_format($m['mora_sin_cobrar'], 2) : '' }}</td>
-                            <td class="text-center celda-situacion" data-label="Situación"><span class="badge {{ $badge }}" style="font-size:9px;">{{ $credit->situacion }}</span></td>
+                            <td class="text-center celda-situacion" data-label="Situación"><span class="badge {{ $badge }} letra-9">{{ $credit->situacion }}</span></td>
                             <td class="text-center" data-label="Asesor">{{ $credit->asesor ?: '-' }}</td>
                             <td class="text-center" data-label="Usuario">{{ $credit->user?->username ?? $credit->usuario ?? '-' }}</td>
                             <td class="text-center text-nowrap celda-acciones">
@@ -170,31 +170,30 @@
                                      "Regresar" vuelva a esta pestaña (con el préstamo abierto en la ruta, si lo había). --}}
                                 @php $regreso = ['desde' => 'expediente'] + ($prestamo ? ['prestamo' => $prestamo] : []); @endphp
                                 @if($puedeVerCreditos)
-                                    <a href="{{ route('credits.schedule', ['id' => $credit->id] + $regreso) }}" class="btn btn-xs btn-outline-primary" style="padding: 1px 6px; font-size: 10px;" title="Cronograma">
+                                    <a href="{{ route('credits.schedule', ['id' => $credit->id] + $regreso) }}" class="btn btn-xs btn-outline-primary relleno-1-6 letra-10" title="Cronograma">
                                         <i class="ti ti-calendar"></i>
                                     </a>
                                 @endif
                                 @if($credit->situacion === 'Activo')
                                     @can('pagos')
-                                        <a href="{{ route('payments.create', ['creditId' => $credit->id] + $regreso) }}" class="btn btn-xs btn-outline-success" style="padding: 1px 6px; font-size: 10px;" title="Cobrar">
+                                        <a href="{{ route('payments.create', ['creditId' => $credit->id] + $regreso) }}" class="btn btn-xs btn-outline-success relleno-1-6 letra-10" title="Cobrar">
                                             <i class="ti ti-currency-dollar"></i>
                                         </a>
                                     @endcan
                                     {{-- 20/11: ver en la ruta los pasos de este préstamo. --}}
                                     @if(! $enRuta)
-                                        <button type="button" class="btn btn-xs btn-outline-primary" style="padding: 1px 6px; font-size: 10px;"
+                                        <button type="button" class="btn btn-xs btn-outline-primary relleno-1-6 letra-10"
                                                 wire:click="$parent.$set('prestamo', '{{ $credit->id }}')" title="Ver en la ruta los pasos de este préstamo">
                                             <i class="ti ti-route"></i> Pasos
                                         </button>
                                     @endif
                                     {{-- 20/11: se edita mientras no tenga el contrato emitido (y, como siempre, el día del registro). --}}
                                     @if($puedeVerCreditos && ($edicion[$credit->id]['editable'] ?? false))
-                                        <a href="{{ route('credits.edit', ['id' => $credit->id, 'desde' => 'expediente']) }}" class="btn btn-xs btn-outline-warning"
-                                           style="padding: 1px 6px; font-size: 10px;" title="Editar el préstamo">
+                                        <a href="{{ route('credits.edit', ['id' => $credit->id, 'desde' => 'expediente']) }}" class="btn btn-xs btn-outline-warning relleno-1-6 letra-10" title="Editar el préstamo">
                                             <i class="ti ti-edit"></i>
                                         </a>
                                     @elseif($puedeVerCreditos && ($edicion[$credit->id]['contrato'] ?? false))
-                                        <span class="text-muted" style="padding: 1px 4px; font-size: 12px;" title="{{ \App\Support\EdicionCredito::MOTIVO_CONTRATO }}">
+                                        <span class="text-muted relleno-1-4 letra-12" title="{{ \App\Support\EdicionCredito::MOTIVO_CONTRATO }}">
                                             <i class="ti ti-lock" aria-hidden="true"></i><span class="visually-hidden">Edición bloqueada: contrato emitido</span>
                                         </span>
                                     @endif

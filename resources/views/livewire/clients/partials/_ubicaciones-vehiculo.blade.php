@@ -10,12 +10,12 @@
         <table class="table table-sm table-bordered table-hover tabla-ubicaciones tabla-apilable">
             <thead class="table-secondary">
                 <tr>
-                    @if($puedeEditar)<th class="text-center" width="40">Op.</th>@endif
-                    <th class="text-center" width="40">N°</th>
-                    <th class="text-center" width="120">Fecha</th>
-                    <th class="text-center" width="100">Usuario</th>
+                    @if($puedeEditar)<th class="text-center ancho-40">Op.</th>@endif
+                    <th class="text-center ancho-40">N°</th>
+                    <th class="text-center ancho-120">Fecha</th>
+                    <th class="text-center ancho-100">Usuario</th>
                     <th>Descripción</th>
-                    <th class="text-center" width="210">Coordenadas</th>
+                    <th class="text-center ancho-210">Coordenadas</th>
                 </tr>
             </thead>
             <tbody>
@@ -33,10 +33,10 @@
                         </td>
                     @endif
                     <td class="text-center" data-label="N°">{{ $loop->iteration }}</td>
-                    <td class="text-center" style="white-space:nowrap;" data-label="Fecha">{{ $r->fecha->format('d/m/Y') }} <span class="text-muted">{{ $r->fecha->format('H:i') }}</span></td>
+                    <td class="text-center linea-unica" data-label="Fecha">{{ $r->fecha->format('d/m/Y') }} <span class="text-muted">{{ $r->fecha->format('H:i') }}</span></td>
                     <td class="text-center" data-label="Usuario">{{ $r->registradoPor?->username ?? $r->registradoPor?->name ?? '—' }}</td>
                     <td style="white-space:pre-line; min-width:10rem;" data-label="Descripción">{{ $r->descripcion ?: '—' }}</td>
-                    <td class="text-center" style="white-space:nowrap;" data-label="Coordenadas">
+                    <td class="text-center linea-unica" data-label="Coordenadas">
                         @if($r->tieneCoordenadas())
                             <span class="font-monospace">{{ $r->coordenadas() }}</span>
                             <a href="{{ $r->enlaceMaps() }}" target="_blank" rel="noopener" class="text-success ms-1" title="Abrir en Google Maps (pestaña nueva)"><i class="ti ti-map-pin"></i></a>

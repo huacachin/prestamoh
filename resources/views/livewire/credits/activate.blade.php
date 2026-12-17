@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">Activar Préstamo</h4>
+            <h4 class="main-title title-modules texto-rojo">Activar Préstamo</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -39,8 +39,8 @@
 
                             {{-- Dropdown de resultados --}}
                             @if($showDropdown && count($results) > 0)
-                                <div class="position-absolute w-100 bg-white border shadow-lg rounded-bottom"
-                                     style="z-index: 1050; max-height: 300px; overflow-y: auto; top: 100%;">
+                                <div class="position-absolute w-100 bg-white border shadow-lg rounded-bottom overflow-y-auto top-100"
+                                     style="z-index: 1050; max-height: 300px">
                                     @foreach($results as $credit)
                                         <div class="px-3 py-2 border-bottom cursor-pointer d-flex justify-content-between align-items-center"
                                              style="cursor: pointer;"
@@ -61,8 +61,8 @@
                                     @endforeach
                                 </div>
                             @elseif($showDropdown && strlen(trim($search)) >= 1 && count($results) === 0)
-                                <div class="position-absolute w-100 bg-white border shadow rounded-bottom px-3 py-3 text-muted text-center"
-                                     style="z-index: 1050; top: 100%;">
+                                <div class="position-absolute w-100 bg-white border shadow rounded-bottom px-3 py-3 text-muted text-center top-100"
+                                     style="z-index: 1050">
                                     No se encontraron resultados
                                 </div>
                             @endif

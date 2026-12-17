@@ -89,7 +89,7 @@
                     <div class="p-2 rounded" style="background:#fff3e0;">
                         <small class="text-muted">Saldo Pendiente</small><br>
                         @if($creditoCerrado)
-                            <strong data-bs-toggle="tooltip" title="{{ \App\Support\CreditoCancelado::motivoSaldo($credit, (float) $noCobrado) }}" style="cursor:help;">{{ number_format($saldoPendiente, 2) }}</strong>
+                            <strong data-bs-toggle="tooltip" title="{{ \App\Support\CreditoCancelado::motivoSaldo($credit, (float) $noCobrado) }}" class="cursor-ayuda">{{ number_format($saldoPendiente, 2) }}</strong>
                         @else
                             <strong>{{ number_format($saldoPendiente, 2) }}</strong>
                         @endif
@@ -193,7 +193,7 @@
                                 @if($inst->pagado)
                                     <span class="badge bg-success">Pagado</span>
                                 @elseif($fila['cerrada'])
-                                    <span class="badge bg-secondary" data-bs-toggle="tooltip" title="{{ $tipCerrada }}" style="cursor:help;">Cancelado</span>
+                                    <span class="badge bg-secondary cursor-ayuda" data-bs-toggle="tooltip" title="{{ $tipCerrada }}">Cancelado</span>
                                 @elseif($vencida)
                                     <span class="badge bg-danger">Vencida</span>
                                 @else
@@ -216,7 +216,7 @@
                         $tSaldo  = $creditoCerrado ? 0.0 : $filasCuota->sum('saldo');
                     @endphp
                     <tfoot>
-                        <tr class="fw-bold" style="background:#f0f0f0;">
+                        <tr class="fw-bold fondo-gris">
                             <td colspan="2" class="text-end">Totales</td>
                             <td class="text-end">{{ number_format($tCap, 2) }}</td>
                             <td class="text-end">{{ number_format($tInt, 2) }}</td>
@@ -297,7 +297,7 @@
                             <td class="text-end">{{ number_format($totales['M'], 2) }}</td>
                             <td class="text-end fw-bold">{{ number_format($masivo->amount, 2) }}</td>
                             <td>{{ $masivo->user ?: '—' }}</td>
-                            <td class="text-center" style="white-space:nowrap;">
+                            <td class="text-center linea-unica">
                                 <button type="button"
                                         wire:click="printPayment({{ $masivo->id }})"
                                         class="btn btn-sm btn-primary"
@@ -354,7 +354,7 @@
                             }
                         @endphp
                         <tfoot>
-                            <tr class="fw-bold" style="background:#f0f0f0;">
+                            <tr class="fw-bold fondo-gris">
                                 <td colspan="3" class="text-end">Totales</td>
                                 <td class="text-end">{{ number_format($pC, 2) }}</td>
                                 <td class="text-end">{{ number_format($pI, 2) }}</td>

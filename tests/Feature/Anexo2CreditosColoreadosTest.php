@@ -86,9 +86,9 @@ class Anexo2CreditosColoreadosTest extends TestCase
         $c = Livewire::test(Documentos::class, ['id' => $this->client->id])->call('abrirModalAnexo2');
         $html = $c->html();
 
-        $this->assertMatchesRegularExpression('/credito-vigente"[^>]*wire:key="anx2-cred-'.$nuevo->id.'"/', $html);
-        $this->assertMatchesRegularExpression('/credito-contratado"[^>]*wire:key="anx2-cred-'.$contratado->id.'"/', $html);
-        $this->assertMatchesRegularExpression('/credito-anterior"[^>]*wire:key="anx2-cred-'.$viejo->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/credito-vigente[ "][^>]*wire:key="anx2-cred-'.$nuevo->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/credito-contratado[ "][^>]*wire:key="anx2-cred-'.$contratado->id.'"/', $html);
+        $this->assertMatchesRegularExpression('/credito-anterior[ "][^>]*wire:key="anx2-cred-'.$viejo->id.'"/', $html);
         $this->assertMatchesRegularExpression('/name="creditoAnexo2"[^>]*value="'.$nuevo->id.'"[^>]*wire:model\.live="anexo2CreditoId"/', $html);
         $c->assertSee('Vigente del día')->assertSee('Con contrato')->assertSee('Anterior')
             ->assertDontSeeHtml('wire:model.live="anexo2CreditoId"><option');

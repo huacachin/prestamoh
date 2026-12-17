@@ -89,7 +89,7 @@
                                     @can('configuracion.sucursales')
                                     <td class="celda-acciones">
                                         <a href="{{ route('settings.headquarters.edit', $hq->id) }}">
-                                            <i class="ti ti-edit f-s-18 text-success" style="cursor:pointer"></i>
+                                            <i class="ti ti-edit f-s-18 text-success cursor-mano"></i>
                                         </a>
                                     </td>
                                     @endcan

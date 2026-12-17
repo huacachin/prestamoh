@@ -158,8 +158,8 @@
         <div class="cmdk-modal cmdk-modal--help" @click.stop>
             <div class="cmdk-search" style="border-bottom:1px solid #e8eaf0;">
                 <i class="ti ti-keyboard cmdk-search__icon"></i>
-                <strong style="font-size:14px;">Atajos de teclado</strong>
-                <button type="button" @click="helpOpen=false" class="cmdk-kbd" style="cursor:pointer;">esc</button>
+                <strong class="letra-14">Atajos de teclado</strong>
+                <button type="button" @click="helpOpen=false" class="cmdk-kbd cursor-mano">esc</button>
             </div>
             <div class="cmdk-help-grid">
                 <div class="cmdk-help-section">

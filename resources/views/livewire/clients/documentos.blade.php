@@ -110,12 +110,12 @@
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
                     @unless($embebido)
-                        <h5 class="mb-0" style="color:red;">{{ $client->fullName() }}</h5>
+                        <h5 class="mb-0 texto-rojo">{{ $client->fullName() }}</h5>
                         <small class="text-muted">
                             Exp. {{ $client->expediente }} · DNI/RUC {{ $client->documento }}
                         </small>
                     @else
-                        <h6 class="mb-0" style="color:red;">Documentos</h6>
+                        <h6 class="mb-0 texto-rojo">Documentos</h6>
                     @endunless
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
@@ -163,7 +163,7 @@
             @endif
             @if($documentos->isEmpty())
                 <div class="text-center py-5 text-muted">
-                    <i class="ti ti-file-off" style="font-size:48px; opacity:.4;"></i>
+                    <i class="ti ti-file-off letra-48 opacidad-40"></i>
                     @if($documentosAnulados > 0)
                         <p class="mt-2 mb-0">Este cliente no tiene documentos vigentes; los {{ $documentosAnulados }} que tuvo están anulados.</p>
                         <small>Puedes verlos con el enlace de arriba o generar uno nuevo.</small>
@@ -176,7 +176,7 @@
                 <div class="table-responsive">
                     {{-- data-captura (23/10): la foto de auditoría de Anular es esta tabla (pocas filas), no toda la
                          ficha con los modales y sus previas en iframe. --}}
-                    <table class="table table-sm table-bordered table-hover align-middle tabla-tarjetas" style="font-size:11px;" data-captura>
+                    <table class="table table-sm table-bordered table-hover align-middle tabla-tarjetas letra-11" data-captura>
                         <thead class="bg-primary">
                             <tr>
                                 <th class="text-center">N°</th>
@@ -240,14 +240,14 @@
                                     @if($esDeclaracion)
                                         {{-- Una declaración por vehículo: la placa y el modelo que se usó. --}}
                                         <br>
-                                        <small class="text-muted" style="font-size:9px;">
+                                        <small class="text-muted letra-9">
                                             @php $placasDj = array_column($doc->snapshot['bienes'] ?? [$doc->snapshot['bien'] ?? []], 'placa'); @endphp
                                             {{ count($placasDj) > 1 ? 'Placas' : 'Placa' }} {{ $placasDj ? implode(' y ', $placasDj) : '—' }} · {{ \App\Services\Documentos\GeneradorDeclaracion::VARIANTES[$doc->modelo] ?? $doc->modelo }}
                                         </small>
                                     @elseif($doc->modelo)
                                         @php $nombreModelo = $this->nombreModelo($doc->modelo); @endphp
                                         <br>
-                                        <small class="text-muted" style="font-size:9px;">
+                                        <small class="text-muted letra-9">
                                             {{ $nombreModelo === $doc->modelo ? $doc->modelo : "{$doc->modelo} — {$nombreModelo}" }}
                                         </small>
                                     @endif
@@ -257,7 +257,7 @@
                                 <td class="text-center fecha-doc" data-label="Fecha">{{ $doc->created_at?->format('d/m/Y H:i') }}</td>
                                 <td class="text-center" data-label="Generado por">{{ $doc->generadoPor?->username ?? $doc->generadoPor?->name ?? '—' }}</td>
                                 <td class="text-center" data-label="Estado">
-                                    <span class="badge {{ $anulado ? 'bg-danger' : 'bg-success' }}" style="font-size:10px;">
+                                    <span class="badge {{ $anulado ? 'bg-danger' : 'bg-success' }} letra-10">
                                         {{ \App\Models\DocumentoCliente::ESTADOS[$doc->estado] ?? $doc->estado }}
                                     </span>
                                 </td>
@@ -267,23 +267,22 @@
                                     @if($doc->pdf_path)
                                         {{-- Copia para imprimir: hojas como imagen, lo único que la fotocopiadora saca rápido --}}
                                         <a href="{{ route('clients.documentos.imprimir', $doc->id) }}" target="_blank" rel="noopener"
-                                           class="btn btn-xs btn-success" style="padding: 2px 8px; font-size: 10px;"
+                                           class="btn btn-xs btn-success relleno-2-8 letra-10"
                                            title="Abrir la copia para imprimir (hojas como imagen: sale rápido en la fotocopiadora)">
                                             <i class="ti ti-printer"></i> Imprimir
                                         </a>
                                         <a href="{{ route('clients.documentos.pdf', $doc->id) }}"
-                                           class="btn btn-xs btn-danger" style="padding: 2px 8px; font-size: 10px;"
+                                           class="btn btn-xs btn-danger relleno-2-8 letra-10"
                                            title="Descargar PDF">
                                             <i class="ti ti-file-description"></i> PDF
                                         </a>
                                     @else
-                                        <button type="button" class="btn btn-xs btn-danger" disabled
-                                                style="padding: 2px 8px; font-size: 10px;" title="Sin PDF guardado">
+                                        <button type="button" class="btn btn-xs btn-danger relleno-2-8 letra-10" disabled title="Sin PDF guardado">
                                             <i class="ti ti-file-description"></i> PDF
                                         </button>
                                     @endif
                                     <a href="{{ route('clients.documentos.word', $doc->id) }}"
-                                       class="btn btn-xs btn-primary" style="padding: 2px 8px; font-size: 10px;"
+                                       class="btn btn-xs btn-primary relleno-2-8 letra-10"
                                        title="Descargar Word (editable)">
                                         <i class="ti ti-file-text"></i> Word
                                     </a>
@@ -352,15 +351,14 @@
                                 {{-- Obs. 1.1 (Área Legal, 29/09): un <select> no pinta sus opciones en
                                      Mac/Safari, así que es una lista: amarillo = creado hoy sin contrato
                                      (06/11), negrita = ya con contrato, rojo = anteriores sin contrato. --}}
-                                <div class="border rounded p-1 @error('creditoId') border-danger @enderror" style="background:#fcfcfa; max-height:150px; overflow:auto;">
+                                <div class="border rounded p-1 @error('creditoId') border-danger @enderror fondo-hueso alto-max-150 overflow-auto">
                                     @foreach($creditosConEstado as $item)
                                         @php $c = $item['credit']; @endphp
-                                        <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded credito-{{ $item['estado'] }}"
-                                               style="cursor:pointer;" wire:key="anx-cred-{{ $c->id }}">
+                                        <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded credito-{{ $item['estado'] }} cursor-mano" wire:key="anx-cred-{{ $c->id }}">
                                             <input class="form-check-input mt-0" type="radio" name="creditoAnexo1"
                                                    value="{{ $c->id }}" wire:model.live="creditoId">
                                             <span>#{{ $c->id }} — S/ {{ number_format((float) $c->importe, 2) }} — {{ $c->cuotas }} cuotas ({{ $c->tipoPlanillaLabel() }})</span>
-                                            <span class="badge ms-auto {{ ['vigente' => 'bg-warning text-dark', 'contratado' => 'bg-dark', 'anterior' => 'bg-danger'][$item['estado']] }}" style="font-size:9px;">
+                                            <span class="badge ms-auto {{ ['vigente' => 'bg-warning text-dark', 'contratado' => 'bg-dark', 'anterior' => 'bg-danger'][$item['estado']] }} letra-9">
                                                 {{ ['vigente' => 'Vigente del día', 'contratado' => 'Con contrato', 'anterior' => 'Anterior'][$item['estado']] }}
                                             </span>
                                         </label>
@@ -373,7 +371,7 @@
                                 {{-- Obs. 1.2 (Área Legal, 29/09): siempre la fecha del día en que se genera; ya no se edita. --}}
                                 <input type="text" class="form-control form-control-sm bg-light" readonly
                                        value="{{ $fechaDoc ? \Carbon\Carbon::parse($fechaDoc)->format('d/m/Y') : now()->format('d/m/Y') }}">
-                                <div class="form-text" style="font-size:10px;">Siempre la fecha del día.</div>
+                                <div class="form-text letra-10">Siempre la fecha del día.</div>
                                 @error('fechaDoc') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                             </div>
                             {{-- Varios vehículos por anexo (28/08): uno por fila, con su
@@ -388,7 +386,7 @@
                                         El cliente no tiene vehículos registrados. El anexo se emitirá sin ellos.
                                     </div>
                                 @else
-                                    <div class="border rounded p-2" style="background:#fcfcfa;">
+                                    <div class="border rounded p-2 fondo-hueso">
                                         @foreach($vehiculos as $v)
                                             <div class="row g-2 align-items-center {{ ! $loop->last ? 'mb-2 pb-2 border-bottom' : '' }}"
                                                  wire:key="anx-veh-{{ $v->id }}">
@@ -408,13 +406,13 @@
                                                     {{-- Obs. 1.3 (Área Legal, 29/09): el valor viene de la ficha del
                                                          vehículo y ya no se edita aquí (evita borrados por error). --}}
                                                     <div class="input-group input-group-sm">
-                                                        <span class="input-group-text" style="font-size:11px;">Valor S/</span>
+                                                        <span class="input-group-text letra-11">Valor S/</span>
                                                         <input type="text" class="form-control form-control-sm bg-light" readonly
                                                                value="{{ ($anexoValores[$v->id] ?? '') !== '' ? number_format((float) $anexoValores[$v->id], 2) : '' }}"
                                                                placeholder="sin valor en la ficha">
                                                     </div>
                                                     @if(in_array($v->id, $anexoVehiculos) && ($anexoValores[$v->id] ?? '') === '')
-                                                        <div class="text-danger" style="font-size:10px;">
+                                                        <div class="text-danger letra-10">
                                                             <i class="ti ti-alert-triangle"></i> Sin valor: cárgalo en la pestaña Vehículos.
                                                         </div>
                                                     @endif
@@ -422,7 +420,7 @@
                                             </div>
                                         @endforeach
                                     </div>
-                                    <div class="form-text" style="font-size:10px;">
+                                    <div class="form-text letra-10">
                                         El valor es el de la ficha de cada vehículo; se corrige en la pestaña Vehículos.
                                     </div>
                                 @endif
@@ -445,7 +443,7 @@
                                     {{ $codeudoresAnexo1->count() === 1 ? 'Copropietario' : 'Copropietarios' }} de
                                     {{ $codeudoresAnexo1->count() === 1 ? 'un vehículo anexado' : 'los vehículos anexados' }}:
                                     <b>{{ $codeudoresAnexo1->map(fn ($c) => $c->fullName())->implode(' · ') }}</b>
-                                    <div class="form-text" style="font-size:10px;">
+                                    <div class="form-text letra-10">
                                         El documento sale con una columna por cada uno. Si a alguno le falta el
                                         celular o el correo, se corrige en su ficha y se vuelve a generar.
                                     </div>
@@ -462,17 +460,16 @@
 
                         {{-- Vista previa (render 'previa' del snapshot congelado) --}}
                         @if($htmlPreview !== '')
-                            <div class="border rounded mt-3 p-2 bg-light" style="max-height:65vh; overflow:auto;"
+                            <div class="border rounded mt-3 p-2 bg-light alto-max-65vh overflow-auto"
                                  data-captura-omitido="Vista previa del documento: no se incluye en la foto de auditoría (el documento emitido queda guardado).">
                                 {{-- Proporción A4 VERTICAL: el iframe al 100% del modal hacía
                                      ver el documento apaisado aunque el PDF sale parado. --}}
                                 <iframe srcdoc="{{ $htmlPreview }}"
-                                        style="width:21cm; height:29.7cm; max-width:100%; border:1px solid #ccc;
-                                               background:#fff; display:block; margin:0 auto;"
+                                        class="mw-100 borde-gris fondo-blanco margen-centrado" style="width:21cm; height:29.7cm; display:block"
                                         title="Vista previa del Anexo 1"></iframe>
                                 {{-- 17/10: como en el contrato, $dato() envuelve en .variable cada dato variable (solo en la previa) --}}
-                                <div class="text-center mt-1" style="font-size:11px;color:#555;">
-                                    En <span style="color:#ff0000;font-weight:700;">rojo</span>: los datos variables (ficha, crédito, vehículos y cronograma). El PDF sale todo en negro.
+                                <div class="text-center mt-1 letra-11 texto-gris-oscuro">
+                                    En <span class="texto-rojo fw-bold">rojo</span>: los datos variables (ficha, crédito, vehículos y cronograma). El PDF sale todo en negro.
                                 </div>
                             </div>
                         @endif
@@ -526,9 +523,9 @@
                         <div class="row g-2">
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold mb-1">Crédito (con contrato) *</label>
-                                <div class="border rounded p-1 @error('djCreditoId') border-danger @enderror" style="background:#fcfcfa; max-height:150px; overflow:auto;">
+                                <div class="border rounded p-1 @error('djCreditoId') border-danger @enderror fondo-hueso alto-max-150 overflow-auto">
                                     @foreach($creditosConContrato as $c)
-                                        <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded" style="cursor:pointer;" wire:key="dj-cred-{{ $c->id }}">
+                                        <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded cursor-mano" wire:key="dj-cred-{{ $c->id }}">
                                             <input class="form-check-input mt-0" type="radio" name="creditoDeclaracion"
                                                    value="{{ $c->id }}" wire:model.live="djCreditoId">
                                             <span>#{{ $c->id }} — S/ {{ number_format((float) $c->importe, 2) }} — {{ $c->cuotas }} cuotas ({{ $c->tipoPlanillaLabel() }})</span>
@@ -545,7 +542,7 @@
                                             <option value="{{ $placa }}">{{ $placa }}</option>
                                         @endforeach
                                     </select>
-                                    <div class="form-text" style="font-size:10px;">La empresa tiene modelo de un vehículo: una declaración por cada uno.</div>
+                                    <div class="form-text letra-10">La empresa tiene modelo de un vehículo: una declaración por cada uno.</div>
                                 @else
                                     {{-- 06/11 (tarjeta 2): la persona natural declara todos los vehículos del contrato juntos. --}}
                                     <input type="text" class="form-control form-control-sm bg-light" readonly value="{{ $placasDeclaracion ? implode(' y ', $placasDeclaracion) : '—' }}">
@@ -554,19 +551,18 @@
                             <div class="col-md-3">
                                 <label class="form-label small fw-semibold mb-1">Fecha del documento</label>
                                 <input type="text" class="form-control form-control-sm bg-light" readonly value="{{ now()->format('d/m/Y') }}">
-                                <div class="form-text" style="font-size:10px;">Siempre la fecha del día.</div>
+                                <div class="form-text letra-10">Siempre la fecha del día.</div>
                             </div>
                         </div>
 
                         @if($djPreview !== '')
-                            <div class="border rounded mt-3 p-2 bg-light" style="max-height:65vh; overflow:auto;"
+                            <div class="border rounded mt-3 p-2 bg-light alto-max-65vh overflow-auto"
                                  data-captura-omitido="Vista previa del documento: no se incluye en la foto de auditoría (el documento emitido queda guardado).">
                                 <iframe srcdoc="{{ $djPreview }}"
-                                        style="width:21cm; height:29.7cm; max-width:100%; border:1px solid #ccc;
-                                               background:#fff; display:block; margin:0 auto;"
+                                        class="mw-100 borde-gris fondo-blanco margen-centrado" style="width:21cm; height:29.7cm; display:block"
                                         title="Vista previa de la declaración jurada"></iframe>
-                                <div class="text-center mt-1" style="font-size:11px;color:#555;">
-                                    En <span style="color:#ff0000;font-weight:700;">rojo</span>: los datos que vienen del contrato. El PDF sale todo en negro.
+                                <div class="text-center mt-1 letra-11 texto-gris-oscuro">
+                                    En <span class="texto-rojo fw-bold">rojo</span>: los datos que vienen del contrato. El PDF sale todo en negro.
                                 </div>
                             </div>
                         @endif
@@ -652,13 +648,13 @@
                         </div>
                     @else
                         <label class="form-label small fw-semibold mb-1">Crédito (con contrato)</label>
-                        <div class="border rounded p-1 mb-2" style="background:#fcfcfa; max-height:120px; overflow:auto;">
+                        <div class="border rounded p-1 mb-2 fondo-hueso overflow-auto" style="max-height:120px">
                             @foreach($creditosConContrato as $c)
                                 @php $insc = $inscripcionesSigm[$c->id] ?? null; @endphp
-                                <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded" style="cursor:pointer;" wire:key="sigm-cred-{{ $c->id }}">
+                                <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded cursor-mano" wire:key="sigm-cred-{{ $c->id }}">
                                     <input class="form-check-input mt-0" type="radio" name="creditoSigm" value="{{ $c->id }}" wire:model.live="sigmCreditoId">
                                     <span>#{{ $c->id }} — S/ {{ number_format((float) $c->importe, 2) }} — {{ $c->cuotas }} cuotas ({{ $c->tipoPlanillaLabel() }})</span>
-                                    <span class="badge ms-auto {{ $insc ? 'bg-success' : 'bg-danger' }}" style="font-size:9px;"
+                                    <span class="badge ms-auto {{ $insc ? 'bg-success' : 'bg-danger' }} letra-9"
                                           @if($insc) title="Inscrita el {{ $insc->fecha_presentacion?->format('d/m/Y') }}" @endif>
                                         {{ $insc ? 'CONSTITUIDO' : 'NO CONSTITUIDO' }}
                                     </span>
@@ -672,7 +668,7 @@
                             <ul class="nav nav-tabs small mb-2">
                                 @foreach(['correo' => '1. Correo previo', 'resumen' => '2. Resumen de constitución', 'registro' => '3. Registro de Constitución de GM', 'cancelacion' => '4. Resumen de cancelación'] as $clave => $titulo)
                                     <li class="nav-item">
-                                        <a href="#" class="nav-link py-1 px-2" style="font-size:12px;" :class="{ 'active': tab === '{{ $clave }}' }" x-on:click.prevent="tab = '{{ $clave }}'">{{ $titulo }}</a>
+                                        <a href="#" class="nav-link py-1 px-2 letra-12" :class="{ 'active': tab === '{{ $clave }}' }" x-on:click.prevent="tab = '{{ $clave }}'">{{ $titulo }}</a>
                                     </li>
                                 @endforeach
                             </ul>
@@ -684,7 +680,7 @@
                                         <div class="text-danger small mb-1"><i class="ti ti-alert-triangle"></i> El contrato no tiene el correo del cliente: escríbelo en Gmail.</div>
                                     @endif
                                     {{-- Como en el modelo del área: Destinatario, Asunto y Contenido; la letra es la de Gmail. --}}
-                                    <div class="border rounded p-3" style="background:#fff; max-height:340px; overflow:auto; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#222; line-height:1.45;">
+                                    <div class="border rounded p-3 fondo-blanco overflow-auto letra-13" style="max-height:340px; font-family:Arial, Helvetica, sans-serif; color:#222; line-height:1.45">
                                         <div><b>Destinatario: {{ $sigm['correo']['para'] ? implode(', ', $sigm['correo']['para']) : '—' }}</b></div>
                                         <div><b>Asunto: {{ $sigm['correo']['asunto'] }}</b></div>
                                         <div class="mb-2"><b>Contenido:</b></div>
@@ -704,7 +700,7 @@
                                         <i class="ti ti-clipboard-check"></i>
                                         El contenido ya está copiado con su formato: en Gmail haz clic en el cuerpo del mensaje, pega (<b>Ctrl+V</b>; en Mac <b>Cmd+V</b>) y envía.
                                     </div>
-                                    <div class="form-text" style="font-size:10px;">Gmail se abre con el destinatario y el asunto puestos, en la cuenta {{ config('documentos.usuaria_sigm.correo') }} si está abierta en este navegador.</div>
+                                    <div class="form-text letra-10">Gmail se abre con el destinatario y el asunto puestos, en la cuenta {{ config('documentos.usuaria_sigm.correo') }} si está abierta en este navegador.</div>
                                 @else
                                     <div class="alert alert-light border py-2 small mb-0">{{ $sigm['sinCorreo'] }}</div>
                                 @endif
@@ -713,7 +709,7 @@
                             {{-- 2. Resumen de constitución --}}
                             <div x-show="tab === 'resumen'" style="display:none;">
                                 @if($sigm['resumen'])
-                                    <div class="form-text mb-1" style="font-size:10px;">Para pegar en "Descripción de cláusula del contrato" del formulario de constitución del SIGM.</div>
+                                    <div class="form-text mb-1 letra-10">Para pegar en "Descripción de cláusula del contrato" del formulario de constitución del SIGM.</div>
                                     <textarea class="form-control form-control-sm" rows="14" readonly x-ref="txtResumen">{{ $sigm['resumen'] }}</textarea>
                                     <button type="button" class="btn btn-sm btn-outline-secondary mt-2" x-on:click="copiar('txtResumen', 'resumen')">
                                         <i class="ti ti-copy"></i> <span x-text="copiado === 'resumen' ? 'Copiado' : 'Copiar'"></span>
@@ -737,8 +733,8 @@
                                      pestaña abierta), se arrastra o se elige; Claude lee formulario, folio y fecha y los deja en los
                                      campos para revisarlos. Mismo camino que el voucher del Anexo 2: <input wire:model> → updatedSigmImagen. --}}
                                 @if(! $sigmBloqueado && config('services.anthropic.habilitado'))
-                                    <div class="border rounded p-2 mb-2 text-center small @error('sigmImagen') border-danger @enderror"
-                                         style="border-style: dashed !important; border-width: 2px !important; border-color: #6D28D9 !important; background: #f5f3ff; cursor: pointer;"
+                                    <div class="border rounded p-2 mb-2 text-center small @error('sigmImagen') border-danger @enderror cursor-mano"
+                                         style="border-style: dashed !important; border-width: 2px !important; border-color: #6D28D9 !important; background: #f5f3ff"
                                          x-on:click="$refs.imagenSigm.click()"
                                          x-on:dragover.prevent
                                          x-on:drop.prevent="subirFormulario(($event.dataTransfer.files || [])[0])">
@@ -791,13 +787,13 @@
                                         @endif
                                     </div>
                                 @endif
-                                <div class="form-text" style="font-size:10px;">Los datos están en el formulario de constitución que entrega el SIGM (número de formulario, folio causal electrónico y fecha de inscripción).</div>
+                                <div class="form-text letra-10">Los datos están en el formulario de constitución que entrega el SIGM (número de formulario, folio causal electrónico y fecha de inscripción).</div>
                             </div>
 
                             {{-- 4. Resumen de cancelación --}}
                             <div x-show="tab === 'cancelacion'" style="display:none;">
                                 @if($sigm['cancelacion'])
-                                    <div class="form-text mb-1" style="font-size:10px;">Para pegar en "Descripción de otros" del formulario de cancelación del SIGM.</div>
+                                    <div class="form-text mb-1 letra-10">Para pegar en "Descripción de otros" del formulario de cancelación del SIGM.</div>
                                     <textarea class="form-control form-control-sm" rows="6" readonly x-ref="txtCancelacion">{{ $sigm['cancelacion'] }}</textarea>
                                     <button type="button" class="btn btn-sm btn-outline-secondary mt-2" x-on:click="copiar('txtCancelacion', 'cancelacion')">
                                         <i class="ti ti-copy"></i> <span x-text="copiado === 'cancelacion' ? 'Copiado' : 'Copiar'"></span>
@@ -887,7 +883,7 @@
                                 <div class="col-md-5">
                                     @if($modeloContrato !== '')
                                         <div class="small pb-1">
-                                            <span class="badge bg-dark" style="font-size:10px;">{{ $modeloContrato }}</span>
+                                            <span class="badge bg-dark letra-10">{{ $modeloContrato }}</span>
                                             <span class="fw-semibold">{{ $this->nombreModelo($modeloContrato) }}</span>
                                         </div>
                                     @elseif($porElegirContrato === '')
@@ -903,22 +899,22 @@
                                     @if($presetContrato)
                                         <div class="d-flex gap-1 flex-wrap pb-1">
                                             @if($presetContrato['custodia'])
-                                                <span class="badge bg-warning text-dark" style="font-size:10px;">Custodia</span>
+                                                <span class="badge bg-warning text-dark letra-10">Custodia</span>
                                             @elseif($presetContrato['gps'])
-                                                <span class="badge bg-success" style="font-size:10px;">Con GPS</span>
+                                                <span class="badge bg-success letra-10">Con GPS</span>
                                             @else
-                                                <span class="badge bg-secondary" style="font-size:10px;">Sin GPS</span>
+                                                <span class="badge bg-secondary letra-10">Sin GPS</span>
                                             @endif
-                                            <span class="badge bg-light text-dark border" style="font-size:10px;">
+                                            <span class="badge bg-light text-dark border letra-10">
                                                 {{ $presetContrato['personas'] === 'empresa' ? 'Persona jurídica' : ($presetContrato['personas'] === 2 ? '2 deudores' : '1 deudor') }}
                                             </span>
-                                            <span class="badge bg-light text-dark border" style="font-size:10px;">
+                                            <span class="badge bg-light text-dark border letra-10">
                                                 {{ count($presetContrato['slots']) }} {{ count($presetContrato['slots']) === 1 ? 'bien' : 'bienes' }}
                                             </span>
                                             @if($presetContrato['destino'] === 'tercero')
-                                                <span class="badge bg-info text-dark" style="font-size:10px;">Depósito a tercero</span>
+                                                <span class="badge bg-info text-dark letra-10">Depósito a tercero</span>
                                             @elseif($presetContrato['destino'] === 'gerente')
-                                                <span class="badge bg-info text-dark" style="font-size:10px;">Depósito al gerente</span>
+                                                <span class="badge bg-info text-dark letra-10">Depósito al gerente</span>
                                             @endif
                                         </div>
                                     @elseif($porElegirContrato !== '')
@@ -964,7 +960,7 @@
                                                 <label class="form-label small fw-semibold mb-1">
                                                     Vehículo {{ $i + 1 }} (garantía) *
                                                     @if($slot['es_futuro'])
-                                                        <span class="badge bg-warning text-dark" style="font-size:9px;">Bien futuro</span>
+                                                        <span class="badge bg-warning text-dark letra-9">Bien futuro</span>
                                                     @endif
                                                 </label>
                                                 <div class="d-flex align-items-center gap-2">
@@ -1015,7 +1011,7 @@
                                                                 <input type="text" class="form-control form-control-sm campo-elegir" placeholder="N° kardex"
                                                                        title="Número del kardex (el año se agrega solo)"
                                                                        wire:model.blur="contratoVehiculos.{{ $i }}.kardex_num">
-                                                                <span class="input-group-text" style="font-size:11px;">-{{ \App\Livewire\Clients\Documentos::anioKardex($slot) }}</span>
+                                                                <span class="input-group-text letra-11">-{{ \App\Livewire\Clients\Documentos::anioKardex($slot) }}</span>
                                                             </div>
                                                         </div>
                                                         {{-- Obs. 3.4: notario de catálogo (en el orden del área) u "Otro" con texto. --}}
@@ -1095,14 +1091,14 @@
                                             <label class="form-label small mb-1">Domicilio</label>
                                             <input type="text" class="form-control form-control-sm bg-light" wire:model="empresa.domicilio" readonly>
                                         </div>
-                                        <div class="col-12 form-text mt-0" style="font-size:10px;">Razón social, RUC, correo y domicilio son los de la ficha; se corrigen en la pestaña Datos.</div>
+                                        <div class="col-12 form-text mt-0 letra-10">Razón social, RUC, correo y domicilio son los de la ficha; se corrigen en la pestaña Datos.</div>
                                     </div>
 
                                     <div class="d-flex align-items-center gap-2 mt-2 mb-1">
                                         <span class="small fw-semibold">Gerente general (firma en representación)</span>
                                         @if($gerenteDeFicha)
                                             <span class="small text-muted"><i class="ti ti-lock"></i> registrado en el alta del cliente</span>
-                                            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 ms-auto" style="font-size:11px;"
+                                            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 ms-auto letra-11"
                                                     wire:click="cambiarGerente" title="El poder cambió de titular: escribe al gerente nuevo (el anterior queda en el historial)">
                                                 <i class="ti ti-arrows-exchange"></i> Cambiar gerente
                                             </button>
@@ -1202,10 +1198,9 @@
                                                     <span class="text-muted fw-normal">(datos de la ficha — se corrigen en la ficha del cliente)</span>
                                                 </span>
                                                 @if($i === 1 && $codeudorClientId)
-                                                    <span class="badge bg-primary d-inline-flex align-items-center gap-1" style="font-size:10px;">
+                                                    <span class="badge bg-primary d-inline-flex align-items-center gap-1 letra-10">
                                                         {{ $codeudorNombre }}
-                                                        <button type="button" class="btn btn-link btn-sm text-white p-0 text-decoration-none"
-                                                                style="font-size:10px; line-height:1;"
+                                                        <button type="button" class="btn btn-link btn-sm text-white p-0 text-decoration-none letra-10 lh-1"
                                                                 wire:click="quitarCodeudorContrato" title="Quitar codeudor">
                                                             <i class="ti ti-x"></i> Quitar
                                                         </button>
@@ -1219,8 +1214,8 @@
                                                            placeholder="Buscar codeudor por nombre o DNI (mín. 2 caracteres)…"
                                                            wire:model.live.debounce.300ms="buscarCodeudor">
                                                     @if($codeudoresEncontrados->isNotEmpty())
-                                                        <div class="list-group position-absolute w-100 shadow-sm"
-                                                             style="z-index:1080; max-height:200px; overflow:auto;">
+                                                        <div class="list-group position-absolute w-100 shadow-sm overflow-auto"
+                                                             style="z-index:1080; max-height:200px">
                                                             @foreach($codeudoresEncontrados as $cod)
                                                                 <button type="button" class="list-group-item list-group-item-action py-1 small"
                                                                         wire:key="codeudor-{{ $cod->id }}"
@@ -1230,7 +1225,7 @@
                                                             @endforeach
                                                         </div>
                                                     @endif
-                                                    <div class="form-text" style="font-size:10px;">
+                                                    <div class="form-text letra-10">
                                                         Vincula un cliente registrado: sus datos salen de su ficha.
                                                     </div>
                                                 </div>
@@ -1293,7 +1288,7 @@
                                                 @endphp
                                                 @if($faltanDeudor->isNotEmpty() && $fichaDeudorId)
                                                     <div class="col-12">
-                                                        <div class="alert alert-warning py-1 px-2 mb-0 small" style="color:#000;">
+                                                        <div class="alert alert-warning py-1 px-2 mb-0 small texto-negro">
                                                             <i class="ti ti-alert-triangle"></i>
                                                             Faltan en la ficha: <b>{{ $faltanDeudor->implode(', ') }}</b>.
                                                             <a href="{{ route('clients.edit', $fichaDeudorId) }}" target="_blank" rel="noopener">Completar en la ficha</a>
@@ -1328,7 +1323,7 @@
                                                class="form-control form-control-sm bg-light @error('valorBien') is-invalid @enderror"
                                                wire:model.live="valorBien" placeholder="0.00" readonly>
                                         @error('valorBien') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                        <div class="form-text" style="font-size:10px;">Valor en ficha del (los) vehículo(s); se corrige en la pestaña Vehículos.</div>
+                                        <div class="form-text letra-10">Valor en ficha del (los) vehículo(s); se corrige en la pestaña Vehículos.</div>
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label small mb-1">Monto máximo (S/)</label>
@@ -1337,7 +1332,7 @@
                                                wire:model.live="montoMaximo" placeholder="0.00" readonly>
                                         @error('montoMaximo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                         @if($totalCronograma !== null)
-                                            <div class="form-text" style="font-size:10px;">
+                                            <div class="form-text letra-10">
                                                 Cuota × cuotas del cronograma (total real: S/ {{ number_format($totalCronograma, 2) }})
                                             </div>
                                         @endif
@@ -1348,14 +1343,14 @@
                                                class="form-control form-control-sm bg-light @error('cuotaContrato') is-invalid @enderror"
                                                wire:model.live="cuotaContrato" readonly>
                                         @error('cuotaContrato') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
-                                        <div class="form-text" style="font-size:10px;">Cuota del cronograma.</div>
+                                        <div class="form-text letra-10">Cuota del cronograma.</div>
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label small mb-1">Fecha del contrato</label>
                                         <input type="text" class="form-control form-control-sm bg-light" readonly
                                                value="{{ $fechaContrato ? \Carbon\Carbon::parse($fechaContrato)->format('d/m/Y') : now()->format('d/m/Y') }}">
                                         @error('fechaContrato') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
-                                        <div class="form-text" style="font-size:10px;">Siempre la fecha del día.</div>
+                                        <div class="form-text letra-10">Siempre la fecha del día.</div>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label small mb-1">Banco del desembolso *</label>
@@ -1367,7 +1362,7 @@
                                             @endforeach
                                         </select>
                                         @error('bancoDesembolso') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                        <div class="form-text" style="font-size:10px;">
+                                        <div class="form-text letra-10">
                                             La cláusula de constancia lo menciona; el voucher va aparte, en el Anexo 2.
                                         </div>
                                     </div>
@@ -1443,17 +1438,16 @@
 
                         {{-- Vista previa (mismo render 'previa' del snapshot que se emitirá) --}}
                         @if($htmlPreviewContrato !== '')
-                            <div class="border rounded mt-3 p-2 bg-light" style="max-height:65vh; overflow:auto;"
+                            <div class="border rounded mt-3 p-2 bg-light alto-max-65vh overflow-auto"
                                  data-captura-omitido="Vista previa del documento: no se incluye en la foto de auditoría (el documento emitido queda guardado).">
                                 {{-- Proporción A4 VERTICAL: el iframe al 100% del modal hacía
                                      ver el documento apaisado aunque el PDF sale parado. --}}
                                 <iframe srcdoc="{{ $htmlPreviewContrato }}"
-                                        style="width:21cm; height:29.7cm; max-width:100%; border:1px solid #ccc;
-                                               background:#fff; display:block; margin:0 auto;"
+                                        class="mw-100 borde-gris fondo-blanco margen-centrado" style="width:21cm; height:29.7cm; display:block"
                                         title="Vista previa del contrato"></iframe>
                                 {{-- 16/10: ContratoVm::v() envuelve en .variable cada dato variable (solo en la previa) --}}
-                                <div class="text-center mt-1" style="font-size:11px;color:#555;">
-                                    En <span style="color:#ff0000;font-weight:700;">rojo</span>: los datos variables (ficha, crédito, vehículos y lo escrito en el wizard). El PDF sale todo en negro.
+                                <div class="text-center mt-1 letra-11 texto-gris-oscuro">
+                                    En <span class="texto-rojo fw-bold">rojo</span>: los datos variables (ficha, crédito, vehículos y lo escrito en el wizard). El PDF sale todo en negro.
                                 </div>
                             </div>
                         @endif
@@ -1574,15 +1568,14 @@
                                 {{-- 17/10 (Antony): misma lista con color que el Anexo 1 (obs. 1.1):
                                      amarillo = el más reciente sin contrato (el vigente del día),
                                      negrita = ya con contrato, rojo = créditos anteriores. --}}
-                                <div class="border rounded p-1 @error('anexo2CreditoId') border-danger @enderror" style="background:#fcfcfa; max-height:150px; overflow:auto;">
+                                <div class="border rounded p-1 @error('anexo2CreditoId') border-danger @enderror fondo-hueso alto-max-150 overflow-auto">
                                     @foreach($creditosConEstado as $item)
                                         @php $c = $item['credit']; @endphp
-                                        <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded credito-{{ $item['estado'] }}"
-                                               style="cursor:pointer;" wire:key="anx2-cred-{{ $c->id }}">
+                                        <label class="d-flex align-items-center gap-2 small px-2 py-1 rounded credito-{{ $item['estado'] }} cursor-mano" wire:key="anx2-cred-{{ $c->id }}">
                                             <input class="form-check-input mt-0" type="radio" name="creditoAnexo2"
                                                    value="{{ $c->id }}" wire:model.live="anexo2CreditoId">
                                             <span>#{{ $c->id }} — S/ {{ number_format((float) $c->importe, 2) }} — {{ $c->cuotas }} cuotas ({{ $c->tipoPlanillaLabel() }})</span>
-                                            <span class="badge ms-auto {{ ['vigente' => 'bg-warning text-dark', 'contratado' => 'bg-dark', 'anterior' => 'bg-danger'][$item['estado']] }}" style="font-size:9px;">
+                                            <span class="badge ms-auto {{ ['vigente' => 'bg-warning text-dark', 'contratado' => 'bg-dark', 'anterior' => 'bg-danger'][$item['estado']] }} letra-9">
                                                 {{ ['vigente' => 'Vigente del día', 'contratado' => 'Con contrato', 'anterior' => 'Anterior'][$item['estado']] }}
                                             </span>
                                         </label>
@@ -1595,7 +1588,7 @@
                                 {{-- Como el Anexo 1 y el contrato (obs. 1.2 / 2.4): siempre la fecha del día. --}}
                                 <input type="text" class="form-control form-control-sm bg-light" readonly
                                        value="{{ $fechaAnexo2 ? \Carbon\Carbon::parse($fechaAnexo2)->format('d/m/Y') : now()->format('d/m/Y') }}">
-                                <div class="form-text" style="font-size:10px;">Siempre la fecha del día.</div>
+                                <div class="form-text letra-10">Siempre la fecha del día.</div>
                                 @error('fechaAnexo2') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                             </div>
                             {{-- 21/09 (Antony): fuera los selectores de banco y modalidad.
@@ -1608,7 +1601,7 @@
                                         <span class="badge bg-light text-dark border">{{ $tituloVoucherAnexo2 }}</span>
                                     </div>
                                 @elseif($anexo2Transcripcion !== '' || $comprobante)
-                                    <div class="alert alert-warning py-1 px-2 mb-0 small" style="color:#000;">
+                                    <div class="alert alert-warning py-1 px-2 mb-0 small texto-negro">
                                         <i class="ti ti-alert-triangle"></i> No reconocí el banco ni la modalidad del voucher: sube una foto más nítida o léelo de nuevo.
                                     </div>
                                 @endif
@@ -1639,7 +1632,7 @@
                                             $netoTxt = isset($chequeosAnexo2['comision'])
                                                 ? 'la comisión del banco de S/ '.number_format($chequeosAnexo2['comision'], 2).': quedan S/ '.number_format($chequeosAnexo2['neto'], 2) : '';
                                         @endphp
-                                        <div class="form-text" style="font-size:10px;">
+                                        <div class="form-text letra-10">
                                             @if(($chequeosAnexo2['monto'] ?? null) === true)
                                                 <span class="text-success"><i class="ti ti-check"></i> Coincide con el desembolso: S/ {{ number_format($montoDesembolsoAnexo2, 2) }}{{ $sumaTxt }}{{ ($chequeosAnexo2['porComision'] ?? false) ? ' (descontada '.$netoTxt.')' : '' }}</span>
                                             @elseif(($chequeosAnexo2['monto'] ?? null) === false)
@@ -1664,14 +1657,14 @@
                                     @error('anexo2Transcripcion') <span class="title-modules small">{{ $message }}</span> @enderror
                                     @if($anexo2Dudas !== '')
                                         {{-- Lo que la lectura NO pudo distinguir: es donde hay que mirar. --}}
-                                        <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small" style="color:#000;">
+                                        <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small texto-negro">
                                             <i class="ti ti-alert-triangle"></i> <strong>Revisa estos datos:</strong>
                                             {{ $anexo2Dudas }}
                                         </div>
                                     @endif
                                     @if($anexo2Beneficiario !== '')
                                         {{-- 18/09: el beneficiario leído contra el nombre del cliente. --}}
-                                        <div class="form-text" style="font-size:10px;">
+                                        <div class="form-text letra-10">
                                             Beneficiario leído: <b>{{ $anexo2Beneficiario }}</b>
                                             @if(($chequeosAnexo2['beneficiario'] ?? null) === true)
                                                 <span class="text-success"><i class="ti ti-check"></i> coincide con el cliente</span>
@@ -1681,7 +1674,7 @@
                                         </div>
                                     @endif
                                     @if(! empty($camposAnexo2))
-                                        <div class="form-text" style="font-size:10px;">
+                                        <div class="form-text letra-10">
                                             No debe faltar:
                                             {{ collect($camposAnexo2)->filter(fn ($c) => $c[1])->map(fn ($c) => $c[0])->implode(' · ') }}
                                         </div>
@@ -1712,7 +1705,7 @@
                                         <div wire:loading.remove wire:target="comprobante,leerVoucher">
                                             <i class="ti ti-clipboard-plus"></i>
                                             <b>Pega la imagen (Ctrl+V)</b>, arrástrala aquí o haz clic para elegirla.
-                                            <div class="text-muted" style="font-size:10px;">Máx. 4 MB. Sin foto, la constancia sale solo con la transcripción.</div>
+                                            <div class="text-muted letra-10">Máx. 4 MB. Sin foto, la constancia sale solo con la transcripción.</div>
                                         </div>
                                         <div wire:loading wire:target="comprobante,leerVoucher" class="text-muted">
                                             <i class="ti ti-loader"></i>
@@ -1734,14 +1727,14 @@
                                             <span wire:loading.remove wire:target="leerVoucher"><i class="ti ti-scan"></i> Leer de nuevo</span>
                                             <span wire:loading wire:target="leerVoucher"><i class="ti ti-loader"></i> Leyendo…</span>
                                         </button>
-                                        <div class="form-text" style="font-size:10px;">La transcripción se rellenó sola. Revísala siempre antes de generar.</div>
+                                        <div class="form-text letra-10">La transcripción se rellenó sola. Revísala siempre antes de generar.</div>
                                     @endif
                                 </div>
                                 @if($comprobante && ! $errors->has('comprobante'))
                                     <div class="col-md-6 text-center">
                                         <img src="{{ $comprobante->temporaryUrl() }}" alt="Comprobante subido" data-preview="archivoVoucher"
-                                             class="border rounded" style="max-height:160px; max-width:100%;">
-                                        <div class="form-text" style="font-size:10px;">Se embeberá al generar (la vista previa no la incluye).</div>
+                                             class="border rounded mw-100" style="max-height:160px">
+                                        <div class="form-text letra-10">Se embeberá al generar (la vista previa no la incluye).</div>
                                     </div>
                                 @endif
                             </div>
@@ -1754,7 +1747,7 @@
                                 <i class="ti ti-plus"></i> Agregar segundo voucher (desembolso en dos operaciones)
                             </button>
                         @else
-                            <div class="mt-3 border rounded p-2" style="background:#fcfcfa;" wire:key="anexo2-voucher-2">
+                            <div class="mt-3 border rounded p-2 fondo-hueso" wire:key="anexo2-voucher-2">
                                 <div class="d-flex justify-content-between align-items-center border-bottom pb-1 mb-2">
                                     <span class="fw-bold small text-uppercase">Voucher 2</span>
                                     <button type="button" class="btn btn-xs btn-outline-danger py-0 px-1"
@@ -1767,7 +1760,7 @@
                                         <span class="text-muted">Formato del voucher 2:</span>
                                         <span class="badge bg-light text-dark border">{{ $tituloVoucherAnexo2b }}</span>
                                     @elseif($anexo2Transcripcion2 !== '' || $comprobante2)
-                                        <div class="alert alert-warning py-1 px-2 mb-0" style="color:#000;">
+                                        <div class="alert alert-warning py-1 px-2 mb-0 texto-negro">
                                             <i class="ti ti-alert-triangle"></i> No reconocí el banco ni la modalidad del voucher 2: sube una foto más nítida o léelo de nuevo.
                                         </div>
                                     @endif
@@ -1787,7 +1780,7 @@
                                                   placeholder="Copia lo que dice el segundo voucher, en su orden, separando cada dato con punto y coma."></textarea>
                                         @error('anexo2Transcripcion2') <span class="title-modules small">{{ $message }}</span> @enderror
                                         @if($anexo2Dudas2 !== '')
-                                            <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small" style="color:#000;">
+                                            <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small texto-negro">
                                                 <i class="ti ti-alert-triangle"></i> <strong>Revisa estos datos:</strong> {{ $anexo2Dudas2 }}
                                             </div>
                                         @endif
@@ -1806,7 +1799,7 @@
                                             <div wire:loading.remove wire:target="comprobante2,leerVoucher">
                                                 <i class="ti ti-clipboard-plus"></i>
                                                 <b>Pega la imagen (Ctrl+V)</b>, arrástrala aquí o haz clic para elegirla.
-                                                <div class="text-muted" style="font-size:10px;">Foto del segundo voucher. Máx. 4 MB.</div>
+                                                <div class="text-muted letra-10">Foto del segundo voucher. Máx. 4 MB.</div>
                                             </div>
                                             <div wire:loading wire:target="comprobante2,leerVoucher" class="text-muted">
                                                 <i class="ti ti-loader"></i> Subiendo y leyendo el voucher 2…
@@ -1824,7 +1817,7 @@
                                     @if($comprobante2 && ! $errors->has('comprobante2'))
                                         <div class="col-md-6 text-center">
                                             <img src="{{ $comprobante2->temporaryUrl() }}" alt="Comprobante 2 subido" data-preview="archivoVoucher2"
-                                                 class="border rounded" style="max-height:160px; max-width:100%;">
+                                                 class="border rounded mw-100" style="max-height:160px">
                                         </div>
                                     @endif
                                 </div>
@@ -1833,13 +1826,12 @@
 
                         {{-- Vista previa (render 'previa' del snapshot; la foto sale como recuadro placeholder) --}}
                         @if($htmlPreviewAnexo2 !== '')
-                            <div class="border rounded mt-3 p-2 bg-light" style="max-height:65vh; overflow:auto;"
+                            <div class="border rounded mt-3 p-2 bg-light alto-max-65vh overflow-auto"
                                  data-captura-omitido="Vista previa del documento: no se incluye en la foto de auditoría (el documento emitido queda guardado).">
                                 {{-- Proporción A4 VERTICAL: el iframe al 100% del modal hacía
                                      ver el documento apaisado aunque el PDF sale parado. --}}
                                 <iframe srcdoc="{{ $htmlPreviewAnexo2 }}"
-                                        style="width:21cm; height:29.7cm; max-width:100%; border:1px solid #ccc;
-                                               background:#fff; display:block; margin:0 auto;"
+                                        class="mw-100 borde-gris fondo-blanco margen-centrado" style="width:21cm; height:29.7cm; display:block"
                                         title="Vista previa del Anexo 2"></iframe>
                             </div>
                         @endif

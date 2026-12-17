@@ -60,7 +60,7 @@ class SimuladorCopiarCuotasTest extends TestCase
     {
         $html = $this->html();
 
-        $this->assertSame(3, substr_count($html, 'class="btn btn-xs btn-outline-primary copiar-cuotas"'));
+        $this->assertSame(3, substr_count($html, 'class="btn btn-xs btn-outline-primary copiar-cuotas relleno-2-8 letra-10"'));
         foreach (['mensual', 'semanal', 'diario'] as $tipo) {
             $this->assertStringContainsString("x-on:click=\"copiar(v, '{$tipo}')\"", $html);
         }

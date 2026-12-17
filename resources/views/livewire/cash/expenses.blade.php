@@ -25,7 +25,7 @@
      @click.window="deselect($event)">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">EGRESOS</h4>
+            <h4 class="main-title title-modules texto-rojo">EGRESOS</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -111,20 +111,20 @@
                          quedaban dentro de este d-none: en el celular no se veía ningún egreso. --}}
                     <div class="position-relative">
                     @include('livewire.partials._tope-filas')
-                        <div id="expensesTable" class="table-responsive" style="max-height: 70vh; overflow: auto;">
+                        <div id="expensesTable" class="table-responsive alto-max-70vh overflow-auto">
                         <table class="table table-bordered table-hover table-autofit expenses-legacy tabla-fija-1 tabla-tarjetas">
-                            <thead style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="position-sticky top-0 z-2">
                                 <tr>
-                                    <th class="text-center" style="background:#949696;">Op.</th>
-                                    <th class="text-center" style="background:#005F8C;">N°</th>
-                                    <th class="text-center" style="background:#949696;"><i class="ti ti-camera"></i></th>
-                                    <th class="text-center col-fecha" style="background:#005F8C;">Fecha</th>
-                                    <th class="text-center" style="background:#949696;">Usuario</th>
-                                    <th class="text-center" style="background:#005F8C;">A</th>
-                                    <th class="col-wrap" style="background:#949696;">Motivo</th>
-                                    <th class="text-end" style="background:#005F8C;">S/.</th>
-                                    <th class="text-center" style="background:#949696;">T.Comp.</th>
-                                    <th class="text-center" style="background:#005F8C;">Respons.</th>
+                                    <th class="text-center fondo-gris-medio">Op.</th>
+                                    <th class="text-center fondo-petroleo">N°</th>
+                                    <th class="text-center fondo-gris-medio"><i class="ti ti-camera"></i></th>
+                                    <th class="text-center col-fecha fondo-petroleo">Fecha</th>
+                                    <th class="text-center fondo-gris-medio">Usuario</th>
+                                    <th class="text-center fondo-petroleo">A</th>
+                                    <th class="col-wrap fondo-gris-medio">Motivo</th>
+                                    <th class="text-end fondo-petroleo">S/.</th>
+                                    <th class="text-center fondo-gris-medio">T.Comp.</th>
+                                    <th class="text-center fondo-petroleo">Respons.</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -162,10 +162,10 @@
                                             <a href="#" data-foto-fila
                                                @click.prevent="openLightbox({{ \Illuminate\Support\Js::from($galleries[$expense->id]['items']) }}, {{ \Illuminate\Support\Js::from($galleries[$expense->id]['manageUrl']) }}, {{ $expense->id }})"
                                                title="Ver adjuntos ({{ $expense->attachments_count ?? 0 }})"
-                                               style="cursor: zoom-in;">
+                                               class="cursor-lupa">
                                                 <i class="ti ti-camera f-s-16 text-info"></i>
                                                 @if(($expense->attachments_count ?? 0) > 0)
-                                                    <span class="badge bg-info" style="font-size:9px; padding:1px 4px;">
+                                                    <span class="badge bg-info letra-9 relleno-1-4">
                                                         {{ $expense->attachments_count }}
                                                     </span>
                                                 @endif

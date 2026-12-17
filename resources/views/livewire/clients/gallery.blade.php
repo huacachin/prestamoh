@@ -35,7 +35,7 @@
             {{-- Header con nombre del cliente --}}
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
-                    <h5 class="mb-0" style="color:red;">{{ $client->fullName() }}</h5>
+                    <h5 class="mb-0 texto-rojo">{{ $client->fullName() }}</h5>
                     <small class="text-muted">
                         Exp. {{ $client->expediente }} · DNI/RUC {{ $client->documento }}
                     </small>
@@ -96,7 +96,7 @@
                                wire:model="files"
                                accept="image/jpeg,image/png,image/gif,image/webp">
                         <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
-                            <i class="ti ti-cloud-upload" style="font-size:22px; color:#9aa0aa;"></i>
+                            <i class="ti ti-cloud-upload letra-22 texto-gris-claro"></i>
                             <span class="fw-semibold small">Arrastra imágenes aquí</span>
                             <span class="text-muted small">
                                 o <span class="text-primary text-decoration-underline">click para seleccionar</span> · JPG/PNG/GIF/WebP · máx. 10 MB c/u
@@ -120,8 +120,8 @@
                                             @endphp
                                             @if($tmpUrl)
                                                 <img src="{{ $tmpUrl }}" alt="Preview"
-                                                     class="w-100 rounded"
-                                                     style="height:90px; object-fit:cover;">
+                                                     class="w-100 rounded object-fit-cover"
+                                                     style="height:90px">
                                             @else
                                                 <div class="d-flex align-items-center justify-content-center small text-muted bg-light rounded"
                                                      style="height:90px;">
@@ -129,8 +129,8 @@
                                                 </div>
                                             @endif
                                             <button type="button"
-                                                    class="btn btn-danger position-absolute"
-                                                    style="top:2px; right:2px; padding:0 6px; font-size:10px; line-height:18px;"
+                                                    class="btn btn-danger position-absolute relleno-0-6 letra-10 interlinea-18"
+                                                    style="top:2px; right:2px"
                                                     wire:click="removeFile({{ $i }})"
                                                     title="Quitar">
                                                 <i class="ti ti-x"></i>
@@ -195,12 +195,12 @@
                 @keyframes huacSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
             </style>
 
-            <hr class="my-2" style="border-color:#e8e2d5;">
+            <hr class="my-2 borde-arena">
 
             {{-- Galería con lightbox --}}
             @if($attachments->isEmpty())
                 <div class="text-center py-5 text-muted">
-                    <i class="ti ti-photo-off" style="font-size:48px; opacity:.4;"></i>
+                    <i class="ti ti-photo-off letra-48 opacidad-40"></i>
                     <p class="mt-2 mb-0">No hay adjuntos para este cliente.</p>
                     <small>Sube la primera imagen usando el formulario de arriba.</small>
                 </div>
@@ -225,19 +225,16 @@
                     <div class="row g-2">
                         @foreach($attachments as $i => $att)
                             <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                                <div class="border rounded p-1 h-100 d-flex flex-column"
-                                     style="background:#fafafa;">
+                                <div class="border rounded p-1 h-100 d-flex flex-column fondo-gris-tenue">
                                     <button type="button"
-                                            class="border-0 bg-transparent p-0"
+                                            class="border-0 bg-transparent p-0 cursor-lupa"
                                             @click="show({{ $i }})"
-                                            title="{{ $att->original_name }}"
-                                            style="cursor: zoom-in;">
+                                            title="{{ $att->original_name }}">
                                         <img src="{{ $att->thumbUrl() }}" alt=""
-                                             class="w-100 rounded"
-                                             style="height:140px; object-fit:cover; background:#fff;">
+                                             class="w-100 rounded object-fit-cover fondo-blanco"
+                                             style="height:140px">
                                     </button>
-                                <div class="d-flex justify-content-between align-items-center mt-1"
-                                     style="font-size:10px;">
+                                <div class="d-flex justify-content-between align-items-center mt-1 letra-10">
                                     <span class="text-muted text-truncate" title="{{ $att->original_name }}">
                                         {{ \Illuminate\Support\Str::limit($att->original_name, 18) }}
                                     </span>

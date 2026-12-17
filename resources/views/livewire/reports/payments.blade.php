@@ -41,7 +41,7 @@
      x-on:keydown.escape.window="cerrarUltimoRecibo()">
     <div class="row">
         <div class="col-sm-6">
-            <h4 class="main-title title-modules" style="color:red;">REPORTE DE PAGO</h4>
+            <h4 class="main-title title-modules texto-rojo">REPORTE DE PAGO</h4>
         </div>
         <div class="col-sm-6 mt-sm-2">
             <ul class="breadcrumb breadcrumb-start float-sm-end">
@@ -111,13 +111,13 @@
                         <div class="d-flex align-items-center gap-2 py-1 small flex-wrap">
                             @if($creditoFiltrado)
                                 <span class="text-muted">Crédito:</span>
-                                <a href="{{ route('credits.show', $creditoFiltrado->id) }}" class="badge bg-dark text-decoration-none" style="font-size:11px;" title="Ir al crédito">
+                                <a href="{{ route('credits.show', $creditoFiltrado->id) }}" class="badge bg-dark text-decoration-none letra-11" title="Ir al crédito">
                                     <i class="ti ti-file-invoice"></i> #{{ $creditoFiltrado->id }}
                                 </a>
                             @endif
                             @if($clienteFiltrado)
                                 <span class="text-muted">Cliente:</span>
-                                <span class="badge bg-dark" style="font-size:11px;">
+                                <span class="badge bg-dark letra-11">
                                     <i class="ti ti-user"></i> {{ $clienteFiltrado->fullName() }}
                                 </span>
                             @endif
@@ -147,24 +147,24 @@
                          esa celda queda como «Foto:» / «Map:» con el ícono tachado, igual que en la tabla (Antony, 23/10:
                          que se note cuál no tiene). Los totales van en el <tfoot> para quedar al final como resumen;
                          desde 768 px la tabla es la misma de siempre. --}}
-                    <div id="tabla-pagos-rep" class="table-responsive" style="max-height: 650px; overflow:auto;">
+                    <div id="tabla-pagos-rep" class="table-responsive alto-max-650 overflow-auto">
                         <table class="table table-bordered table-striped table-hover table-autofit tabla-fija-1 tabla-tarjetas">
-                            <thead class="bg-primary" style="position: sticky; top: 0; z-index: 2;">
+                            <thead class="bg-primary position-sticky top-0 z-2">
                                 <tr>
                                     <th class="text-center">Nº</th>
                                     {{-- 23/10 (Antony): la foto del depósito va como SEGUNDA columna, tras el Nº
                                          (cámara de ingresos/egresos, sin miniatura ni contador; abre la ventana movible). --}}
-                                    <th class="text-center" style="background:#949696;" title="Foto del depósito"><i class="ti ti-camera"></i></th>
+                                    <th class="text-center fondo-gris-medio" title="Foto del depósito"><i class="ti ti-camera"></i></th>
                                     <th class="text-center">Fecha</th>
-                                    <th class="text-center" style="background:#949696;">Hora</th>
+                                    <th class="text-center fondo-gris-medio">Hora</th>
                                     <th class="text-center">Usuario</th>
-                                    <th class="text-center" style="background:#949696;">Asesor</th>
+                                    <th class="text-center fondo-gris-medio">Asesor</th>
                                     <th class="celda-texto">A</th>
-                                    <th class="celda-texto" style="background:#949696; --celda-texto-min: 16rem;">Motivo</th>
+                                    <th class="celda-texto fondo-gris-medio" style="--celda-texto-min: 16rem">Motivo</th>
                                     <th class="text-center">S/.</th>
                                     {{-- 22/10 (Antony): el recibo que genera el sistema por cada cobro (uno por lote), en la
                                          ventana flotante del recibo con "Copiar imagen". 23/10: la columna se llama "Recibo". --}}
-                                    <th class="text-center" style="background:#949696;">Recibo</th>
+                                    <th class="text-center fondo-gris-medio">Recibo</th>
                                     @if($isAdmin)
                                         {{-- Como en el legacy, solo para los niveles altos: el lugar desde donde
                                              se registró el pago (22/10: ubicación obligatoria al cobrar). --}}
@@ -176,17 +176,17 @@
                                 @forelse($rows as $row)
                                     <tr :class="{ 'fila-sel': selectedId === {{ $row['n'] }}, 'fila-recibo': conRecibo({{ $row['n'] }}) }">
                                         <td class="text-center celda-indice">{{ $row['n'] }}</td>
-                                        <td class="text-center {{ $row['vouchers'] ? 'celda-acciones' : '' }}" style="white-space:nowrap;" data-label="Foto">
+                                        <td class="text-center {{ $row['vouchers'] ? 'celda-acciones' : '' }} linea-unica" data-label="Foto">
                                             @if($row['vouchers'])
                                                 {{-- Misma cámara que ingresos/egresos, con el número al costado (Antony,
                                                      23/10). Los items van inline para que Livewire los regenere en cada
                                                      filtro; la fila queda 'congelada' mientras se miran las fotos. --}}
                                                 @php $nV = count($row['vouchers']); @endphp
-                                                <a href="#" data-foto-fila style="cursor: zoom-in;"
+                                                <a href="#" data-foto-fila class="cursor-lupa"
                                                    title="Ver foto del depósito ({{ $nV }})"
                                                    x-on:click.prevent="verVouchers(@js($row['vouchers']), {{ $row['n'] }})">
                                                     <i class="ti ti-camera f-s-16 text-info"></i>
-                                                    <span class="badge bg-info" style="font-size:9px; padding:1px 4px;">{{ $nV }}</span>
+                                                    <span class="badge bg-info letra-9 relleno-1-4">{{ $nV }}</span>
                                                 </a>
                                             @else
                                                 {{-- Sin foto: cámara tachada en gris, para que se note cuál no tiene. --}}
@@ -201,7 +201,7 @@
                                             @if($puedeVerFicha && $row['client_id'])
                                                 {{-- 23/10 (Antony): clic en el nombre → ficha del cliente, en otra pestaña para no perder el reporte --}}
                                                 <a href="{{ route('clients.show', $row['client_id']) }}" target="_blank" title="Ver ficha del cliente"
-                                                   style="color:inherit; text-decoration:none;">{{ $row['cliente'] }}</a>
+                                                   class="texto-heredado text-decoration-none">{{ $row['cliente'] }}</a>
                                             @else
                                                 {{ $row['cliente'] }}
                                             @endif
@@ -222,7 +222,7 @@
                                             @endif
                                         </td>
                                         <td class="text-end celda-monto" data-label="S/.">{{ number_format($row['monto'], 2) }}</td>
-                                        <td class="text-center celda-acciones" style="white-space:nowrap;" data-label="Recibo">
+                                        <td class="text-center celda-acciones linea-unica" data-label="Recibo">
                                             {{-- Un recibo por lote del día; con varios, cada ícono lleva su hora.
                                                  Cada clic abre una ventanita más (pueden verse varios a la vez). --}}
                                             @foreach($row['recibos'] as $rec)
@@ -234,7 +234,7 @@
                                             @endforeach
                                         </td>
                                         @if($isAdmin)
-                                            <td class="text-center {{ $row['latitud'] && $row['longitud'] ? 'celda-acciones' : '' }}" style="white-space:nowrap;" data-label="Map">
+                                            <td class="text-center {{ $row['latitud'] && $row['longitud'] ? 'celda-acciones' : '' }} linea-unica" data-label="Map">
                                                 {{-- 22/10 (Antony): Map = SOLO desde dónde se registró el pago (latitud/longitud
                                                      del navegador de quien cobró, obligatoria desde hoy), como en el legacy. --}}
                                                 @if($row['latitud'] && $row['longitud'])
@@ -259,7 +259,7 @@
                             </tbody>
                             {{-- Totales (11/12: en el tfoot, para que en las tarjetas del celular queden al final como resumen) --}}
                             <tfoot>
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td colspan="6" rowspan="{{ $totals['excedente'] > 0 ? 7 : 6 }}" class="text-center">Total</td>
                                     <td></td>
                                     <td></td>
@@ -267,28 +267,28 @@
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td class="text-center">Fijos</td>
                                     <td class="text-end">{{ number_format($totals['fijos'], 2) }}</td>
                                     <td></td>
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
-                                    <td class="text-center" style="color:red;">Otros</td>
+                                <tr class="fondo-gris fw-medium">
+                                    <td class="text-center texto-rojo">Otros</td>
                                     <td class="text-end">{{ number_format($totals['otros'], 2) }}</td>
                                     <td></td>
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td class="text-center">Capital</td>
                                     <td class="text-end">{{ number_format($totals['capital'], 2) }}</td>
                                     <td></td>
                                     <td></td>
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td class="text-center">Interes</td>
                                     <td class="text-end">{{ number_format($totals['interes'], 2) }}</td>
                                     <td></td>
@@ -296,7 +296,7 @@
                                     @if($isAdmin)<td></td>@endif
                                 </tr>
                                 @if($totals['excedente'] > 0)
-                                    <tr style="background-color:#f0f0f0; font-weight:500;">
+                                    <tr class="fondo-gris fw-medium">
                                         <td class="text-center">Excedente</td>
                                         <td class="text-end">{{ number_format($totals['excedente'], 2) }}</td>
                                         <td></td>
@@ -304,7 +304,7 @@
                                         @if($isAdmin)<td></td>@endif
                                     </tr>
                                 @endif
-                                <tr style="background-color:#f0f0f0; font-weight:500;">
+                                <tr class="fondo-gris fw-medium">
                                     <td class="text-center">Mora</td>
                                     <td class="text-end">{{ number_format($totals['mora'], 2) }}</td>
                                     <td></td>
@@ -330,16 +330,15 @@
             <template x-for="v in recibos" :key="v.id">
                 <div x-data="ventanaLibre({ x: v.x, y: v.y, w: 430 })" class="card shadow recibo-ventana"
                      :style="{ zIndex: v.z }" x-on:pointerdown="alFrente(v)">
-                    <div class="card-header d-flex justify-content-between align-items-center py-2 recibo-ventana-cabecera"
-                         style="background:#009bdc; color:#fff;"
+                    <div class="card-header d-flex justify-content-between align-items-center py-2 recibo-ventana-cabecera fondo-celeste texto-blanco"
                          x-on:pointerdown="iniciarArrastre($event)" x-on:pointermove="arrastrar($event)"
                          x-on:pointerup="soltar($event)" x-on:pointercancel="soltar($event)">
-                        <b style="font-size:13px;" x-text="v.titulo"></b>
+                        <b class="letra-13" x-text="v.titulo"></b>
                         <a href="#" x-on:click.prevent="cerrarRecibo(v.id)" title="Cerrar (Esc cierra la de arriba)"
-                           style="color:#fff; text-decoration:none; font-size:20px; line-height:1;">&times;</a>
+                           class="texto-blanco text-decoration-none lh-1" style="font-size:20px">&times;</a>
                     </div>
                     <div class="card-body p-0">
-                        <iframe :src="v.url" allow="clipboard-write" style="width:100%; height:62vh; border:0; display:block;"></iframe>
+                        <iframe :src="v.url" allow="clipboard-write" class="w-100" style="height:62vh; border:0; display:block"></iframe>
                     </div>
                 </div>
             </template>

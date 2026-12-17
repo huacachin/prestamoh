@@ -122,8 +122,8 @@ class ClientePrestamosTabTest extends TestCase
         $this->assertStringContainsString(route('payments.create', 29001), $html);
         $this->assertStringContainsString(route('credits.schedule', 29001), $html);
         $this->assertStringNotContainsString(route('payments.create', 28001), $html, 'un cancelado no se cobra');
-        $this->assertStringContainsString('badge bg-success" style="font-size:9px;">Activo', $html);
-        $this->assertStringContainsString('badge bg-secondary" style="font-size:9px;">Cancelado', $html);
+        $this->assertStringContainsString('badge bg-success letra-9">Activo', $html);
+        $this->assertStringContainsString('badge bg-secondary letra-9">Cancelado', $html);
         // El formulario ya está montado, oculto, con fade in al abrir.
         $this->assertMatchesRegularExpression('/<div class="border rounded p-2 mb-3 alta-prestamo" x-ref="alta" style="display:none;"\s+x-show="abierto" x-transition\.opacity\.duration\.300ms>/', $html);
         $this->assertStringContainsString('wire:model.defer="codpre_"', $html);

@@ -56,7 +56,7 @@
                     {{-- ════════ Búsqueda por documento ════════ --}}
                     <div class="row g-2 align-items-end mb-2">
                         <div class="col-sm-6 col-md-3 col-lg-2">
-                            <label class="form-label mb-0 small fw-semibold" style="color:red;">TIPO DE DOCUMENTO</label>
+                            <label class="form-label mb-0 small fw-semibold texto-rojo">TIPO DE DOCUMENTO</label>
                             <select class="form-select form-select-sm select2-simple select2-sin-hint" wire:model.live="tipo_documento">
                                 @foreach(\App\Livewire\Clients\Create::TIPOS_DOCUMENTO as $valor => $etiqueta)
                                     <option value="{{ $valor }}">{{ $etiqueta }}</option>
@@ -64,7 +64,7 @@
                             </select>
                         </div>
                         <div class="col-sm-6 col-md-5 col-lg-3">
-                            <label class="form-label mb-0 small fw-semibold" style="color:red;">
+                            <label class="form-label mb-0 small fw-semibold texto-rojo">
                                 {{ $tipo_documento === 'RUC' ? 'INGRESE RUC' : ($tipo_documento === 'CE' ? 'INGRESE CARNÉ' : 'INGRESE DNI') }}
                             </label>
                             <input type="text"
@@ -97,7 +97,7 @@
                     @endif
 
                     {{-- ════════ Datos Personales ════════ --}}
-                    <h6 class="mb-1" style="color:red;">Datos Personales</h6>
+                    <h6 class="mb-1 texto-rojo">Datos Personales</h6>
                     <div class="row g-2 mb-2">
                         {{-- Trello #138 (13/11/2026): la EMPRESA no tiene apellidos; con RUC solo va la razón social. --}}
                         @unless($tipo_documento === 'RUC')
@@ -180,7 +180,7 @@
                                 <input type="text" class="form-control campo-obligatorio @error('emailUsuario') is-invalid @enderror @error('email') is-invalid @enderror"
                                        wire:model.defer="emailUsuario" name="email_usuario" autocomplete="off" placeholder="usuario" maxlength="100">
                                 <span class="input-group-text">@</span>
-                                <select class="form-select campo-obligatorio @error('emailDominio') is-invalid @enderror" wire:model.live="emailDominio" name="email_dominio" style="max-width: 150px;">
+                                <select class="form-select campo-obligatorio @error('emailDominio') is-invalid @enderror ancho-max-150" wire:model.live="emailDominio" name="email_dominio">
                                     <option value="">— dominio —</option>
                                     @foreach(\App\Livewire\Clients\Create::EMAIL_DOMINIOS as $valor => $etiqueta)
                                         <option value="{{ $valor }}">{{ $etiqueta }}</option>
@@ -223,8 +223,8 @@
                          del GERENTE: van a empresa_representantes (vigente) y
                          el wizard de contrato los precarga solo. --}}
                     @if($tipo_documento === 'RUC')
-                        <hr class="my-2" style="border-color:#e8e2d5;">
-                        <h6 class="mb-1" style="color:red;">Representante legal (Gerente General)</h6>
+                        <hr class="my-2 borde-arena">
+                        <h6 class="mb-1 texto-rojo">Representante legal (Gerente General)</h6>
                         <div class="row g-2">
                             <div class="col-md-4 col-lg-3">
                                 <label class="form-label mb-0 small fw-semibold">Documento *</label>
@@ -299,10 +299,10 @@
                         </div>
                     @endif
 
-                    <hr class="my-2" style="border-color:#e8e2d5;">
+                    <hr class="my-2 borde-arena">
 
                     {{-- ════════ Dirección Principal ════════ --}}
-                    <h6 class="mb-1" style="color:red;">Dirección Principal</h6>
+                    <h6 class="mb-1 texto-rojo">Dirección Principal</h6>
                     <div class="row g-2">
                         <div class="col-md-6">
                             <label class="form-label mb-0 small fw-semibold">Dirección <span class="text-danger">*</span></label>
@@ -366,8 +366,7 @@
 
                         <div class="col-md-3">
                             <label class="form-label mb-0 small fw-semibold">Capital</label>
-                            <input type="number" step="0.01" min="0" class="form-control form-control-sm"
-                                   style="background-color:#fff9db;"
+                            <input type="number" step="0.01" min="0" class="form-control form-control-sm fondo-crema"
                                    wire:model.live="capital" name="capital" autocomplete="off" placeholder="0.00">
                         </div>
                         <div class="col-md-3">
@@ -420,7 +419,7 @@
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                         <div>
-                            <h6 class="mb-0" style="color:red;">
+                            <h6 class="mb-0 texto-rojo">
                                 Vehículos <span class="text-muted small fw-normal">({{ $pideVehiculo ? 'lo pide este tipo de crédito' : 'opcional' }} · puedes registrar varios)</span>
                             </h6>
                             <div class="small text-muted">
@@ -444,7 +443,7 @@
                     @endif
 
                     @forelse($vehiculos as $i => $v)
-                        <div class="border rounded p-2 mb-2" wire:key="veh-{{ $i }}" style="background:#fcfcfa;">
+                        <div class="border rounded p-2 mb-2 fondo-hueso" wire:key="veh-{{ $i }}">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="badge bg-dark">Vehículo {{ $i + 1 }}</span>
                                 <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2"

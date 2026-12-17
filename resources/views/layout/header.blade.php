@@ -87,17 +87,16 @@
                                                 @endphp
                                                 <img src="{{ $avatarUrl }}"
                                                      alt="{{ $avatarName }}"
-                                                     class="rounded-circle"
+                                                     class="rounded-circle object-fit-cover"
                                                      width="35" height="35"
-                                                     style="object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,.15);">
+                                                     style="box-shadow: 0 2px 6px rgba(0,0,0,.15)">
                                             </a>
                                             <ul class="dropdown-menu dropdown-menu-end header-card border-0 px-2">
                                                 <li class="dropdown-item d-flex align-items-center p-2">
                                                     <img src="{{ $avatarUrl }}"
                                                          alt="{{ $avatarName }}"
-                                                         class="rounded-circle"
+                                                         class="rounded-circle object-fit-cover"
                                                          width="35" height="35"
-                                                         style="object-fit: cover;"
                                                          title="{{ auth()->user()->name }}">
                                                     <div class="flex-grow-1 ps-2">
                                                         <h6 class="mb-0">{{ auth()->user()->name }}</h6>
