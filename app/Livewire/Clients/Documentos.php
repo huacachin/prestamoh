@@ -107,12 +107,18 @@ class Documentos extends Component
      * por vehículo y destino del depósito, y el modelo se RESUELVE solo
      * (ModelosContrato::resolver). El sexo sale de la ficha y las personas
      * del codeudor/empresa.
+     *
+     * Garantía y destino nacen EN BLANCO (Trello #146, Área Legal, 16/12/2026:
+     * «que no se rellene automático»): antes abrían en «Con GPS» y «Cuenta
+     * del deudor» y el contrato podía salir con lo que venía puesto. Solo se
+     * ponen solos cuando no hay nada que elegir: la empresa (solo GPS) y la
+     * custodia (solo depósito al deudor).
      */
-    public string $garantiaContrato = 'gps';   // gps | sin_gps | custodia
+    public string $garantiaContrato = '';   // '' (sin elegir) | gps | sin_gps | custodia
 
-    public string $destinoContrato = 'propio'; // propio | tercero | gerente
+    public string $destinoContrato = ''; // '' (sin elegir) | propio | tercero | gerente
 
-    /** Clave del modelo RESUELTO ('' = la combinación no existe en el área). */
+    /** Clave del modelo RESUELTO ('' = falta elegir o la combinación no existe en el área). */
     public string $modeloContrato = '';
 
     public ?int $contratoCreditoId = null;
@@ -833,15 +839,18 @@ class Documentos extends Component
 
     // ═══ Contrato de garantía mobiliaria (FASE 2) ═══
 
-    /** Abre el modal del contrato con deudor, fecha y montos precargados. */
+    /**
+     * Abre el modal del contrato con deudor, fecha y montos precargados.
+     * Garantía y destino del depósito quedan en blanco, para elegirlos.
+     */
     public function abrirModalContrato(): void
     {
         $client = Client::findOrFail($this->clientId);
         $creditos = $this->creditosActivos();
 
         $this->modeloContrato = '';
-        $this->garantiaContrato = 'gps';
-        $this->destinoContrato = 'propio';
+        $this->garantiaContrato = '';
+        $this->destinoContrato = '';
         $this->contratoCreditoId = $creditos->count() === 1 ? $creditos->first()->id : null;
         $this->contratoVehiculos = [];
         $this->deudores = [$this->deudorDesdeFicha($client)];
@@ -958,6 +967,18 @@ class Documentos extends Component
         return preg_match('/^contratoVehiculos(\.\d+)?$/', $nombre) === 1;
     }
 
+    /**
+     * Al salir de la custodia el destino vuelve a quedar en blanco: ahí lo
+     * había puesto el sistema (la custodia solo existe con depósito al
+     * deudor), no la persona.
+     */
+    public function updatingGarantiaContrato(mixed $nueva): void
+    {
+        if ($this->garantiaContrato === 'custodia' && $nueva !== 'custodia') {
+            $this->destinoContrato = '';
+        }
+    }
+
     public function updatedGarantiaContrato(): void
     {
         $this->resolverModeloContrato();
@@ -1041,6 +1062,9 @@ class Documentos extends Component
      *    deudor vale con cualquier combinación de bienes (a.1.2.1 – a.2.5.1);
      *    con dos deudores o sin GPS, solo con UN bien presente;
      *  - mixto: el vehículo 1 es SIEMPRE el futuro (maestra a.x.5).
+     *
+     * Con la garantía o el destino sin elegir no hay modelo: el resolvedor
+     * leería la garantía en blanco como «sin GPS».
      */
     private function resolverModeloContrato(): void
     {
@@ -1049,7 +1073,7 @@ class Documentos extends Component
 
         if ($esEmpresa) {
             $this->garantiaContrato = 'gps';
-            if (! in_array($this->destinoContrato, ['propio', 'gerente'], true)) {
+            if (! in_array($this->destinoContrato, ['', 'propio', 'gerente'], true)) {
                 $this->destinoContrato = 'propio';
             }
         }
@@ -1085,9 +1109,11 @@ class Documentos extends Component
             $this->destinoContrato = 'propio';
         }
 
-        $this->modeloContrato = ModelosContrato::resolver(
-            $personas, $client?->sexo, $this->garantiaContrato, $bienes, $this->destinoContrato
-        ) ?? '';
+        $this->modeloContrato = $this->decisionesPorElegir() !== ''
+            ? ''
+            : (ModelosContrato::resolver(
+                $personas, $client?->sexo, $this->garantiaContrato, $bienes, $this->destinoContrato
+            ) ?? '');
 
         $this->valorBien = $this->sumaValorVehiculos();
         $this->resetErrorBag();
@@ -1117,13 +1143,35 @@ class Documentos extends Component
             return false;
         }
 
-        return ModelosContrato::resolver(
-            $this->codeudorClientId !== null ? 2 : 1,
-            $client->sexo,
-            $this->garantiaContrato,
-            $this->bienesContrato(),
-            'tercero',
-        ) !== null;
+        // Sin garantía elegida todavía, el tercero se ofrece si alguna de las
+        // garantías que lo admiten tiene modelo (la custodia nunca lo tiene).
+        $garantias = $this->garantiaContrato === '' ? ['gps', 'sin_gps'] : [$this->garantiaContrato];
+
+        foreach ($garantias as $garantia) {
+            $modelo = ModelosContrato::resolver(
+                $this->codeudorClientId !== null ? 2 : 1,
+                $client->sexo,
+                $garantia,
+                $this->bienesContrato(),
+                'tercero',
+            );
+            if ($modelo !== null) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** Lo que falta elegir de las dos decisiones que nacen en blanco ('' = nada): para el aviso y el error. */
+    private function decisionesPorElegir(): string
+    {
+        return match (true) {
+            $this->garantiaContrato === '' && $this->destinoContrato === '' => 'la garantía y el destino del depósito',
+            $this->garantiaContrato === '' => 'la garantía',
+            $this->destinoContrato === '' => 'el destino del depósito',
+            default => '',
+        };
     }
 
     /** Cualquier cambio de datos del contrato invalida su vista previa. */
@@ -2635,7 +2683,9 @@ class Documentos extends Component
     private function mensajesContrato(): array
     {
         return [
-            'modeloContrato.required' => 'Selecciona el modelo del contrato.',
+            'modeloContrato.required' => $this->decisionesPorElegir() !== ''
+                ? 'Elige '.$this->decisionesPorElegir().'.'
+                : 'Selecciona el modelo del contrato.',
             'contratoCreditoId.required' => 'Selecciona el crédito que garantiza el contrato.',
             'fechaContrato.required' => 'Indica la fecha del contrato.',
             'fechaContrato.date' => 'La fecha del contrato no es válida.',
@@ -2939,6 +2989,8 @@ class Documentos extends Component
             'codeudoresAnexo1' => $this->codeudoresDelAnexo1(),
             'modelosAgrupados' => $this->modelosAgrupados(),
             'presetContrato' => $presetContrato,
+            // Trello #146: garantía y destino nacen en blanco; aquí va lo que falta elegir ('' = nada).
+            'porElegirContrato' => $this->decisionesPorElegir(),
             'esEmpresaContrato' => $client->esPersonaJuridica(),
             // El depósito a tercero, solo donde el catálogo tiene modelo para lo elegido.
             'puedeTerceroContrato' => $this->puedeTercero($client),

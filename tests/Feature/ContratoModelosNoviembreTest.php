@@ -107,6 +107,7 @@ class ContratoModelosNoviembreTest extends TestCase
     {
         return Livewire::test(Documentos::class, ['id' => $empresa->id])
             ->call('abrirModalContrato')
+            ->set('destinoContrato', 'propio')
             ->set('contratoCreditoId', $credit->id)
             ->set('contratoVehiculos.0.vehiculo_id', $vehiculo->id)
             ->set('bancoDesembolso', 'interbank')
@@ -357,6 +358,7 @@ class ContratoModelosNoviembreTest extends TestCase
 
         Livewire::test(Documentos::class, ['id' => $deudora->id])
             ->call('abrirModalContrato')
+            ->set('garantiaContrato', 'gps')
             ->set('contratoCreditoId', $credit->id)
             ->set('contratoVehiculos.0.vehiculo_id', $v1->id)
             ->set('bancoDesembolso', 'bcp')
@@ -390,6 +392,7 @@ class ContratoModelosNoviembreTest extends TestCase
 
         Livewire::test(Documentos::class, ['id' => $deudor->id])
             ->call('abrirModalContrato')
+            ->set('garantiaContrato', 'gps')
             ->set('contratoCreditoId', $credit->id)
             ->set('contratoVehiculos.0.vehiculo_id', $v1->id)
             ->set('bancoDesembolso', 'bcp')

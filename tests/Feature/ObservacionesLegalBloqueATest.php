@@ -71,7 +71,9 @@ class ObservacionesLegalBloqueATest extends TestCase
 
     private function wizard(): Testable
     {
-        return Livewire::test(Documentos::class, ['id' => $this->client->id])->call('abrirModalContrato');
+        return Livewire::test(Documentos::class, ['id' => $this->client->id])->call('abrirModalContrato')
+            ->set('garantiaContrato', 'gps')
+            ->set('destinoContrato', 'propio');
     }
 
     // ── Obs. 1.2 / 1.3 · Anexo 1 ────────────────────────────────────────

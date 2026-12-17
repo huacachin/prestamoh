@@ -147,7 +147,8 @@ class AltaEmpresaTest extends TestCase
         ]);
 
         $comp = Livewire::test(Documentos::class, ['id' => $empresa->id])
-            ->call('abrirModalContrato');
+            ->call('abrirModalContrato')
+            ->set('destinoContrato', 'propio');
 
         // El gerente viene precargado del alta: NO se retipea nada.
         $g = $comp->get('gerente');

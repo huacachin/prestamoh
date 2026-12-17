@@ -136,7 +136,9 @@ class ContratoTramoCTest extends TestCase
         [$hombre] = $this->mundo('M');
 
         $comp = Livewire::test(Documentos::class, ['id' => $hombre->id])
-            ->call('abrirModalContrato');
+            ->call('abrirModalContrato')
+            ->set('garantiaContrato', 'gps')
+            ->set('destinoContrato', 'propio');
 
         $this->assertSame('a1', $comp->get('modeloContrato'));
         $this->assertStringContainsString('a.1 GPS. Deudor', $comp->html());

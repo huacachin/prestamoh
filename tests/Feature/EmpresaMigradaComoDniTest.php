@@ -81,6 +81,12 @@ class EmpresaMigradaComoDniTest extends TestCase
         $comp = Livewire::test(Documentos::class, ['id' => $this->empresa->id])
             ->call('abrirModalContrato');
 
+        // Trello #146 (16/12): la garantía de la empresa va fija (solo existe con GPS); el destino se elige.
+        $comp->assertSet('garantiaContrato', 'gps')
+            ->assertSet('destinoContrato', '')
+            ->assertSet('modeloContrato', '');
+
+        $comp->set('destinoContrato', 'propio');
         $this->assertSame('a4', $comp->get('modeloContrato'), 'deudor empresa, no a.1 Deudor');
         $comp->assertSee('a.4 GPS. Deudor Empresa')
             ->assertSee('Gerente general (firma en representación)')

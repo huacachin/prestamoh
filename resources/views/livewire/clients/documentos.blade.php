@@ -849,14 +849,19 @@
                              El asesor no elige entre los 48 nombres: responde
                              garantía y destino, agrega vehículos y marca cuál es
                              bien futuro; el modelo se deduce solo. Sexo de la
-                             ficha; personas del codeudor/empresa. --}}
+                             ficha; personas del codeudor/empresa.
+                             Trello #146 (Área Legal, 16/12): garantía y destino abren en
+                             blanco, para elegirlos; el resto del modal aparece al elegirlos. --}}
+                        @php $sinElegirContrato = $errors->has('modeloContrato'); @endphp
                         <div class="mb-3">
                             <div class="fw-bold small text-uppercase border-bottom pb-1 mb-2">1 · Modelo de contrato</div>
                             <div class="row g-2 align-items-end">
                                 <div class="col-md-3">
                                     <label class="form-label small fw-semibold mb-1">Garantía *</label>
-                                    <select class="form-select form-select-sm campo-elegir" wire:model.live="garantiaContrato"
+                                    <select class="form-select form-select-sm campo-elegir @if($garantiaContrato === '' && $sinElegirContrato) is-invalid @endif"
+                                            wire:model.live="garantiaContrato"
                                             @if($esEmpresaContrato) disabled title="La empresa solo tiene modelos con GPS" @endif>
+                                        <option value="">— Selecciona la garantía —</option>
                                         <option value="gps">Con GPS</option>
                                         <option value="sin_gps">Sin GPS</option>
                                         <option value="custodia">Custodia</option>
@@ -864,8 +869,10 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label small fw-semibold mb-1">Destino del depósito *</label>
-                                    <select class="form-select form-select-sm campo-elegir" wire:model.live="destinoContrato"
+                                    <select class="form-select form-select-sm campo-elegir @if($destinoContrato === '' && $sinElegirContrato) is-invalid @endif"
+                                            wire:model.live="destinoContrato"
                                             @if($garantiaContrato === 'custodia') disabled title="La custodia solo existe con depósito al deudor" @endif>
+                                        <option value="">— Selecciona el destino —</option>
                                         @if($esEmpresaContrato)
                                             <option value="propio">Cuenta de la empresa</option>
                                             <option value="gerente">Cuenta personal del gerente</option>
@@ -883,7 +890,7 @@
                                             <span class="badge bg-dark" style="font-size:10px;">{{ $modeloContrato }}</span>
                                             <span class="fw-semibold">{{ $this->nombreModelo($modeloContrato) }}</span>
                                         </div>
-                                    @else
+                                    @elseif($porElegirContrato === '')
                                         <div class="alert alert-warning py-1 px-2 mb-1 small">
                                             <i class="ti ti-alert-triangle"></i>
                                             Esta combinación no corresponde a ningún modelo del área
@@ -914,6 +921,8 @@
                                                 <span class="badge bg-info text-dark" style="font-size:10px;">Depósito al gerente</span>
                                             @endif
                                         </div>
+                                    @elseif($porElegirContrato !== '')
+                                        <div class="text-muted small pb-1">Elige {{ $porElegirContrato }} para armar el contrato.</div>
                                     @else
                                         <div class="text-muted small pb-1">Completa las decisiones para armar el contrato.</div>
                                     @endif

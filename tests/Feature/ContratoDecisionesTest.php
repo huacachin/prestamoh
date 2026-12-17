@@ -6,6 +6,7 @@ use App\Livewire\Clients\Documentos;
 use App\Models\Client;
 use App\Models\Credit;
 use App\Models\CreditInstallment;
+use App\Models\DocumentoCliente;
 use App\Models\Headquarter;
 use App\Models\User;
 use App\Models\Vehiculo;
@@ -74,7 +75,15 @@ class ContratoDecisionesTest extends TestCase
         $this->v2 = Vehiculo::create(['client_id' => $this->client->id, 'placa' => 'DEC222', 'marca' => 'NISSAN', 'modelo' => 'URVAN', 'valor' => 12000]);
     }
 
+    /** El modal abierto y con lo que ahora se elige a mano (Trello #146): con GPS y a la cuenta del deudor. */
     private function wizard(): Testable
+    {
+        return $this->modalRecienAbierto()
+            ->set('garantiaContrato', 'gps')
+            ->set('destinoContrato', 'propio');
+    }
+
+    private function modalRecienAbierto(): Testable
     {
         return Livewire::test(Documentos::class, ['id' => $this->client->id])
             ->call('abrirModalContrato');
@@ -250,5 +259,71 @@ class ContratoDecisionesTest extends TestCase
 
         $comp->call('quitarCodeudorContrato');
         $this->assertSame('a1', $comp->get('modeloContrato'));
+    }
+
+    // ── Trello #146 (Área Legal, 16/12): garantía y destino ya no vienen puestos ──
+
+    public function test_garantia_y_destino_abren_en_blanco_y_sin_modelo(): void
+    {
+        $comp = $this->modalRecienAbierto();
+
+        $this->assertSame('', $comp->get('garantiaContrato'));
+        $this->assertSame('', $comp->get('destinoContrato'));
+        $this->assertSame('', $comp->get('modeloContrato'));
+        $comp->assertSeeHtml('<option value="">— Selecciona la garantía —</option>')
+            ->assertSeeHtml('<option value="">— Selecciona el destino —</option>')
+            ->assertSeeHtml('<option value="tercero">Cuenta de un tercero</option>')
+            ->assertSee('Elige la garantía y el destino del depósito para armar el contrato.')
+            ->assertDontSee('no corresponde a ningún modelo')
+            ->assertDontSee('2 · Crédito y vehículo(s)');
+    }
+
+    public function test_el_modelo_se_resuelve_recien_cuando_estan_elegidos_la_garantia_y_el_destino(): void
+    {
+        $comp = $this->modalRecienAbierto()
+            ->set('garantiaContrato', 'gps');
+        $this->assertSame('', $comp->get('modeloContrato'), 'falta el destino');
+        $comp->assertSee('Elige el destino del depósito para armar el contrato.');
+
+        $comp->set('destinoContrato', 'propio');
+
+        $this->assertSame('a1', $comp->get('modeloContrato'));
+        $comp->assertSee('2 · Crédito y vehículo(s)');
+    }
+
+    public function test_la_garantia_en_blanco_no_se_toma_por_sin_gps(): void
+    {
+        $comp = $this->modalRecienAbierto()
+            ->set('destinoContrato', 'propio');
+
+        $this->assertSame('', $comp->get('modeloContrato'), 'sin garantía elegida no es el b.1 (sin GPS)');
+        $comp->assertSee('Elige la garantía para armar el contrato.');
+    }
+
+    public function test_sin_elegir_garantia_y_destino_el_contrato_no_se_emite(): void
+    {
+        $comp = $this->modalRecienAbierto()
+            ->set('contratoVehiculos.0.vehiculo_id', $this->v1->id)
+            ->set('bancoDesembolso', 'bcp');
+
+        $comp->call('generarContrato');
+
+        $comp->assertHasErrors(['modeloContrato' => 'required'])
+            ->assertSee('Elige la garantía y el destino del depósito.');
+        $this->assertDatabaseMissing(DocumentoCliente::class, ['client_id' => $this->client->id, 'tipo' => 'contrato']);
+    }
+
+    /** En custodia el destino lo pone el sistema (solo existe al deudor): al salir de ella se vuelve a elegir. */
+    public function test_al_salir_de_la_custodia_el_destino_vuelve_a_quedar_en_blanco(): void
+    {
+        $comp = $this->modalRecienAbierto()
+            ->set('garantiaContrato', 'custodia');
+        $this->assertSame('propio', $comp->get('destinoContrato'));
+        $this->assertSame('a16', $comp->get('modeloContrato'));
+
+        $comp->set('garantiaContrato', 'gps');
+
+        $this->assertSame('', $comp->get('destinoContrato'));
+        $this->assertSame('', $comp->get('modeloContrato'));
     }
 }

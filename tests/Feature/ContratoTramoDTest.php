@@ -145,7 +145,9 @@ class ContratoTramoDTest extends TestCase
         $v->copropietarios()->attach($copro->id, ['rol' => 'copropietario']);
 
         $comp = Livewire::test(Documentos::class, ['id' => $titular->id])
-            ->call('abrirModalContrato');
+            ->call('abrirModalContrato')
+            ->set('garantiaContrato', 'gps')
+            ->set('destinoContrato', 'propio');
 
         $this->assertSame($copro->id, $comp->get('codeudorClientId'));
         $this->assertSame(mb_strtoupper($copro->fullName()), $comp->get('deudores')[1]['nombre']);
