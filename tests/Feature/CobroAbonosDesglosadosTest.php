@@ -178,13 +178,13 @@ class CobroAbonosDesglosadosTest extends TestCase
         $this->assertSame(2, substr_count($html, 'class="fila-abono abono-pagada"'));
         $this->assertStringContainsString('class="table-responsive tableFixHead historial-plegado overflow-auto"', $html);
         $this->assertStringContainsString('x-data="{ verTodo: false }"', $html);
-        $this->assertStringContainsString('#tabla-cronograma.historial-plegado tr.abono-pagada { display: none; }', $html);
+        $this->assertStringContainsString('#tabla-cronograma.historial-plegado tr.abono-pagada { display: none; }', $this->estilosDeLasVistas('cobranza'));
         $this->assertStringContainsString('Ver abonos de cuotas pagadas', $html);
         $this->assertStringContainsString('2 abonos', $html);
         $this->assertStringNotContainsString('1 abono', $html);
         $this->assertStringNotContainsString('wire:click="abrir', $html);
         $this->assertStringNotContainsString('table-striped table-hover', $html);
-        $this->assertStringContainsString('tr.fila-par > * { background-color: #d0cdcd;', $html);
+        $this->assertStringContainsString('tr.fila-par > * { background-color: #d0cdcd;', $this->estilosDeLasVistas('cobranza'));
     }
 
     public function test_dos_cobros_reales_sobre_la_misma_cuota_salen_desglosados_con_su_propio_recibo(): void

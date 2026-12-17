@@ -1,0 +1,410 @@
+// =============================================================================
+// REPORTES — estilos propios de sus pantallas
+// =============================================================================
+// Antes iban en un <style> dentro de cada vista (se volvían a enviar al navegador en cada
+// consulta y no había un solo lugar donde buscarlos). Cada tramo dice de qué vista salió.
+// Las reglas se copiaron tal cual: mismo selector, mismo peso, mismo orden.
+
+
+// ─── resources/views/livewire/reports/cancelled.blade.php ──────────────────────────────────
+#tabla-cancelados tbody tr:is([style*="background-color"], [class*="fondo-"]) > * {
+    background-color: inherit !important;
+    color: inherit !important;
+    --bs-table-accent-bg: transparent;
+}
+
+
+// ─── resources/views/livewire/reports/cash-general-1.blade.php ─────────────────────────────
+/* Al imprimir ESTA pantalla no salen botones, formularios ni la miga (tampoco los del encabezado). Cuando la
+   regla vivía en un <style> de la vista solo existía aquí; ahora se acota a la página que contiene
+   .vista-caja-general-1. El :has() va dentro de @media print: en pantalla no se evalúa nunca. */
+@media print {
+    :root:has(.vista-caja-general-1) :is(.breadcrumb, .btn, form) { display: none !important; }
+    .vista-caja-general-1 #printme { width: 100%; }
+}
+
+/* Montos en azul puro como el legacy (font color=blue), en vez del
+   celeste del tema (rgb 0,155,220). Solo dentro de este reporte (los demás también usan #printme). */
+.vista-caja-general-1 #printme .text-primary { color: #0000FF !important; }
+
+/* Nombre del cliente → ficha (23/10): conserva el color de la fila (rojo en S/M), sin subrayado (pedido de Antony). */
+.caja1-ficha { color: inherit; text-decoration: none; }
+
+/* "N° CUOTAS" con el motivo (23/10): ancho fijo y corte de línea dentro de la tabla table-nowrap. */
+.caja1-motivo { width: 250px; margin: 0 auto; white-space: normal; line-height: 1.25; }
+
+
+/* Badge de observación del desglose de interés por cuota: warning negro sobre amarillo */
+.caja1-obs-int {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 15px; height: 15px; margin-left: 2px;
+    border-radius: 50%; cursor: help;
+    color: #212529; background: #ffc107;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+    vertical-align: text-bottom; transition: transform .1s ease, background .1s ease;
+}
+.caja1-obs-int:hover { background: #ffca2c; transform: scale(1.2); }
+.caja1-obs-int .ti { font-size: 12px; line-height: 1; font-weight: 700; }
+
+/* ── Tarjetas de la vista resumen ── */
+.caja1-card {
+    background: #fff;
+    border: 1px solid #e4e8ee;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+}
+.caja1-card:hover {
+    box-shadow: 0 6px 16px rgba(13, 110, 253, .14);
+    transform: translateY(-2px);
+    border-color: #9ec5fe;
+}
+.caja1-card--mejor { border-color: #d4af37; background: #fffdf4; }
+.caja1-card--finde { background: #fdf9f0; }
+.caja1-card--mejor.caja1-card--finde { background: #fffdf4; }
+
+.caja1-barra {
+    height: 4px; border-radius: 2px; background: #eef2f7; overflow: hidden;
+}
+.caja1-barra > div { height: 100%; border-radius: 2px; background: #7cb9f5; }
+.caja1-card--mejor .caja1-barra > div { background: #d4af37; }
+
+.caja1-stats small {
+    display: block; font-size: 8.5px; letter-spacing: .4px; color: #98a2b3;
+}
+.caja1-stats span { font-size: 11.5px; font-weight: 600; color: #344054; }
+
+.caja1-totalmes { background: #232a35; color: #fff; }
+.caja1-totalmes small {
+    display: block; font-size: 8.5px; letter-spacing: .4px; color: #9aa4b2;
+}
+.caja1-totalmes > span { font-size: 12px; }
+
+
+// ─── resources/views/livewire/reports/cash-general-2.blade.php ─────────────────────────────
+/* Mismo criterio que Caja 3 e ingresos/egresos: cada columna al ancho de
+   su texto en una sola linea, y DETALLES es la unica que envuelve y la
+   que absorbe todo el espacio sobrante.
+
+   El !important es obligado: _custom.scss define un global
+   `th, td { white-space: normal !important }` que gana a cualquier
+   selector por especifico que sea. */
+.caja2-legacy th, .caja2-legacy td {
+    white-space: nowrap !important;
+}
+/* width:100% sobre una sola columna es el modo de que absorba el sobrante:
+   las demas van en nowrap y no pueden encogerse por debajo de su texto. */
+.caja2-legacy th.col-wrap, .caja2-legacy td.col-wrap {
+    white-space: normal !important;
+    width: 100%;
+    min-width: 260px;
+    max-width: none;
+    overflow-wrap: break-word;
+}
+
+
+// ─── resources/views/livewire/reports/cash-general-3.blade.php ─────────────────────────────
+/* Mismo criterio que las tablas de caja (ingresos/egresos): cada columna
+   al ancho de su texto, en una sola linea, y DETALLES es la unica que
+   envuelve y la que absorbe todo el espacio sobrante.
+
+   El !important es obligado: _custom.scss define un global
+   `th, td { white-space: normal !important }` que gana a cualquier
+   selector por especifico que sea. */
+.caja3-legacy th, .caja3-legacy td {
+    white-space: nowrap !important;
+}
+/* La fila «UTILIDAD DEL DÍA» va siempre en verde claro: sin esto, el rayado de la tabla (table-striped)
+   la deja gris un día sí y otro no, y deja de distinguirse del saldo acumulado. */
+.caja3-legacy > tbody > tr.fila-utilidad-dia > td {
+    background-color: #E2F5E9 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
+}
+/* width:100% sobre una sola columna es el modo de que absorba el sobrante:
+   las demas van en nowrap y no pueden encogerse por debajo de su texto.
+   Sin max-width, para poder crecer; min-width como suelo al estrecharse. */
+.caja3-legacy th.col-wrap, .caja3-legacy td.col-wrap {
+    white-space: normal !important;
+    width: 100%;
+    min-width: 260px;
+    max-width: none;
+    overflow-wrap: break-word;
+}
+
+
+// ─── resources/views/livewire/reports/cash-statistics.blade.php ────────────────────────────
+/* Domingos en rosado sobre las CELDAS: la cebra de Bootstrap pinta los <td>
+   (box-shadow con --bs-table-bg-type), así que el fondo puesto en el <tr>
+   quedaba tapado en las filas impares (02/10, Antony). Mismo arreglo que
+   .fila-vencida en morosos (25/09). El hover de esas filas va por CSS porque
+   el onmouseover del <tr> ya no puede pintar encima. */
+.caja-estadistica-dias > tbody > tr.fila-domingo > td {
+    background-color: #ffe5e5 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
+}
+.caja-estadistica-dias > tbody > tr.fila-domingo:hover > td { background-color: #CCFF66 !important; }
+
+
+// ─── resources/views/livewire/reports/delinquent.blade.php ─────────────────────────────────
+/* Vencida en amarillo sobre las CELDAS (.fila-vencida): la cebra de Bootstrap
+   pinta los <td>, así que el fondo en el <tr> quedaba tapado en las filas impares. 25/09 */
+.morosos-detalle > tbody > tr.fila-vencida > td {
+    background-color: #ffff00 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
+}
+
+
+// ─── resources/views/livewire/reports/partials/_etiqueta-motivo.blade.php ──────────────────
+.exp-motivo { font-size: .8em; color: #5c656e; text-decoration: none; }
+a.exp-motivo:hover { color: #0d6efd; text-decoration: underline; }
+.exp-motivo-sep { color: #8a929a; }
+
+
+// ─── resources/views/livewire/reports/payments.blade.php ───────────────────────────────────
+/* Fila con las fotos abiertas (mismo verde que ingresos/egresos); sin la cebra
+   ni el hover de Bootstrap encima (box-shadow interior) para que el color sea exacto. */
+#tabla-pagos-rep tbody tr.fila-sel > td {
+    background-color: #CCFF66 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; --bs-table-bg-state: transparent; box-shadow: none;
+}
+
+
+// ─── resources/views/livewire/reports/payments.blade.php ───────────────────────────────────
+// Las ventanitas de recibo (.recibo-ventana…) están en app/vistas/_comunes.scss.
+/* Fila con recibos abiertos: amarillo Huacachin (el mismo de las cuotas vencidas en Morosos).
+   Bootstrap pinta la cebra y el hover con un box-shadow interior sobre la celda, que tiñe el
+   amarillo; se apaga igual que en Morosos (.fila-vencida). */
+#tabla-pagos-rep tbody tr.fila-recibo > td {
+    background-color: #ffff00 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; --bs-table-bg-state: transparent; box-shadow: none;
+}
+
+
+// ─── resources/views/livewire/reports/portfolio.blade.php ──────────────────────────────────
+/* ── Tabla de detalle: 21 columnas que no caben en pantalla ──
+   Medido: pedia 1.638px sobre 1.354 disponibles, o sea 284px de corte.
+   Bajando un punto la fuente y acotando el nombre se recuperan 225px y
+   el desplazamiento queda en 59px, casi imperceptible.
+
+   No se acorta mas el nombre a proposito: cabria del todo, pero a costa
+   de truncar la mayoria, y el nombre es justo como se identifica al
+   cliente. Mejor 59px de scroll que nombres cortados. */
+.cartera-detalle, .cartera-detalle td, .cartera-detalle th { font-size: 11px !important; }
+/* Amarillo del refinanciado y verde del hover (#CCFF66, el onmouseover del legacy)
+   sobre las celdas, por encima de la cebra y del hover de Bootstrap. 25/09 */
+.cartera-detalle > tbody > tr.fila-refi > td {
+    background-color: #ffff00 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
+}
+.cartera-detalle > tbody > tr:hover > td {
+    background-color: #CCFF66 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
+}
+.cartera-detalle td.col-cliente,
+.cartera-detalle th:nth-child(5) {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Banda de indicadores ── */
+.kpi-band {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+    gap: 10px;
+    margin: 2px 0 14px;
+}
+.kpi {
+    border: 1px solid #e9ecef;
+    border-left: 4px solid var(--kpi, #adb5bd);
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: #fff;
+}
+.kpi-top {
+    font-size: 11px; font-weight: 600; color: #6c757d;
+    text-transform: uppercase; letter-spacing: .3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.kpi-val {
+    font-size: 1.35rem; font-weight: 700; line-height: 1.25;
+    color: var(--kpi, #212529);
+    font-variant-numeric: tabular-nums;
+}
+.kpi-pie { font-size: 11px; color: #868e96; }
+
+/* ── Barra de riesgo (reparto del saldo en dinero) ── */
+.riesgo-wrap { margin-bottom: 14px; }
+.riesgo-tit {
+    font-size: 11px; font-weight: 600; color: #6c757d;
+    text-transform: uppercase; letter-spacing: .3px; margin-bottom: 4px;
+}
+.riesgo-barra {
+    display: flex; height: 26px; border-radius: 6px; overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+.riesgo-seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    min-width: 0; overflow: hidden; white-space: nowrap;
+}
+.riesgo-ok   { background: #2eb85c; }
+.riesgo-mora { background: #dc3545; }
+.riesgo-leyenda {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    font-size: 12px; color: #495057; margin-top: 4px;
+}
+.riesgo-leyenda small { color: #868e96; }
+
+/* Columna con las dos tablas cortas apiladas: asi la de tasas cabe al lado. */
+.resumen-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.tabla-tasas { min-width: 0; }
+
+/* Tabla de tasas repartida en dos columnas para no doblar en alto a sus
+   vecinas. Las dos mitades comparten cabecera y el total va debajo, una
+   sola vez, alineado con ellas. */
+.tabla-tasas { display: flex; flex-direction: column; }
+.tasas-titulo {
+    background: #005F8C; color: #fff; text-align: center;
+    font-size: 11px; font-weight: 700; letter-spacing: .3px;
+    padding: 3px 6px; border-radius: 4px 4px 0 0;
+}
+.tasas-cols { display: flex; gap: 14px; align-items: flex-start; }
+/* 11/12 (responsive): en el celular las dos mitades no caben lado a lado (723 px en 304):
+   van una debajo de la otra y se leen como una sola lista, con el TOTAL al final. Solo en
+   pantalla: en el papel van lado a lado, como en main. */
+@media screen and (max-width: 767.98px) {
+    .tasas-cols { flex-direction: column; gap: 0; }
+}
+
+.tasas-cols > table { margin-bottom: 0; width: auto; font-size: 11px; }
+/* Relleno apretado: con 12 columnas (dos mitades de 6) el padding por
+   defecto se comia 55px de mas y la columna Total quedaba cortada. */
+.tasas-cols td, .tasas-cols th { padding: 2px 3px !important; }
+
+/* Cnt. es un enlace al detalle de esa tasa: se marca con subrayado punteado
+   para que se note que es pinchable sin romper la densidad de la tabla. */
+.cnt-link {
+    color: #005F8C; font-weight: 700; text-decoration: underline dotted;
+    text-underline-offset: 2px;
+}
+.cnt-link:hover { color: #003f5e; text-decoration: underline; }
+/* Fila de la tasa por la que se está filtrando. */
+.tasas-cols tr.tasa-activa { background-color: #FFF3CD; }
+.tasas-cols tr.tasa-activa td { font-weight: 700; }
+
+/* ── Tablas resumen, homologadas con el legacy (resumencredito2.php) ──
+   Alli eran tres <table> con float:left y margin-left:10px, cada una del
+   ancho de su contenido. Con flex se logra la misma colocacion y el mismo
+   reacomodo al estrecharse, sin tener que limpiar flotados. */
+/* Rejilla de dos columnas: izquierda las dos tablas cortas apiladas,
+   derecha la de tasas. Las tablas LLENAN su celda en vez de medir lo que
+   pida su contenido; asi los bordes quedan alineados y no hay islas
+   flotando con aire alrededor (que era justo lo que se veia mal). */
+.resumen-tablas {
+    margin: 22px 0 26px;
+    display: grid;
+    /* La de tasas lleva 12 columnas (dos mitades de 6) y necesita bastante
+       mas ancho que la izquierda; con menos, se le cortaba la columna Total. */
+    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+@media (max-width: 991.98px) {
+    .resumen-tablas { grid-template-columns: minmax(0, 1fr); }
+}
+.resumen-tabla > table,
+.tasas-cols > table { width: 100%; }
+/* Los importes nunca parten de linea: "2,992,866.09" quedaba como
+   "2,992,866." + "09" al estrecharse la celda. Si no cabe, la tabla
+   se desplaza (ya tiene overflow-x). */
+.resumen-tabla td, .resumen-tabla th { white-space: nowrap !important; }
+.resumen-tabla {
+    min-width: 0;
+    /* Si una tabla no cabe, se desplaza ella sola: nunca la pagina. */
+    overflow-x: auto;
+}
+.resumen-tabla > table { margin-bottom: 0; }
+
+/* Movil y tablet: al no caber las tres, cada una pasa a ancho completo.
+   Es el mismo reacomodo que hacia el float:left del legacy, pero alli las
+   tablas quedaban ilegibles porque su CSS esperaba atributos data-label
+   que nunca llegaron a escribirse. Aqui se conserva la cabecera y se
+   permite desplazamiento lateral, para no perder ninguna columna. */
+@media (max-width: 991.98px) {
+    .resumen-tabla { flex: 1 1 100%; }
+}
+
+
+// ─── resources/views/livewire/reports/simulator.blade.php ──────────────────────────────────
+/* Celdas compactas (el legacy usa celdas chicas) */
+.sim-table > :not(caption) > * > * { padding: 2px 6px !important; }
+/* Ventanitas de detalle: fijas, varias a la vez, arrastrables desde la cabecera */
+/* transition: none → el tema anima toda .card (--app-transition) y la ventana iba detrás del mouse */
+.sim-ventana { position: fixed; width: 440px; max-width: 95vw; margin: 0; transition: none !important; }
+.sim-ventana-cabecera { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.sim-ventana-cabecera:active { cursor: grabbing; }
+
+/* Rejilla de meses (11/12, responsive). El bloque de un año: [Monto][casillas de mes]. Los bordes se
+   solapan 1 px (margen negativo) para que se vea como la tabla de antes. Base = celular: 2 por fila,
+   sin la columna Monto (el importe ya está arriba) y con la casilla del monto a pagar cómoda para el dedo. */
+.sim-resultado { container-type: inline-size; container-name: sim; }
+/* overflow-x: último recurso; si un importe enorme no cabe ni así, ese bloque se desliza en vez de cortarse. */
+.sim-bloque { --sim-por-fila: 2; display: flex; align-items: stretch; margin-bottom: .5rem; padding: 0 1px 1px 0; overflow-x: auto; break-inside: avoid; }
+.sim-monto { display: none; flex: 0 0 76px; flex-direction: column; font-weight: 700; text-align: center; }
+.sim-monto-valor { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
+/* 1fr (y no minmax(0, 1fr)): las casillas son iguales, pero si un importe no cabe —un capital de seis
+   cifras en el primer mes— esa columna se ensancha sola, como hacía la tabla, en vez de montarse. */
+.sim-meses { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(var(--sim-por-fila), 1fr); }
+.sim-mes { display: grid; grid-template-columns: 5fr 4fr; }
+.sim-celda { margin: 0 -1px -1px 0; padding: 2px 4px; border: 1px solid var(--bs-border-color, #dee2e6); font-size: 13px; line-height: 18px; white-space: nowrap; }
+.sim-cab { grid-column: 1 / -1; background-color: #5bc0de; color: #212529; font-weight: 700; text-align: center; }
+.sim-mora { color: red; }
+/* Importes a la derecha y centrados en alto (la casilla del monto a pagar es más alta en el celular). */
+.sim-num { display: flex; align-items: center; justify-content: flex-end; }
+.sim-val { padding: 0; }
+.sim-val a { display: block; padding: 7px 4px; }
+/* Cuántos meses por fila, según el ancho real del resultado (no el de la ventana: el menú lateral
+   puede estar abierto o cerrado). Una casilla necesita ~115 px (importes de cinco cifras) o ~126 (seis). */
+@container sim (min-width: 378px) { .sim-bloque { --sim-por-fila: 3; } }
+@container sim (min-width: 580px) {
+    .sim-bloque { --sim-por-fila: 4; }
+    .sim-monto { display: flex; }
+    .sim-celda { padding: 2px 4px; font-size: 12px; }
+    .sim-val { padding: 0; }
+    .sim-val a { padding: 2px 4px; }
+}
+@container sim (min-width: 832px) { .sim-bloque { --sim-por-fila: 6; } }
+@container sim (min-width: 1500px) {
+    .sim-bloque { --sim-por-fila: 12; }
+    .sim-celda, .sim-val a { padding-left: 3px; padding-right: 3px; }
+    .sim-val { padding: 0; }
+}
+/* Con el dedo (celular o tablet), la casilla del monto a pagar —la que abre el detalle— va alta. */
+@media (pointer: coarse) { .sim-val a { padding-top: 7px; padding-bottom: 7px; } }
+/* Navegadores sin @container (iPad o iPhone con iOS 15 o anterior): lo mismo, por el ancho de la ventana. */
+@supports not (container-type: inline-size) {
+    @media (min-width: 700px) {
+        .sim-bloque { --sim-por-fila: 4; }
+        .sim-monto { display: flex; }
+        .sim-celda { padding: 2px 4px; font-size: 12px; }
+        .sim-val { padding: 0; }
+        .sim-val a { padding: 2px 4px; }
+    }
+    @media (min-width: 1200px) { .sim-bloque { --sim-por-fila: 6; } }
+}
+/* Botones del formulario: en el celular comparten la fila en vez de partirse en dos. */
+@media (max-width: 575.98px) {
+    .sim-acciones .btn { flex: 1 1 auto; padding-left: 12px; padding-right: 12px; }
+}
+/* Como en Caja General 1: solo al imprimir ESTA pantalla (la que contiene .vista-simulador). */
+@media print {
+    :root:has(.vista-simulador) :is(.breadcrumb, .btn, form, .sim-ventanas) { display: none !important; }
+    .vista-simulador #printme { width: 100%; }
+    /* En la hoja: 6 meses por fila con letra chica (antes eran 12 y los importes salían partidos en dos líneas). */
+    .sim-bloque { --sim-por-fila: 6 !important; }
+    .sim-monto { display: flex !important; flex-basis: 60px; }
+    .sim-celda { padding: 1px 3px !important; font-size: 10px !important; line-height: 14px !important; }
+    .sim-val { padding: 0 !important; }
+    .sim-val a { padding: 1px 3px !important; }
+}

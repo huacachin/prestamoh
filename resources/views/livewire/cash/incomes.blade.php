@@ -251,60 +251,7 @@
                              pantallas. --}}
                     </div>{{-- /position-relative --}}
 
-                    <style>
-                        /* Colores legacy (ingresos.php): cabecera azul/gris, filas blanco/#F2F2EC */
-                        .incomes-legacy thead th { color: #fff; }
-                        /* Fila con las fotos abiertas (02/10): se queda con el color de hover
-                           (!important gana al background inline que restaura el mouseout). */
-                        .incomes-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }
-                        /* Homologado al legacy (ingresos.php + ideasweb.css .texto/.tableM): fuente
-                           Tahoma compacta — filas 12px, cabecera 10px mayúsculas. Con los anchos en %
-                           reproduce el ancho de texto del sistema viejo y evita el salto a 2 líneas
-                           que provoca la fuente (más ancha) del tema. A y Motivo van sin ancho
-                           (absorben el sobrante), igual que el legacy. */
-                        .incomes-legacy { font-family: Tahoma, Verdana, Geneva, sans-serif; }
-                        /* La tabla ocupa el 100% (lo que ya hace table-autofit), pero el
-                           sobrante NO se reparte entre todas: se lo lleva entero Motivo.
-                           Lo consigue el width:100% de .col-wrap mas abajo; el resto de
-                           columnas, al ir en nowrap, se quedan en el ancho de su texto. */
-                        /* Cada columna se dimensiona a su contenido (tbody) en una sola línea; si la
-                           tabla excede el ancho, el contenedor .table-responsive da scroll horizontal
-                           (igual que el .table-scroll del legacy). Sin anchos en % que aprieten. */
-                        /* El !important es obligado: _custom.scss define un global
-                           `th, td { white-space: normal !important }` que gana a cualquier
-                           selector por especifico que sea. Sin esto las columnas parten
-                           a dos lineas aunque se les fije nowrap. */
-                        .incomes-legacy th, .incomes-legacy td {
-                            padding: 3px 6px; vertical-align: top;
-                            white-space: nowrap !important;
-                        }
-                        /* Motivo/Detalle: ancho FIJO — el texto largo envuelve hacia abajo
-                           en vez de ensanchar la tabla (width+min+max iguales para que el
-                           layout auto no lo estire; break-word por si hay tokens largos). */
-                        .incomes-legacy th.col-wrap, .incomes-legacy td.col-wrap {
-                            white-space: normal !important;
-                            /* width:100% sobre una sola columna es el modo de que absorba
-                               todo el espacio libre: las demas ya no pueden encogerse mas
-                               porque van en nowrap. El min-width es el suelo cuando la
-                               tabla se estrecha; sin max-width, para poder crecer. */
-                            width: 100%;
-                            min-width: 260px;
-                            max-width: none;
-                            overflow-wrap: break-word;
-                        }
-                        /* Fecha: un poco más de aire. */
-                        .incomes-legacy th.col-fecha, .incomes-legacy td.col-fecha { min-width: 92px; }
-                        /* tfoot legacy: texto negro sobre fondo claro */
-                        .incomes-legacy tfoot.incomes-foot td {
-                            color: #000;
-                            background-color: #F2F2EC;
-                            position: -webkit-sticky;
-                            position: sticky;
-                            bottom: 0;
-                            z-index: 3;
-                        }
-                        /* 11/12: cómo se fija el pie según el ancho y el alto: adaptable/_caja.scss */
-                                            </style>
+                    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_caja.scss --}}
 
                 </div>
             </div>

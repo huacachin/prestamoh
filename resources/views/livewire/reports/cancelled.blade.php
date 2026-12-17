@@ -257,11 +257,5 @@
      inset por celda (var(--bs-table-accent-bg)) que se dibuja ENCIMA del
      background, así que además se anula esa variable: ni la franja ni el hover
      tiñen las filas con color propio. La zebra corre solo por las filas limpias. --}}
-<style>
-    #tabla-cancelados tbody tr:is([style*="background-color"], [class*="fondo-"]) > * {
-        background-color: inherit !important;
-        color: inherit !important;
-        --bs-table-accent-bg: transparent;
-    }
-</style>
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}
 </div>

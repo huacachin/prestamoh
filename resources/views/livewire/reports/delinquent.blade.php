@@ -124,14 +124,7 @@
                     @endif
                     <div id="tabla-morosidad" class="table-responsive alto-max-70vh overflow-auto">
                         {{-- Montos en azul del legacy (#0000FF, el <font color=blue>), no el celeste del tema. 25/09 --}}
-                        <style>
-                            /* Vencida en amarillo sobre las CELDAS (.fila-vencida): la cebra de Bootstrap
-                               pinta los <td>, así que el fondo en el <tr> quedaba tapado en las filas impares. 25/09 */
-                            .morosos-detalle > tbody > tr.fila-vencida > td {
-                                background-color: #ffff00 !important;
-                                --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
-                            }
-                        </style>
+                        {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}
                         {{-- 11/12 (responsive): el N° queda fijo al desplazar (tabla-fija-1); no lo hacen la 2.ª fila de la
                              cabecera ni los totales con colspan. --}}
                         <table class="table table-bordered table-striped table-hover table-nowrap morosos-detalle tabla-fija-1">

@@ -129,14 +129,7 @@
                     @endif
 
                     {{-- Tabla --}}
-                    <style>
-                        /* Fila con las fotos abiertas (mismo verde que ingresos/egresos); sin la cebra
-                           ni el hover de Bootstrap encima (box-shadow interior) para que el color sea exacto. */
-                        #tabla-pagos-rep tbody tr.fila-sel > td {
-                            background-color: #CCFF66 !important;
-                            --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; --bs-table-bg-state: transparent; box-shadow: none;
-                        }
-                    </style>
+                    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}
                     {{-- 11/12 (responsive): tabla-fija-1 deja el Nº a la vista al desplazar; el nombre (A) y el
                          motivo envuelven entre palabras (celda-texto) para que en escritorio la tabla siga cabiendo.
                          Las filas de totales se desplazan con la tabla (su primera celda abarca seis columnas).
@@ -344,20 +337,5 @@
             </template>
         </div>
     </template>
-    <style>
-        /* Ventanitas de recibos: fijas, varias a la vez, arrastrables desde la cabecera.
-           transition: none → el tema anima toda .card y la ventana iba detrás del mouse. */
-        .recibo-ventana { position: fixed; width: 430px; max-width: 95vw; margin: 0; transition: none !important; }
-        .recibo-ventana-cabecera { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
-        .recibo-ventana-cabecera:active { cursor: grabbing; }
-        /* Fila con recibos abiertos: amarillo Huacachin (el mismo de las cuotas vencidas en Morosos).
-           Bootstrap pinta la cebra y el hover con un box-shadow interior sobre la celda, que tiñe el
-           amarillo; se apaga igual que en Morosos (.fila-vencida). */
-        #tabla-pagos-rep tbody tr.fila-recibo > td {
-            background-color: #ffff00 !important;
-            --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; --bs-table-bg-state: transparent; box-shadow: none;
-        }
-        @media print { .recibos-ventanas { display: none !important; } }
-    </style>
 <span id="final"></span>
 </div>

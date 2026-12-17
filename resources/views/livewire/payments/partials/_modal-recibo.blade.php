@@ -38,14 +38,7 @@
         </div>
     </template>
 </div>
-<style>
-    /* Ventanitas de recibos: fijas, varias a la vez, arrastrables desde la cabecera.
-       transition: none → el tema anima toda .card y la ventana iba detrás del mouse. */
-    .recibo-ventana { position: fixed; width: 430px; max-width: 95vw; margin: 0; transition: none !important; }
-    .recibo-ventana-cabecera { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
-    .recibo-ventana-cabecera:active { cursor: grabbing; }
-    @media print { .recibos-ventanas { display: none !important; } }
-</style>
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_comunes.scss --}}
 <script>
     function abrirRecibo(url, titulo) {
         window.dispatchEvent(new CustomEvent('abrir-recibo', { detail: { url: url, titulo: titulo || 'Recibo' } }));

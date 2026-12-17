@@ -1,0 +1,171 @@
+// =============================================================================
+// CAJA (INGRESOS, EGRESOS, APERTURA) — estilos propios de sus pantallas
+// =============================================================================
+// Antes iban en un <style> dentro de cada vista (se volvían a enviar al navegador en cada
+// consulta y no había un solo lugar donde buscarlos). Cada tramo dice de qué vista salió.
+// Las reglas se copiaron tal cual: mismo selector, mismo peso, mismo orden.
+
+
+// ─── resources/views/livewire/cash/create-expense.blade.php ────────────────────────────────
+// Sus reglas eran copia de otras vistas: quedaron en app/vistas/_comunes.scss.
+
+
+// ─── resources/views/livewire/cash/create-income.blade.php ─────────────────────────────────
+// Sus reglas eran copia de otras vistas: quedaron en app/vistas/_comunes.scss.
+
+
+// ─── resources/views/livewire/cash/expenses.blade.php ──────────────────────────────────────
+/* Colores legacy (gastos.php): cabecera azul/gris, filas blanco/#F2F2EC */
+.expenses-legacy thead th { color: #fff; }
+/* Fila con las fotos abiertas (02/10): se queda con el color de hover
+   (!important gana al background inline que restaura el mouseout). */
+.expenses-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }
+/* Homologado al legacy (gastos.php + ideasweb.css .texto/.tableM): fuente
+   Tahoma compacta — filas 12px, cabecera 10px mayúsculas. Con los anchos en %
+   esto reproduce el ancho de texto del sistema viejo y evita el salto a 2
+   líneas que provoca la fuente (más ancha) del tema. A y Motivo van sin ancho
+   (absorben el sobrante), igual que el legacy. */
+.expenses-legacy { font-family: Tahoma, Verdana, Geneva, sans-serif; }
+/* Cada columna se dimensiona a su contenido (tbody) en una sola línea; si la
+   tabla excede el ancho, el contenedor .table-responsive da scroll horizontal
+   (igual que el .table-scroll del legacy). Sin anchos en % que aprieten. */
+/* El !important es obligado: _custom.scss define un global
+   `th, td { white-space: normal !important }` que gana a cualquier
+   selector por especifico que sea. Sin esto las columnas parten
+   a dos lineas aunque se les fije nowrap. */
+.expenses-legacy th, .expenses-legacy td {
+    padding: 3px 6px; vertical-align: middle;
+    white-space: nowrap !important;
+}
+/* Motivo/Detalle: la unica columna que envuelve, y la que absorbe
+   todo el ancho sobrante de la tabla. El width:100% sobre una sola
+   columna es el modo de lograrlo: las demas van en nowrap y no
+   pueden encogerse por debajo de su texto. El min-width es el suelo
+   cuando la tabla se estrecha; sin max-width, para poder crecer. */
+.expenses-legacy th.col-wrap, .expenses-legacy td.col-wrap {
+    white-space: normal !important;
+    width: 100%;
+    min-width: 260px;
+    max-width: none;
+    overflow-wrap: break-word;
+}
+/* Fecha: un poco más de aire. */
+.expenses-legacy th.col-fecha, .expenses-legacy td.col-fecha { min-width: 92px; }
+/* tfoot legacy: texto negro sobre fondo claro (no azul). 11/12: cómo se fija el pie
+   según el ancho y el alto: adaptable/_caja.scss */
+.expenses-legacy tfoot.expenses-foot td {
+    color: #000;
+    background-color: #F2F2EC;
+    position: -webkit-sticky;
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+}
+
+
+// ─── resources/views/livewire/cash/incomes.blade.php ───────────────────────────────────────
+/* Colores legacy (ingresos.php): cabecera azul/gris, filas blanco/#F2F2EC */
+.incomes-legacy thead th { color: #fff; }
+/* Fila con las fotos abiertas (02/10): se queda con el color de hover
+   (!important gana al background inline que restaura el mouseout). */
+.incomes-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }
+/* Homologado al legacy (ingresos.php + ideasweb.css .texto/.tableM): fuente
+   Tahoma compacta — filas 12px, cabecera 10px mayúsculas. Con los anchos en %
+   reproduce el ancho de texto del sistema viejo y evita el salto a 2 líneas
+   que provoca la fuente (más ancha) del tema. A y Motivo van sin ancho
+   (absorben el sobrante), igual que el legacy. */
+.incomes-legacy { font-family: Tahoma, Verdana, Geneva, sans-serif; }
+/* La tabla ocupa el 100% (lo que ya hace table-autofit), pero el
+   sobrante NO se reparte entre todas: se lo lleva entero Motivo.
+   Lo consigue el width:100% de .col-wrap mas abajo; el resto de
+   columnas, al ir en nowrap, se quedan en el ancho de su texto. */
+/* Cada columna se dimensiona a su contenido (tbody) en una sola línea; si la
+   tabla excede el ancho, el contenedor .table-responsive da scroll horizontal
+   (igual que el .table-scroll del legacy). Sin anchos en % que aprieten. */
+/* El !important es obligado: _custom.scss define un global
+   `th, td { white-space: normal !important }` que gana a cualquier
+   selector por especifico que sea. Sin esto las columnas parten
+   a dos lineas aunque se les fije nowrap. */
+.incomes-legacy th, .incomes-legacy td {
+    padding: 3px 6px; vertical-align: top;
+    white-space: nowrap !important;
+}
+/* Motivo/Detalle: ancho FIJO — el texto largo envuelve hacia abajo
+   en vez de ensanchar la tabla (width+min+max iguales para que el
+   layout auto no lo estire; break-word por si hay tokens largos). */
+.incomes-legacy th.col-wrap, .incomes-legacy td.col-wrap {
+    white-space: normal !important;
+    /* width:100% sobre una sola columna es el modo de que absorba
+       todo el espacio libre: las demas ya no pueden encogerse mas
+       porque van en nowrap. El min-width es el suelo cuando la
+       tabla se estrecha; sin max-width, para poder crecer. */
+    width: 100%;
+    min-width: 260px;
+    max-width: none;
+    overflow-wrap: break-word;
+}
+/* Fecha: un poco más de aire. */
+.incomes-legacy th.col-fecha, .incomes-legacy td.col-fecha { min-width: 92px; }
+/* tfoot legacy: texto negro sobre fondo claro */
+.incomes-legacy tfoot.incomes-foot td {
+    color: #000;
+    background-color: #F2F2EC;
+    position: -webkit-sticky;
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+}
+/* 11/12: cómo se fija el pie según el ancho y el alto: adaptable/_caja.scss */
+
+
+// ─── resources/views/livewire/cash/partials/_lightbox.blade.php ────────────────────────────
+/* Celular (y antes de decidir): visor a pantalla completa con fondo oscuro. */
+.huac-lb { position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.88);
+    display: flex; align-items: center; justify-content: center; padding: 12px; }
+.huac-lb__ventana { position: relative; display: flex; flex-direction: column; max-width: 100%; max-height: 100%;
+    background: #111; border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,.6);
+    overflow: hidden; outline: none; }
+.huac-lb:not(.huac-lb--flotante) .huac-lb__ventana { width: 100%; height: 100%; }
+.huac-lb__cabecera { display: flex; align-items: center; gap: 6px; padding: 5px 8px; min-height: 40px;
+    background: #1f2937; color: rgba(255,255,255,.85); font-size: 13px;
+    user-select: none; -webkit-user-select: none; touch-action: none; }
+.huac-lb__titulo { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.huac-lb__counter { font-family: ui-monospace, monospace; white-space: nowrap;
+    background: rgba(255,255,255,.1); padding: 2px 10px; border-radius: 999px; }
+.huac-lb__btn { flex: 0 0 auto; background: rgba(255,255,255,.08); color: #fff;
+    border: 1px solid rgba(255,255,255,.18); width: 30px; height: 30px;
+    border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; text-decoration: none; transition: background .15s ease; }
+.huac-lb__btn:hover { background: rgba(255,255,255,.22); color: #fff; }
+.huac-lb__zoom { width: auto; min-width: 56px; padding: 0 8px; font-size: 12px; font-family: ui-monospace, monospace; }
+/* Celular (11/12, responsive): con varias fotos los botones no cabían en una línea y Cerrar
+   quedaba fuera de la ventana. El nombre y Cerrar van en la primera línea; el contador, el zoom
+   y las flechas, debajo (y bajan a otra línea si aún no caben). En escritorio no cambia nada. */
+@media (max-width: 767.98px) {
+    .huac-lb__cabecera { flex-wrap: wrap; justify-content: center; column-gap: 4px; row-gap: 6px; }
+    .huac-lb__titulo { order: -2; flex-basis: calc(100% - 34px); }
+    .huac-lb__close { order: -1; }
+    .huac-lb__counter { padding: 2px 8px; }
+}
+.huac-lb__cuerpo { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; background: #111;
+    touch-action: none; }
+.huac-lb__cuerpo--mover { cursor: grab; }
+.huac-lb__cuerpo--mover:active { cursor: grabbing; }
+.huac-lb__img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; width: auto; height: auto;
+    transform-origin: 0 0; display: block; user-select: none; -webkit-user-select: none; will-change: transform; }
+.huac-lb__grip { position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; pointer-events: none;
+    background: linear-gradient(135deg, transparent 0 50%, rgba(255,255,255,.55) 50% 58%, transparent 58% 70%,
+        rgba(255,255,255,.55) 70% 78%, transparent 78% 90%, rgba(255,255,255,.55) 90% 98%, transparent 98%); }
+/* Escritorio: ventana flotante, sin fondo; la página sigue viva debajo. */
+.huac-lb--flotante { background: transparent; pointer-events: none; padding: 0; display: block; }
+.huac-lb--flotante .huac-lb__ventana { position: fixed; pointer-events: auto;
+    max-width: none; max-height: none; min-width: 260px; min-height: 180px;
+    resize: both; border: 1px solid rgba(255,255,255,.15); transition: none !important; }
+.huac-lb--flotante .huac-lb__cabecera { cursor: grab; }
+.huac-lb--flotante .huac-lb__cabecera:active { cursor: grabbing; }
+
+
+// ─── resources/views/livewire/cash/partials/zona-imagenes.blade.php ────────────────────────
+// Sus reglas eran copia de otras vistas: quedaron en app/vistas/_comunes.scss.
+
+

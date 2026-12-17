@@ -241,54 +241,7 @@
                              pantallas. --}}
                     </div>{{-- /position-relative --}}
 
-                    <style>
-                        /* Colores legacy (gastos.php): cabecera azul/gris, filas blanco/#F2F2EC */
-                        .expenses-legacy thead th { color: #fff; }
-                        /* Fila con las fotos abiertas (02/10): se queda con el color de hover
-                           (!important gana al background inline que restaura el mouseout). */
-                        .expenses-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }
-                        /* Homologado al legacy (gastos.php + ideasweb.css .texto/.tableM): fuente
-                           Tahoma compacta — filas 12px, cabecera 10px mayúsculas. Con los anchos en %
-                           esto reproduce el ancho de texto del sistema viejo y evita el salto a 2
-                           líneas que provoca la fuente (más ancha) del tema. A y Motivo van sin ancho
-                           (absorben el sobrante), igual que el legacy. */
-                        .expenses-legacy { font-family: Tahoma, Verdana, Geneva, sans-serif; }
-                        /* Cada columna se dimensiona a su contenido (tbody) en una sola línea; si la
-                           tabla excede el ancho, el contenedor .table-responsive da scroll horizontal
-                           (igual que el .table-scroll del legacy). Sin anchos en % que aprieten. */
-                        /* El !important es obligado: _custom.scss define un global
-                           `th, td { white-space: normal !important }` que gana a cualquier
-                           selector por especifico que sea. Sin esto las columnas parten
-                           a dos lineas aunque se les fije nowrap. */
-                        .expenses-legacy th, .expenses-legacy td {
-                            padding: 3px 6px; vertical-align: middle;
-                            white-space: nowrap !important;
-                        }
-                        /* Motivo/Detalle: la unica columna que envuelve, y la que absorbe
-                           todo el ancho sobrante de la tabla. El width:100% sobre una sola
-                           columna es el modo de lograrlo: las demas van en nowrap y no
-                           pueden encogerse por debajo de su texto. El min-width es el suelo
-                           cuando la tabla se estrecha; sin max-width, para poder crecer. */
-                        .expenses-legacy th.col-wrap, .expenses-legacy td.col-wrap {
-                            white-space: normal !important;
-                            width: 100%;
-                            min-width: 260px;
-                            max-width: none;
-                            overflow-wrap: break-word;
-                        }
-                        /* Fecha: un poco más de aire. */
-                        .expenses-legacy th.col-fecha, .expenses-legacy td.col-fecha { min-width: 92px; }
-                        /* tfoot legacy: texto negro sobre fondo claro (no azul). 11/12: cómo se fija el pie
-                           según el ancho y el alto: adaptable/_caja.scss */
-                        .expenses-legacy tfoot.expenses-foot td {
-                            color: #000;
-                            background-color: #F2F2EC;
-                            position: -webkit-sticky;
-                            position: sticky;
-                            bottom: 0;
-                            z-index: 3;
-                        }
-                                            </style>
+                    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_caja.scss --}}
 
                 </div>
             </div>

@@ -282,18 +282,6 @@
         </div>
     </div>
 
-    <style>
-        .huac-drop {
-            border: 2px dashed #cfd5e0; border-radius: 10px;
-            padding: 12px 16px; background: #fafbfc;
-            cursor: pointer; transition: all .15s ease;
-        }
-        .huac-drop:hover { border-color: #6c7a91; background: #f4f6f9; }
-        .huac-drop--active {
-            border-color: #009BDC !important;
-            background: #e8f5fc !important;
-            transform: scale(1.005);
-        }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_comunes.scss --}}
 
 </div>

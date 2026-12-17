@@ -162,38 +162,7 @@
                 @endif
             </form>
 
-            <style>
-                .huac-drop {
-                    border: 2px dashed #cfd5e0;
-                    border-radius: 10px;
-                    padding: 12px 16px;
-                    background: #fafbfc;
-                    cursor: pointer;
-                    transition: all .15s ease;
-                }
-                .huac-drop:hover {
-                    border-color: #6c7a91;
-                    background: #f4f6f9;
-                }
-                .huac-drop--active {
-                    border-color: #009BDC !important;
-                    background: #e8f5fc !important;
-                    transform: scale(1.005);
-                }
-                .huac-drop__icon {
-                    font-size: 26px;
-                    color: #9aa0aa;
-                    display: inline-block;
-                }
-                .huac-drop__preview {
-                    max-height: 100px;
-                    border-radius: 8px;
-                    border: 1px solid #ddd;
-                    background: #fff;
-                }
-                .spin { animation: huacSpin 1s linear infinite; }
-                @keyframes huacSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-            </style>
+            {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
 
             <hr class="my-2 borde-arena">
 

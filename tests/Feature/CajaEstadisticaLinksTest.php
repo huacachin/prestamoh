@@ -76,8 +76,8 @@ class CajaEstadisticaLinksTest extends TestCase
             ->html();
 
         $this->assertSame(4, substr_count($html, 'class="fila-domingo"'), 'un domingo por fila de domingo');
-        $this->assertStringContainsString('.caja-estadistica-dias > tbody > tr.fila-domingo > td {', $html);
-        $this->assertStringContainsString('--bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;', $html);
+        $this->assertStringContainsString('.caja-estadistica-dias > tbody > tr.fila-domingo > td {', $this->estilosDeLasVistas('reportes'));
+        $this->assertStringContainsString('--bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;', $this->estilosDeLasVistas('reportes'));
         $this->assertStringContainsString('table-striped table-hover table-nowrap caja-estadistica-dias', $html);
     }
 

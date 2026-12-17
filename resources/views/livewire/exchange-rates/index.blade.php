@@ -269,74 +269,7 @@
         </div>
     </div>
 
-    <style>
-        [x-cloak] { display: none !important; }
-
-        .ios-calc {
-            background: #000;
-            border-radius: 1.75rem;
-            padding: 1.25rem 1rem 1rem;
-            width: 100%;
-            max-width: 340px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-        }
-        .ios-calc-expr {
-            width: 100%;
-            background: transparent;
-            border: 0;
-            outline: none;
-            resize: none;
-            overflow: hidden;
-            color: #8e8e93;
-            text-align: right;
-            font-size: 1.05rem;
-            line-height: 1.3;
-            font-variant-numeric: tabular-nums;
-        }
-        .ios-calc-expr::placeholder { color: #48484a; }
-        .ios-calc-display {
-            color: #fff;
-            text-align: right;
-            font-size: 2.6rem;
-            font-weight: 300;
-            line-height: 1.15;
-            min-height: 3rem;
-            padding: 0 .25rem .75rem;
-            word-break: break-all;
-            font-variant-numeric: tabular-nums;
-        }
-        .ios-calc-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: .65rem;
-        }
-        .ios-btn {
-            border: 0;
-            border-radius: 50%;
-            aspect-ratio: 1 / 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.45rem;
-            font-weight: 400;
-            background: #333333;
-            color: #fff;
-            transition: background-color .12s;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .ios-btn:active { background: #737373; }
-        .ios-btn.fn { background: #a5a5a5; color: #000; font-size: 1.25rem; }
-        .ios-btn.fn:active { background: #d9d9d9; }
-        .ios-btn.op { background: #ff9f0a; color: #fff; font-size: 1.6rem; font-weight: 500; }
-        .ios-btn.op:active { background: #fcc78d; }
-        .ios-btn.zero {
-            aspect-ratio: auto;
-            grid-column: span 2;
-            border-radius: 999px;
-            justify-content: flex-start;
-            padding-left: 1.7rem;
-        }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_administracion.scss --}}
 
     <span id="final"></span>
 </div>

@@ -1,0 +1,330 @@
+// =============================================================================
+// MARCO DE LA PÁGINA Y PIEZAS QUE APARECEN EN TODAS LAS PANTALLAS — estilos propios de sus pantallas
+// =============================================================================
+// Antes iban en un <style> dentro de cada vista (se volvían a enviar al navegador en cada
+// consulta y no había un solo lugar donde buscarlos). Cada tramo dice de qué vista salió.
+// Las reglas se copiaron tal cual: mismo selector, mismo peso, mismo orden.
+
+
+// ─── Reglas que estaban copiadas igual en varias vistas (una sola copia aquí) ───────────────
+// Zona punteada para soltar imágenes: egreso nuevo, ingreso nuevo, la zona común de caja y los adjuntos del cliente.
+.huac-drop { border: 2px dashed #cfd5e0; border-radius: 10px; padding: 12px 16px; background: #fafbfc; cursor: pointer; transition: all .15s ease; }
+.huac-drop:hover { border-color: #6c7a91; background: #f4f6f9; }
+.huac-drop--active { border-color: #009BDC !important; background: #e8f5fc !important; transform: scale(1.005); }
+
+// Ventanitas de recibo (cobro, ficha, cronograma y reporte de pagos): fijas, varias a la vez, se arrastran por la
+// cabecera y no se imprimen. transition: none → el tema anima toda .card y la ventana iba detrás del mouse.
+.recibo-ventana { position: fixed; width: 430px; max-width: 95vw; margin: 0; transition: none !important; }
+.recibo-ventana-cabecera { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.recibo-ventana-cabecera:active { cursor: grabbing; }
+@media print { .recibos-ventanas { display: none !important; } }
+
+// [x-cloak] no se repite aquí: lo define la hoja del layout (resources/views/layout/css.blade.php) en todas las páginas.
+
+
+// ─── resources/views/layout/header.blade.php ───────────────────────────────────────────────
+.cmdk-trigger {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.9);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .15s ease;
+    min-width: 180px;
+}
+.cmdk-trigger:hover { background: rgba(255,255,255,0.2); }
+.cmdk-trigger i { font-size: 14px; opacity: .8; }
+.cmdk-trigger span { flex: 1; text-align: left; opacity: .85; }
+.cmdk-trigger kbd {
+    background: rgba(0,0,0,0.2);
+    color: #fff;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-family: 'Poppins', sans-serif;
+    border: 0;
+}
+@media (max-width: 767.98px) {
+    .cmdk-trigger { min-width: 0; padding: 6px 9px; }
+    .cmdk-trigger i { font-size: 18px; opacity: 1; }
+    .cmdk-trigger span, .cmdk-trigger kbd { display: none; }
+}
+
+
+// ─── resources/views/layout/master.blade.php ───────────────────────────────────────────────
+nav.dark-sidebar .main-nav a { font-size: 13px; }
+nav.dark-sidebar .main-nav a i { font-size: 17px; }
+nav.dark-sidebar .menu-title span { font-size: 11px; letter-spacing: .3px; }
+
+
+// ─── resources/views/layout/script.blade.php ───────────────────────────────────────────────
+/* El placeholder de select2 cuando representa una opcion REAL
+   ("Todo el mes", "— Seleccione —") se lee como texto normal, no como
+   hint apagado. */
+.select2-selection__placeholder { color: #495057 !important; }
+.table-responsive.can-drag thead { cursor: grab; }
+.table-responsive.is-dragging thead { cursor: grabbing; }
+/* Scrollbar siempre agarrable: el scroll horizontal no depende solo
+   del arrastre desde la cabecera. */
+.table-responsive::-webkit-scrollbar { height: 10px; width: 10px; }
+.table-responsive::-webkit-scrollbar-track { background: #f1f1f4; }
+.table-responsive::-webkit-scrollbar-thumb { background: #b5b5c3; border-radius: 5px; }
+.table-responsive::-webkit-scrollbar-thumb:hover { background: #8f8fa3; }
+@supports not selector(::-webkit-scrollbar) {
+    .table-responsive { scrollbar-width: auto; scrollbar-color: #b5b5c3 #f1f1f4; }
+}
+
+
+// ─── resources/views/layout/script.blade.php ───────────────────────────────────────────────
+.ui-datepicker { z-index: 9999 !important; }
+
+
+// ─── resources/views/layout/script.blade.php ───────────────────────────────────────────────
+.correo-panel { position: absolute; z-index: 1056; background: #fff; border: 1px solid #e2e2ea;
+                border-radius: 8px; box-shadow: 0 8px 22px rgba(28, 36, 94, .14); padding: 4px; }
+.correo-opcion { display: block; width: 100%; border: 0; background: transparent; text-align: left;
+                 padding: 5px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer;
+                 white-space: nowrap; color: #333; }
+.correo-opcion b { color: #198754; font-weight: 600; }
+.correo-opcion:hover, .correo-opcion.activa { background: #eaf5ee; }
+
+
+// ─── resources/views/livewire/chat/panel.blade.php ─────────────────────────────────────────
+.chat-consulta .chat-boton {
+    position: fixed; bottom: 48px; right: 90px; width: 50px; height: 50px; border-radius: 50%; border: 0;
+    background: #009BDC; color: #fff; font-size: 26px; display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 .3rem 1.2rem rgba(0, 0, 0, .28); z-index: 1003;
+}
+.chat-consulta .chat-boton:hover { background: #0b87bd; }
+.chat-consulta .chat-boton--abierto { background: #2d2f39; }
+.chat-consulta .chat-panel {
+    position: fixed; bottom: 110px; right: 24px; width: 440px; max-width: calc(100vw - 32px);
+    height: min(72vh, 660px); max-height: calc(100vh - 110px - 96px); z-index: 1000; display: flex; flex-direction: column; margin: 0;
+    border: 0; border-radius: 15px; overflow: hidden; box-shadow: 0 14px 48px rgba(0, 0, 0, .3);
+    transition: none !important; font-family: 'Poppins', sans-serif; background: #fff;
+}
+.chat-consulta .chat-cabecera { background: #009BDC; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.chat-consulta .chat-titulo b { font-size: 14px; }
+.chat-consulta .chat-sub { font-size: 10px; opacity: .9; }
+.chat-consulta .chat-acciones { display: flex; gap: 4px; }
+.chat-consulta .chat-acciones button { background: rgba(255, 255, 255, .15); border: 0; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 15px; }
+.chat-consulta .chat-acciones button:hover { background: rgba(255, 255, 255, .3); }
+.chat-consulta .chat-acciones button:disabled { opacity: .5; cursor: default; }
+.chat-consulta .chat-historial { background: #eef6fc; border-bottom: 1px solid #d8e6f0; max-height: 180px; overflow-y: auto; }
+.chat-consulta .chat-historial.chat-bloqueado { pointer-events: none; opacity: .6; }
+.chat-consulta .chat-historial-item { display: flex; flex-direction: column; padding: 6px 14px; text-decoration: none; color: #0b1b3d; border-bottom: 1px solid #e1ecf4; }
+.chat-consulta .chat-historial-item:hover, .chat-consulta .chat-historial-item.activa { background: #dcecf8; }
+.chat-consulta .chat-historial-titulo { font-size: 12px; font-weight: 500; }
+.chat-consulta .chat-historial-meta, .chat-consulta .chat-historial-vacio { font-size: 10px; color: #6b7280; }
+.chat-consulta .chat-historial-vacio { padding: 8px 14px; }
+.chat-consulta .chat-cuerpo { flex: 1; overflow-y: auto; padding: 12px; background: #f5f6fa; display: flex; flex-direction: column; gap: 8px; }
+.chat-consulta .chat-vacio { color: #4b5563; font-size: 12px; padding: 6px 2px; }
+.chat-consulta .chat-sugerencias { display: flex; flex-direction: column; gap: 6px; }
+.chat-consulta .chat-sugerencias button { text-align: left; background: #fff; border: 1px dashed rgba(35, 25, 40, .25); border-radius: 10px; padding: 7px 10px; font-size: 12px !important; color: #0b1b3d; cursor: pointer; }
+.chat-consulta .chat-sugerencias button:hover { background: #eef6fc; border-style: solid; }
+.chat-consulta .chat-sugerencias button:disabled { opacity: .5; cursor: default; }
+.chat-consulta .chat-msg { max-width: 92%; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.chat-consulta .chat-msg--usuario { align-self: flex-end; background: #009BDC; color: #fff; border-bottom-right-radius: 3px; }
+.chat-consulta .chat-msg--asistente { align-self: flex-start; background: #fff; color: #15264b; border: 1px solid #e5e7eb; border-bottom-left-radius: 3px; white-space: normal; }
+.chat-consulta .chat-msg--error { border-color: #f5c2c0; background: #fff5f5; }
+.chat-consulta .chat-md p { margin: 0 0 6px; }
+.chat-consulta .chat-md p:last-child { margin-bottom: 0; }
+.chat-consulta .chat-md ul, .chat-consulta .chat-md ol { padding-left: 18px; margin: 4px 0 6px; }
+.chat-consulta .chat-md table { font-size: 11px; border-collapse: collapse; margin: 4px 0 6px; }
+.chat-consulta .chat-md th, .chat-consulta .chat-md td { border: 1px solid #e5e7eb; padding: 2px 6px !important; font-size: 11px !important; text-align: left !important; }
+.chat-consulta .chat-md a { color: #0b87bd; text-decoration: underline; }
+.chat-consulta .chat-md code { background: #f1f5f9; padding: 0 3px; border-radius: 3px; }
+.chat-consulta .chat-meta { margin-top: 5px; font-size: 10px; color: #6b7280; }
+.chat-consulta .chat-pensando { color: #6b7280; }
+.chat-consulta .chat-giro { display: inline-block; animation: chatGiro 1s linear infinite; }
+@keyframes chatGiro { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.chat-consulta .chat-pie { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e5e7eb; background: #fff; }
+.chat-consulta .chat-pie textarea { flex: 1; resize: none; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px 10px; font-size: 13px !important; font-family: 'Poppins', sans-serif; line-height: 1.4; }
+.chat-consulta .chat-pie textarea:focus { outline: none; border-color: #009BDC; box-shadow: 0 0 0 3px rgba(0, 155, 220, .15); }
+.chat-consulta .chat-pie textarea:disabled { background: #f3f4f6; }
+.chat-consulta .chat-enviar { width: 42px; border: 0; border-radius: 10px; background: #009BDC; color: #fff; font-size: 18px; cursor: pointer; }
+.chat-consulta .chat-enviar:disabled { background: #9ca3af; cursor: default; }
+@media (max-width: 767.98px) {
+    .chat-consulta .chat-panel { right: 8px; bottom: 104px; height: min(70vh, 560px); }
+    .chat-consulta .chat-boton { right: 84px; }
+}
+@media print { .chat-consulta { display: none !important; } }
+
+
+// ─── resources/views/livewire/command-palette.blade.php ────────────────────────────────────
+
+.cmdk-backdrop {
+    position: fixed; inset: 0; z-index: 1090;
+    background: rgba(11, 27, 61, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 14vh;
+}
+.cmdk-modal {
+    background: #fff;
+    width: 100%; max-width: 640px;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px -10px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.05);
+    display: flex; flex-direction: column;
+    max-height: 70vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cmdk-search {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #ecedf2;
+}
+.cmdk-search__icon { font-size: 18px; color: #6b7280; }
+.cmdk-search input {
+    flex: 1; border: 0; outline: 0; font-size: 14px;
+    background: transparent; color: #0b1b3d;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cmdk-modal kbd, .cmdk-modal .cmdk-kbd {
+    background: #f1f3f9 !important; color: #4b5563 !important;
+    border: 1px solid #d8dce6 !important;
+    border-bottom-width: 2px !important;
+    border-radius: 4px !important;
+    padding: 2px 7px !important;
+    font-size: 11px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    display: inline-flex !important;
+    align-items: center;
+    min-width: 22px;
+    justify-content: center;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04);
+}
+.cmdk-modal kbd i, .cmdk-modal .cmdk-kbd i {
+    font-size: 12px; line-height: 1;
+}
+.cmdk-kbd--small { font-size: 9px !important; padding: 1px 5px !important; min-width: 18px; }
+
+.cmdk-loading {
+    padding: 24px; text-align: center; color: #6b7280; font-size: 13px;
+}
+.cmdk-loading .spin { display: inline-block; animation: cmdkSpin 1s linear infinite; }
+@keyframes cmdkSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.cmdk-results {
+    overflow-y: auto; flex: 1; padding: 6px 0;
+}
+.cmdk-empty {
+    padding: 36px 16px; text-align: center; color: #6b7280; font-size: 13px;
+}
+.cmdk-empty i { font-size: 32px; opacity: .35; display: block; margin-bottom: 6px; }
+.cmdk-empty p { margin: 0; }
+
+.cmdk-group {
+    padding: 8px 16px 4px;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #6b7280; font-weight: 600;
+}
+
+.cmdk-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 16px;
+    text-decoration: none; color: #0b1b3d;
+    cursor: pointer; transition: background .1s ease;
+}
+.cmdk-item:hover, .cmdk-item--active {
+    background: #eef6fc;
+    color: #0b1b3d;
+}
+.cmdk-item__icon { font-size: 16px; color: #6b7280; flex-shrink: 0; width: 20px; text-align: center; }
+.cmdk-item--active .cmdk-item__icon { color: #009BDC; }
+.cmdk-item__main { flex: 1; min-width: 0; }
+.cmdk-item__title {
+    font-size: 13px; font-weight: 500;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cmdk-item__sub {
+    font-size: 11px; color: #6b7280; margin-top: 1px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.cmdk-footer {
+    display: flex; gap: 16px; align-items: center;
+    padding: 10px 16px;
+    border-top: 1px solid #ecedf2;
+    background: #fafbfd;
+    font-size: 11px; color: #4b5563; font-weight: 500;
+}
+.cmdk-footer span {
+    display: inline-flex; align-items: center; gap: 4px;
+}
+
+/* Help modal */
+.cmdk-modal--help { max-width: 720px; max-height: 80vh; }
+.cmdk-help-grid {
+    padding: 16px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px;
+}
+.cmdk-help-section h6 {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #6b7280; font-weight: 600; margin: 0 0 8px;
+}
+.cmdk-help-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 0; font-size: 12px;
+}
+.cmdk-help-row kbd {
+    background: #f1f3f9; border: 1px solid #d8dce6; border-bottom-width: 2px;
+    border-radius: 3px; padding: 1px 6px; font-size: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+.cmdk-help-row span { color: #0b1b3d; margin-left: 4px; }
+
+@media (max-width: 600px) {
+    .cmdk-help-grid { grid-template-columns: 1fr; }
+    /* 11/12/2026 (responsive): las ayudas de teclado envuelven; a 360 px «atajos» quedaba cortado. */
+    .cmdk-footer { flex-wrap: wrap; gap: 6px 12px; }
+}
+
+
+// ─── resources/views/livewire/layout/compromisos-bell.blade.php ────────────────────────────
+/* Fondo blanco: el tema tiñe el card del dropdown con su celeste y el
+   contenido se pierde — se fuerza contraste blanco (solo esta campana). */
+.header-notification .app-dropdown .card,
+.header-notification .app-dropdown .card .card-body { background: #fff !important; }
+/* El card del header es cuadrado (radius 0 en el tema) pero el
+   card-header conserva el radio interno de Bootstrap: sus esquinas
+   redondeadas dejaban ver el blanco del card. Se iguala a cuadrado. */
+.header-notification .app-dropdown .card { overflow: hidden; }
+.header-notification .app-dropdown .card .card-header { border-radius: 0 !important; }
+.header-notification .app-dropdown .card .card-footer { background: #f7f8fa !important; }
+.header-notification .app-dropdown .card .card-footer a { color: #445; }
+.header-notification .app-dropdown .card .card-footer a:hover { color: #0d6efd; }
+
+/* Borde lateral de urgencia, alineado al look del sistema */
+.comp-row { border-left: 3px solid transparent; transition: background .12s ease; }
+.comp-row:hover { background: #f5f7fa; }
+.comp-row--rojo { border-left-color: #dc3545; }
+.comp-row--naranja { border-left-color: #fd7e14; }
+
+
+// ─── resources/views/livewire/layout/legal-bell.blade.php ──────────────────────────────────
+/* Fondo blanco: el tema tiñe el card del dropdown con su celeste y el
+   contenido se pierde — se fuerza contraste blanco (solo esta campana). */
+.legal-bell .app-dropdown .card,
+.legal-bell .app-dropdown .card .card-body { background: #fff !important; }
+/* Card cuadrado como el resto del header (ver compromisos-bell) */
+.legal-bell .app-dropdown .card { overflow: hidden; }
+.legal-bell .app-dropdown .card .card-header { border-radius: 0 !important; }
+.legal-bell .app-dropdown .card .card-footer { background: #f7f8fa !important; }
+.legal-bell .app-dropdown .card .card-footer a { color: #445; }
+.legal-bell .app-dropdown .card .card-footer a:hover { color: #0d6efd; }
+
+/* Borde lateral de urgencia, mismo look que la campana de compromisos */
+.legal-row { border-left: 3px solid transparent; transition: background .12s ease; }
+.legal-row:hover { background: #f5f7fa; }
+.legal-row--rojo { border-left-color: #dc3545; }
+.legal-row--naranja { border-left-color: #fd7e14; }

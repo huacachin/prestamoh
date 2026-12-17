@@ -24,37 +24,7 @@
                                 </button>
                             </div>
 
-                            <style>
-                                .cmdk-trigger {
-                                    display: inline-flex; align-items: center; gap: 8px;
-                                    background: rgba(255,255,255,0.12);
-                                    border: 1px solid rgba(255,255,255,0.18);
-                                    color: rgba(255,255,255,0.9);
-                                    border-radius: 8px;
-                                    padding: 5px 10px;
-                                    font-size: 12px;
-                                    cursor: pointer;
-                                    transition: background .15s ease;
-                                    min-width: 180px;
-                                }
-                                .cmdk-trigger:hover { background: rgba(255,255,255,0.2); }
-                                .cmdk-trigger i { font-size: 14px; opacity: .8; }
-                                .cmdk-trigger span { flex: 1; text-align: left; opacity: .85; }
-                                .cmdk-trigger kbd {
-                                    background: rgba(0,0,0,0.2);
-                                    color: #fff;
-                                    border-radius: 3px;
-                                    padding: 1px 6px;
-                                    font-size: 10px;
-                                    font-family: 'Poppins', sans-serif;
-                                    border: 0;
-                                }
-                                @media (max-width: 767.98px) {
-                                    .cmdk-trigger { min-width: 0; padding: 6px 9px; }
-                                    .cmdk-trigger i { font-size: 18px; opacity: 1; }
-                                    .cmdk-trigger span, .cmdk-trigger kbd { display: none; }
-                                }
-                            </style>
+                            {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_comunes.scss --}}
 
                             <div class="col-6 d-flex align-items-center justify-content-end header-right">
                                 <ul class="d-flex align-items-center">

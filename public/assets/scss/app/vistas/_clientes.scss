@@ -1,0 +1,425 @@
+// =============================================================================
+// CLIENTES Y EXPEDIENTE — estilos propios de sus pantallas
+// =============================================================================
+// Antes iban en un <style> dentro de cada vista (se volvían a enviar al navegador en cada
+// consulta y no había un solo lugar donde buscarlos). Cada tramo dice de qué vista salió.
+// Las reglas se copiaron tal cual: mismo selector, mismo peso, mismo orden.
+
+
+// ─── Reglas que estaban copiadas igual en varias vistas de la ficha (una sola copia aquí) ───
+// Dato que llenó la consulta del documento (RENIEC/SUNAT/placa): en rojo, para que se note que no se escribió a mano.
+.campo-api { color: #c0392b !important; font-weight: 600; border-color: #e6a6a0 !important; background-color: #fff7f6 !important; }
+// 16/10 (Antony): campos obligatorios resaltados en amarillo (también los select2).
+.campo-obligatorio, select.campo-obligatorio + .select2 .select2-selection { background-color: #fff8c5 !important; }
+// Obligatorio y además llenado por la consulta.
+.campo-obligatorio.campo-api { background-color: #ffeccc !important; }
+
+
+// ─── resources/views/livewire/clients/aval.blade.php ───────────────────────────────────────
+// Sus reglas eran copia de otras vistas: quedaron en el inicio de este archivo.
+
+
+// ─── resources/views/livewire/clients/create.blade.php ─────────────────────────────────────
+// Sus reglas eran copia de otras vistas: quedaron en el inicio de este archivo.
+
+
+// ─── resources/views/livewire/clients/documentos.blade.php ─────────────────────────────────
+/* Observaciones del Área Legal (29/09): lo que el asesor ELIGE o puede
+   cambiar va en amarillo, para distinguirlo de lo que viene fijo. */
+.campo-elegir {
+    background-color: #fff3cd !important;
+    border-color: #ffd54f !important;
+}
+/* CCI del tercero (20 dígitos, se copia del voucher) en letra grande: le gana al
+   "input { font-size: 10px !important }" del tema (_custom.scss) por ser una clase. */
+.campo-cci {
+    font-size: 15px !important;
+    font-weight: 600;
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+}
+/* Toggle "Bien futuro": rojo apagado, verde encendido (obs. 2.2). */
+.switch-futuro {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+}
+.switch-futuro:checked {
+    background-color: #198754 !important;
+    border-color: #198754 !important;
+}
+/* Obs. 1.1: estado de cada crédito en el Anexo 1. */
+.credito-vigente { background-color: #fff3cd; }
+.credito-contratado { font-weight: 700; color: #000; } /* 06/11 (tarjeta 7): negrita negra */
+.credito-anterior { color: #c0392b; }
+/* Trello #145 (27/11, Área Legal): en la lista de créditos del contrato, negrita negra los registrados
+   hoy y rojo los anteriores. El cuadro cerrado lleva el color del elegido; la opción vacía, el normal.
+   En Mac y en el celular la lista la dibuja el sistema y sale sin colores. */
+.contrato-credito-hoy { font-weight: 700; color: #000; }
+.contrato-credito-anterior { font-weight: 400; color: #ff0000; }
+.contrato-credito-ninguno { font-weight: 400; color: #212529; }
+/* 30/10 (Antony, Trello "1. Colores en los botones de documentos"): opción 1 "Azul corporativo".
+   Con las variables de Bootstrap (--bs-btn-*): el :hover de .btn pinta var(--bs-btn-hover-bg) y, sin ellas,
+   el botón quedaba blanco al pasar el mouse. Al pasar el mouse, un tono más oscuro. */
+.btn-doc {
+    --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff; --bs-btn-disabled-color: #fff;
+    --bs-btn-border-color: transparent; --bs-btn-hover-border-color: transparent; --bs-btn-active-border-color: transparent;
+}
+/* 06/11 (Trello, tarjeta 5 "Cambio de colores de botones en Documentos", con la imagen de muestra): cada
+   botón lleva el color de su tipo de documento, el mismo de la etiqueta en la tabla (.doc-tipo-*). Anexo 1 y
+   Anexo 2 son claros, con letra oscura. Reemplaza el "Azul corporativo" del 30/10. */
+.btn-doc-contrato { --bs-btn-bg: #6D8BA0; --bs-btn-hover-bg: #5B778B; --bs-btn-active-bg: #4E687A; --bs-btn-disabled-bg: #6D8BA0; }
+.btn-doc-anexo1 { --bs-btn-bg: #DCEBD9; --bs-btn-hover-bg: #C8DFC4; --bs-btn-active-bg: #B8D5B3; --bs-btn-disabled-bg: #DCEBD9;
+                  --bs-btn-color: #1E4D2B; --bs-btn-hover-color: #1E4D2B; --bs-btn-active-color: #1E4D2B; --bs-btn-disabled-color: #1E4D2B; }
+.btn-doc-anexo2 { --bs-btn-bg: #EEE1C7; --bs-btn-hover-bg: #E3D1AE; --bs-btn-active-bg: #D8C299; --bs-btn-disabled-bg: #EEE1C7;
+                  --bs-btn-color: #5A3A12; --bs-btn-hover-color: #5A3A12; --bs-btn-active-color: #5A3A12; --bs-btn-disabled-color: #5A3A12; }
+.btn-doc-djprop { --bs-btn-bg: #2EB8A5; --bs-btn-hover-bg: #27A090; --bs-btn-active-bg: #218A7C; --bs-btn-disabled-bg: #2EB8A5; }
+.btn-doc-djpubli { --bs-btn-bg: #9BB7CD; --bs-btn-hover-bg: #86A5BE; --bs-btn-active-bg: #7394AF; --bs-btn-disabled-bg: #9BB7CD; }
+.doc-tipo-contrato { background-color: #6D8BA0; color: #fff; }
+.doc-tipo-anexo1 { background-color: #DCEBD9; color: #1E4D2B; }
+.doc-tipo-anexo2 { background-color: #EEE1C7; color: #5A3A12; }
+.doc-tipo-djprop { background-color: #2EB8A5; color: #fff; }
+.doc-tipo-djpubli { background-color: #9BB7CD; color: #fff; }
+/* 30/10 (Trello "2. Agregar botón SIGM en cada contrato"): SIGM por crédito y Anular solo con el ícono.
+   06/11 (tarjeta 5): verde lima con el visto, como en la imagen de muestra (antes morado). */
+.btn-doc-sigm { --bs-btn-bg: #B4DC4E; --bs-btn-hover-bg: #A3CC3D; --bs-btn-active-bg: #93BB2F;
+                --bs-btn-color: #254F61; --bs-btn-hover-color: #254F61; --bs-btn-active-color: #254F61;
+                padding: 5px 14px; font-size: 12px; font-weight: 600; }
+.btn-doc-sigm .ti { color: #3F8F00; }
+.btn-anular-doc { padding: 1px 7px; font-size: 12px; line-height: 1.4; }
+/* 11/12 (responsive): las celdas ya no se parten y la tabla mide lo que su contenido; para que desde 992 px
+   siga cabiendo sin desplazarse, Imprimir · PDF · Word bajan de renglón entre ellos (nunca por dentro) y la
+   fecha pasa la hora abajo, solo cuando falta ancho. Más angosto la tabla se desplaza dentro de su caja y
+   todo va en una línea (filas bajas). */
+.descargas-doc { display: flex; justify-content: center; gap: 3px; }
+@media (min-width: 992px) {
+    .descargas-doc { flex-wrap: wrap; }
+    .fecha-doc { white-space: normal !important; }
+}
+
+
+// ─── resources/views/livewire/clients/edit.blade.php ───────────────────────────────────────
+.titulo-cliente { font-size: 75%; font-weight: 500; color: #6c757d; text-transform: none; }
+@media (max-width: 575.98px) { .titulo-cliente { display: block; margin-top: 2px; } }
+
+
+// ─── resources/views/livewire/clients/edit.blade.php ───────────────────────────────────────
+/* 05/11 (Trello, tarjeta 4): obligatorios del copropietario en amarillo, como en Nuevo cliente. */
+.tabs-cliente { display:flex; gap:4px; overflow-x:auto; -webkit-overflow-scrolling:touch;
+                border-bottom:1px solid #e9ecef; padding-bottom:8px; margin-bottom:16px; }
+.tabs-cliente::-webkit-scrollbar { height:0; }
+.tabs-cliente .btn { white-space:nowrap; flex:0 0 auto; font-size:12px; line-height:1.2; }
+@media (max-width: 575.98px) {
+    .tabs-cliente .btn { font-size:13px; padding:6px 10px; }
+}
+/* 11/12 (responsive): con la letra de 16 px del celular, «DNI» no cabía en 4.8rem. */
+@media screen and (max-width: 575.98px) {
+    .acordeon-copro .input-group > select.form-select { max-width: 6.5rem !important; }
+}
+
+
+// ─── resources/views/livewire/clients/gallery.blade.php ────────────────────────────────────
+.huac-drop__icon {
+    font-size: 26px;
+    color: #9aa0aa;
+    display: inline-block;
+}
+.huac-drop__preview {
+    max-height: 100px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+.spin { animation: huacSpin 1s linear infinite; }
+@keyframes huacSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+
+// ─── resources/views/livewire/clients/gps-vehiculos.blade.php ──────────────────────────────
+.placa-gps { border: 1px solid #e3e6ea; border-radius: 6px; margin-bottom: 10px; background: #fff; }
+.placa-gps .placa-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+                             padding: 6px 10px; background: #f6f7f9; border-bottom: 1px solid #e3e6ea; border-radius: 6px 6px 0 0; }
+.placa-gps .placa-nombre { font-weight: 700; font-size: 14px; letter-spacing: .5px; }
+.placa-gps .placa-cuerpo { padding: 8px 10px; }
+.placa-gps .alta-ubicacion { border: 1px dashed #c9cdd2; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fcfcfa; }
+.placa-gps table { font-size: 12px; margin-bottom: 0; }
+
+
+// ─── resources/views/livewire/clients/gps.blade.php ────────────────────────────────────────
+.alta-direccion { border: 1px dashed #c9cdd2; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fcfcfa; }
+.tabla-direcciones-gps { font-size: 12px; margin-bottom: 0; }
+
+
+// ─── resources/views/livewire/clients/index.blade.php ──────────────────────────────────────
+/* Homologado al legacy (cliente.php + ideasweb.css .tableM): fuente Tahoma
+   compacta, cabecera en mayúsculas, columnas ajustadas al contenido en una
+   sola línea y scroll horizontal (.table-responsive) si excede el ancho.
+   Se conserva el zebra (table-striped) que también usa el legacy. */
+.clients-legacy { font-family: Tahoma, Verdana, Geneva, sans-serif; }
+.clients-legacy th, .clients-legacy td {
+    padding: 3px 6px; vertical-align: middle; white-space: nowrap;
+}
+/* El color de fila (morosidad/sin credito) se hereda en todas las celdas
+   sin repetir style=color:inherit en cada td (aligera ~40KB por pagina). */
+.clients-legacy tbody td { color: inherit; }
+/* Apellidos y Nombres: puede ser largo → envuelve con tope, como el legacy. */
+.clients-legacy th.col-wrap, .clients-legacy td.col-wrap {
+    white-space: normal; min-width: 180px; max-width: 300px;
+}
+/* Filas por estado (2 vencidas → naranja, 3+ → rojo, Ejecución → verde) y hover:
+   el fondo inline del <tr> debe ganarle al zebra, que Bootstrap pinta con
+   box-shadow inset EN CADA CELDA (se superpondría al color de la fila). */
+.clients-legacy tbody tr:is([style*="background-color"], [class*="fondo-"]) > * {
+    box-shadow: none !important;
+    background-color: inherit !important;
+}
+
+/* Cliente sin credito vigente (nuevo sin credito aun, o que ya cancelo todos):
+   toda la fila en el rojo del legacy (#FF0000). El rojo tiene que ir sobre las
+   CELDAS. Bootstrap 5 les asigna color con `.table > :not(caption) > * > *`,
+   asi que un color puesto en el <tr> nunca se ve. Esta regla tiene mas
+   especificidad que la suya, por eso no hace falta !important.
+
+   Se excluyen los .btn: llevan color propio sobre fondo de color, y
+   pintarlos de rojo dejaba el boton "Aval" en rojo sobre rojo. */
+.table > tbody > tr.sin-vigente > td,
+.table > tbody > tr.sin-vigente > td a:not(.btn) {
+    color: #FF0000;
+}
+
+/* ── Chips del filtro de morosidad ── */
+.moros-chips { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.moros-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid #dee2e6; background: #fff; color: #495057;
+    border-radius: 20px; padding: 3px 12px;
+    font-size: 12px; font-weight: 600; line-height: 1.4;
+    cursor: pointer; transition: all .15s ease;
+}
+.moros-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
+.moros-chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.moros-chip .n {
+    background: rgba(0, 0, 0, .08); border-radius: 10px;
+    padding: 0 7px; font-size: 11px; font-weight: 700;
+}
+/* Son <a>, no <button>: hay que anular el subrayado y heredar el color. */
+.moros-chip, .moros-chip:hover, .moros-chip:focus { text-decoration: none; }
+.moros-chip--verde .dot { background: #2eb85c; }
+.moros-chip--naranja .dot { background: #fd7e14; }
+.moros-chip--rojo .dot { background: #dc3545; }
+.moros-chip--critico .dot { background: #7b1e2b; }
+.moros-chip--verde.is-active { background: #2eb85c; border-color: #2eb85c; color: #fff; }
+.moros-chip--naranja.is-active { background: #fd7e14; border-color: #fd7e14; color: #fff; }
+.moros-chip--rojo.is-active { background: #dc3545; border-color: #dc3545; color: #fff; }
+.moros-chip--critico.is-active { background: #7b1e2b; border-color: #7b1e2b; color: #fff; }
+/* Ejecucion: gris pizarra, fuera de la escala rojo/naranja/verde a proposito. */
+.moros-chip--ejecucion { color: #3b4a5a; border-color: #b9c2cc; }
+.moros-chip--ejecucion.is-active { background: #3b4a5a; border-color: #3b4a5a; color: #fff; }
+/* Rotulo del grupo: dice "vencidas" una vez en vez de repetirlo en 2, 3 y 4+. */
+.moros-rotulo {
+    font-size: 11px; font-weight: 600; color: #868e96;
+    margin-left: 1px; letter-spacing: .2px;
+}
+/* Separador entre los dos ejes (grado de mora | estado legal). */
+.moros-sep {
+    width: 1px; height: 18px; background: #dee2e6;
+    margin: 0 4px; display: inline-block;
+}
+.moros-chip--limpiar { color: #6c757d; border-style: dashed; }
+.moros-chip.is-active .dot { background: #fff; }
+.moros-chip.is-active .n { background: rgba(255, 255, 255, .25); }
+
+
+// ─── resources/views/livewire/clients/index.blade.php ──────────────────────────────────────
+/* Tooltip Bootstrap del icono de copropietarios (10/10): texto a la izquierda, una persona por línea. */
+.tip-copro .tooltip-inner { text-align: left; max-width: 320px; padding: 6px 10px; }
+.tip-copro .tooltip-inner small { opacity: .8; }
+
+
+// ─── resources/views/livewire/clients/notifications-modal.blade.php ────────────────────────
+/* Tooltip del mensaje de notificación: conserva saltos de línea */
+.notif-tooltip .tooltip-inner {
+    white-space: pre-line;
+    text-align: left;
+    max-width: 340px;
+}
+
+
+// ─── resources/views/livewire/clients/partials/_lista-documentos.blade.php ─────────────────
+.lista-documentos { border: 1px solid #e3e6ee; border-radius: 8px; padding: 10px 12px; background: #fff; }
+.lista-doc-cabecera { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.lista-doc-titulo { font-size: 13px; font-weight: 700; }
+.lista-doc-avance { font-size: 12px; font-weight: 600; color: #3a4152; }
+.lista-doc-aviso { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px;
+                   padding: 6px 10px; border-radius: 6px; background: #fff4d6; color: #5c4400; font-size: 12px; font-weight: 600; }
+/* Rejilla: los que no caben en la fila bajan conservando su ancho. */
+.lista-doc-filas { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 6px; }
+/* 11/12 (responsive): si el estado («Sin constituir», «Después del contrato») y el botón no caben juntos, el
+   botón baja a su renglón, a la derecha, en vez de partir las palabras del estado. */
+.lista-doc { min-width: 0; min-height: 46px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 5px 8px;
+             border: 2px solid #d9dee8; border-radius: 8px; background: #fff; font-size: 12px; line-height: 1.2; }
+.lista-doc.es-sigue { border-color: #0a6fb0; background: #eaf4fb; }
+.lista-doc-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+                 font-size: 11px; font-weight: 700; background: #e6e9f0; color: #3a4152; }
+.lista-doc.es-emitido .lista-doc-num { background: #1a7a34; color: #fff; }
+.lista-doc.es-sigue .lista-doc-num { background: #0a6fb0; color: #fff; }
+.lista-doc-textos { display: flex; flex-direction: column; min-width: min-content; flex: 1 1 0; }
+.lista-doc-nombre { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; contain: inline-size; }
+.lista-doc-estado { font-size: 11px; font-weight: 600; color: #5b6472; }
+.lista-doc.es-emitido .lista-doc-estado { color: #146c2e; }
+.lista-doc.es-sigue .lista-doc-estado { color: #0a5a8f; }
+.lista-doc .btn { flex: 0 0 auto; margin-left: auto; padding: 2px 9px; font-size: 11px; font-weight: 600; }
+
+
+// ─── resources/views/livewire/clients/partials/_ruta-expediente.blade.php ──────────────────
+.ruta-expediente { border: 1px solid #e3e6ee; border-radius: 8px; padding: 10px 12px; background: #fff; }
+.ruta-cabecera { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.ruta-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+/* 20/11 (Antony: "ese select de préstamos que sea más visible"… "algo más sutil"): sin recuadro; el
+   selector lleva borde y fondo azul claro y la letra un punto más grande que el resto de la barra.
+   !important: el tema fija la letra de todos los .form-select en 10px. */
+.ruta-prestamo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #3a4152; }
+.ruta-prestamo select.form-select { padding: 1px 24px 1px 7px; border: 1px solid #0a6fb0; background-color: #f1f7fc; color: #0a3f66;
+                                    background-position: right 6px center; background-size: 12px 10px; line-height: 1.3;
+                                    font-size: 11px !important; font-weight: 700; cursor: pointer; max-width: 100%; }
+.ruta-prestamo select.form-select:focus { box-shadow: 0 0 0 2px rgba(10, 111, 176, .2); }
+.ruta-prestamo-uno { color: #0a3f66; font-weight: 700; }
+.ruta-prestamo-cuantos { font-size: 11px; color: #5b6472; white-space: nowrap; }
+.ruta-avance { font-size: 12px; font-weight: 600; color: #3a4152; }
+.ruta-barra { height: 6px; border-radius: 3px; background: #e6e9f0; overflow: hidden; margin-bottom: 8px; }
+.ruta-barra > div { height: 6px; border-radius: 3px; background: #1a7a34; }
+/* Rejilla, no flex: si no caben en una fila, los que bajan conservan su ancho en vez de estirarse.
+   11/12 (responsive): relleno y separación de 6 px para que «Documentos» quepa entero en la caja de 118 px
+   (se partía en «Documento / s» en tablet y a 1024). */
+.ruta-pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 6px; }
+.ruta-paso { min-width: 0; min-height: 46px; display: flex; align-items: center; gap: 6px; text-align: left; padding: 5px 6px;
+             border: 2px solid #d9dee8; border-radius: 8px; background: #fff; color: #1f2433; font-size: 12px; line-height: 1.2; }
+button.ruta-paso { cursor: pointer; }
+.ruta-paso.es-actual { border-color: #0a6fb0; background: #eaf4fb; }
+.ruta-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700; background: #e6e9f0; color: #3a4152; }
+.ruta-paso.es-hecho .ruta-num { background: #1a7a34; color: #fff; }
+.ruta-paso.es-sigue .ruta-num { background: #0a6fb0; color: #fff; }
+.ruta-paso.es-no-aplica { border-style: dashed; color: #5b6472; }
+.ruta-textos { display: flex; flex-direction: column; min-width: 0; }
+.ruta-nombre { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ruta-detalle { font-size: 11px; font-weight: 600; color: #5b6472; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ruta-paso.es-hecho .ruta-detalle { color: #146c2e; }
+.ruta-paso.es-sigue .ruta-detalle { color: #0a5a8f; }
+.ruta-aviso { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-top: 8px;
+              padding: 6px 10px; border-radius: 6px; background: #eef2f8; font-size: 12px; font-weight: 600; }
+.ruta-aviso.es-completa { background: #dff3e4; color: #146c2e; }
+.ruta-aviso .btn { font-size: 12px; }
+.ruta-mensaje { flex: 1 1 220px; text-align: center; }
+/* 11/12 (responsive), celular: los siete pasos van en una tira que se desliza de lado (como las pestañas de la
+   persona relacionada) en vez de cuatro filas de dos; la pantalla abierta es la que se ve al cargar (donde el
+   navegador lo sabe hacer). El selector de préstamo ocupa su renglón y a 16 px, para que el iPhone no acerque
+   la página al tocarlo. */
+@media screen and (max-width: 575.98px) {
+    .ruta-pasos { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+                  padding-bottom: 4px; }
+    .ruta-paso { flex: 0 0 auto; width: 9.5rem; scroll-snap-align: start; }
+    .ruta-paso.es-actual { scroll-initial-target: nearest; }
+    .ruta-titulo { min-width: 0; }
+    .ruta-prestamo { flex: 1 1 100%; min-width: 0; }
+    .ruta-prestamo select.form-select { flex: 1 1 auto; min-width: 0; width: 100% !important; font-size: 16px !important;
+                                        font-weight: 600; text-overflow: ellipsis; }
+}
+
+
+// ─── resources/views/livewire/clients/prestamos.blade.php ──────────────────────────────────
+.alta-prestamo { background: #fffdf5; }
+/* 20/11 (Antony): el préstamo cuyos pasos muestra la ruta va sombreado en amarillo Huacachin (el mismo de
+   la fila con recibos abiertos del reporte de pagos y de las cuotas vencidas en Morosos). Bootstrap pinta
+   la cebra y el hover con un box-shadow interior sobre la celda, que teñiría el amarillo; se apaga igual. */
+.tabla-prestamos tbody tr.fila-en-ruta > td {
+    background-color: #ffff00 !important;
+    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; --bs-table-bg-state: transparent; box-shadow: none;
+}
+/* 11/12 (responsive): las celdas ya no se parten («Cód/igo», «6,800/.00»), así que la tabla mide lo que su
+   contenido y se desplaza dentro de su caja. Al desplazarla, el Código queda fijo a la izquierda (el N° pasa
+   por debajo) y, desde 992 px, la columna Op. a la derecha: cronograma, cobrar, pasos y editar siguen a la
+   vista. En el celular Op. no se fija (se comería media pantalla). Fondo propio en las celdas fijas para que
+   no se transparenten las columnas que pasan por debajo: el azul de la cabecera (lo pinta el thead), blanco
+   en las filas sin color; la cebra gris, el amarillo de la ruta, el verde del recién creado y el hover
+   conservan el suyo. Por debajo de 768 px cada fila es una tarjeta (.tabla-tarjetas de la capa adaptable;
+   lo propio de esta tabla, en adaptable/_expediente.scss). */
+@media (min-width: 768px) {
+    .tabla-prestamos > thead > tr,
+    .tabla-prestamos > thead > tr > th:nth-child(2) { background-color: inherit; }
+    .tabla-prestamos > thead > tr > th:nth-child(2),
+    .tabla-prestamos > tbody > tr > td:nth-child(2) { position: sticky; left: -1px; z-index: 1; }
+    .tabla-prestamos > thead > tr > th:nth-child(2) { z-index: 3; }
+    .tabla-prestamos > tbody > tr:not([class*="table-"]) > td:nth-child(2) { --bs-table-bg: #fff; }
+    .tabla-prestamos > thead > tr > th:nth-child(2)::after,
+    .tabla-prestamos > tbody > tr > td:nth-child(2)::after {
+        content: ""; position: absolute; top: 0; bottom: 0; right: -1px; width: 1px; background: rgba(0, 0, 0, .18); pointer-events: none;
+    }
+    /* Para que a 1440 quepa sin desplazarse: relleno lateral de 3 px (era 8; el sistema viejo usaba 1) y los
+       botones de Op. de dos en dos (cronograma · cobrar arriba, pasos · editar abajo) en vez de una fila de 140 px. */
+    .tabla-prestamos.table-sm > :not(caption) > * > * { padding-left: 3px !important; padding-right: 3px !important; }
+    .acciones-prestamo { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; width: 5.25rem; margin: 0 auto; }
+}
+/* En pantallas anchas sobra sitio: los botones de Op. vuelven a ir en una sola fila, como antes. */
+@media (min-width: 1600px) {
+    .acciones-prestamo { flex-wrap: nowrap; width: auto; }
+}
+@media (min-width: 992px) {
+    .tabla-prestamos > thead > tr > th:last-child,
+    .tabla-prestamos > tbody > tr > td:last-child { position: sticky; right: -1px; z-index: 1; }
+    .tabla-prestamos > thead > tr > th:last-child { background-color: inherit; z-index: 3; }
+    .tabla-prestamos > tbody > tr:not([class*="table-"]) > td:last-child { --bs-table-bg: #fff; }
+    .tabla-prestamos > thead > tr > th:last-child::before,
+    .tabla-prestamos > tbody > tr > td:last-child::before {
+        content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 1px; background: rgba(0, 0, 0, .18); pointer-events: none;
+    }
+}
+
+
+// ─── resources/views/livewire/clients/seguimiento.blade.php ────────────────────────────────
+.seg-estados { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg-estado { border: 2px solid #d9dee8; border-radius: 16px; background: #fff; color: #1f2433; padding: 3px 12px; font-size: 12px; font-weight: 600; }
+.seg-estado.es-activo { border-color: #0a6fb0; background: #eaf4fb; color: #0a5a8f; }
+.seg-estado .seg-cuenta { font-weight: 700; }
+.seg-tabla th { font-size: 12px; white-space: nowrap; }
+.seg-tabla td { font-size: 12px; vertical-align: middle; }
+.seg-avance { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.seg-puntos { display: inline-flex; gap: 3px; }
+.seg-punto { width: 18px; height: 18px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+             font-size: 10px; font-weight: 700; background: #e6e9f0; color: #3a4152; }
+.seg-punto.es-hecho { background: #1a7a34; color: #fff; }
+.seg-punto.es-sigue { background: #0a6fb0; color: #fff; }
+.seg-punto.es-no-aplica { background: #fff; color: #8a93a3; border: 1px dashed #b3bac6; }
+.seg-cuantos { font-weight: 700; color: #3a4152; }
+.seg-leyenda { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 11px; color: #5b6472; }
+.seg-leyenda > span { display: inline-flex; align-items: center; gap: 4px; }
+
+
+// ─── resources/views/livewire/clients/show.blade.php ───────────────────────────────────────
+.ficha-historial > thead th {
+    white-space: normal !important; overflow-wrap: normal !important; word-break: normal !important;
+    vertical-align: middle;
+}
+.ficha-historial > tbody td { white-space: nowrap !important; }
+
+
+// ─── resources/views/livewire/clients/show.blade.php ───────────────────────────────────────
+.resumen-credito { font-family: 'Poppins', sans-serif; font-size: 13px; line-height: 1.5; white-space: pre-wrap; color: #15264b; background: #f5f6fa; border-radius: 10px; padding: 12px 14px; }
+
+
+// ─── resources/views/livewire/clients/vehiculos.blade.php ──────────────────────────────────
+// Sus reglas eran copia de otras vistas: quedaron en el inicio de este archivo.
+
+
+// ─── resources/views/livewire/clients/vehiculos.blade.php ──────────────────────────────────
+/* 04/12: el vehículo vendido, en gris (queda como historial). */
+.vehiculo-vendido > td:not(:last-child) { color: #8a8f98 !important; }
+/* 11/12 (responsive): los botones de Op. bajan de renglón entre ellos, nunca por dentro. Por debajo de
+   768 px cada vehículo es una tarjeta (.tabla-tarjetas; lo propio, en adaptable/_expediente.scss). */
+.acciones-vehiculo { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; white-space: nowrap; }
+/* Los paneles que se abren en una fila (Vendido, Copropietarios) ocupan todo el ancho de la tabla, que en el
+   celular y la tablet se desplaza de lado: el panel se queda pegado a la vista con el ancho de la caja
+   (unidades del contenedor) en vez de estirarse a lo ancho de la tabla. Su texto envuelve. */
+.tabla-vehiculos-caja { container-type: inline-size; }
+.panel-en-fila { position: sticky; left: .75rem; width: min(100%, calc(100cqi - 1.5rem)); white-space: normal; }
+/* Con la letra de 16 px del celular, «DNI» no cabía en el tipo de documento de 4.8rem. */
+@media screen and (max-width: 575.98px) { .panel-en-fila .input-group > select.form-select { max-width: 6.5rem !important; } }

@@ -87,67 +87,7 @@
         </div>
     </div>
 
-    <style>
-        .chat-consulta .chat-boton {
-            position: fixed; bottom: 48px; right: 90px; width: 50px; height: 50px; border-radius: 50%; border: 0;
-            background: #009BDC; color: #fff; font-size: 26px; display: grid; place-items: center; cursor: pointer;
-            box-shadow: 0 .3rem 1.2rem rgba(0, 0, 0, .28); z-index: 1003;
-        }
-        .chat-consulta .chat-boton:hover { background: #0b87bd; }
-        .chat-consulta .chat-boton--abierto { background: #2d2f39; }
-        .chat-consulta .chat-panel {
-            position: fixed; bottom: 110px; right: 24px; width: 440px; max-width: calc(100vw - 32px);
-            height: min(72vh, 660px); max-height: calc(100vh - 110px - 96px); z-index: 1000; display: flex; flex-direction: column; margin: 0;
-            border: 0; border-radius: 15px; overflow: hidden; box-shadow: 0 14px 48px rgba(0, 0, 0, .3);
-            transition: none !important; font-family: 'Poppins', sans-serif; background: #fff;
-        }
-        .chat-consulta .chat-cabecera { background: #009BDC; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .chat-consulta .chat-titulo b { font-size: 14px; }
-        .chat-consulta .chat-sub { font-size: 10px; opacity: .9; }
-        .chat-consulta .chat-acciones { display: flex; gap: 4px; }
-        .chat-consulta .chat-acciones button { background: rgba(255, 255, 255, .15); border: 0; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 15px; }
-        .chat-consulta .chat-acciones button:hover { background: rgba(255, 255, 255, .3); }
-        .chat-consulta .chat-acciones button:disabled { opacity: .5; cursor: default; }
-        .chat-consulta .chat-historial { background: #eef6fc; border-bottom: 1px solid #d8e6f0; max-height: 180px; overflow-y: auto; }
-        .chat-consulta .chat-historial.chat-bloqueado { pointer-events: none; opacity: .6; }
-        .chat-consulta .chat-historial-item { display: flex; flex-direction: column; padding: 6px 14px; text-decoration: none; color: #0b1b3d; border-bottom: 1px solid #e1ecf4; }
-        .chat-consulta .chat-historial-item:hover, .chat-consulta .chat-historial-item.activa { background: #dcecf8; }
-        .chat-consulta .chat-historial-titulo { font-size: 12px; font-weight: 500; }
-        .chat-consulta .chat-historial-meta, .chat-consulta .chat-historial-vacio { font-size: 10px; color: #6b7280; }
-        .chat-consulta .chat-historial-vacio { padding: 8px 14px; }
-        .chat-consulta .chat-cuerpo { flex: 1; overflow-y: auto; padding: 12px; background: #f5f6fa; display: flex; flex-direction: column; gap: 8px; }
-        .chat-consulta .chat-vacio { color: #4b5563; font-size: 12px; padding: 6px 2px; }
-        .chat-consulta .chat-sugerencias { display: flex; flex-direction: column; gap: 6px; }
-        .chat-consulta .chat-sugerencias button { text-align: left; background: #fff; border: 1px dashed rgba(35, 25, 40, .25); border-radius: 10px; padding: 7px 10px; font-size: 12px !important; color: #0b1b3d; cursor: pointer; }
-        .chat-consulta .chat-sugerencias button:hover { background: #eef6fc; border-style: solid; }
-        .chat-consulta .chat-sugerencias button:disabled { opacity: .5; cursor: default; }
-        .chat-consulta .chat-msg { max-width: 92%; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
-        .chat-consulta .chat-msg--usuario { align-self: flex-end; background: #009BDC; color: #fff; border-bottom-right-radius: 3px; }
-        .chat-consulta .chat-msg--asistente { align-self: flex-start; background: #fff; color: #15264b; border: 1px solid #e5e7eb; border-bottom-left-radius: 3px; white-space: normal; }
-        .chat-consulta .chat-msg--error { border-color: #f5c2c0; background: #fff5f5; }
-        .chat-consulta .chat-md p { margin: 0 0 6px; }
-        .chat-consulta .chat-md p:last-child { margin-bottom: 0; }
-        .chat-consulta .chat-md ul, .chat-consulta .chat-md ol { padding-left: 18px; margin: 4px 0 6px; }
-        .chat-consulta .chat-md table { font-size: 11px; border-collapse: collapse; margin: 4px 0 6px; }
-        .chat-consulta .chat-md th, .chat-consulta .chat-md td { border: 1px solid #e5e7eb; padding: 2px 6px !important; font-size: 11px !important; text-align: left !important; }
-        .chat-consulta .chat-md a { color: #0b87bd; text-decoration: underline; }
-        .chat-consulta .chat-md code { background: #f1f5f9; padding: 0 3px; border-radius: 3px; }
-        .chat-consulta .chat-meta { margin-top: 5px; font-size: 10px; color: #6b7280; }
-        .chat-consulta .chat-pensando { color: #6b7280; }
-        .chat-consulta .chat-giro { display: inline-block; animation: chatGiro 1s linear infinite; }
-        @keyframes chatGiro { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-        .chat-consulta .chat-pie { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e5e7eb; background: #fff; }
-        .chat-consulta .chat-pie textarea { flex: 1; resize: none; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px 10px; font-size: 13px !important; font-family: 'Poppins', sans-serif; line-height: 1.4; }
-        .chat-consulta .chat-pie textarea:focus { outline: none; border-color: #009BDC; box-shadow: 0 0 0 3px rgba(0, 155, 220, .15); }
-        .chat-consulta .chat-pie textarea:disabled { background: #f3f4f6; }
-        .chat-consulta .chat-enviar { width: 42px; border: 0; border-radius: 10px; background: #009BDC; color: #fff; font-size: 18px; cursor: pointer; }
-        .chat-consulta .chat-enviar:disabled { background: #9ca3af; cursor: default; }
-        @media (max-width: 767.98px) {
-            .chat-consulta .chat-panel { right: 8px; bottom: 104px; height: min(70vh, 560px); }
-            .chat-consulta .chat-boton { right: 84px; }
-        }
-        @media print { .chat-consulta { display: none !important; } }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_comunes.scss --}}
 
     <script>
         function chatPanel() {

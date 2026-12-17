@@ -219,26 +219,9 @@ document.addEventListener('click', function (e) {
     });
 })();
 </script>
-<style>
-    /* El placeholder de select2 cuando representa una opcion REAL
-       ("Todo el mes", "— Seleccione —") se lee como texto normal, no como
-       hint apagado. */
-    .select2-selection__placeholder { color: #495057 !important; }
-    .table-responsive.can-drag thead { cursor: grab; }
-    .table-responsive.is-dragging thead { cursor: grabbing; }
-    /* Scrollbar siempre agarrable: el scroll horizontal no depende solo
-       del arrastre desde la cabecera. */
-    .table-responsive::-webkit-scrollbar { height: 10px; width: 10px; }
-    .table-responsive::-webkit-scrollbar-track { background: #f1f1f4; }
-    .table-responsive::-webkit-scrollbar-thumb { background: #b5b5c3; border-radius: 5px; }
-    .table-responsive::-webkit-scrollbar-thumb:hover { background: #8f8fa3; }
-    @supports not selector(::-webkit-scrollbar) {
-        .table-responsive { scrollbar-width: auto; scrollbar-color: #b5b5c3 #f1f1f4; }
-    }
-</style>
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_comunes.scss --}}
 
 {{-- ── Datepicker jQuery UI en español (réplica del legacy pie.php) ── --}}
-<style> .ui-datepicker { z-index: 9999 !important; } </style>
 <script>
 (function () {
     if (typeof jQuery === 'undefined' || !jQuery.datepicker) return;
@@ -390,15 +373,6 @@ document.addEventListener('click', function (e) {
      Esc o click afuera lo cierran. Delegado en document: sobrevive los
      morphs de Livewire sin re-init; la selección dispara input/change
      nativos para que wire:model la capture. --}}
-<style>
-    .correo-panel { position: absolute; z-index: 1056; background: #fff; border: 1px solid #e2e2ea;
-                    border-radius: 8px; box-shadow: 0 8px 22px rgba(28, 36, 94, .14); padding: 4px; }
-    .correo-opcion { display: block; width: 100%; border: 0; background: transparent; text-align: left;
-                     padding: 5px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer;
-                     white-space: nowrap; color: #333; }
-    .correo-opcion b { color: #198754; font-weight: 600; }
-    .correo-opcion:hover, .correo-opcion.activa { background: #eaf5ee; }
-</style>
 <script>
 (function () {
     var DOMINIOS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'live.com'];

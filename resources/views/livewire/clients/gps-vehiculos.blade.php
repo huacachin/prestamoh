@@ -1,13 +1,5 @@
 <div class="mt-3">
-    <style>
-        .placa-gps { border: 1px solid #e3e6ea; border-radius: 6px; margin-bottom: 10px; background: #fff; }
-        .placa-gps .placa-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-                                     padding: 6px 10px; background: #f6f7f9; border-bottom: 1px solid #e3e6ea; border-radius: 6px 6px 0 0; }
-        .placa-gps .placa-nombre { font-weight: 700; font-size: 14px; letter-spacing: .5px; }
-        .placa-gps .placa-cuerpo { padding: 8px 10px; }
-        .placa-gps .alta-ubicacion { border: 1px dashed #c9cdd2; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fcfcfa; }
-        .placa-gps table { font-size: 12px; margin-bottom: 0; }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
 
     <h6 class="mb-2 texto-rojo">
         Ubicaciones GPS de los vehículos

@@ -12,11 +12,7 @@
 
     {{-- El ancho del sidebar (13rem) se controla por la variable SCSS $sidebar-width.
          Aquí solo se ajusta el tamaño de letra del menú (independiente del ancho). --}}
-    <style>
-        nav.dark-sidebar .main-nav a { font-size: 13px; }
-        nav.dark-sidebar .main-nav a i { font-size: 17px; }
-        nav.dark-sidebar .menu-title span { font-size: 11px; letter-spacing: .3px; }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_comunes.scss --}}
 </head>
 
 <body text="small-text">

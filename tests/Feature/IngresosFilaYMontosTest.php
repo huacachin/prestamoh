@@ -68,7 +68,7 @@ class IngresosFilaYMontosTest extends TestCase
         $this->assertMatchesRegularExpression('/<a href="#" data-foto-fila\s+@click\.prevent="openLightbox\(JSON\.parse\(\'[^\']*\'\), \'[^\']*gallery\', '.$conFoto->id.'\)"/', $html);
         $this->assertStringContainsString('@click.window="deselect($event)"', $html);
         $this->assertStringContainsString("e.target.closest('.huac-lb') || e.target.closest('[data-foto-fila]')", $html);
-        $this->assertStringContainsString('.incomes-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }', $html);
+        $this->assertStringContainsString('.incomes-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }', $this->estilosDeLasVistas('caja'));
     }
 
     public function test_en_el_formulario_el_monto_lista_los_montos_previos_del_motivo_sin_rellenar(): void

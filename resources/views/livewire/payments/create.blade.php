@@ -93,27 +93,7 @@
         {{-- Formulario. 22/10 (Antony): "Pagar" pide primero la ubicación del navegador
              (pagarConUbicacion, en el @script de abajo) y recién llama a confirmarPago. --}}
         <form onsubmit="pagarConUbicacion(); return false;" class="pago-form">
-            <style>
-                /* Inputs sin negrita en el value (sin tamaño custom; usa el del tema). */
-                .pago-form .form-control { font-weight: 400 !important; }
-                /* Campos de alerta: rojo puro y texto SIEMPRE blanco (readonly,
-                   disabled o editable por igual). */
-                .pago-form .input-rojo,
-                .pago-form .input-rojo:disabled,
-                .pago-form .input-rojo[readonly] {
-                    background: #ff0000 !important;
-                    color: #fff !important;
-                }
-                .pago-form .input-rojo::placeholder { color: #ffd6d6; }
-                /* Valores en negrita (gana al font-weight 400 de arriba) */
-                .pago-form .input-bold { font-weight: 700 !important; }
-                /* Readonly informativos: plomo más oscuro que el bg-light del tema
-                   (incluye el "Calcular al" de las tarjetas, fuera del form) */
-                .pago-form .form-control.bg-light,
-                .form-control.bg-light.dates-dyn {
-                    background-color: #93a1b1 !important;
-                }
-            </style>
+            {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_cobranza.scss --}}
             <div class="card shadow-sm">
                 <div class="card-body">
 
@@ -645,155 +625,6 @@
             </div>
         </div>
 
-        <style>
-            /* Tarjetas de saldo: mismo lenguaje que los KPI de Cartera. */
-            /* ── Datos del Crédito: el escalón MÁS BAJO de la jerarquía ── */
-            .dato-band {
-                display: grid; grid-template-columns: repeat(12, 1fr);
-                gap: 6px 10px; margin-bottom: 4px;
-            }
-            .dato { min-width: 0; padding: 3px 8px; border-left: 2px solid #e9ecef; }
-            .dato-top {
-                font-size: 10px; color: #868e96; text-transform: uppercase;
-                letter-spacing: .3px; white-space: nowrap;
-                overflow: hidden; text-overflow: ellipsis;
-            }
-            .dato-val {
-                font-size: 13px; font-weight: 600; color: #343a40; line-height: 1.35;
-                font-variant-numeric: tabular-nums;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            @media (max-width: 991.98px) { .dato-band { grid-template-columns: repeat(6, 1fr); } }
-            /* Renglones completos, sin huecos y sin cambiar el orden: los anchos en línea
-               (span de 12 columnas) se reparten de nuevo en la grilla de 6.
-               Tableta: Expediente·Cliente | DNI·Ejecutivo·Moneda | Capital·Int. %·Interés |
-               Total·Mor. %·Pago x día·Vencimiento. */
-            @media screen and (min-width: 768px) and (max-width: 991.98px) {
-                .dato-band > .dato:nth-child(8) { grid-column: span 3 !important; }
-                .dato-band > .dato:nth-child(11) { grid-column: span 1 !important; }
-            }
-            /* Celular: Expediente·Cliente | DNI·Ejecutivo | Moneda·Capital·Int. % |
-               Interés·Total | Mor. %·Pago x día·Vencimiento. Cliente y Ejecutivo pueden
-               partirse en dos renglones en vez de cortarse con «…». */
-            @media screen and (max-width: 767.98px) {
-                .dato-band > .dato:nth-child(3),
-                .dato-band > .dato:nth-child(4),
-                .dato-band > .dato:nth-child(8),
-                .dato-band > .dato:nth-child(9) { grid-column: span 3 !important; }
-                .dato-band > .dato:nth-child(5),
-                .dato-band > .dato:nth-child(7),
-                .dato-band > .dato:nth-child(10) { grid-column: span 2 !important; }
-                .dato-band > .dato:nth-child(2) .dato-val,
-                .dato-band > .dato:nth-child(4) .dato-val { white-space: normal; }
-            }
-            @media screen and (max-width: 575.98px) {
-                .dato-band { column-gap: 6px; }
-                .dato { padding: 3px 6px; }
-            }
-
-            /* ── Atraso: escalón INTERMEDIO — semáforo en tinte suave ── */
-            .atraso-band {
-                display: grid; grid-template-columns: repeat(4, 1fr);
-                gap: 8px; margin-bottom: 4px;
-            }
-            .atraso-kpi { border-radius: 8px; padding: 5px 10px; border: 1px solid; }
-            .atraso-top {
-                font-size: 10px; font-weight: 600; text-transform: uppercase;
-                letter-spacing: .3px; opacity: .85;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .atraso-val {
-                font-size: 1.05rem; font-weight: 700; line-height: 1.25;
-                font-variant-numeric: tabular-nums;
-            }
-            .atraso-pie { font-size: 10px; opacity: .75; }
-            .atraso-ambar { background: #fff8e1; border-color: #f3d98b; color: #8a6100; }
-            .atraso-rojo  { background: #fdecea; border-color: #f2b8b5; color: #b02a24; }
-            .atraso-verde { background: #eaf6ec; border-color: #b7dfc0; color: #1e7a34; }
-            .atraso-gris  { background: #f8f9fa; border-color: #e9ecef; color: #6c757d; }
-            /* El Total Mora sigue siendo editable: input sin marco dentro del chip
-               (el theme fuerza 10px !important en input, de ahí el override). */
-            .atraso-kpi input.atraso-input {
-                width: 100%; border: 0; padding: 0; background: transparent;
-                font-size: 1.05rem !important; font-weight: 700; color: inherit;
-                height: auto; box-shadow: none;
-            }
-            .atraso-kpi input.atraso-input:focus { outline: 0; box-shadow: none; }
-            .atraso-kpi input.atraso-input::placeholder { color: currentColor; opacity: .45; }
-            .atraso-kpi input.atraso-input:disabled { color: inherit; opacity: .75; }
-            @media (max-width: 767.98px) { .atraso-band { grid-template-columns: 1fr 1fr; } }
-
-            /* Las cuatro tarjetas ocupan la fila completa y reparten el ancho
-               por igual; a 2 columnas en tablet y a 1 en móvil. */
-            .saldo-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-            @media (max-width: 991.98px) { .saldo-band { grid-template-columns: 1fr 1fr; } }
-            .saldo-kpi {
-                border: 1px solid #e9ecef;
-                border-left: 4px solid var(--kpi, #adb5bd);
-                border-radius: 8px;
-                padding: 6px 10px;
-                background: #fff;
-            }
-            .saldo-top {
-                font-size: 10.5px; font-weight: 600; color: #6c757d;
-                text-transform: uppercase; letter-spacing: .3px;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            .saldo-val {
-                font-size: 1.35rem; font-weight: 700; line-height: 1.2;
-                color: var(--kpi, #212529);
-                font-variant-numeric: tabular-nums;
-            }
-            .saldo-pie { font-size: 10.5px; color: #868e96; }
-            /* El input vive DENTRO de la tarjeta: sin marco propio, con la
-               misma tipografía de las cifras para que la banda se lea pareja. */
-            .saldo-editable { background: #fffdf5; }
-            /* Al pulsar "Usar … en Monto a Pagar" la tarjeta late en ámbar un
-               par de segundos: el botón queda lejos y el usuario nuevo no veía
-               que el campo ya se llenó. */
-            .saldo-resaltado { animation: saldo-latido 1.3s ease-in-out 2; }
-            @keyframes saldo-latido {
-                0%   { box-shadow: 0 0 0 0 rgba(240, 173, 78, .9); background: #fff3cd; }
-                60%  { box-shadow: 0 0 0 12px rgba(240, 173, 78, 0); }
-                100% { box-shadow: 0 0 0 0 rgba(240, 173, 78, 0); background: #fffdf5; }
-            }
-            /* !important a propósito: el theme trae
-               `.btn, input, select { font-size: 10px !important }`, que si no
-               deja la cifra editable en 10px al lado de saldos de 21.6px. */
-            .saldo-kpi input.saldo-input {
-                width: 100%; border: 0; padding: 0; background: transparent;
-                font-size: 1.35rem !important; font-weight: 700; line-height: 1.2;
-                color: var(--kpi, #212529);
-                font-variant-numeric: tabular-nums;
-                height: auto; box-shadow: none;
-            }
-            .saldo-kpi input.saldo-input:focus { outline: 0; box-shadow: none; background: transparent; }
-            .saldo-kpi input.saldo-input::placeholder { color: #e0c48a; font-weight: 600; }
-            /* 23/10: en el lugar de la fecha, los botones que arman el Monto a Pagar. */
-            .saldo-acciones { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-            .saldo-acciones .btn { width: 100%; }
-            .cancelacion-cuenta td { padding: 4px 6px; }
-            /* El tema fuerza 10px en .btn e input: la cuota elegida es la cifra principal del modal. */
-            .cancelacion-paso .btn, .cancelacion-paso input { font-size: .95rem !important; }
-            .cancelacion-cuenta .cancelacion-total td { font-weight: 700; font-size: 1.05rem; color: #dc3545; border-top: 2px solid #dc3545; border-bottom: 0; }
-            /* 20/11 (Antony: "se ha vuelto muy desordenado"): resumen tipo recibo de "Calcular pagos" — bloques con
-               título, filas concepto/importe, subtotal en rojo y una franja con el total. Sin display !important:
-               así x-show las oculta (con .d-flex de Bootstrap no se ocultaban). */
-            .calc-seccion { font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #6b7280; margin-bottom: 4px; }
-            .calc-resumen { border: 1px solid #d9dee5; border-radius: 8px; overflow: hidden; background: #fff; }
-            .calc-bloque { padding: 8px 12px; }
-            .calc-bloque + .calc-bloque { border-top: 1px solid #e5e7eb; }
-            .calc-titulo { font-size: .7rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #374151; margin-bottom: 3px; }
-            .calc-titulo-nota { font-weight: 400; letter-spacing: 0; text-transform: none; color: #6b7280; margin-left: 4px; }
-            .calc-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 2px 0; }
-            .calc-fila > span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
-            .calc-fila.calc-subtotal { font-weight: 700; color: #dc3545; border-top: 1px solid #f1aeb5; margin-top: 4px; padding-top: 5px; }
-            .calc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 12px; background: #f3f4f6; border-top: 1px solid #d9dee5; font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-            .calc-importe { width: 96px; }
-            .calc-nota { font-size: .78rem; color: #0b3d62; background: #e8f4fd; border-radius: 6px; padding: 6px 9px; }
-            /* En móvil una debajo de la otra, sin apretar las cifras. */
-            @media (max-width: 575.98px) { .saldo-band { grid-template-columns: 1fr; } }
-        </style>
 
         {{-- ═══ Modal: pagar por cuotas (selección FIFO + mora editable por fila) ═══ --}}
         <div class="modal fade" id="moraCuotasModal" tabindex="-1" aria-hidden="true" wire:ignore.self
@@ -1356,30 +1187,6 @@
             </div>
         </div>
 
-        <style>
-            .ticket-preview {
-                width: 260px;
-                padding: 10px 12px;
-                font-family: "Courier New", Courier, monospace;
-                font-size: 11px;
-                line-height: 1.35;
-                color: #000;
-            }
-            .ticket-preview .tp-empresa { font-size: 13px; font-weight: bold; }
-            .ticket-preview .tp-row { display: flex; justify-content: space-between; gap: 8px; }
-            .ticket-preview .tp-row > span:last-child { text-align: right; white-space: nowrap; }
-            /* La lista de cuotas SÍ se parte: con tramos sueltos (19-25,27,30-40)
-               una sola línea se saldría del modal. */
-            .ticket-preview .tp-wrap > span:last-child { white-space: normal; word-break: break-word; }
-            /* 09/10 (Antony): el nombre del cliente arranca en la misma línea que el rótulo y,
-               si no cabe, sigue debajo (alineado a la derecha), sin salirse del ticket. */
-            .ticket-preview .tp-abajo > span:last-child { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-            .ticket-preview .tp-total { font-size: 13px; font-weight: bold; }
-            /* 23/10: textos sueltos del recibo (cancelación): se parten dentro del ancho, nunca se salen. */
-            .ticket-preview .tp-nota { white-space: normal; overflow-wrap: anywhere; }
-            .ticket-preview .tp-sep { border-top: 1px dashed #000; margin: 4px 0; }
-            .ticket-preview .tp-sep-dbl { border-top: 3px double #000; margin: 4px 0; }
-        </style>
 
         @script
         <script>
@@ -2008,20 +1815,6 @@
                     </div>
                 </div>
             </div>
-            <style>
-                .calendario-pagos .ui-datepicker { width: 100%; font-size: 12px; }
-                .calendario-pagos td.dp-vencida a { background: #f8d7da !important; color: #842029 !important; border-color: #f1aeb5 !important; font-weight: 600; }
-                .calendario-pagos td.dp-por-vencer a { background: #cfe2ff !important; color: #084298 !important; border-color: #9ec5fe !important; font-weight: 600; }
-                .calendario-pagos td.dp-pagada a { background: #d1e7dd !important; color: #0f5132 !important; border-color: #a3cfbb !important; }
-                .calendario-pagos td .ui-state-active { box-shadow: inset 0 0 0 2px #212529; }
-                .calendario-pagos-leyenda .dp-muestra { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; border: 1px solid; }
-                .calendario-pagos-leyenda .dp-vencida { background: #f8d7da; border-color: #f1aeb5; }
-                .calendario-pagos-leyenda .dp-por-vencer { background: #cfe2ff; border-color: #9ec5fe; }
-                .calendario-pagos-leyenda .dp-pagada { background: #d1e7dd; border-color: #a3cfbb; }
-                /* El tema fuerza white-space: normal en las tablas: sin !important las celdas se partían ("500.0 / 0"). */
-                .pagos-fecha-tabla th, .pagos-fecha-tabla td { padding: 2px 6px !important; white-space: nowrap !important; }
-                .pagos-fecha-texto { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; white-space: pre; }
-            </style>
             <script>
                 function calcularCancelacion() {
                     return {
@@ -2240,13 +2033,6 @@
                     </div>
                 </div>
                 @php $tieneExc = $credit->installments->sum('importe_excedente') > 0; @endphp
-                <style>
-                    /* 17/10: la cebra va por clase (fila-par) y no por table-striped, porque las filas de
-                       abono intercaladas rompían el nth-of-type; mismo color que el tema (_tables.scss). */
-                    #tabla-cronograma tr.fila-par > * { background-color: #d0cdcd; color: rgba(var(--dark), 1); }
-                    /* Abonos de cuotas ya pagadas: plegados hasta que se activa el interruptor. */
-                    #tabla-cronograma.historial-plegado tr.abono-pagada { display: none; }
-                </style>
                 <div id="tabla-cronograma" class="table-responsive tableFixHead historial-plegado overflow-auto"
                      :class="{ 'historial-plegado': ! verTodo }" style="max-height: 500px">
                     {{-- En el celular (< 576 px) cada cuota es una tarjeta (tabla-apilable + data-label): un solo marcado. --}}

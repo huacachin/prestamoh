@@ -1,24 +1,7 @@
 @use('App\Livewire\Clients\Seguimiento')
 @use('App\Support\RutaExpediente', 'Ruta')
 <div class="container-fluid">
-    <style>
-        .seg-estados { display: flex; flex-wrap: wrap; gap: 6px; }
-        .seg-estado { border: 2px solid #d9dee8; border-radius: 16px; background: #fff; color: #1f2433; padding: 3px 12px; font-size: 12px; font-weight: 600; }
-        .seg-estado.es-activo { border-color: #0a6fb0; background: #eaf4fb; color: #0a5a8f; }
-        .seg-estado .seg-cuenta { font-weight: 700; }
-        .seg-tabla th { font-size: 12px; white-space: nowrap; }
-        .seg-tabla td { font-size: 12px; vertical-align: middle; }
-        .seg-avance { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-        .seg-puntos { display: inline-flex; gap: 3px; }
-        .seg-punto { width: 18px; height: 18px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-                     font-size: 10px; font-weight: 700; background: #e6e9f0; color: #3a4152; }
-        .seg-punto.es-hecho { background: #1a7a34; color: #fff; }
-        .seg-punto.es-sigue { background: #0a6fb0; color: #fff; }
-        .seg-punto.es-no-aplica { background: #fff; color: #8a93a3; border: 1px dashed #b3bac6; }
-        .seg-cuantos { font-weight: 700; color: #3a4152; }
-        .seg-leyenda { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 11px; color: #5b6472; }
-        .seg-leyenda > span { display: inline-flex; align-items: center; gap: 4px; }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
 
     <div class="row">
         <div class="col-sm-6">

@@ -1,7 +1,5 @@
 <div class="container-fluid">
-    <style>
-        .campo-api { color:#c0392b !important; font-weight:600; border-color:#e6a6a0 !important; background-color:#fff7f6 !important; }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules">AVAL DEL CLIENTE</h4>

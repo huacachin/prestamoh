@@ -4,54 +4,7 @@
 <div x-data="{ abierto: false }"
      x-on:prestamo-creado.window="abierto = false"
      x-on:prestamo-cancelado="abierto = false">
-    <style>
-        .alta-prestamo { background: #fffdf5; }
-        /* 20/11 (Antony): el préstamo cuyos pasos muestra la ruta va sombreado en amarillo Huacachin (el mismo de
-           la fila con recibos abiertos del reporte de pagos y de las cuotas vencidas en Morosos). Bootstrap pinta
-           la cebra y el hover con un box-shadow interior sobre la celda, que teñiría el amarillo; se apaga igual. */
-        .tabla-prestamos tbody tr.fila-en-ruta > td {
-            background-color: #ffff00 !important;
-            --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; --bs-table-bg-state: transparent; box-shadow: none;
-        }
-        /* 11/12 (responsive): las celdas ya no se parten («Cód/igo», «6,800/.00»), así que la tabla mide lo que su
-           contenido y se desplaza dentro de su caja. Al desplazarla, el Código queda fijo a la izquierda (el N° pasa
-           por debajo) y, desde 992 px, la columna Op. a la derecha: cronograma, cobrar, pasos y editar siguen a la
-           vista. En el celular Op. no se fija (se comería media pantalla). Fondo propio en las celdas fijas para que
-           no se transparenten las columnas que pasan por debajo: el azul de la cabecera (lo pinta el thead), blanco
-           en las filas sin color; la cebra gris, el amarillo de la ruta, el verde del recién creado y el hover
-           conservan el suyo. Por debajo de 768 px cada fila es una tarjeta (.tabla-tarjetas de la capa adaptable;
-           lo propio de esta tabla, en adaptable/_expediente.scss). */
-        @media (min-width: 768px) {
-            .tabla-prestamos > thead > tr,
-            .tabla-prestamos > thead > tr > th:nth-child(2) { background-color: inherit; }
-            .tabla-prestamos > thead > tr > th:nth-child(2),
-            .tabla-prestamos > tbody > tr > td:nth-child(2) { position: sticky; left: -1px; z-index: 1; }
-            .tabla-prestamos > thead > tr > th:nth-child(2) { z-index: 3; }
-            .tabla-prestamos > tbody > tr:not([class*="table-"]) > td:nth-child(2) { --bs-table-bg: #fff; }
-            .tabla-prestamos > thead > tr > th:nth-child(2)::after,
-            .tabla-prestamos > tbody > tr > td:nth-child(2)::after {
-                content: ""; position: absolute; top: 0; bottom: 0; right: -1px; width: 1px; background: rgba(0, 0, 0, .18); pointer-events: none;
-            }
-            /* Para que a 1440 quepa sin desplazarse: relleno lateral de 3 px (era 8; el sistema viejo usaba 1) y los
-               botones de Op. de dos en dos (cronograma · cobrar arriba, pasos · editar abajo) en vez de una fila de 140 px. */
-            .tabla-prestamos.table-sm > :not(caption) > * > * { padding-left: 3px !important; padding-right: 3px !important; }
-            .acciones-prestamo { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; width: 5.25rem; margin: 0 auto; }
-        }
-        /* En pantallas anchas sobra sitio: los botones de Op. vuelven a ir en una sola fila, como antes. */
-        @media (min-width: 1600px) {
-            .acciones-prestamo { flex-wrap: nowrap; width: auto; }
-        }
-        @media (min-width: 992px) {
-            .tabla-prestamos > thead > tr > th:last-child,
-            .tabla-prestamos > tbody > tr > td:last-child { position: sticky; right: -1px; z-index: 1; }
-            .tabla-prestamos > thead > tr > th:last-child { background-color: inherit; z-index: 3; }
-            .tabla-prestamos > tbody > tr:not([class*="table-"]) > td:last-child { --bs-table-bg: #fff; }
-            .tabla-prestamos > thead > tr > th:last-child::before,
-            .tabla-prestamos > tbody > tr > td:last-child::before {
-                content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 1px; background: rgba(0, 0, 0, .18); pointer-events: none;
-            }
-        }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
         <h6 class="mb-0 texto-rojo">
             Préstamos <span class="text-muted small fw-normal">({{ $conteo }})</span>

@@ -59,18 +59,7 @@
                              queda fija al desplazar (tabla-fija-1); las filas 2.ª a 5.ª de la cabecera empiezan en otra columna
                              por el rowspan y no se fijan. --}}
                         <div id="tabla-mensual" class="table-responsive alto-max-70vh overflow-auto">
-                            <style>
-                                /* Domingos en rosado sobre las CELDAS: la cebra de Bootstrap pinta los <td>
-                                   (box-shadow con --bs-table-bg-type), así que el fondo puesto en el <tr>
-                                   quedaba tapado en las filas impares (02/10, Antony). Mismo arreglo que
-                                   .fila-vencida en morosos (25/09). El hover de esas filas va por CSS porque
-                                   el onmouseover del <tr> ya no puede pintar encima. */
-                                .caja-estadistica-dias > tbody > tr.fila-domingo > td {
-                                    background-color: #ffe5e5 !important;
-                                    --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
-                                }
-                                .caja-estadistica-dias > tbody > tr.fila-domingo:hover > td { background-color: #CCFF66 !important; }
-                            </style>
+                            {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}
                             <table class="table table-bordered table-striped table-hover table-nowrap caja-estadistica-dias tabla-fija-1">
                                 <thead class="bg-primary text-center position-sticky top-0 z-2">
                                     <tr>

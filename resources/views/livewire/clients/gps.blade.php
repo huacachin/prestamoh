@@ -6,10 +6,7 @@
          En el celular las tablas se apilan (.tabla-apilable, data-label).
          11/12 (responsive): la regla de .tabla-apilable vive ahora en la capa
          adaptable común (adaptable/_base.scss, copia exacta de la que estaba aquí). --}}
-    <style>
-        .alta-direccion { border: 1px dashed #c9cdd2; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fcfcfa; }
-        .tabla-direcciones-gps { font-size: 12px; margin-bottom: 0; }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
 
     <h6 class="mb-2 texto-rojo">
         Ubicaciones GPS

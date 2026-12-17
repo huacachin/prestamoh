@@ -136,13 +136,7 @@
                      ("Usuari/o", "35,000.0/0"). Los títulos bajan de línea solo entre palabras y las celdas van
                      en una sola línea; si aun así no cabe, scrollea. El !important es obligado: _custom.scss
                      define `th, td { white-space: normal !important }`. --}}
-                <style>
-                    .ficha-historial > thead th {
-                        white-space: normal !important; overflow-wrap: normal !important; word-break: normal !important;
-                        vertical-align: middle;
-                    }
-                    .ficha-historial > tbody td { white-space: nowrap !important; }
-                </style>
+                {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
                 <table class="table table-bordered table-striped table-hover table-autofit ficha-historial letra-11" style="min-width: 1300px">
                     <thead class="bg-primary position-sticky top-0 z-2">
                         <tr>
@@ -323,9 +317,6 @@
             </div>
         </div>
     </div>
-    <style>
-        .resumen-credito { font-family: 'Poppins', sans-serif; font-size: 13px; line-height: 1.5; white-space: pre-wrap; color: #15264b; background: #f5f6fa; border-radius: 10px; padding: 12px 14px; }
-    </style>
     <script>
         function resumenCredito() {
             return {

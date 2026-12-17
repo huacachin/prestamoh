@@ -245,3 +245,11 @@
 @import "app/utilidades";
 // Capa adaptable (responsive): siempre la última. Ver app/_adaptable.scss.
 @import "app/adaptable";
+// Estilos propios de cada pantalla (antes, un <style> dentro de la vista). Van después de todo lo demás
+// porque así llegaban a la página: detrás de la hoja común. Un archivo por módulo en app/vistas/.
+@import "app/vistas/comunes";
+@import "app/vistas/administracion";
+@import "app/vistas/clientes";
+@import "app/vistas/cobranza";
+@import "app/vistas/caja";
+@import "app/vistas/reportes";

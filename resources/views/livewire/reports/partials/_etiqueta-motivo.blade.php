@@ -11,10 +11,4 @@
     @endif
     <span class="exp-motivo-sep">·</span>
 @endif
-@once
-    <style>
-        .exp-motivo { font-size: .8em; color: #5c656e; text-decoration: none; }
-        a.exp-motivo:hover { color: #0d6efd; text-decoration: underline; }
-        .exp-motivo-sep { color: #8a929a; }
-    </style>
-@endonce
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}

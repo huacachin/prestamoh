@@ -49,6 +49,6 @@ class EgresosFilaSeleccionadaTest extends TestCase
         $this->assertStringContainsString('@click.window="deselect($event)"', $html);
         $this->assertStringContainsString("e.target.closest('.huac-lb') || e.target.closest('[data-foto-fila]')", $html);
         // El color se impone al background inline que restaura el mouseout.
-        $this->assertStringContainsString('.expenses-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }', $html);
+        $this->assertStringContainsString('.expenses-legacy tbody tr.fila-sel { background-color: #CCFF66 !important; }', $this->estilosDeLasVistas('caja'));
     }
 }

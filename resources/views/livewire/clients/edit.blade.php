@@ -3,10 +3,7 @@
         <div class="col-sm-6">
             {{-- 14/10 (Antony): el título lleva el nombre completo del cliente; en el celular
                  baja a su propia línea para no romper el título. --}}
-            <style>
-                .titulo-cliente { font-size: 75%; font-weight: 500; color: #6c757d; text-transform: none; }
-                @media (max-width: 575.98px) { .titulo-cliente { display: block; margin-top: 2px; } }
-            </style>
+            {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
             <h4 class="main-title title-modules mb-0">
                 EDITAR CLIENTE
                 <span class="titulo-cliente">· {{ $client->fullName() }}</span>
@@ -56,21 +53,6 @@
             @endphp
             {{-- En móvil las pestañas no se apilan: se deslizan en una tira
                  horizontal (patrón habitual y no roba alto de pantalla). --}}
-            <style>
-                /* 05/11 (Trello, tarjeta 4): obligatorios del copropietario en amarillo, como en Nuevo cliente. */
-                .campo-obligatorio, select.campo-obligatorio + .select2 .select2-selection { background-color: #fff8c5 !important; }
-                .tabs-cliente { display:flex; gap:4px; overflow-x:auto; -webkit-overflow-scrolling:touch;
-                                border-bottom:1px solid #e9ecef; padding-bottom:8px; margin-bottom:16px; }
-                .tabs-cliente::-webkit-scrollbar { height:0; }
-                .tabs-cliente .btn { white-space:nowrap; flex:0 0 auto; font-size:12px; line-height:1.2; }
-                @media (max-width: 575.98px) {
-                    .tabs-cliente .btn { font-size:13px; padding:6px 10px; }
-                }
-                /* 11/12 (responsive): con la letra de 16 px del celular, «DNI» no cabía en 4.8rem. */
-                @media screen and (max-width: 575.98px) {
-                    .acordeon-copro .input-group > select.form-select { max-width: 6.5rem !important; }
-                }
-            </style>
             @if($client->es_relacionado)
                 <div class="tabs-cliente">
                     @foreach($tabs as $clave => [$titulo, $icono])

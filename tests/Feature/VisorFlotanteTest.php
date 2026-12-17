@@ -51,9 +51,9 @@ class VisorFlotanteTest extends TestCase
         $this->assertStringContainsString('@pointerup="soltar($event)" @pointercancel="soltar($event)"', $html);
         $this->assertStringContainsString('<div class="huac-lb__ventana" x-ref="ventana" tabindex="-1" @click.stop>', $html);
         // CSS: en escritorio la capa no bloquea la página y la ventana flota y se redimensiona.
-        $this->assertStringContainsString('.huac-lb--flotante { background: transparent; pointer-events: none;', $html);
-        $this->assertStringContainsString('.huac-lb--flotante .huac-lb__ventana { position: fixed; pointer-events: auto;', $html);
-        $this->assertStringContainsString('resize: both;', $html);
+        $this->assertStringContainsString('.huac-lb--flotante { background: transparent; pointer-events: none;', $this->estilosDeLasVistas('caja'));
+        $this->assertStringContainsString('.huac-lb--flotante .huac-lb__ventana { position: fixed; pointer-events: auto;', $this->estilosDeLasVistas('caja'));
+        $this->assertStringContainsString('resize: both;', $this->estilosDeLasVistas('caja'));
         // 12/10 (Antony, "las imágenes se ven pequeñas"): zoom de la foto y maximizar.
         $this->assertStringContainsString('@click.stop="alejar()" title="Alejar (−)"', $html);
         $this->assertStringContainsString('@click.stop="real()" title="Tamaño real, 100 % (1)" x-text="porcentaje()"', $html);
@@ -65,8 +65,8 @@ class VisorFlotanteTest extends TestCase
         $this->assertStringContainsString('@pointerdown="tocar($event)" @pointermove="moverFoto($event)"', $html, 'arrastre y pellizco');
         $this->assertStringContainsString('x-ref="foto" @load="alCargar($event)"', $html, 'al cargar, la ventana toma el tamaño real');
         $this->assertStringContainsString('<span class="huac-lb__grip" x-show="flotante" aria-hidden="true"></span>', $html, 'tirador visible');
-        $this->assertStringContainsString('.huac-lb__cuerpo { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden;', $html);
-        $this->assertStringContainsString('transform-origin: 0 0;', $html);
+        $this->assertStringContainsString('.huac-lb__cuerpo { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden;', $this->estilosDeLasVistas('caja'));
+        $this->assertStringContainsString('transform-origin: 0 0;', $this->estilosDeLasVistas('caja'));
         // El script del componente va en la capa, con versión por fecha del archivo.
         $this->assertMatchesRegularExpression('#assets/js/ventanas-flotantes\.js\?v=\d+#', $html);
     }

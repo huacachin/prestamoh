@@ -40,8 +40,8 @@ class TicketNombreLargoTest extends TestCase
     {
         $modal = file_get_contents(resource_path('views/livewire/payments/create.blade.php'));
         $this->assertStringContainsString('<div class="tp-row tp-abajo"><span>Cliente:</span>', $modal);
-        $this->assertStringContainsString('.ticket-preview .tp-abajo > span:last-child { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }', $modal);
-        $this->assertStringNotContainsString('.tp-abajo { flex-wrap: wrap; }', $modal, 'el nombre no baja entero: arranca junto al rótulo');
+        $this->assertStringContainsString('.ticket-preview .tp-abajo > span:last-child { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }', $this->estilosDeLasVistas('cobranza'));
+        $this->assertStringNotContainsString('.tp-abajo { flex-wrap: wrap; }', $this->estilosDeLasVistas('cobranza'), 'el nombre no baja entero: arranca junto al rótulo');
 
         $recibo = file_get_contents(resource_path('views/payments/ticket.blade.php'));
         $this->assertStringContainsString('<div class="row row-abajo"><span>Cliente:</span>', $recibo);

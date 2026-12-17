@@ -166,27 +166,7 @@
         </div>
     </div>
 
-<style>
-    /* Mismo criterio que Caja 3 e ingresos/egresos: cada columna al ancho de
-       su texto en una sola linea, y DETALLES es la unica que envuelve y la
-       que absorbe todo el espacio sobrante.
-
-       El !important es obligado: _custom.scss define un global
-       `th, td { white-space: normal !important }` que gana a cualquier
-       selector por especifico que sea. */
-    .caja2-legacy th, .caja2-legacy td {
-        white-space: nowrap !important;
-    }
-    /* width:100% sobre una sola columna es el modo de que absorba el sobrante:
-       las demas van en nowrap y no pueden encogerse por debajo de su texto. */
-    .caja2-legacy th.col-wrap, .caja2-legacy td.col-wrap {
-        white-space: normal !important;
-        width: 100%;
-        min-width: 260px;
-        max-width: none;
-        overflow-wrap: break-word;
-    }
-</style>
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}
 
 <span id="final"></span>
 </div>

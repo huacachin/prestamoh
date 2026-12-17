@@ -80,8 +80,8 @@ class ClientesSinCreditoVigenteEnRojoTest extends TestCase
         $this->assertStringContainsString('class="sin-vigente"', $this->bloqueDe($html, 'PRUEBA ROJO NUEVO'));
         $this->assertStringContainsString('class="sin-vigente"', $this->bloqueDe($html, 'PRUEBA ROJO CANCELADO'));
         $this->assertStringNotContainsString('sin-vigente', $this->bloqueDe($html, 'PRUEBA ROJO ACTIVO'));
-        $this->assertStringContainsString('tr.sin-vigente > td', $html, 'la regla CSS pinta las celdas');
-        $this->assertStringContainsString('color: #FF0000', $html, 'rojo del legacy');
+        $this->assertStringContainsString('tr.sin-vigente > td', $this->estilosDeLasVistas('clientes'), 'la regla CSS pinta las celdas');
+        $this->assertStringContainsString('color: #FF0000', $this->estilosDeLasVistas('clientes'), 'rojo del legacy');
     }
 
     public function test_tarjetas_moviles_mismo_criterio(): void

@@ -7,7 +7,7 @@
      que se toca pasa al frente, Esc cierra la de arriba, "Cerrar ventanas" las quita todas y
      una simulación nueva (Procesar) las cierra. El arrastre es `ventanaLibre`
      (assets/js/ventanas-flotantes.js). --}}
-<div class="container-fluid reporte-adaptable" x-data="{
+<div class="container-fluid reporte-adaptable vista-simulador" x-data="{
         ventanas: [], seq: 0, topZ: 1080, copiado: '',
         abrir(m, n, s, d, c) {
             const monto = parseFloat(m) || 0, meses = parseInt(n) || 0, semanal = parseFloat(s) || 0, diario = parseFloat(d) || 0, capital = parseFloat(c) || 0;
@@ -242,76 +242,4 @@
     </template>
 </div>
 
-<style>
-    [x-cloak] { display: none !important; }
-    /* Celdas compactas (el legacy usa celdas chicas) */
-    .sim-table > :not(caption) > * > * { padding: 2px 6px !important; }
-    /* Ventanitas de detalle: fijas, varias a la vez, arrastrables desde la cabecera */
-    /* transition: none → el tema anima toda .card (--app-transition) y la ventana iba detrás del mouse */
-    .sim-ventana { position: fixed; width: 440px; max-width: 95vw; margin: 0; transition: none !important; }
-    .sim-ventana-cabecera { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
-    .sim-ventana-cabecera:active { cursor: grabbing; }
-
-    /* Rejilla de meses (11/12, responsive). El bloque de un año: [Monto][casillas de mes]. Los bordes se
-       solapan 1 px (margen negativo) para que se vea como la tabla de antes. Base = celular: 2 por fila,
-       sin la columna Monto (el importe ya está arriba) y con la casilla del monto a pagar cómoda para el dedo. */
-    .sim-resultado { container-type: inline-size; container-name: sim; }
-    /* overflow-x: último recurso; si un importe enorme no cabe ni así, ese bloque se desliza en vez de cortarse. */
-    .sim-bloque { --sim-por-fila: 2; display: flex; align-items: stretch; margin-bottom: .5rem; padding: 0 1px 1px 0; overflow-x: auto; break-inside: avoid; }
-    .sim-monto { display: none; flex: 0 0 76px; flex-direction: column; font-weight: 700; text-align: center; }
-    .sim-monto-valor { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
-    /* 1fr (y no minmax(0, 1fr)): las casillas son iguales, pero si un importe no cabe —un capital de seis
-       cifras en el primer mes— esa columna se ensancha sola, como hacía la tabla, en vez de montarse. */
-    .sim-meses { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(var(--sim-por-fila), 1fr); }
-    .sim-mes { display: grid; grid-template-columns: 5fr 4fr; }
-    .sim-celda { margin: 0 -1px -1px 0; padding: 2px 4px; border: 1px solid var(--bs-border-color, #dee2e6); font-size: 13px; line-height: 18px; white-space: nowrap; }
-    .sim-cab { grid-column: 1 / -1; background-color: #5bc0de; color: #212529; font-weight: 700; text-align: center; }
-    .sim-mora { color: red; }
-    /* Importes a la derecha y centrados en alto (la casilla del monto a pagar es más alta en el celular). */
-    .sim-num { display: flex; align-items: center; justify-content: flex-end; }
-    .sim-val { padding: 0; }
-    .sim-val a { display: block; padding: 7px 4px; }
-    /* Cuántos meses por fila, según el ancho real del resultado (no el de la ventana: el menú lateral
-       puede estar abierto o cerrado). Una casilla necesita ~115 px (importes de cinco cifras) o ~126 (seis). */
-    @container sim (min-width: 378px) { .sim-bloque { --sim-por-fila: 3; } }
-    @container sim (min-width: 580px) {
-        .sim-bloque { --sim-por-fila: 4; }
-        .sim-monto { display: flex; }
-        .sim-celda { padding: 2px 4px; font-size: 12px; }
-        .sim-val { padding: 0; }
-        .sim-val a { padding: 2px 4px; }
-    }
-    @container sim (min-width: 832px) { .sim-bloque { --sim-por-fila: 6; } }
-    @container sim (min-width: 1500px) {
-        .sim-bloque { --sim-por-fila: 12; }
-        .sim-celda, .sim-val a { padding-left: 3px; padding-right: 3px; }
-        .sim-val { padding: 0; }
-    }
-    /* Con el dedo (celular o tablet), la casilla del monto a pagar —la que abre el detalle— va alta. */
-    @media (pointer: coarse) { .sim-val a { padding-top: 7px; padding-bottom: 7px; } }
-    /* Navegadores sin @container (iPad o iPhone con iOS 15 o anterior): lo mismo, por el ancho de la ventana. */
-    @supports not (container-type: inline-size) {
-        @media (min-width: 700px) {
-            .sim-bloque { --sim-por-fila: 4; }
-            .sim-monto { display: flex; }
-            .sim-celda { padding: 2px 4px; font-size: 12px; }
-            .sim-val { padding: 0; }
-            .sim-val a { padding: 2px 4px; }
-        }
-        @media (min-width: 1200px) { .sim-bloque { --sim-por-fila: 6; } }
-    }
-    /* Botones del formulario: en el celular comparten la fila en vez de partirse en dos. */
-    @media (max-width: 575.98px) {
-        .sim-acciones .btn { flex: 1 1 auto; padding-left: 12px; padding-right: 12px; }
-    }
-    @media print {
-        .breadcrumb, .btn, form, .sim-ventanas { display: none !important; }
-        #printme { width: 100%; }
-        /* En la hoja: 6 meses por fila con letra chica (antes eran 12 y los importes salían partidos en dos líneas). */
-        .sim-bloque { --sim-por-fila: 6 !important; }
-        .sim-monto { display: flex !important; flex-basis: 60px; }
-        .sim-celda { padding: 1px 3px !important; font-size: 10px !important; line-height: 14px !important; }
-        .sim-val { padding: 0 !important; }
-        .sim-val a { padding: 1px 3px !important; }
-    }
-</style>
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}

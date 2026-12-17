@@ -12,31 +12,7 @@
         $sigueSigm = $credito !== null && $sigmInscrito === null && $documentosListos;
     @endphp
     <div class="lista-documentos mb-3">
-        <style>
-            .lista-documentos { border: 1px solid #e3e6ee; border-radius: 8px; padding: 10px 12px; background: #fff; }
-            .lista-doc-cabecera { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-            .lista-doc-titulo { font-size: 13px; font-weight: 700; }
-            .lista-doc-avance { font-size: 12px; font-weight: 600; color: #3a4152; }
-            .lista-doc-aviso { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px;
-                               padding: 6px 10px; border-radius: 6px; background: #fff4d6; color: #5c4400; font-size: 12px; font-weight: 600; }
-            /* Rejilla: los que no caben en la fila bajan conservando su ancho. */
-            .lista-doc-filas { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 6px; }
-            /* 11/12 (responsive): si el estado («Sin constituir», «Después del contrato») y el botón no caben juntos, el
-               botón baja a su renglón, a la derecha, en vez de partir las palabras del estado. */
-            .lista-doc { min-width: 0; min-height: 46px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 5px 8px;
-                         border: 2px solid #d9dee8; border-radius: 8px; background: #fff; font-size: 12px; line-height: 1.2; }
-            .lista-doc.es-sigue { border-color: #0a6fb0; background: #eaf4fb; }
-            .lista-doc-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
-                             font-size: 11px; font-weight: 700; background: #e6e9f0; color: #3a4152; }
-            .lista-doc.es-emitido .lista-doc-num { background: #1a7a34; color: #fff; }
-            .lista-doc.es-sigue .lista-doc-num { background: #0a6fb0; color: #fff; }
-            .lista-doc-textos { display: flex; flex-direction: column; min-width: min-content; flex: 1 1 0; }
-            .lista-doc-nombre { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; contain: inline-size; }
-            .lista-doc-estado { font-size: 11px; font-weight: 600; color: #5b6472; }
-            .lista-doc.es-emitido .lista-doc-estado { color: #146c2e; }
-            .lista-doc.es-sigue .lista-doc-estado { color: #0a5a8f; }
-            .lista-doc .btn { flex: 0 0 auto; margin-left: auto; padding: 2px 9px; font-size: 11px; font-weight: 600; }
-        </style>
+        {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
 
         <div class="lista-doc-cabecera">
             <span class="lista-doc-titulo">

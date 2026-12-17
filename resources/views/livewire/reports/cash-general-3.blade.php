@@ -252,34 +252,7 @@
             </div>
         </div>
     </div>
-<style>
-    /* Mismo criterio que las tablas de caja (ingresos/egresos): cada columna
-       al ancho de su texto, en una sola linea, y DETALLES es la unica que
-       envuelve y la que absorbe todo el espacio sobrante.
-
-       El !important es obligado: _custom.scss define un global
-       `th, td { white-space: normal !important }` que gana a cualquier
-       selector por especifico que sea. */
-    .caja3-legacy th, .caja3-legacy td {
-        white-space: nowrap !important;
-    }
-    /* La fila «UTILIDAD DEL DÍA» va siempre en verde claro: sin esto, el rayado de la tabla (table-striped)
-       la deja gris un día sí y otro no, y deja de distinguirse del saldo acumulado. */
-    .caja3-legacy > tbody > tr.fila-utilidad-dia > td {
-        background-color: #E2F5E9 !important;
-        --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none;
-    }
-    /* width:100% sobre una sola columna es el modo de que absorba el sobrante:
-       las demas van en nowrap y no pueden encogerse por debajo de su texto.
-       Sin max-width, para poder crecer; min-width como suelo al estrecharse. */
-    .caja3-legacy th.col-wrap, .caja3-legacy td.col-wrap {
-        white-space: normal !important;
-        width: 100%;
-        min-width: 260px;
-        max-width: none;
-        overflow-wrap: break-word;
-    }
-</style>
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}
 
 <span id="final"></span>
 </div>

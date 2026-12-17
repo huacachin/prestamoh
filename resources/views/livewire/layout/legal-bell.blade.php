@@ -60,22 +60,5 @@
         </div>
     </div>
 
-    <style>
-        /* Fondo blanco: el tema tiñe el card del dropdown con su celeste y el
-           contenido se pierde — se fuerza contraste blanco (solo esta campana). */
-        .legal-bell .app-dropdown .card,
-        .legal-bell .app-dropdown .card .card-body { background: #fff !important; }
-        /* Card cuadrado como el resto del header (ver compromisos-bell) */
-        .legal-bell .app-dropdown .card { overflow: hidden; }
-        .legal-bell .app-dropdown .card .card-header { border-radius: 0 !important; }
-        .legal-bell .app-dropdown .card .card-footer { background: #f7f8fa !important; }
-        .legal-bell .app-dropdown .card .card-footer a { color: #445; }
-        .legal-bell .app-dropdown .card .card-footer a:hover { color: #0d6efd; }
-
-        /* Borde lateral de urgencia, mismo look que la campana de compromisos */
-        .legal-row { border-left: 3px solid transparent; transition: background .12s ease; }
-        .legal-row:hover { background: #f5f7fa; }
-        .legal-row--rojo { border-left-color: #dc3545; }
-        .legal-row--naranja { border-left-color: #fd7e14; }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_comunes.scss --}}
 </li>

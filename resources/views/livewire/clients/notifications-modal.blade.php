@@ -222,12 +222,5 @@
         });
     </script>
 
-    <style>
-        /* Tooltip del mensaje de notificación: conserva saltos de línea */
-        .notif-tooltip .tooltip-inner {
-            white-space: pre-line;
-            text-align: left;
-            max-width: 340px;
-        }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
 </div>

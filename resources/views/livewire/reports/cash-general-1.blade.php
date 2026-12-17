@@ -1,4 +1,4 @@
-<div class="container-fluid reporte-adaptable">
+<div class="container-fluid reporte-adaptable vista-caja-general-1">
     <div class="row">
         <div class="col-sm-6">
             <h4 class="main-title title-modules texto-rojo">REPORTE GENERAL CAJA 1</h4>
@@ -460,70 +460,10 @@
     </div>
 </div>
 
-<style>
-    @media print {
-        .breadcrumb, .btn, form { display: none !important; }
-        #printme { width: 100%; }
-    }
-
-    /* Montos en azul puro como el legacy (font color=blue), en vez del
-       celeste del tema (rgb 0,155,220). Solo dentro de este reporte. */
-    #printme .text-primary { color: #0000FF !important; }
-
-    /* Nombre del cliente → ficha (23/10): conserva el color de la fila (rojo en S/M), sin subrayado (pedido de Antony). */
-    .caja1-ficha { color: inherit; text-decoration: none; }
-
-    /* "N° CUOTAS" con el motivo (23/10): ancho fijo y corte de línea dentro de la tabla table-nowrap. */
-    .caja1-motivo { width: 250px; margin: 0 auto; white-space: normal; line-height: 1.25; }
-
-
-    /* Badge de observación del desglose de interés por cuota: warning negro sobre amarillo */
-    .caja1-obs-int {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 15px; height: 15px; margin-left: 2px;
-        border-radius: 50%; cursor: help;
-        color: #212529; background: #ffc107;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
-        vertical-align: text-bottom; transition: transform .1s ease, background .1s ease;
-    }
-    .caja1-obs-int:hover { background: #ffca2c; transform: scale(1.2); }
-    .caja1-obs-int .ti { font-size: 12px; line-height: 1; font-weight: 700; }
-
-    /* ── Tarjetas de la vista resumen ── */
-    .caja1-card {
-        background: #fff;
-        border: 1px solid #e4e8ee;
-        border-radius: 10px;
-        cursor: pointer;
-        transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
-    }
-    .caja1-card:hover {
-        box-shadow: 0 6px 16px rgba(13, 110, 253, .14);
-        transform: translateY(-2px);
-        border-color: #9ec5fe;
-    }
-    .caja1-card--mejor { border-color: #d4af37; background: #fffdf4; }
-    .caja1-card--finde { background: #fdf9f0; }
-    .caja1-card--mejor.caja1-card--finde { background: #fffdf4; }
-
-    .caja1-barra {
-        height: 4px; border-radius: 2px; background: #eef2f7; overflow: hidden;
-    }
-    .caja1-barra > div { height: 100%; border-radius: 2px; background: #7cb9f5; }
-    .caja1-card--mejor .caja1-barra > div { background: #d4af37; }
-
-    .caja1-stats small {
-        display: block; font-size: 8.5px; letter-spacing: .4px; color: #98a2b3;
-    }
-    .caja1-stats span { font-size: 11.5px; font-weight: 600; color: #344054; }
-
-    .caja1-totalmes { background: #232a35; color: #fff; }
-    .caja1-totalmes small {
-        display: block; font-size: 8.5px; letter-spacing: .4px; color: #9aa4b2;
-    }
-    .caja1-totalmes > span { font-size: 12px; }
-<span id="final"></span>
-</style>
+{{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_reportes.scss --}}
+{{-- 17/12: aquí había un <span id="final"></span> escrito DENTRO del <style> (antes de su cierre), así que el
+     navegador lo tomaba por texto de la hoja y el ancla nunca existió en esta pantalla. Al mudar los estilos se
+     deja igual (sin ancla) para no cambiar nada; si se quiere el ancla como en los demás reportes, va aquí. --}}
 
 <script src="{{ asset('assets/vendor/apexcharts/apexcharts.min.js') }}"></script>
 <script>

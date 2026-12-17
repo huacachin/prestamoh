@@ -51,7 +51,7 @@ class SimuladorCopiarCuotasTest extends TestCase
         $this->assertStringContainsString('x-on:keydown.escape.window="cerrarUltima()"', $html);
         $this->assertStringContainsString('x-on:simulacion-nueva.window="cerrarTodas()"', $html, 'Procesar cierra las de la simulación anterior');
         $this->assertStringContainsString('Cerrar ventanas (<span x-text="ventanas.length"></span>)', $html);
-        $this->assertStringContainsString('.sim-ventana { position: fixed; width: 440px;', $html);
+        $this->assertStringContainsString('.sim-ventana { position: fixed; width: 440px;', $this->estilosDeLasVistas('reportes'));
         $this->assertStringNotContainsString('background:rgba(0,0,0,.5)', $html, 'sin fondo oscuro: la tabla sigue viva');
         $this->assertStringContainsString("window.Alpine.data('ventanaLibre', ventanaLibre)", file_get_contents(public_path('assets/js/ventanas-flotantes.js')));
     }

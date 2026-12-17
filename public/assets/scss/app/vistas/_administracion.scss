@@ -1,0 +1,243 @@
+// =============================================================================
+// INICIO Y ADMINISTRACIÓN — estilos propios de sus pantallas
+// =============================================================================
+// Antes iban en un <style> dentro de cada vista (se volvían a enviar al navegador en cada
+// consulta y no había un solo lugar donde buscarlos). Cada tramo dice de qué vista salió.
+// Las reglas se copiaron tal cual: mismo selector, mismo peso, mismo orden.
+
+
+// ─── resources/views/livewire/dashboard/index.blade.php ────────────────────────────────────
+.dashx-label {
+    font-size: .72rem; font-weight: 600; letter-spacing: 1.6px;
+    text-transform: uppercase; color: #52514e;
+}
+.dashx-value { font-weight: 700; color: #0b0b0b; line-height: 1.15; }
+.dashx-sub   { font-size: .8rem; color: #52514e; }
+
+.dashx-tile {
+    border: 0; border-radius: 14px; background: #fff;
+    box-shadow: 0 1px 4px rgba(11,11,11,.07);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.dashx-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11,11,11,.12); }
+.dashx-ico {
+    width: 44px; height: 44px; border-radius: 12px; flex: 0 0 44px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+
+.dashx-hero {
+    border: 0; border-radius: 18px; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #2a78d6 0%, #1d5cab 55%, #17498a 100%);
+    color: #fff; box-shadow: 0 10px 28px rgba(42,120,214,.38);
+}
+.dashx-hero::before {
+    content: ''; position: absolute; right: -70px; top: -70px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 70%);
+}
+.dashx-hero .ti-cash {
+    position: absolute; right: 22px; bottom: 10px; font-size: 110px;
+    color: rgba(255,255,255,.10); pointer-events: none;
+}
+.dashx-hero .dashx-label { color: rgba(255,255,255,.85); }
+.dashx-hero .hero-num {
+    font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.05; letter-spacing: -1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+.dashx-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+    backdrop-filter: blur(2px); color: #fff;
+    border-radius: 999px; padding: 5px 14px; font-size: .85rem;
+    text-decoration: none; transition: background .15s ease;
+}
+a.dashx-chip:hover { background: rgba(255,255,255,.30); color: #fff; }
+.dashx-chip strong { font-weight: 700; }
+
+.dashx-meter { height: 16px; border-radius: 8px; overflow: hidden; display: flex; background: #eceae6; }
+.dashx-meter .seg-aldia { background: linear-gradient(180deg, #12b512, #0ca30c); }
+.dashx-meter .seg-gap   { width: 2px; background: #fff; }
+.dashx-meter .seg-mora  { background: linear-gradient(180deg, #db4848, #d03b3b); }
+
+.dashx-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 1.6rem 0 .7rem;
+}
+.dashx-head .rule { flex: 1; height: 1px; background: #e4e2dd; }
+.dashx-head h6, .dashx-head .btn { white-space: nowrap; }
+/* 11/12/2026 (responsive): en el teléfono el título y el botón van en la
+   primera línea y la nota debajo; antes los tres se apretaban en una. */
+@media (max-width: 575.98px) {
+    .dashx-head > .dashx-sub { order: 5; flex-basis: 100%; }
+}
+
+.dashx-share { height: 6px; border-radius: 3px; background: #eceae6; overflow: hidden; margin-top: 6px; }
+.dashx-share > div { height: 100%; border-radius: 3px; }
+
+/* ── Curva del mes (barras apiladas nuevos/refi) ── */
+.chart-swatch {
+    display:inline-block; width:10px; height:10px; border-radius:3px;
+    vertical-align:baseline; margin-right:3px;
+}
+.dashx-chart { position: relative; height: 230px; padding-left: 42px; }
+.dashx-chart .grid-line {
+    position: absolute; left: 42px; right: 0; height: 1px;
+    background: #eceae6; z-index: 0;
+}
+.dashx-chart .grid-line span {
+    position: absolute; left: -42px; top: -7px; width: 36px;
+    text-align: right; font-size: .68rem; color: #8b8983;
+    font-variant-numeric: tabular-nums;
+}
+.dashx-chart .bars {
+    position: absolute; inset: 0 0 0 42px;
+    display: flex; align-items: flex-end; gap: 3px; z-index: 1;
+}
+.day-col {
+    flex: 1 1 0; min-width: 0; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    cursor: default; border-radius: 4px;
+}
+.day-col:hover { background: rgba(42,120,214,.06); }
+.day-col.is-selected { background: rgba(42,120,214,.10); outline: 1px solid #2a78d6; }
+.day-col.is-dimmed .seg { opacity: .35; }
+.day-stack {
+    height: calc(100% - 26px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+}
+.day-stack .seg { border-radius: 4px 4px 0 0; min-height: 2px; }
+.day-stack .seg + .seg { border-radius: 0; }
+.day-stack .seg-space { height: 2px; }
+.day-label {
+    height: 26px; line-height: 26px; text-align: center;
+    font-size: .66rem; color: #8b8983; font-variant-numeric: tabular-nums;
+    overflow: hidden;
+}
+.chart-tip {
+    position: absolute; z-index: 5; pointer-events: none;
+    background: #0b0b0b; color: #fff; border-radius: 8px;
+    padding: 7px 10px; font-size: .76rem; line-height: 1.5;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25); white-space: nowrap;
+}
+.chart-tip .tt-title { font-weight: 700; }
+.chart-tip .tt-dot { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:4px; }
+
+
+// ─── resources/views/livewire/exchange-rates/index.blade.php ───────────────────────────────
+
+.ios-calc {
+    background: #000;
+    border-radius: 1.75rem;
+    padding: 1.25rem 1rem 1rem;
+    width: 100%;
+    max-width: 340px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+.ios-calc-expr {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    resize: none;
+    overflow: hidden;
+    color: #8e8e93;
+    text-align: right;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+.ios-calc-expr::placeholder { color: #48484a; }
+.ios-calc-display {
+    color: #fff;
+    text-align: right;
+    font-size: 2.6rem;
+    font-weight: 300;
+    line-height: 1.15;
+    min-height: 3rem;
+    padding: 0 .25rem .75rem;
+    word-break: break-all;
+    font-variant-numeric: tabular-nums;
+}
+.ios-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .65rem;
+}
+.ios-btn {
+    border: 0;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    font-weight: 400;
+    background: #333333;
+    color: #fff;
+    transition: background-color .12s;
+    -webkit-tap-highlight-color: transparent;
+}
+.ios-btn:active { background: #737373; }
+.ios-btn.fn { background: #a5a5a5; color: #000; font-size: 1.25rem; }
+.ios-btn.fn:active { background: #d9d9d9; }
+.ios-btn.op { background: #ff9f0a; color: #fff; font-size: 1.6rem; font-weight: 500; }
+.ios-btn.op:active { background: #fcc78d; }
+.ios-btn.zero {
+    aspect-ratio: auto;
+    grid-column: span 2;
+    border-radius: 999px;
+    justify-content: flex-start;
+    padding-left: 1.7rem;
+}
+
+
+// ─── resources/views/livewire/monitoreo/sesiones.blade.php ─────────────────────────────────
+.monitoreo-sesiones { --mon-radius: 14px; --mon-sombra: 0 6px 18px rgba(16, 24, 40, .06); --mon-borde: #eceff3; }
+.monitoreo-sesiones .mon-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.monitoreo-sesiones .mon-kpi { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--mon-borde); border-radius: var(--mon-radius); box-shadow: var(--mon-sombra); padding: 14px 16px; }
+.monitoreo-sesiones .mon-kpi-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+.monitoreo-sesiones .mon-kpi-num { font-size: 26px; font-weight: 700; line-height: 1; color: #1b2430; }
+.monitoreo-sesiones .mon-kpi-label { font-size: 12px; color: #6b7280; margin-top: 3px; }
+.monitoreo-sesiones .mon-usuario { background: #fff; border: 1px solid var(--mon-borde); border-radius: var(--mon-radius); box-shadow: var(--mon-sombra); margin-bottom: 16px; overflow: hidden; }
+.monitoreo-sesiones .mon-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--mon-borde); }
+.monitoreo-sesiones .mon-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(135deg, #6b7280, #9aa3af); flex-shrink: 0; position: relative; }
+.monitoreo-sesiones .mon-avatar.en-linea { background: linear-gradient(135deg, #16a34a, #4ade80); }
+.monitoreo-sesiones .mon-avatar.conectado { background: linear-gradient(135deg, #d97706, #fbbf24); }
+.monitoreo-sesiones .mon-avatar .mon-punto { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; background: #adb5bd; }
+.monitoreo-sesiones .mon-avatar .mon-punto.activa { background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .25); }
+.monitoreo-sesiones .mon-nombre { font-weight: 700; font-size: 15px; color: #1b2430; }
+.monitoreo-sesiones .mon-sub { font-size: 12px; color: #6b7280; }
+.monitoreo-sesiones .mon-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #f1f3f6; color: #374151; }
+.monitoreo-sesiones .mon-chip.verde { background: #dcfce7; color: #166534; }
+.monitoreo-sesiones .mon-chip.ambar { background: #fef3c7; color: #92400e; }
+.monitoreo-sesiones .mon-chip.rojo { background: #fee2e2; color: #991b1b; }
+.monitoreo-sesiones .mon-chip.gris { background: #f1f3f6; color: #6b7280; }
+.monitoreo-sesiones .mon-ultima { font-size: 12px; padding: 4px 10px; border: 1px solid transparent; }
+.monitoreo-sesiones .mon-ultima.verde { border-color: #86efac; }
+.monitoreo-sesiones .mon-ultima.ambar { border-color: #fcd34d; }
+.monitoreo-sesiones .mon-ultima b { font-weight: 700; }
+.monitoreo-sesiones .mon-cuerpo { display: grid; grid-template-columns: 1fr; gap: 0; }
+.monitoreo-sesiones .mon-col { padding: 12px 16px; min-width: 0; }
+.monitoreo-sesiones .mon-col + .mon-col { border-top: 1px solid var(--mon-borde); }
+.monitoreo-sesiones .mon-sesiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 8px; }
+.monitoreo-sesiones .mon-ip { display: inline-flex; align-items: center; gap: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--ip-bg); border: 1px solid var(--ip-bd); color: var(--ip-tx); white-space: nowrap; }
+.monitoreo-sesiones .mon-inicios-lista { max-height: 230px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 4px 14px; padding: 8px 10px; border: 1px solid var(--mon-borde); border-radius: 10px; background: #fafbfc; }
+.monitoreo-sesiones .mon-inicio { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #374151; min-width: 0; padding: 2px 0; }
+.monitoreo-sesiones .mon-inicio .mon-fecha { font-weight: 600; color: #1b2430; white-space: nowrap; }
+.monitoreo-sesiones .mon-inicio .mon-dato { color: #6b7280; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.monitoreo-sesiones .mon-titulo { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; margin-bottom: 8px; }
+.monitoreo-sesiones .mon-sesion { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--mon-borde); background: #fafbfc; min-width: 0; }
+.monitoreo-sesiones .mon-sesion.actual { background: #f0fdf4; border-color: #bbf7d0; }
+.monitoreo-sesiones .mon-dev { width: 38px; height: 38px; border-radius: 10px; background: #fff; border: 1px solid var(--mon-borde); display: grid; place-items: center; font-size: 19px; color: #374151; flex-shrink: 0; }
+.monitoreo-sesiones .mon-sesion-txt { flex: 1 1 auto; min-width: 0; }
+.monitoreo-sesiones .mon-sesion-l1 { font-size: 13px; font-weight: 600; color: #1b2430; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.monitoreo-sesiones .mon-sesion-l2 { font-size: 12px; color: #6b7280; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.monitoreo-sesiones .mon-vivo { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .2); display: inline-block; }
+.monitoreo-sesiones .mon-dormida { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+.monitoreo-sesiones .mon-cerrar { border-radius: 8px; font-size: 12px; white-space: nowrap; }
+.monitoreo-sesiones .mon-vacio { font-size: 12px; color: #9aa3af; padding: 10px; border: 1px dashed var(--mon-borde); border-radius: 10px; text-align: center; }
+@media (max-width: 575.98px) {
+    .monitoreo-sesiones .mon-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .monitoreo-sesiones .mon-kpi-num { font-size: 22px; }
+    .monitoreo-sesiones .mon-cerrar span { display: none; }
+}

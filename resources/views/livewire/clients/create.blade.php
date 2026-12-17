@@ -21,17 +21,7 @@
             <div class="card-body">
                 {{-- Campos traídos por la API (RENIEC/SUNAT/placa): en rojo para
                      distinguirlos de lo tecleado a mano. --}}
-                <style>
-                    .campo-api {
-                        color: #c0392b !important;
-                        font-weight: 600;
-                        border-color: #e6a6a0 !important;
-                        background-color: #fff7f6 !important;
-                    }
-                    /* 16/10 (Antony): campos obligatorios resaltados en amarillo (también los select2). */
-                    .campo-obligatorio, select.campo-obligatorio + .select2 .select2-selection { background-color: #fff8c5 !important; }
-                    .campo-obligatorio.campo-api { background-color: #ffeccc !important; }
-                </style>
+                {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
 
                 {{-- ════════ Pasos ════════
                      20/11 (Antony: "ya existe un wizard de vehículo… pide otra vez vehículo, es confuso"): los dos pasos

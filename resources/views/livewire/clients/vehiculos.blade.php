@@ -1,16 +1,6 @@
 <div>
     {{-- Campos traídos por la consulta de placa: en rojo. --}}
-    <style>
-        .campo-api {
-            color: #c0392b !important;
-            font-weight: 600;
-            border-color: #e6a6a0 !important;
-            background-color: #fff7f6 !important;
-        }
-        /* 16/10 (Antony): en amarillo lo que la consulta de placa NO rellena y hay que escribir a mano. */
-        .campo-obligatorio, select.campo-obligatorio + .select2 .select2-selection { background-color: #fff8c5 !important; }
-        .campo-obligatorio.campo-api { background-color: #ffeccc !important; }
-    </style>
+    {{-- Los estilos de esta vista están en public/assets/scss/app/vistas/_clientes.scss --}}
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
         <h6 class="mb-0 texto-rojo">
             Vehículos <span class="text-muted small fw-normal">({{ $listado->count() }})</span>
@@ -196,20 +186,6 @@
                 Estos vehículos son de préstamos anteriores. Para volver a prendar uno, primero crea el préstamo y luego elígelo aquí.
             </div>
         @endif
-        <style>
-            /* 04/12: el vehículo vendido, en gris (queda como historial). */
-            .vehiculo-vendido > td:not(:last-child) { color: #8a8f98 !important; }
-            /* 11/12 (responsive): los botones de Op. bajan de renglón entre ellos, nunca por dentro. Por debajo de
-               768 px cada vehículo es una tarjeta (.tabla-tarjetas; lo propio, en adaptable/_expediente.scss). */
-            .acciones-vehiculo { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; white-space: nowrap; }
-            /* Los paneles que se abren en una fila (Vendido, Copropietarios) ocupan todo el ancho de la tabla, que en el
-               celular y la tablet se desplaza de lado: el panel se queda pegado a la vista con el ancho de la caja
-               (unidades del contenedor) en vez de estirarse a lo ancho de la tabla. Su texto envuelve. */
-            .tabla-vehiculos-caja { container-type: inline-size; }
-            .panel-en-fila { position: sticky; left: .75rem; width: min(100%, calc(100cqi - 1.5rem)); white-space: normal; }
-            /* Con la letra de 16 px del celular, «DNI» no cabía en el tipo de documento de 4.8rem. */
-            @media screen and (max-width: 575.98px) { .panel-en-fila .input-group > select.form-select { max-width: 6.5rem !important; } }
-        </style>
         <div class="table-responsive tabla-vehiculos-caja">
             <table class="table table-bordered table-striped table-hover table-autofit mb-0 tabla-vehiculos tabla-tarjetas letra-12">
                 <thead class="bg-primary">
