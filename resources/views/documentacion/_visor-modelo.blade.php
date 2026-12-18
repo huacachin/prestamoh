@@ -1,5 +1,5 @@
 {{-- El visor de modelos de la Documentación: una sola ventana para todos los «Ver» de la página (contratos,
-     anexos y declaraciones juradas). Se cuelga del <body> (no hereda la letra ni los anchos del capítulo),
+     anexos, declaraciones juradas y textos del SIGM). Se cuelga del <body> (no hereda la letra ni los anchos del capítulo),
      carga el modelo recién al abrirlo y lo suelta al cerrar. Solo lectura: no hay nada que editar, guardar
      ni descargar. Sus estilos están en public/assets/scss/app/vistas/_documentacion.scss --}}
 <div x-data="{ nombre: '', direccion: '' }"

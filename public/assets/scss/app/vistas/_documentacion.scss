@@ -188,6 +188,10 @@
         td:first-child { min-width: min(340px, 62vw); }
     }
 
+    // Los textos del SIGM, un renglón por caso: en el celular el caso va entero en la primera columna y
+    // los «Ver» le siguen. Se le guarda sitio para que no se parta palabra por palabra.
+    .doc-tabla-casos td:first-child { min-width: 132px; }
+
     // «Ver» al costado de cada modelo: chico, para que el renglón no crezca.
     .doc-ver-modelo { padding: 1px 7px; line-height: 1.4; }
 

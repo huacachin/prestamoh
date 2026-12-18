@@ -77,7 +77,7 @@ final class Manual
      * Tablas que se arman con los catálogos del sistema: nombre que se escribe
      * en `[[tabla:nombre]]` => vista que la dibuja y, si los pide, sus datos.
      *
-     * @var array<string, array{0: string, 1?: array<string, string>}>
+     * @var array<string, array{0: string, 1?: array<string, mixed>}>
      */
     public const TABLAS = [
         'tipos-credito' => ['documentacion.tablas.tipos-credito'],
@@ -86,6 +86,8 @@ final class Manual
         'modelos-anexo-2' => ['documentacion.tablas.modelos-documento', ['documento' => 'anexo-2']],
         'modelos-dj-propiedad' => ['documentacion.tablas.modelos-documento', ['documento' => 'dj-propiedad']],
         'modelos-dj-publicidad' => ['documentacion.tablas.modelos-documento', ['documento' => 'dj-publicidad']],
+        'modelos-sigm-constitucion' => ['documentacion.tablas.modelos-sigm', ['textos' => ['correo-previo', 'resumen-de-constitucion']]],
+        'modelos-sigm-cancelacion' => ['documentacion.tablas.modelos-sigm', ['textos' => ['resumen-de-cancelacion']]],
         'pasos-expediente' => ['documentacion.tablas.pasos-expediente'],
         'documentos-expediente' => ['documentacion.tablas.documentos-expediente'],
     ];

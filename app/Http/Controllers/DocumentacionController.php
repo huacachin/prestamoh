@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Support\Documentacion\Manual;
 use App\Support\Documentacion\ModeloDeContrato;
 use App\Support\Documentacion\ModeloDeDocumento;
+use App\Support\Documentacion\ModeloDeSigm;
 use App\Support\Documentos\ModelosContrato;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -53,5 +54,13 @@ class DocumentacionController extends Controller
         abort_unless(ModeloDeDocumento::existe($documento, $modelo), 404);
 
         return response(ModeloDeDocumento::html($documento, $modelo));
+    }
+
+    /** Y para los textos del botón SIGM: el correo previo o un resumen, del caso que se pide. */
+    public function modeloSigm(string $texto, string $modelo): Response
+    {
+        abort_unless(ModeloDeSigm::existe($texto, $modelo), 404);
+
+        return response(ModeloDeSigm::html($texto, $modelo));
     }
 }

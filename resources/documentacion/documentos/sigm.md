@@ -54,6 +54,20 @@ Es el mismo botón cuando la inscripción ya está registrada: guarda los datos 
 
 Borra la inscripción anotada en el sistema. No borra nada en el SIGM. Como la corrección: el mismo día o, después, solo el director.
 
+## Los modelos
+
+Lo que dicen el correo y los resúmenes no se escribe a mano: el sistema los redacta según quién firma el contrato, si lleva GPS y qué vehículos tiene. **Ver** abre cada caso para leerlo, con el nombre de cada dato en el lugar donde va. La columna Contratos dice qué modelos de contrato usan ese texto.
+
+### Modelos del correo previo y del resumen de constitución
+
+[[tabla:modelos-sigm-constitucion]]
+
+### Modelos del resumen de cancelación
+
+Este texto no cambia con el GPS ni con que el vehículo sea presente o futuro: solo con quién firma y con cuántos vehículos tiene el contrato.
+
+[[tabla:modelos-sigm-cancelacion]]
+
 ## Lo que todavía no tiene texto
 
 ### Contratos en custodia

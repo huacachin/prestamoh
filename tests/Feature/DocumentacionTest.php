@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Support\Documentacion\Manual;
 use App\Support\Documentacion\ModeloDeContrato;
 use App\Support\Documentacion\ModeloDeDocumento;
+use App\Support\Documentacion\ModeloDeSigm;
 use App\Support\Documentos\ModelosContrato;
 use App\Support\TiposCredito;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -293,6 +294,80 @@ class DocumentacionTest extends TestCase
         $this->actingAs($usuario)->get(route('documentacion.modelo-documento', ['dj-publicidad', 'uno-futuro']))->assertNotFound();
     }
 
+    public function test_cada_texto_del_sigm_lleva_su_boton_para_verlo_en_la_pagina_del_boton(): void
+    {
+        $pagina = $this->actingAs($this->usuarioSinModulos())->get(route('documentacion.index', ['documentos', 'sigm']))->assertOk();
+
+        foreach (array_keys(ModeloDeSigm::TEXTOS) as $texto) {
+            $this->assertNotEmpty(ModeloDeSigm::modelos($texto));
+
+            foreach (array_keys(ModeloDeSigm::modelos($texto)) as $modelo) {
+                $pagina->assertSee('direccion: '.Js::from(route('documentacion.modelo-sigm', [$texto, $modelo])), false);
+            }
+        }
+    }
+
+    /**
+     * Un contrato en custodia no tiene correo previo ni resumen de
+     * constitución (el área no los ha entregado), pero sí cancelación: la
+     * lista no puede ofrecer un «Ver» de un texto que la pantalla no genera.
+     */
+    public function test_los_textos_del_sigm_se_listan_solo_para_los_contratos_que_los_tienen(): void
+    {
+        $contratos = fn (string $texto): array => array_merge(...array_values(array_column(ModeloDeSigm::modelos($texto), 'contratos')));
+        $todos = array_map(fn (array $modelo): string => Str::before($modelo['nombre'], ' '), array_values(ModelosContrato::todos()));
+
+        $this->assertEqualsCanonicalizing($todos, $contratos('resumen-de-cancelacion'));
+
+        foreach (['correo-previo', 'resumen-de-constitucion'] as $texto) {
+            $conTexto = $contratos($texto);
+            $this->assertContains('a.1', $conTexto);
+            $this->assertContains('b.3.2', $conTexto);
+            $this->assertSame([], array_values(array_filter($conTexto, fn (string $nombre): bool => str_starts_with($nombre, 'c.'))));
+            $this->assertSame($conTexto, array_unique($conTexto));
+        }
+    }
+
+    public function test_ver_un_texto_del_sigm_lo_abre_cualquier_usuario(): void
+    {
+        $usuario = $this->usuarioSinModulos();
+
+        $this->actingAs($usuario)
+            ->get(route('documentacion.modelo-sigm', ['correo-previo', 'a15']))
+            ->assertOk()
+            ->assertSee('pre-constitución del bien futuro y de constitución del bien presente')
+            ->assertSee('PLACAS N° <span class="variable">[PLACA DEL BIEN FUTURO]</span> y N° <span class="variable">[PLACA DEL BIEN PRESENTE]</span>', false)
+            ->assertSee('<span class="variable">[CORREO ELECTRÓNICO DEL CLIENTE]</span>', false)
+            ->assertSee('[USUARIA DEL SIGM: NOMBRES Y APELLIDOS]');
+
+        $this->actingAs($usuario)
+            ->get(route('documentacion.modelo-sigm', ['resumen-de-constitucion', 'b32']))
+            ->assertOk()
+            ->assertSee('Descripción de cláusula del contrato')
+            ->assertSee('LOS DEUDORES OTORGAN PODER')
+            ->assertSee('<span class="variable">S/ [VALOR DEL VEHÍCULO 2] ([EN LETRAS] SOLES)</span>', false)
+            ->assertSee('DE FECHA <span class="variable">[FECHA DEL CONTRATO]</span>', false);
+
+        $this->actingAs($usuario)
+            ->get(route('documentacion.modelo-sigm', ['resumen-de-cancelacion', 'a42']))
+            ->assertOk()
+            ->assertSee('Descripción de otros')
+            ->assertSee('EL DEUDOR <span class="variable">[RAZÓN SOCIAL]</span> HA CUMPLIDO', false)
+            ->assertSee('FORMULARIO N° <span class="variable">[N.° DE FORMULARIO]</span>', false)
+            ->assertSee('DE FECHA <span class="variable">[FECHA DE INSCRIPCIÓN]</span>', false);
+    }
+
+    public function test_un_texto_del_sigm_pide_sesion_y_si_no_existe_da_404(): void
+    {
+        $this->get(route('documentacion.modelo-sigm', ['correo-previo', 'a1']))->assertRedirect(route('login'));
+
+        $usuario = $this->usuarioSinModulos();
+        $this->actingAs($usuario)->get(route('documentacion.modelo-sigm', ['correo-previo', 'no-existe']))->assertNotFound();
+        $this->actingAs($usuario)->get(route('documentacion.modelo-sigm', ['otro-texto', 'a1']))->assertNotFound();
+        // El contrato en custodia existe, pero no tiene correo previo.
+        $this->actingAs($usuario)->get(route('documentacion.modelo-sigm', ['correo-previo', 'a16']))->assertNotFound();
+    }
+
     public function test_ver_un_modelo_lo_abre_cualquier_usuario_con_el_texto_de_ese_modelo(): void
     {
         $this->actingAs($this->usuarioSinModulos())
@@ -339,8 +414,8 @@ class DocumentacionTest extends TestCase
     }
 
     /**
-     * Todos los modelos que abre un «Ver»: los 48 contratos y los de los
-     * anexos y las declaraciones juradas.
+     * Todos los modelos que abre un «Ver»: los 48 contratos, los de los
+     * anexos y las declaraciones juradas y los textos del SIGM.
      *
      * @return iterable<string, string> nombre => el documento (HTML)
      */
@@ -352,6 +427,11 @@ class DocumentacionTest extends TestCase
         foreach (array_keys(ModeloDeDocumento::DOCUMENTOS) as $documento) {
             foreach (array_keys(ModeloDeDocumento::modelos($documento)) as $modelo) {
                 yield "{$documento} {$modelo}" => ModeloDeDocumento::html($documento, $modelo);
+            }
+        }
+        foreach (array_keys(ModeloDeSigm::TEXTOS) as $texto) {
+            foreach (array_keys(ModeloDeSigm::modelos($texto)) as $modelo) {
+                yield "sigm {$texto} {$modelo}" => ModeloDeSigm::html($texto, $modelo);
             }
         }
     }

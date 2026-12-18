@@ -50,6 +50,19 @@ class GeneradorSigm
         if ($contrato === null) {
             throw new InvalidArgumentException("El crédito #{$credit->id} no tiene contrato emitido: primero genera el contrato.");
         }
+
+        return self::contextoDe($contrato, (float) $credit->importe);
+    }
+
+    /**
+     * Lo mismo, a partir de un contrato dado. `$importe` es el del préstamo: solo se usa si el contrato no
+     * guardó el monto de la obligación. La Documentación lo llama con un contrato de muestra, sin guardar
+     * (App\Support\Documentacion\ModeloDeSigm): aquí no se lee ni se escribe la base de datos.
+     *
+     * @return array{contrato: DocumentoCliente, persona: string, gps: bool, bienes: 'presente'|'futuro'|'mixto', titulo: 'presente'|'futuro'|'mixto', placas: list<string>, futuros: list<bool>, nombres: list<string>, correos: list<string>, fecha: string, valores: list<string>, obligacion: string, montoMaximo: string, montoMaximoNumero: float, resumen: ?string, sinCorreo: ?string, sinResumen: ?string, sinCancelacion: ?string}
+     */
+    public static function contextoDe(DocumentoCliente $contrato, float $importe): array
+    {
         $s = $contrato->snapshot;
         $deudores = $s['deudores'] ?? [];
         $bienes = array_values($s['bienes'] ?? []);
@@ -100,7 +113,7 @@ class GeneradorSigm
             )))),
             'fecha' => self::fechaContrato($s['fecha'] ?? null, $contrato),
             'valores' => $valores,
-            'obligacion' => self::monto((float) ($montos['obligacion'] ?? $credit->importe)),
+            'obligacion' => self::monto((float) ($montos['obligacion'] ?? $importe)),
             'montoMaximo' => self::monto((float) ($montos['monto_maximo'] ?? 0)),
             'montoMaximoNumero' => (float) ($montos['monto_maximo'] ?? 0),
             'resumen' => $resumen,
