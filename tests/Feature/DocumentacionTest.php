@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Support\Documentacion\Manual;
 use App\Support\Documentacion\ModeloDeContrato;
+use App\Support\Documentacion\ModeloDeDocumento;
 use App\Support\Documentos\ModelosContrato;
 use App\Support\TiposCredito;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -51,6 +52,85 @@ class DocumentacionTest extends TestCase
             ->assertSee($primero.'#copropietario', false);
     }
 
+    /**
+     * 18/12/2026 (Antony): la misma estructura que la ficha del cliente — una
+     * tarjeta por capítulo arriba y el capítulo elegido debajo.
+     */
+    public function test_cada_capitulo_tiene_su_tarjeta_y_solo_la_del_abierto_va_marcada(): void
+    {
+        $respuesta = $this->actingAs($this->usuarioSinModulos())
+            ->get(route('documentacion.index', 'documentos'))
+            ->assertOk();
+
+        foreach (array_keys(Manual::CAPITULOS) as $clave) {
+            $marca = $clave === 'documentos' ? ' es-actual' : '';
+            $respuesta->assertSee('class="ruta-paso'.$marca.'" href="'.route('documentacion.index', $clave).'"', false);
+        }
+        $respuesta->assertSee('<h2 id="como-esta-armada-la-pantalla">Cómo está armada la pantalla</h2>', false);
+    }
+
+    /**
+     * 18/12/2026 (Antony): «agrega todos los botones y la documentación de cada
+     * uno en documentos; incluye los contratos, no te olvides de las
+     * declaraciones juradas, los anexos».
+     */
+    public function test_el_capitulo_documentos_trae_cada_boton_de_la_pantalla_con_su_color_y_su_pagina(): void
+    {
+        $respuesta = $this->actingAs($this->usuarioSinModulos())
+            ->get(route('documentacion.index', 'documentos'))
+            ->assertOk();
+
+        $esperados = [
+            'generar-contrato' => 'btn-doc btn-doc-contrato',
+            'generar-anexo-1' => 'btn-doc btn-doc-anexo1',
+            'generar-anexo-2' => 'btn-doc btn-doc-anexo2',
+            'dj-propiedad' => 'btn-doc btn-doc-djprop',
+            'dj-publicidad' => 'btn-doc btn-doc-djpubli',
+            'imprimir' => 'btn-success',
+            'pdf' => 'btn-danger',
+            'word' => 'btn-primary',
+            'sigm' => 'btn-doc btn-doc-sigm',
+            'anular' => 'btn-outline-danger',
+        ];
+        $this->assertSame(array_keys($esperados), array_keys(Manual::CAPITULOS['documentos']['botones']));
+
+        foreach ($esperados as $boton => $clase) {
+            $respuesta->assertSee('<a class="btn btn-sm '.$clase.'"', false)
+                ->assertSee('href="'.route('documentacion.index', ['documentos', $boton]).'#explicacion"', false);
+        }
+    }
+
+    public function test_al_elegir_un_boton_su_explicacion_sale_debajo_y_solo_ese_va_marcado(): void
+    {
+        $respuesta = $this->actingAs($this->usuarioSinModulos())
+            ->get(route('documentacion.index', ['documentos', 'generar-anexo-2']))
+            ->assertOk()
+            ->assertSee('class="ruta-paso es-actual" href="'.route('documentacion.index', 'documentos').'"', false)
+            ->assertSee('<a class="btn btn-sm btn-doc btn-doc-anexo2 es-elegido"', false)
+            ->assertSee('<h3 id="agregar-segundo-voucher">Agregar segundo voucher</h3>', false)
+            ->assertDontSee('<h2 id="como-esta-armada-la-pantalla">', false);
+
+        $this->assertSame(1, substr_count($respuesta->getContent(), 'es-elegido'));
+    }
+
+    public function test_un_boton_que_no_existe_da_404(): void
+    {
+        $usuario = $this->usuarioSinModulos();
+
+        $this->actingAs($usuario)->get('/documentacion/documentos/no-existe')->assertNotFound();
+        $this->actingAs($usuario)->get('/documentacion/clientes/generar-contrato')->assertNotFound();
+    }
+
+    public function test_el_buscador_encuentra_los_botones_y_lo_que_explica_cada_uno(): void
+    {
+        $buscables = collect(Manual::buscables(Manual::indice()))->keyBy('url');
+        $anexo2 = route('documentacion.index', ['documentos', 'generar-anexo-2']);
+
+        $this->assertSame('Generar Anexo 2', $buscables[$anexo2]['titulo']);
+        $this->assertSame('Documentos › Generar Anexo 2 › El monto', $buscables["{$anexo2}#agregar-segundo-voucher"]['donde']);
+        $this->assertSame('agregar segundo voucher', $buscables["{$anexo2}#agregar-segundo-voucher"]['texto']);
+    }
+
     public function test_sin_iniciar_sesion_manda_al_login(): void
     {
         $this->get(route('documentacion.index', Manual::primero()))->assertRedirect(route('login'));
@@ -63,40 +143,70 @@ class DocumentacionTest extends TestCase
 
     public function test_cada_capitulo_tiene_su_texto_con_secciones_y_resuelve_sus_tablas(): void
     {
-        foreach (array_keys(Manual::CAPITULOS) as $clave) {
-            $capitulo = Manual::capitulo($clave);
-
-            $this->assertNotEmpty($capitulo['secciones'], "el capítulo «{$clave}» no tiene ninguna sección (##)");
-            $this->assertStringNotContainsString('[[tabla:', $capitulo['html'], "el capítulo «{$clave}» dejó una tabla sin armar");
+        foreach ($this->paginas() as $clave => $pagina) {
+            $this->assertNotEmpty($pagina['secciones'], "«{$clave}» no tiene ninguna sección (##)");
+            $this->assertStringNotContainsString('[[tabla:', $pagina['html'], "«{$clave}» dejó una tabla sin armar");
         }
     }
 
-    public function test_los_enlaces_entre_capitulos_llevan_a_un_titulo_que_existe(): void
+    /**
+     * Todas las páginas de la documentación: cada capítulo y la de cada uno de
+     * sus botones, con la clave con la que se escriben en un enlace
+     * (`clientes`, `documentos/generar-contrato`).
+     *
+     * @return array<string, array{html: string, secciones: list<array<string, mixed>>}>
+     */
+    private function paginas(): array
     {
-        $anclas = [];
+        $paginas = [];
         foreach (Manual::indice() as $capitulo) {
-            preg_match_all('/<h[23] id="([^"]+)"/', $capitulo['html'], $titulos);
-            $anclas[$capitulo['clave']] = $titulos[1];
+            $paginas[$capitulo['clave']] = $capitulo;
+            foreach ($capitulo['botones'] as $boton) {
+                $paginas["{$capitulo['clave']}/{$boton['clave']}"] = $boton;
+            }
+        }
+
+        return $paginas;
+    }
+
+    public function test_los_enlaces_del_texto_llevan_a_una_pagina_y_a_un_titulo_que_existen(): void
+    {
+        $raiz = route('documentacion.index').'/';
+        $paginas = $this->paginas();
+
+        $anclas = [];
+        foreach ($paginas as $clave => $pagina) {
+            preg_match_all('/<h[23] id="([^"]+)"/', $pagina['html'], $titulos);
+            $anclas[$clave] = $titulos[1];
         }
 
         $rotos = [];
-        foreach (Manual::indice() as $capitulo) {
-            preg_match_all('/<a href="([^":]*)"/', $capitulo['html'], $enlaces);
+        foreach ($paginas as $clave => $pagina) {
+            preg_match_all('/<a href="([^"]*)"/', $pagina['html'], $enlaces);
             foreach ($enlaces[1] as $enlace) {
                 [$destino, $ancla] = array_pad(explode('#', $enlace, 2), 2, null);
-                $destino = $destino === '' ? $capitulo['clave'] : $destino;
+                $destino = $destino === '' ? $clave : Str::after($destino, $raiz);
                 if (! isset($anclas[$destino]) || ($ancla !== null && ! in_array($ancla, $anclas[$destino], true))) {
-                    $rotos[] = "{$capitulo['clave']} → {$enlace}";
+                    $rotos[] = "{$clave} → {$enlace}";
                 }
             }
         }
 
-        $this->assertSame([], $rotos, 'Estos enlaces de la documentación no llevan a ningún capítulo o título.');
+        $this->assertSame([], $rotos, 'Estos enlaces de la documentación no llevan a ninguna página o título.');
+    }
+
+    public function test_un_enlace_del_texto_se_escribe_desde_la_raiz_de_la_documentacion(): void
+    {
+        $html = Manual::componer("## Uno\n\n[Cesado](clientes#cesado), [un botón](documentos/anular) y [aquí mismo](#uno).")['html'];
+
+        $this->assertStringContainsString('<a href="'.route('documentacion.index', 'clientes').'#cesado">', $html);
+        $this->assertStringContainsString('<a href="'.route('documentacion.index', ['documentos', 'anular']).'">', $html);
+        $this->assertStringContainsString('<a href="#uno">', $html);
     }
 
     public function test_la_lista_de_modelos_de_contrato_trae_todo_el_catalogo(): void
     {
-        $html = Manual::capitulo('contratos')['html'];
+        $html = Manual::capitulo('documentos')['botones']['generar-contrato']['html'];
 
         foreach (ModelosContrato::nombres() as $nombre) {
             $this->assertStringContainsString('<strong>'.Str::before($nombre, ' ').'</strong>', $html);
@@ -106,15 +216,81 @@ class DocumentacionTest extends TestCase
     /** 18/12/2026 (Antony): «un botón que levante los modelos con un visualizador, pero solo lectura». */
     public function test_cada_modelo_de_la_lista_lleva_su_boton_para_verlo(): void
     {
-        $html = Manual::capitulo('contratos')['html'];
+        $html = Manual::capitulo('documentos')['botones']['generar-contrato']['html'];
 
         foreach (array_keys(ModelosContrato::todos()) as $clave) {
             $this->assertStringContainsString(
-                'direccion = '.Js::from(route('documentacion.modelo-contrato', $clave)),
+                'direccion: '.Js::from(route('documentacion.modelo-contrato', $clave)),
                 $html,
                 "el modelo «{$clave}» no tiene su botón «Ver»",
             );
         }
+    }
+
+    /** Los anexos y las declaraciones juradas también: cada modelo de cada uno, con su «Ver». */
+    public function test_cada_modelo_de_anexo_y_de_declaracion_jurada_lleva_su_boton_para_verlo(): void
+    {
+        $botones = Manual::capitulo('documentos')['botones'];
+        $donde = ['anexo-1' => 'generar-anexo-1', 'anexo-2' => 'generar-anexo-2', 'dj-propiedad' => 'dj-propiedad', 'dj-publicidad' => 'dj-publicidad'];
+        $this->assertSame(array_keys($donde), array_keys(ModeloDeDocumento::DOCUMENTOS));
+
+        foreach ($donde as $documento => $boton) {
+            $this->assertNotEmpty(ModeloDeDocumento::modelos($documento));
+
+            foreach (array_keys(ModeloDeDocumento::modelos($documento)) as $modelo) {
+                $this->assertStringContainsString(
+                    'direccion: '.Js::from(route('documentacion.modelo-documento', [$documento, $modelo])),
+                    $botones[$boton]['html'],
+                    "el modelo «{$modelo}» de «{$documento}» no tiene su botón «Ver»",
+                );
+            }
+        }
+    }
+
+    /** Las declaraciones salen de los modelos que el área tiene hoy: uno nuevo aparece solo en la lista. */
+    public function test_la_lista_de_declaraciones_trae_cada_modelo_vigente_del_area(): void
+    {
+        $cuerpos = fn (string $cual): int => count(glob(resource_path("views/documentos/pdf/declaraciones/v2/{$cual}-*.blade.php")));
+
+        $this->assertCount($cuerpos('propiedad'), ModeloDeDocumento::modelos('dj-propiedad'));
+        $this->assertCount($cuerpos('publicidad'), ModeloDeDocumento::modelos('dj-publicidad'));
+    }
+
+    public function test_ver_un_modelo_de_anexo_o_de_declaracion_lo_abre_cualquier_usuario(): void
+    {
+        $usuario = $this->usuarioSinModulos();
+
+        $this->actingAs($usuario)
+            ->get(route('documentacion.modelo-documento', ['anexo-1', 'dos-vehiculos']))
+            ->assertOk()
+            ->assertSee('CRONOGRAMA DE PAGO')
+            ->assertSee('<span class="variable">[PLACA 2]</span>', false)
+            ->assertSee('<span class="variable">S/ [VALOR DEL VEHÍCULO 1]</span>', false)
+            ->assertSee('<span class="variable">[TOTAL A PAGAR]</span>', false);
+
+        $this->actingAs($usuario)
+            ->get(route('documentacion.modelo-documento', ['anexo-2', 'dos-comprobantes']))
+            ->assertOk()
+            ->assertSee('CONSTANCIA DE ENTREGA DEL MONTO DE LA OBLIGACIÓN PRINCIPAL')
+            ->assertSee('[FOTO DEL COMPROBANTE]');
+
+        $this->actingAs($usuario)
+            ->get(route('documentacion.modelo-documento', ['dj-propiedad', 'dos-futuro-presente']))
+            ->assertOk()
+            ->assertSee('DECLARACIÓN JURADA DE PROPIEDAD')
+            ->assertSee('<span class="variable">[PLACA DEL BIEN FUTURO]</span>', false)
+            ->assertSee('<span class="variable">[NOMBRES Y APELLIDOS 2]</span>', false);
+    }
+
+    public function test_un_modelo_de_documento_pide_sesion_y_si_no_existe_da_404(): void
+    {
+        $this->get(route('documentacion.modelo-documento', ['anexo-1', 'un-deudor']))->assertRedirect(route('login'));
+
+        $usuario = $this->usuarioSinModulos();
+        $this->actingAs($usuario)->get(route('documentacion.modelo-documento', ['anexo-1', 'no-existe']))->assertNotFound();
+        $this->actingAs($usuario)->get(route('documentacion.modelo-documento', ['anexo-9', 'un-deudor']))->assertNotFound();
+        // Un modelo de declaración que existe para la de propiedad pero no para la de publicidad.
+        $this->actingAs($usuario)->get(route('documentacion.modelo-documento', ['dj-publicidad', 'uno-futuro']))->assertNotFound();
     }
 
     public function test_ver_un_modelo_lo_abre_cualquier_usuario_con_el_texto_de_ese_modelo(): void
@@ -147,27 +323,45 @@ class DocumentacionTest extends TestCase
      */
     public function test_ningun_modelo_trae_datos_de_personas_ni_cifras_inventadas(): void
     {
-        $deNadie = collect(Arr::dot(Arr::only(config('documentos'), ['acreedor', 'apoderada', 'usuaria_sigm', 'representantes_ejecucion', 'whatsapp_gps'])))
-            ->filter(fn ($valor, string $clave) => filled($valor) && preg_match('/(^whatsapp_gps|nombre|dni|domicilio|correo|celular|partida_poder)$/', $clave))
+        $deNadie = collect(Arr::dot(Arr::only(config('documentos'), ['acreedor', 'apoderada', 'usuaria_sigm', 'representantes_ejecucion', 'whatsapp_gps', 'publicidad'])))
+            ->filter(fn ($valor, string $clave) => filled($valor) && preg_match('/(^whatsapp_gps|nombre|dni|domicilio|correo|celular|partida_poder|titular|ruc)$/', $clave))
             ->all();
         $this->assertNotEmpty($deNadie);
 
-        foreach (array_keys(ModelosContrato::todos()) as $clave) {
-            $html = ModeloDeContrato::html($clave);
-
+        foreach ($this->modelos() as $clave => $html) {
             foreach ($deNadie as $dato => $valor) {
                 $this->assertStringNotContainsStringIgnoringCase((string) $valor, $html, "el modelo «{$clave}» muestra el dato «{$dato}» de la empresa");
             }
-            $this->assertDoesNotMatchRegularExpression('/\d+ CON \d\d\/100|\bDEL (?:19|20)\d\d\b|<span class="variable">\d+<\/span>/', $html, "el modelo «{$clave}» dejó una cifra o una fecha inventada");
+            $this->assertDoesNotMatchRegularExpression('/\d+ CON \d\d\/100|\bDEL (?:19|20)\d\d\b|<span class="variable">(?:S\/ )?[\d.,]+<\/span>/', $html, "el modelo «{$clave}» dejó una cifra o una fecha inventada");
+            // Ni un DNI, un RUC, un teléfono o un número de cuenta: nada con seis cifras seguidas en lo que se lee.
+            $this->assertDoesNotMatchRegularExpression('/\d{6,}/', strip_tags((string) preg_replace('/<(style|title)\b.*?<\/\1>/s', '', $html)), "el modelo «{$clave}» muestra un número largo");
+        }
+    }
+
+    /**
+     * Todos los modelos que abre un «Ver»: los 48 contratos y los de los
+     * anexos y las declaraciones juradas.
+     *
+     * @return iterable<string, string> nombre => el documento (HTML)
+     */
+    private function modelos(): iterable
+    {
+        foreach (array_keys(ModelosContrato::todos()) as $clave) {
+            yield "contrato {$clave}" => ModeloDeContrato::html($clave);
+        }
+        foreach (array_keys(ModeloDeDocumento::DOCUMENTOS) as $documento) {
+            foreach (array_keys(ModeloDeDocumento::modelos($documento)) as $modelo) {
+                yield "{$documento} {$modelo}" => ModeloDeDocumento::html($documento, $modelo);
+            }
         }
     }
 
     public function test_el_modelo_es_un_documento_para_leer_sin_nada_que_editar(): void
     {
-        foreach (['a1', 'a36', 'a451', 'b31'] as $clave) {
+        foreach ($this->modelos() as $clave => $html) {
             $this->assertDoesNotMatchRegularExpression(
                 '/<(?:form|input|textarea|select|button|script)\b|contenteditable/i',
-                ModeloDeContrato::html($clave),
+                $html,
                 "el modelo «{$clave}» trae algo con lo que se puede escribir o enviar",
             );
         }

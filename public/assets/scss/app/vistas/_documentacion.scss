@@ -7,6 +7,9 @@
 
 
 // ─── resources/views/documentacion/index.blade.php ─────────────────────────────────────────
+// Estructura de la ficha del cliente (18/12, Antony): arriba una tarjeta por capítulo y debajo el capítulo
+// elegido. Las tarjetas, su cabecera y su renglón de Anterior / Siguiente son las de la «Ruta del
+// expediente» (.ruta-*, en app/vistas/_clientes.scss); aquí va solo lo que la Documentación cambia.
 .vista-documentacion {
     --doc-acento: #009bdc;          // el celeste de la cabecera
     --doc-tinta: #22242c;
@@ -14,37 +17,37 @@
     --doc-linea: #e3e6ec;
     --doc-bajo-cabecera: 96px;      // la cabecera fija mide 80px
 
-    // ── Índice y buscador ──
-    .doc-indice .card-body { padding: 14px; }
+    // ── Capítulos (las tarjetas) y buscador ──
+    // Tarjetas del ancho de las de la ficha aunque haya pocos capítulos (auto-fill: no se estiran a un
+    // tercio de la pantalla), y con el nombre entero: aquí no se corta con puntos suspensivos.
+    .doc-ruta .ruta-pasos { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .doc-ruta .ruta-nombre { white-space: normal; overflow: visible; font-size: 13px; }
 
-    // El globo de sistema baja los campos a 10px; aquí se escribe para buscar.
-    .doc-buscar { font-size: 14px !important; padding: 6px 10px; }
+    // Son enlaces (en la ficha, botones) y llevan el ícono del capítulo donde allá va el número.
+    a.ruta-paso { text-decoration: none; }
+    a.ruta-paso:hover { border-color: #9fb4cc; color: #1f2433; }
+    a.ruta-paso.es-actual:hover { border-color: #0a6fb0; }
+    .ruta-num i { font-size: 14px; }
+    .ruta-paso.es-actual .ruta-num { background: #0a6fb0; color: #fff; }
 
-    .doc-capitulos { margin-top: 12px; }
+    // Al medio del renglón de Anterior / Siguiente: de qué trata el capítulo abierto.
+    .doc-ruta .ruta-mensaje { font-weight: 500; color: #3a4152; }
 
-    .doc-capitulo {
-        display: flex; align-items: center; gap: 8px;
-        padding: 7px 10px; border-radius: 6px;
-        font-size: 14px; font-weight: 600; color: var(--doc-tinta); text-decoration: none;
+    .doc-buscador {
+        position: relative; flex: 0 1 360px; min-width: 0;
 
-        &:hover { background: #f2f6fa; }
-        &.activo { background: #e6f5fc; color: #00668f; }
-        i { font-size: 17px; }
-    }
-
-    .doc-secciones {
-        margin: 2px 0 8px 18px; padding-left: 10px; border-left: 2px solid var(--doc-linea);
-
-        a {
-            display: block; padding: 4px 8px; border-radius: 4px;
-            font-size: 13px; color: var(--doc-tinta-suave); text-decoration: none;
-
-            &:hover { background: #f2f6fa; color: var(--doc-tinta); }
+        i {
+            position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
+            font-size: 14px; color: var(--doc-tinta-suave); pointer-events: none;
         }
     }
 
+    // El globo de sistema baja los campos a 10px; aquí se escribe para buscar.
+    .doc-buscar { font-size: 13px !important; padding: 5px 10px 5px 28px; }
+
     .doc-resultados {
-        margin-top: 10px;
+        margin: 0 0 8px; padding: 4px; max-height: 264px; overflow-y: auto;
+        border: 1px solid var(--doc-linea); border-radius: 6px; background: #fbfcfe;
 
         a {
             display: block; padding: 6px 10px; border-radius: 6px;
@@ -59,12 +62,14 @@
 
     // ── El capítulo ──
     .doc-contenido {
-        padding: 22px 26px 30px;
+        padding: 6px 10px 14px;
         font-size: 14.5px; line-height: 1.65; color: var(--doc-tinta);
 
-        // Renglones de lectura: ni la tabla ni el aviso se estiran a todo el ancho de la pantalla.
-        > * { max-width: 74ch; }
-        > .table-responsive { max-width: 92ch; }
+        // Renglones de lectura: el texto no se estira a todo el ancho del cuadro (las tablas y la tira
+        // de partes del capítulo sí pueden ocupar más).
+        > * { max-width: 88ch; }
+        > .table-responsive { max-width: 112ch; }
+        > .doc-temas, > .doc-botones { max-width: none; }
 
         p, li { font-size: inherit; }
         p { margin-bottom: 10px; }
@@ -98,6 +103,53 @@
 
         // Punto que el área todavía no confirma (ver App\Support\Documentacion\Manual).
         blockquote.doc-por-confirmar { border-left-color: #e0a800; background: #fff9db; }
+
+        // ── Los botones de la pantalla que explica el capítulo (Manual::CAPITULOS, 'botones') ──
+        // Son los botones de verdad (.btn-doc-* de _clientes.scss y los de Bootstrap): llevan el color
+        // que tienen en la pantalla. Aquí solo se acomodan y se marca el elegido.
+        .doc-botones {
+            display: flex; flex-direction: column; gap: 8px;
+            margin: 10px 0 14px; padding: 10px 12px;
+            border: 1px solid var(--doc-linea); border-radius: 8px; background: #f7f9fc;
+        }
+
+        .doc-botones-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .doc-botones-rotulo { flex: 0 0 160px; font-size: 13px; font-weight: 600; color: var(--doc-tinta-suave); }
+
+        // El texto del capítulo pinta y subraya sus enlaces: los botones conservan lo suyo.
+        // Un poco más grandes que en la pantalla: aquí son lo que se elige para leer.
+        .doc-botones a.btn, .doc-boton-titulo .btn {
+            padding: 5px 12px; font-size: 12.5px; font-weight: 600;
+            color: var(--bs-btn-color); text-decoration: none;
+        }
+
+        .doc-botones a.btn {
+            &:hover { color: var(--bs-btn-hover-color); }
+            &.es-elegido { outline: 2px solid #0a6fb0; outline-offset: 2px; }
+        }
+
+        // El botón elegido, como título de su explicación; a su derecha, la vuelta a la página del capítulo.
+        .doc-boton-titulo {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+            margin: 6px 0 8px; padding-top: 14px;
+
+            .btn { pointer-events: none; }
+        }
+
+        .doc-volver { margin-left: auto; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+        // Las partes de la página, bajo su título: cada una lleva a su título.
+        .doc-temas {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+            margin: 6px 0 14px; font-size: 13px; color: var(--doc-tinta-suave);
+
+            a {
+                padding: 3px 10px; border: 1px solid var(--doc-linea); border-radius: 999px;
+                background: #f7f9fc; font-weight: 600; text-decoration: none;
+
+                &:hover { background: #e6f5fc; border-color: #b9dff0; }
+            }
+        }
     }
 
     .doc-titulo {
@@ -106,8 +158,6 @@
 
         i { color: var(--doc-acento); }
     }
-
-    .doc-resumen { margin-bottom: 14px; font-size: 15px; color: var(--doc-tinta-suave); }
 
     .doc-borrador {
         display: flex; align-items: center; gap: 8px;
@@ -131,6 +181,13 @@
     // renglones de una línea, en lugar de apretarse hasta que cada celda ocupe tres.
     .doc-tabla-ancha { min-width: 700px; }
 
+    // Los modelos de un anexo o de una declaración: el nombre y su «Ver»; no se estira a todo el ancho.
+    .doc-tabla-modelos {
+        width: auto;
+
+        td:first-child { min-width: min(340px, 62vw); }
+    }
+
     // «Ver» al costado de cada modelo: chico, para que el renglón no crezca.
     .doc-ver-modelo { padding: 1px 7px; line-height: 1.4; }
 
@@ -142,37 +199,23 @@
     }
 
     @media (max-width: 575.98px) {
-        .doc-contenido { padding: 16px 14px 22px; }
+        .doc-contenido { padding: 4px 2px 10px; }
+        .doc-buscador { flex: 1 1 100%; }
         .doc-titulo { font-size: 21px; }
         .doc-buscar { font-size: 16px !important; }   // con menos, el iPhone acerca la página al tocar el campo
         .doc-ver-modelo { padding: 4px 9px; }         // para acertarle con el dedo
+        .doc-contenido .doc-botones-rotulo { flex-basis: 100%; }
+        .doc-contenido .doc-volver { margin-left: 0; }
     }
 
     // En papel sale solo el capítulo.
     @media print {
-        .doc-columna-indice, .doc-pasar { display: none; }
-        .doc-columna-contenido { width: 100%; }
-    }
-}
-
-// En escritorio el índice acompaña mientras se baja por el capítulo. El contenedor de la plantilla
-// (.app-content) recorta con overflow: hidden, y dentro de eso nada se queda pegado a la pantalla;
-// en esta página recorta igual pero con clip, que no crea una zona de desplazamiento propia.
-// Las dos reglas dependen de :has(): donde el navegador no lo entiende (o no entiende clip) se
-// descartan juntas y el índice simplemente no acompaña.
-@supports (overflow: clip) {
-    @media (min-width: 992px) {
-        .app-content:has(.vista-documentacion) { overflow: clip; }
-
-        .app-content:has(.vista-documentacion) .doc-indice {
-            position: sticky; top: 96px;                      // la cabecera fija mide 80px
-            max-height: calc(100vh - 96px - 76px); overflow-y: auto;   // hasta el pie fijo
-        }
+        .doc-ruta, .doc-temas, .doc-pasar, .doc-botones, .doc-volver { display: none; }
     }
 }
 
 
-// ─── El visor de un modelo de contrato (documentacion/tablas/modelos-contrato.blade.php) ─────────
+// ─── El visor de un modelo de documento (documentacion/_visor-modelo.blade.php) ─────────
 // Fuera de .vista-documentacion: la ventana se cuelga del <body>. Ocupa el alto de la pantalla y lo
 // único que se desplaza es el documento (dentro de su marco), no la ventana.
 .doc-visor {

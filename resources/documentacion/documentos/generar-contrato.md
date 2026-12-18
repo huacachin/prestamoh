@@ -1,4 +1,4 @@
-El contrato es el documento con el que el cliente reconoce la deuda y deja su vehículo en garantía. Hay 48 modelos, pero nadie los elige por nombre: se responden unas pocas preguntas y el sistema deduce cuál corresponde. Este capítulo explica esas preguntas y cómo leer el nombre de cada modelo.
+Emite el contrato: el documento con el que el cliente reconoce la deuda y deja su vehículo en garantía. Hay 48 modelos, pero nadie los elige por nombre: se responden unas pocas preguntas y el sistema deduce cuál corresponde. Aquí están esas preguntas, cómo se lee el nombre de cada modelo y la lista completa, con cada modelo para leerlo.
 
 ## Qué es el contrato
 
@@ -88,20 +88,33 @@ El botón **Ver**, al costado de cada modelo, lo abre para leerlo. Es solo lectu
 
 Los modelos de un deudor y de una deudora dicen lo mismo y solo cambian el género: por eso van en pares (a.1 con a.2, a.1.1 con a.2.1, y así).
 
-## Lo que queda fijo al emitir
+## Los botones de la ventana
 
-### Emitido
+### Agregar segundo vehículo
 
-Un contrato emitido guarda una copia de todos sus datos tal como estaban ese día. Si después cambia la ficha del cliente o del vehículo, el contrato emitido no cambia.
+Suma un segundo vehículo a la garantía. Un contrato lleva dos como máximo.
 
-### Versión
+### Consultar
 
-Cada vez que se vuelve a generar el mismo documento de un préstamo nace una versión nueva (v2, v3…). Las anteriores no se borran.
+El botón rojo que acompaña al número de documento del gerente general y al del tercero. Busca a la persona por ese número: primero entre los clientes ya registrados y, si no está, en la consulta de DNI o de carné de extranjería.
 
-### Anulado
+- **Del tercero** solo trae el nombre.
+- **Del gerente general** trae el nombre y el domicilio. El sexo, la nacionalidad y el estado civil se eligen a mano, salvo que la persona ya esté registrada como cliente: entonces se copian de su ficha.
 
-Un documento que se emitió y ya no vale. Queda guardado, marcado como anulado.
+### Cambiar gerente
+
+Los datos del gerente general que vienen de la ficha van bloqueados. Este botón los limpia para escribir a otra persona, cuando la empresa cambió de gerente.
+
+### Vista previa y Generar contrato
+
+Como en los demás documentos: la vista previa lo muestra sin guardarlo y **Generar contrato** lo emite (ver [Vista previa](documentos#vista-previa) y [Generar](documentos#generar)).
+
+## Al emitir el contrato
 
 ### Préstamo bloqueado
 
 Desde que se emite el contrato, el préstamo ya no se puede editar: el contrato cita su monto, sus cuotas y sus fechas, y tienen que seguir diciendo lo mismo.
+
+### Los demás documentos salen de él
+
+Las declaraciones juradas y los textos del SIGM se arman con lo que el contrato ya dice. Por eso el contrato es el primero.

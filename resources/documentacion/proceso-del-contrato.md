@@ -60,50 +60,32 @@ Se emiten en este orden, y todos salen del mismo préstamo:
 
 [[tabla:documentos-expediente]]
 
+Cada uno se genera con su botón de la pestaña Documentos. El capítulo [Documentos](documentos) explica cada botón y trae los modelos para leerlos.
+
 ### Contrato
 
-El contrato de garantía mobiliaria. Es el primero porque los demás se apoyan en él: las declaraciones juradas y los textos del SIGM se arman con lo que el contrato ya dice. Ver el capítulo [Contratos](contratos).
+El contrato de garantía mobiliaria. Es el primero porque los demás se apoyan en él: las declaraciones juradas y los textos del SIGM se arman con lo que el contrato ya dice. Ver [Generar Contrato](documentos/generar-contrato).
 
 ### Anexo 1
 
-El **cronograma de pagos**: todas las cuotas del préstamo con su fecha y su monto. Son exactamente las cuotas registradas en el préstamo; el documento no vuelve a calcularlas.
+El **cronograma de pagos**: todas las cuotas del préstamo con su fecha y su monto. Ver [Generar Anexo 1](documentos/generar-anexo-1).
 
 ### Anexo 2
 
-La **constancia de entrega** del dinero. Se emite cuando el dinero ya se depositó: copia los datos del comprobante del banco (banco, tipo de operación, número, fecha, monto) y lleva su foto.
-
-El monto del comprobante tiene que ser el del préstamo. Si no cuadra, el Anexo 2 no se emite. La única diferencia que se acepta es la comisión que el propio banco descuenta del depósito.
+La **constancia de entrega** del dinero, con el comprobante del banco. Ver [Generar Anexo 2](documentos/generar-anexo-2).
 
 ### DJ de propiedad
 
-Declaración jurada en la que el deudor afirma que el vehículo es suyo. Si es un bien futuro, afirma que lo está comprando legítimamente y que será suyo (ver [Bien futuro](contratos#bien-futuro)).
-
-No se escribe nada a mano: sale del contrato ya emitido. La persona declara todos los vehículos del contrato en una sola declaración; la empresa hace una por vehículo.
+Declaración jurada en la que el deudor afirma que el vehículo es suyo. Ver [DJ Propiedad](documentos/dj-propiedad).
 
 ### DJ de publicidad
 
-Declaración jurada en la que el dueño del vehículo autoriza a fotografiarlo y grabarlo, y a publicar esas imágenes como publicidad de la empresa. También sale del contrato ya emitido.
+Declaración jurada en la que el dueño del vehículo autoriza a fotografiarlo y grabarlo, y a publicar esas imágenes como publicidad de la empresa. Ver [DJ Publicidad](documentos/dj-publicidad).
 
 ## La inscripción en el SIGM
 
-Con el contrato emitido, la garantía se inscribe en el SIGM. El sistema prepara los textos y guarda el resultado; la inscripción misma se hace en la página del registro.
+Con el contrato emitido, la garantía se inscribe en el SIGM. El sistema prepara los textos y guarda el resultado; la inscripción misma se hace en la página del registro. Todo se hace desde el botón [SIGM](documentos/sigm) de la pestaña Documentos.
 
-### Correo previo
+### Garantía constituida
 
-El correo que se envía antes de inscribir la garantía. El sistema lo arma con los datos del contrato y lo abre listo para enviar.
-
-### Resumen de constitución
-
-El texto que se pega en el formulario de inscripción, en el campo que describe la cláusula del contrato. El sistema lo redacta según el modelo del contrato.
-
-### Registro de la inscripción
-
-Los datos con los que quedó inscrita la garantía: el número de formulario, el folio causal electrónico y la fecha. Al guardarlos, el paso SIGM queda hecho y la garantía figura como constituida.
-
-### Resumen de cancelación
-
-El texto para el formulario con el que se levanta la garantía cuando el cliente termina de pagar.
-
-### Contratos en custodia
-
-Los contratos en custodia todavía no tienen correo previo ni resumen de constitución: el área aún no entrega esos modelos. Sí tienen resumen de cancelación.
+La garantía figura como constituida desde que se anota en el sistema el número con el que quedó inscrita. Desde ese momento el paso SIGM queda hecho.

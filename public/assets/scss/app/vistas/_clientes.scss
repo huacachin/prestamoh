@@ -271,6 +271,8 @@
 
 
 // ─── resources/views/livewire/clients/partials/_ruta-expediente.blade.php ──────────────────
+// Estas tarjetas las usa también la Documentación para sus capítulos (documentacion/index.blade.php,
+// 18/12): lo que se cambie aquí se ve allá. Lo propio de allá está en app/vistas/_documentacion.scss.
 .ruta-expediente { border: 1px solid #e3e6ee; border-radius: 8px; padding: 10px 12px; background: #fff; }
 .ruta-cabecera { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .ruta-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
