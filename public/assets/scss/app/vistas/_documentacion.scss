@@ -192,6 +192,39 @@
     // los «Ver» le siguen. Se le guarda sitio para que no se parta palabra por palabra.
     .doc-tabla-casos td:first-child { min-width: 132px; }
 
+    // Etiquetas de las opciones de un modelo (quién firma, garantía, vehículos, depósito): un color por opción,
+    // lleno y con la letra blanca, para que se lea igual sobre el renglón blanco y sobre el gris de la cebra
+    // (todos pasan de 4.5:1 con su letra). Cada columna tiene los suyos y los de columnas vecinas no se parecen
+    // (por eso «quién firma» no lleva verdes: va pegada a la garantía); la garantía repite los que ya usa la
+    // ventana de «Generar Contrato» (verde con GPS, gris sin GPS, ámbar la custodia). Una opción nueva sin
+    // color propio sale en el gris de la base: se lee, pero no se distingue (DocumentacionTest avisa).
+    .doc-opcion {
+        background-color: #5b6470; color: #fff;
+        font-size: 12px; letter-spacing: .2px; line-height: 1.35;
+    }
+    // En las tablas del SIGM el caso va entero en la primera columna del celular: ahí la etiqueta más larga
+    // parte renglón en lugar de ensanchar la columna. En la lista de contratos no: se desliza de lado.
+    .doc-tabla-casos .doc-opcion { white-space: normal; text-align: left; }
+    .doc-opcion-quien-deudor { background-color: #1c64b0; }
+    .doc-opcion-quien-deudora { background-color: #7440b8; }
+    .doc-opcion-quien-deudores { background-color: #a3307a; }
+    .doc-opcion-quien-empresa { background-color: #3b4858; }
+    .doc-opcion-garantia-gps { background-color: #1b7f45; }
+    .doc-opcion-garantia-sin-gps { background-color: #667085; }
+    .doc-opcion-garantia-custodia { background-color: #f4b63f; color: #3a2a00; }
+    .doc-opcion-vehiculos-presente { background-color: #0a7b99; }
+    .doc-opcion-vehiculos-dos-presentes { background-color: #3949ab; }
+    .doc-opcion-vehiculos-futuro { background-color: #bb520b; }
+    .doc-opcion-vehiculos-dos-futuros { background-color: #a93226; }
+    // Uno de cada uno: mitad del color del futuro (va primero en el contrato) y mitad del color del presente.
+    .doc-opcion-vehiculos-futuro-presente { background-image: linear-gradient(90deg, #bb520b 0 47%, #0a7b99 53% 100%); }
+    // En el resumen de cancelación solo cuenta cuántos son: otros dos colores, que no repiten los de «quién firma».
+    .doc-opcion-vehiculos-uno { background-color: #0d7d72; }
+    .doc-opcion-vehiculos-dos { background-color: #7a5230; }
+    .doc-opcion-deposito-propio { background-color: #55751c; }
+    .doc-opcion-deposito-tercero { background-color: #7a5230; }
+    .doc-opcion-deposito-gerente { background-color: #5e4bb0; }
+
     // «Ver» al costado de cada modelo: chico, para que el renglón no crezca. En reposo va con fondo blanco:
     // las tablas llevan la cebra del sistema y, transparente, sobre el renglón gris se lee menos. El tema
     // pinta el botón con background-color directo (no con --bs-btn-bg) y, con el cursor encima o con el

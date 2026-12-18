@@ -5,6 +5,7 @@
 
      En el celular el caso va entero en la primera columna (las de Garantía y Vehículos se ocultan) y los
      «Ver» le siguen, para que queden a la vista sin deslizar la tabla; «Contratos» va al final.
+     Quién firma, garantía y vehículos van como etiquetas, con un color por opción (documentacion._opcion).
      Recibe: $textos (los textos que lleva la tabla, una columna de «Ver» por cada uno). --}}
 @php
     $porTexto = [];
@@ -33,11 +34,18 @@
         <tbody>
             @foreach ($casos as $clave => $caso)
                 <tr>
-                    <td><strong>{{ $caso['quien'] }}</strong><span class="d-md-none">{{ \Illuminate\Support\Str::after($caso['nombre'], $caso['quien']) }}</span></td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+                            @include('documentacion._opcion', ['opcion' => $caso['quien']])
+                            @foreach (array_filter([$caso['garantia'], $caso['vehiculos']]) as $opcion)
+                                <span class="d-md-none">@include('documentacion._opcion', ['opcion' => $opcion])</span>
+                            @endforeach
+                        </div>
+                    </td>
                     @if ($conGarantia)
-                        <td class="d-none d-md-table-cell">{{ $caso['garantia'] }}</td>
+                        <td class="d-none d-md-table-cell">@include('documentacion._opcion', ['opcion' => $caso['garantia']])</td>
                     @endif
-                    <td class="d-none d-md-table-cell">{{ $caso['vehiculos'] }}</td>
+                    <td class="d-none d-md-table-cell">@include('documentacion._opcion', ['opcion' => $caso['vehiculos']])</td>
                     @foreach ($textos as $texto)
                         <td class="linea-unica">
                             @if (isset($porTexto[$texto][$clave]))

@@ -241,6 +241,35 @@ class DocumentacionTest extends TestCase
         $this->assertSame(['a.1', 'a.1.1', 'a.1.4', 'a.1.4.1', 'b.1', 'b.1.1', 'c.1'], ModeloDeSigm::modelos('resumen-de-cancelacion')['a1']['contratos']);
     }
 
+    /**
+     * Quién firma, garantía, vehículos y depósito van como etiquetas de un
+     * color por opción. Una opción sin color propio saldría en el gris de la
+     * base, igual que cualquier otra sin color: dejaría de distinguirse.
+     */
+    public function test_cada_opcion_de_las_tablas_de_modelos_lleva_su_etiqueta_con_color_propio(): void
+    {
+        $botones = Manual::capitulo('documentos')['botones'];
+        $estilos = $this->estilosDeLasVistas('documentacion');
+
+        preg_match_all('/class="badge doc-opcion doc-opcion-([a-z0-9-]+)">([^<]+)</', $botones['generar-contrato']['html'].$botones['sigm']['html'], $etiquetas, PREG_SET_ORDER);
+        $opciones = array_column($etiquetas, 2, 1);
+
+        // Las de la lista de contratos (4 de quién firma, 3 de garantía, 5 de vehículos y 3 de depósito) y las
+        // dos del resumen de cancelación del SIGM.
+        $this->assertCount(17, $opciones);
+        $this->assertSame('Con GPS', $opciones['garantia-gps']);
+        $this->assertSame('Uno futuro y uno presente', $opciones['vehiculos-futuro-presente']);
+
+        $colores = [];
+        foreach (array_keys($opciones) as $clave) {
+            $this->assertSame(1, preg_match('/\.doc-opcion-'.preg_quote($clave, '/').'\s*\{\s*(background-(?:color|image):[^;]+);/', $estilos, $regla), "la opción «{$clave}» no tiene color");
+            $colores[Str::before($clave, '-')][] = $regla[1];
+        }
+        foreach ($colores as $columna => $deLaColumna) {
+            $this->assertSame($deLaColumna, array_unique($deLaColumna), "dos opciones de «{$columna}» llevan el mismo color");
+        }
+    }
+
     public function test_cada_modelo_de_la_lista_lleva_su_boton_para_verlo(): void
     {
         $html = Manual::capitulo('documentos')['botones']['generar-contrato']['html'];

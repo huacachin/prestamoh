@@ -34,21 +34,6 @@ final class ModeloDeSigm
         'resumen-de-cancelacion' => 'Resumen de cancelación',
     ];
 
-    private const QUIEN_FIRMA = [
-        'deudor' => 'Un deudor',
-        'deudora' => 'Una deudora',
-        'deudores' => 'Dos deudores',
-        'empresa' => 'Empresa',
-    ];
-
-    private const VEHICULOS = [
-        'presente' => 'Uno presente',
-        'futuro' => 'Uno futuro',
-        '2presentes' => 'Dos presentes',
-        '2futuros' => 'Dos futuros',
-        'futuro_presente' => 'Uno futuro y uno presente',
-    ];
-
     /** A qué campo del SIGM va cada resumen (lo dice la ventana del botón). */
     private const DESTINO = [
         'resumen-de-constitucion' => 'Texto para «Descripción de cláusula del contrato», en el formulario de constitución del SIGM.',
@@ -58,14 +43,14 @@ final class ModeloDeSigm
     /** Fecha de relleno de la inscripción (el generador la exige como fecha): se cambia por su marcador. */
     private const FECHA_INSCRIPCION = '2000-01-01';
 
-    /** @var array<string, array<string, array{nombre: string, quien: string, garantia: ?string, vehiculos: string, contratos: list<string>}>> los casos ya armados de cada texto */
+    /** @var array<string, array<string, array{nombre: string, quien: array{clave: string, texto: string}, garantia: ?array{clave: string, texto: string}, vehiculos: array{clave: string, texto: string}, contratos: list<string>}>> los casos ya armados de cada texto */
     private static array $casos = [];
 
     /**
      * Los casos de un texto, en el orden de la lista de modelos de contrato
      * (por nombre: a, b y c). La clave de cada uno es su primer modelo.
      *
-     * @return array<string, array{nombre: string, quien: string, garantia: ?string, vehiculos: string, contratos: list<string>}>
+     * @return array<string, array{nombre: string, quien: array{clave: string, texto: string}, garantia: ?array{clave: string, texto: string}, vehiculos: array{clave: string, texto: string}, contratos: list<string>}>
      */
     public static function modelos(string $texto): array
     {
@@ -86,11 +71,12 @@ final class ModeloDeSigm
 
             // La cancelación solo cambia con quién firma y con cuántos vehículos; los otros dos, además,
             // con el GPS y con que los vehículos sean presentes o futuros.
-            $quien = self::QUIEN_FIRMA[$ctx['persona']];
+            $opciones = OpcionesDeModelo::de($modelo);
+            $quien = $opciones['quien'];
             [$garantia, $vehiculos] = $texto === 'resumen-de-cancelacion'
-                ? [null, count($ctx['placas']) === 2 ? 'Dos vehículos' : 'Un vehículo']
-                : [$ctx['gps'] ? 'Con GPS' : 'Sin GPS', self::VEHICULOS[$modelo['bienes']]];
-            $nombre = implode(', ', array_filter([$quien, $garantia === null ? null : Str::lcfirst($garantia), Str::lower($vehiculos)]));
+                ? [null, OpcionesDeModelo::cuantosVehiculos(count($ctx['placas']))]
+                : [$opciones['garantia'], $opciones['vehiculos']];
+            $nombre = implode(', ', array_filter([$quien['texto'], $garantia === null ? null : Str::lcfirst($garantia['texto']), Str::lower($vehiculos['texto'])]));
 
             $claveDe[$nombre] ??= $clave;
             $casos[$claveDe[$nombre]] ??= ['nombre' => $nombre, 'quien' => $quien, 'garantia' => $garantia, 'vehiculos' => $vehiculos, 'contratos' => []];
