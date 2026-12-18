@@ -1,6 +1,9 @@
 <?php
 
 use App\Models\ActuacionJudicial;
+use App\Models\AreaLegalArqueo;
+use App\Models\AreaLegalCuentaPorCobrar;
+use App\Models\AreaLegalMovimiento;
 use App\Models\CashOpening;
 use App\Models\ChatConversacion;
 use App\Models\ClaveSeguridad;
@@ -82,6 +85,10 @@ return [
         VehiculoGpsReporte::class => 'Reporte GPS',
         VehiculoGpsCuenta::class => 'Cuenta GPS',
         CreditVehiculo::class => 'Vehículo del préstamo',
+        // Caja del Área Legal (18/12/2026): propia del área, aparte de la caja del sistema
+        AreaLegalMovimiento::class => 'Caja Área Legal',
+        AreaLegalArqueo::class => 'Arqueo Área Legal',
+        AreaLegalCuentaPorCobrar::class => 'Cuenta por cobrar Área Legal',
         // Adjuntos
         ClientAttachment::class => 'Adjunto de cliente',
         IncomeAttachment::class => 'Adjunto de ingreso',

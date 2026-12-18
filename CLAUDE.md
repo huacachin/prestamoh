@@ -94,10 +94,28 @@ del módulo.
 **Área Legal nueva (18/12/2026, pedido de Antony):** ese módulo anterior se va a descartar y en su
 lugar el menú «Área Legal» trae tres pantallas propias —Apertura de Caja, Ingreso y Egreso
 (`legal/apertura`, `legal/ingresos`, `legal/egresos`; permisos `legal.apertura`, `legal.ingresos`,
-`legal.egresos`)—, una caja independiente de la del sistema que solo LEE datos de clientes. Hoy
-están vacías. Código nuevo en `App\Livewire\AreaLegal`, `AreaLegalController`,
+`legal.egresos`)—, una caja independiente de la del sistema que solo LEE datos de clientes. Código
+nuevo en `App\Livewire\AreaLegal`, `App\Support\AreaLegal`, `AreaLegalController`,
 `resources/views/area-legal` y `resources/views/livewire/area-legal`; no depende de
 `legal.activo` ni del código del módulo anterior. Pruebas en `tests/Feature/AreaLegal`.
+
+**Caja del Área Legal (18/12/2026):** reemplaza al Excel anual que el área llevaba a mano («Leg. Ase.
+Ingreso Egreso»). Tablas propias: `area_legal_movimientos` (un renglón puede traer un cobro y gastos
+en tres rubros: SIGM, Notaría, Otros; tipo `varios|constitucion|cancelacion`), `area_legal_arqueos`
+(uno por año) y `area_legal_cuentas_por_cobrar`. Nunca escribe en `incomes`/`expenses`/`cash_openings`
+ni en clientes o préstamos: guarda una copia de los datos del cliente y enlaces opcionales
+(`client_id`, `credit_id`, `sigm_aviso_id`).
+- `periodo` (primer día del mes) decide en qué mes cae el renglón: sale de `fecha` y solo se recalcula
+  si la fecha cambia (el Excel trae renglones con fecha de otro mes, que se quedan en el mes de su hoja).
+- **Ingreso**: lo cobrado en el mes. Las constituciones registradas en Documentos → SIGM
+  (`sigm_avisos`) que aún no tienen renglón salen como «por cobrar»: la persona pone el monto —que
+  decide ella cada vez— y la forma de pago. **Egreso**: lo gastado; la cancelación SIGM se anota ahí.
+  **Apertura de Caja** es el balance del año (sin saldo inicial), con el arqueo y las cuentas por cobrar.
+- `DatosDeClientes` (solo lectura) jala cliente, préstamo, placa y formulario; `BalanceDelAnio` suma.
+- Carga del Excel: `php artisan area-legal:cargar-excel {archivo} [--anio=] [--dry-run]`
+  (`LibroDeCaja` lee el libro). Repetible: cada renglón lleva `excel_ref` (huella de su contenido), así
+  que recargar no duplica; un renglón que cambió en el Excel después de cargado entra como nuevo.
+- Excel del mes: `legal/excel?anio=&mes=` (`AreaLegalMesExport`), con cualquiera de los tres permisos.
 
 **Antes de tocar migraciones/poblado del módulo o re-migrar sus datos, leer
 `docs/AREA-LEGAL.md`** — documenta qué tablas escribe cada importador, las

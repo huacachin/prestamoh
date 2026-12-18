@@ -13,18 +13,18 @@ use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
- * 18/12/2026 (Antony): «habilítame el módulo vacío con estos 3 nuevos menús».
- * El Área Legal vuelve al menú con Apertura de Caja, Ingreso y Egreso —vacías
- * por ahora—, cada una con su permiso. El módulo anterior (garantías, notaría,
+ * 18/12/2026 (Antony): «habilítame el módulo vacío con estos 3 nuevos menús» y, sobre quién lo usa,
+ * «solo los que tengan el check en el módulo de permisos». El Área Legal va en el menú con Apertura de
+ * Caja (el balance), Ingreso y Egreso, cada una con su permiso. El módulo anterior (garantías, notaría,
  * expedientes, papeletas, su caja) sigue oculto con config legal.activo.
  */
-class ModuloVacioTest extends TestCase
+class MenuYPermisosTest extends TestCase
 {
     use RefreshDatabase;
 
     /** Ruta (y permiso, que se llama igual) => título de la pantalla. */
     private const PANTALLAS = [
-        'legal.apertura' => 'ÁREA LEGAL · APERTURA DE CAJA',
+        'legal.apertura' => 'ÁREA LEGAL · BALANCE DE CAJA',
         'legal.ingresos' => 'ÁREA LEGAL · INGRESOS',
         'legal.egresos' => 'ÁREA LEGAL · EGRESOS',
     ];
@@ -48,7 +48,7 @@ class ModuloVacioTest extends TestCase
         $this->assertSame(array_keys(self::PANTALLAS), $legal['canAny']);
     }
 
-    public function test_cada_pantalla_abre_vacia_con_su_permiso_y_se_niega_sin_el(): void
+    public function test_cada_pantalla_abre_con_su_permiso_y_se_niega_sin_el(): void
     {
         $sinPermiso = User::factory()->create(['username' => 'legal-sin-permiso']);
 
@@ -58,8 +58,7 @@ class ModuloVacioTest extends TestCase
 
             $this->actingAs($usuario)->get(route($ruta))
                 ->assertOk()
-                ->assertSee($titulo)
-                ->assertSee('Esta pantalla del Área Legal está en preparación.');
+                ->assertSee($titulo);
             // Quien solo tiene esa pantalla aterriza en ella al iniciar sesión.
             $this->assertSame($ruta, MenuLateral::rutaInicio($usuario));
 

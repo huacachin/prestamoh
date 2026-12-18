@@ -1,5 +1,5 @@
-{{-- Cabecera y cuerpo de una pantalla del Área Legal que todavía no tiene contenido.
-     Recibe: $titulo (el de la página) y $miga (el último tramo de la ruta de arriba). --}}
+{{-- Cabecera de una pantalla del Área Legal. Recibe: $titulo (el de la página) y $miga (el último
+     tramo de la ruta de arriba). --}}
 <div class="row">
     <div class="col-sm-6">
         <h4 class="main-title title-modules texto-rojo">{{ $titulo }}</h4>
@@ -16,18 +16,5 @@
                 <a href="#" class="f-s-14">{{ $miga }}</a>
             </li>
         </ul>
-    </div>
-</div>
-
-<div class="row table-section">
-    <div class="col-xl-12">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <div class="text-center py-5 text-muted">
-                    <i class="ti ti-tools letra-48 opacidad-40"></i>
-                    <p class="mt-2 mb-0">Esta pantalla del Área Legal está en preparación.</p>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
