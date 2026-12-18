@@ -131,6 +131,27 @@ final class ModelosContrato
         return self::MODELOS;
     }
 
+    /**
+     * Los modelos en el orden de su nombre: a, b y c (18/12/2026, Antony: «dice a, c y luego b cuando
+     * debería ser a, b y c»). El catálogo va por series y trae la custodia (c.1, c.2, c.3) dentro de la
+     * serie a de su deudor; las listas que se leen —la Documentación— van por el nombre.
+     *
+     * @return array<string, array{nombre: string, personas: int|string, gps: bool, custodia: bool, bienes: string, destino: string}>
+     */
+    public static function porNombre(): array
+    {
+        $modelos = self::MODELOS;
+        uasort($modelos, fn (array $uno, array $otro): int => strnatcmp(self::codigo($uno), self::codigo($otro)));
+
+        return $modelos;
+    }
+
+    /** El código con que el área nombra al modelo: «a.1.2.1», lo que va antes del primer espacio de su nombre. */
+    public static function codigo(array $modelo): string
+    {
+        return explode(' ', (string) $modelo['nombre'], 2)[0];
+    }
+
     /** @return array{nombre: string, personas: int|string, gps: bool, custodia: bool, bienes: string, destino: string} */
     public static function get(string $clave): array
     {

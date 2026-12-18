@@ -1,6 +1,7 @@
 {{-- Tabla de la documentación: todos los modelos de contrato, con las decisiones que definen a cada uno.
      Sale del catálogo que usa «Generar Contrato» (App\Support\Documentos\ModelosContrato): un modelo
-     nuevo aparece aquí solo.
+     nuevo aparece aquí solo. Va en el orden del nombre —a, b y c—, no en el del catálogo, que trae la
+     custodia (c) dentro de la serie a.
 
      Al costado de cada modelo, «Ver» lo abre para leerlo (18/12, Antony: «un botón que levante los
      modelos con un visualizador, pero solo lectura»): el visor de la página (documentacion._visor-modelo)
@@ -36,7 +37,7 @@
     };
 @endphp
 <div class="table-responsive" x-data>
-    <table class="table table-sm table-bordered doc-tabla doc-tabla-ancha">
+    <table class="table table-sm table-bordered table-striped doc-tabla doc-tabla-ancha">
         <thead>
             <tr>
                 <th>Modelo</th>
@@ -47,8 +48,8 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (\App\Support\Documentos\ModelosContrato::todos() as $clave => $modelo)
-                @php($codigo = \Illuminate\Support\Str::before($modelo['nombre'], ' '))
+            @foreach (\App\Support\Documentos\ModelosContrato::porNombre() as $clave => $modelo)
+                @php($codigo = \App\Support\Documentos\ModelosContrato::codigo($modelo))
                 <tr>
                     <td class="linea-unica">
                         <div class="d-flex align-items-center justify-content-between gap-2">

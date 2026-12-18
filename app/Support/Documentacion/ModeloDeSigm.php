@@ -62,8 +62,8 @@ final class ModeloDeSigm
     private static array $casos = [];
 
     /**
-     * Los casos de un texto, en el orden de la lista de modelos de contrato.
-     * La clave de cada uno es su primer modelo de contrato.
+     * Los casos de un texto, en el orden de la lista de modelos de contrato
+     * (por nombre: a, b y c). La clave de cada uno es su primer modelo.
      *
      * @return array<string, array{nombre: string, quien: string, garantia: ?string, vehiculos: string, contratos: list<string>}>
      */
@@ -78,7 +78,7 @@ final class ModeloDeSigm
 
         $casos = [];
         $claveDe = [];
-        foreach (ModelosContrato::todos() as $clave => $modelo) {
+        foreach (ModelosContrato::porNombre() as $clave => $modelo) {
             $ctx = self::contexto($clave);
             if (self::sinModelo($texto, $ctx) !== null) {
                 continue;
@@ -94,7 +94,7 @@ final class ModeloDeSigm
 
             $claveDe[$nombre] ??= $clave;
             $casos[$claveDe[$nombre]] ??= ['nombre' => $nombre, 'quien' => $quien, 'garantia' => $garantia, 'vehiculos' => $vehiculos, 'contratos' => []];
-            $casos[$claveDe[$nombre]]['contratos'][] = Str::before($modelo['nombre'], ' ');
+            $casos[$claveDe[$nombre]]['contratos'][] = ModelosContrato::codigo($modelo);
         }
 
         return self::$casos[$texto] = $casos;

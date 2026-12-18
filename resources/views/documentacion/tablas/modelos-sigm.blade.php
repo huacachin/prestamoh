@@ -16,7 +16,7 @@
     $conGarantia = (bool) array_filter(array_column($casos, 'garantia'));
 @endphp
 <div class="table-responsive" x-data>
-    <table class="table table-sm table-bordered doc-tabla doc-tabla-casos">
+    <table class="table table-sm table-bordered table-striped doc-tabla doc-tabla-casos">
         <thead>
             <tr>
                 <th>Quién firma</th>

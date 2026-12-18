@@ -192,8 +192,13 @@
     // los «Ver» le siguen. Se le guarda sitio para que no se parta palabra por palabra.
     .doc-tabla-casos td:first-child { min-width: 132px; }
 
-    // «Ver» al costado de cada modelo: chico, para que el renglón no crezca.
+    // «Ver» al costado de cada modelo: chico, para que el renglón no crezca. En reposo va con fondo blanco:
+    // las tablas llevan la cebra del sistema y, transparente, sobre el renglón gris se lee menos. El tema
+    // pinta el botón con background-color directo (no con --bs-btn-bg) y, con el cursor encima o con el
+    // foco (al cerrar el visor el foco vuelve al botón), lo llena de azul con la letra blanca: esos estados
+    // se dejan como están, o la letra blanca quedaría sobre blanco.
     .doc-ver-modelo { padding: 1px 7px; line-height: 1.4; }
+    .doc-ver-modelo:not(:hover):not(:focus):not(:active) { background-color: #fff; }
 
     .doc-pasar {
         display: flex; gap: 12px; margin-top: 12px;

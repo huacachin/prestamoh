@@ -6,7 +6,7 @@
     $titulos = ['anexo-1' => 'Anexo 1', 'anexo-2' => 'Anexo 2', 'dj-propiedad' => 'DJ de propiedad', 'dj-publicidad' => 'DJ de publicidad'];
 @endphp
 <div class="table-responsive" x-data>
-    <table class="table table-sm table-bordered doc-tabla doc-tabla-modelos">
+    <table class="table table-sm table-bordered table-striped doc-tabla doc-tabla-modelos">
         <thead>
             <tr>
                 <th>Modelo</th>

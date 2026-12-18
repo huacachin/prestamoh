@@ -9,7 +9,7 @@
     ];
 @endphp
 <div class="table-responsive">
-    <table class="table table-sm table-bordered doc-tabla">
+    <table class="table table-sm table-bordered table-striped doc-tabla">
         <thead>
             <tr>
                 <th>T. Crédito</th>

@@ -215,6 +215,32 @@ class DocumentacionTest extends TestCase
     }
 
     /** 18/12/2026 (Antony): «un botón que levante los modelos con un visualizador, pero solo lectura». */
+    /**
+     * El catálogo va por series y trae la custodia (c.1, c.2, c.3) dentro de
+     * la serie a: las listas que se leen van por el nombre, a, b y c.
+     */
+    public function test_las_listas_de_modelos_van_por_nombre_a_b_y_c(): void
+    {
+        $tabla = Str::after(Manual::capitulo('documentos')['botones']['generar-contrato']['html'], '<table');
+        preg_match_all('/<strong>([a-z]\.[\d.]+)<\/strong>/', $tabla, $codigos);
+        $porNombre = $codigos[1];
+        usort($porNombre, 'strnatcmp');
+
+        $this->assertCount(count(ModelosContrato::todos()), $codigos[1]);
+        $this->assertSame($porNombre, $codigos[1]);
+        $this->assertSame(['a', 'b', 'c'], array_values(array_unique(array_map(fn (string $codigo): string => $codigo[0], $codigos[1]))));
+
+        // Y los contratos que nombra cada caso de los textos del SIGM.
+        foreach (array_keys(ModeloDeSigm::TEXTOS) as $texto) {
+            foreach (ModeloDeSigm::modelos($texto) as $caso) {
+                $porNombre = $caso['contratos'];
+                usort($porNombre, 'strnatcmp');
+                $this->assertSame($porNombre, $caso['contratos'], "{$texto}: {$caso['nombre']}");
+            }
+        }
+        $this->assertSame(['a.1', 'a.1.1', 'a.1.4', 'a.1.4.1', 'b.1', 'b.1.1', 'c.1'], ModeloDeSigm::modelos('resumen-de-cancelacion')['a1']['contratos']);
+    }
+
     public function test_cada_modelo_de_la_lista_lleva_su_boton_para_verlo(): void
     {
         $html = Manual::capitulo('documentos')['botones']['generar-contrato']['html'];

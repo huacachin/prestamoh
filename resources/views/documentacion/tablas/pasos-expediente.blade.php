@@ -1,7 +1,7 @@
 {{-- Tabla de la documentación: los pasos de la ruta del expediente, en el orden en que los muestra la ficha
      del cliente (App\Support\RutaExpediente::PASOS). --}}
 <div class="table-responsive">
-    <table class="table table-sm table-bordered doc-tabla">
+    <table class="table table-sm table-bordered table-striped doc-tabla">
         <thead>
             <tr>
                 <th>N.°</th>
