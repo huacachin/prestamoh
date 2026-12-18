@@ -9,8 +9,10 @@
     'dir' => 'toggle',
 ])
 {{-- Réplica del botón legacy `.abajo`.
-     - Sin `scrollable` → scroll del DOCUMENTO al elemento id="{{ $target }}".
-     - Con `scrollable` (selector CSS) → scroll INTERNO del contenedor.
+     - Sin `scrollable` → la PÁGINA baja hasta el final del documento (18/12: ya no hasta la marca
+       id="{{ $target }}", que quedaba antes del pie de página y dejaba al botón sin poder volver arriba).
+     - Con `scrollable` (selector CSS) → scroll INTERNO del contenedor; si ese contenedor no está a la
+       vista (en el celular, una lista que va en tarjetas), se mueve la página.
      El handler vive en layout/script.blade.php (event delegado por data-attr). --}}
 @php
     $selector = $scrollable ?: ('#'.$target);

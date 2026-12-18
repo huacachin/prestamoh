@@ -37,6 +37,24 @@ class AperturaCajaEdicionEnNavegadorTest extends TestCase
         return CashOpening::create(['fecha' => '2026-08-01', 'hora' => '08:00', 'saldo_inicial' => 1000, 'moneda' => 'Soles', 'user_id' => $this->user->id, 'headquarter_id' => $sede->id]);
     }
 
+    /**
+     * 18/12 (Antony: «en /cash/opening en móvil tampoco salen las flechas»): la
+     * flecha de ir al final iba solo con la tabla de escritorio. Ahora sale en
+     * las dos versiones; en el celular su recuadro no se pinta y mueve la
+     * página (BotonIrAbajoRecuadroTest).
+     */
+    public function test_la_flecha_de_ir_al_final_sale_tambien_en_el_celular(): void
+    {
+        $this->mundo();
+
+        Livewire::test(Opening::class)
+            ->assertSeeHtml('data-scroll-sel="#tabla-apertura"')
+            ->set('movil', true)
+            ->assertSeeHtml('data-scroll-sel="#tabla-apertura"')
+            ->assertDontSeeHtml('id="tabla-apertura"')
+            ->assertDontSeeHtml('d-none d-md-flex justify-content-end');
+    }
+
     public function test_editar_y_cancelar_no_van_al_servidor_y_solo_se_pinta_la_lista_que_se_ve(): void
     {
         $ap = $this->mundo();

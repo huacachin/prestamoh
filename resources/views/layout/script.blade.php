@@ -70,9 +70,7 @@ var sincronizarBotones = function () {
         sincronizando = false;
         document.querySelectorAll('[data-scroll-sel]:not([data-scroll-dir])').forEach(function (btn) {
             var el = document.querySelector(btn.getAttribute('data-scroll-sel'));
-            var isCont = btn.getAttribute('data-scroll-cont') === '1';
-            if (!el && !isCont) return;
-            pintarDireccion(btn, estaAbajoDe(el, isCont) ? 'up' : 'down');
+            pintarDireccion(btn, estaAbajoDe(el, btn.getAttribute('data-scroll-cont') === '1') ? 'up' : 'down');
         });
     });
 };
@@ -86,15 +84,14 @@ new MutationObserver(sincronizarBotones).observe(document.documentElement, { chi
 document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-scroll-sel]');
     if (!btn) return;
-    var sel = btn.getAttribute('data-scroll-sel');
-    var isCont = btn.getAttribute('data-scroll-cont') === '1';
-    var el = document.querySelector(sel);
+    var el = document.querySelector(btn.getAttribute('data-scroll-sel'));
     // Sin recuadro a la vista (ver recuadroALaVista) el botón mueve la página entera.
-    var sinRecuadro = isCont && !recuadroALaVista(el);
-    if (sinRecuadro) isCont = false;
-    if (!el && !sinRecuadro) { console.warn('[scroll-bottom-btn] no se encontró', sel); return; }
+    var isCont = btn.getAttribute('data-scroll-cont') === '1' && recuadroALaVista(el);
+    // 18/12 (Antony, al pedir la flecha en Seguimiento): los botones de página bajaban hasta la marca
+    // #final, que queda antes del pie de página: la página no llegaba al final del documento, el ícono
+    // no pasaba a «subir» y el segundo clic no volvía arriba. Ahora la PÁGINA baja hasta el final del
+    // documento —como el .abajo del legacy y como los recuadros— y ya no depende de esa marca.
     var bajarLaPagina = function () {
-        if (!sinRecuadro) { el.scrollIntoView({ behavior: 'smooth', block: 'end' }); return; }
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
         // Como en los recuadros: si algo cortó la animación, se remata sin ella.
         setTimeout(function () {

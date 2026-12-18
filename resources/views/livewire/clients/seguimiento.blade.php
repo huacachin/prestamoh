@@ -55,6 +55,9 @@
                 </x-filtros.campo>
 
                 <x-filtros.acciones lado="derecha">
+                    {{-- 18/12 (Antony: «también hay que agregarle una flecha»): baja la página hasta el final de la
+                         lista y, al tocarla otra vez, vuelve arriba. La lista no tiene recuadro propio. --}}
+                    <x-scroll-bottom-btn />
                     <x-boton accion="nuevo" icono="user-plus" :href="route('clients.create')">Nuevo cliente</x-boton>
                 </x-filtros.acciones>
             </x-filtros>

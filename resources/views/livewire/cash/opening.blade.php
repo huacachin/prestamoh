@@ -106,11 +106,15 @@
 
                     <hr>
 
-                    {{-- Histórico Desktop con sticky header (solo en escritorio: ver $movil) --}}
-                    @unless($movil)
-                    <div class="d-none d-md-flex justify-content-end mb-1">
+                    {{-- La flecha va en las dos versiones (18/12, Antony: «en móvil tampoco salen las flechas»; antes
+                         iba solo con la tabla de escritorio). En escritorio mueve el recuadro del histórico; en el
+                         celular ese recuadro no se pinta y la flecha mueve la página (layout/script). --}}
+                    <div class="d-flex justify-content-end mb-1">
                         <x-scroll-bottom-btn scrollable="#tabla-apertura" />
                     </div>
+
+                    {{-- Histórico Desktop con sticky header (solo en escritorio: ver $movil) --}}
+                    @unless($movil)
                     <div class="table-responsive d-none d-md-block overflow-y-auto"
                          id="tabla-apertura" style="max-height: 500px">
                         <table class="table table-bordered table-striped table-hover">

@@ -110,12 +110,35 @@ class BotonIrAbajoRecuadroTest extends TestCase
         $this->assertStringContainsString('var recuadroALaVista = function (el) { return !!el && el.getClientRects().length > 0; };', $html);
         // La posición —y con ella el ícono— se lee de la página cuando el recuadro no está.
         $this->assertStringContainsString('if (isCont && recuadroALaVista(el)) {', $html);
-        $this->assertStringContainsString('if (!el && !isCont) return;', $html);
         // El clic: sin recuadro pasa a mover la página, hasta el final del documento.
-        $this->assertStringContainsString('var sinRecuadro = isCont && !recuadroALaVista(el);', $html);
-        $this->assertStringContainsString('if (sinRecuadro) isCont = false;', $html);
+        $this->assertStringContainsString("var isCont = btn.getAttribute('data-scroll-cont') === '1' && recuadroALaVista(el);", $html);
         $this->assertSame(2, substr_count($html, 'bajarLaPagina();'), 'las dos ramas: dirección fija y toggle');
         // Ya no se rinde cuando el recuadro no existe.
-        $this->assertStringNotContainsString("if (!el) { console.warn('[scroll-bottom-btn] no se encontró', sel); return; }", $html);
+        $this->assertStringNotContainsString("console.warn('[scroll-bottom-btn] no se encontró'", $html);
+    }
+
+    /**
+     * 18/12 (Antony, al pedir la flecha en Seguimiento): los botones de página
+     * bajaban hasta la marca #final, que queda antes del pie de página: la
+     * página no llegaba al final del documento, el ícono no pasaba a «subir» y
+     * el segundo clic no volvía arriba. Ahora bajan hasta el final del
+     * documento, que es justo lo que el ícono mira para ofrecer «subir».
+     */
+    public function test_el_boton_de_pagina_baja_hasta_el_final_del_documento(): void
+    {
+        $user = User::factory()->create(['username' => 'scroll-pagina']);
+        $this->seed(PermissionCatalogSeeder::class);
+        $user->givePermissionTo('clientes');
+        $this->actingAs($user);
+
+        $html = $this->get(route('clients.seguimiento'))->assertOk()->getContent();
+
+        // La pantalla que lo pidió lleva el botón en modo página (sin recuadro propio).
+        $this->assertStringContainsString('data-scroll-cont="0"', $html);
+        // Bajar es ir al final del documento, con el remate de siempre, y no a la marca.
+        $this->assertStringContainsString("var bajarLaPagina = function () {\n        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });", $html);
+        $this->assertStringNotContainsString('el.scrollIntoView(', $html);
+        // «Estar abajo» en modo página es estar al final del documento: lo mismo que deja el clic.
+        $this->assertStringContainsString('return (window.innerHeight + window.scrollY) >= (doc.scrollHeight - 8);', $html);
     }
 }
