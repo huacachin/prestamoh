@@ -2,13 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Console\Commands\Concerns\EnlazaLibroDeCaja;
 use App\Models\AreaLegalArqueo;
 use App\Models\AreaLegalCuentaPorCobrar;
 use App\Models\AreaLegalMovimiento;
-use App\Models\Client;
-use App\Models\Credit;
 use App\Models\SigmAviso;
-use App\Models\User;
 use App\Support\AreaLegal\LibroDeCaja;
 use App\Support\Audit;
 use Carbon\Carbon;
@@ -35,15 +33,14 @@ use Throwable;
  */
 class AreaLegalCargarExcel extends Command
 {
+    use EnlazaLibroDeCaja;
+
     protected $signature = 'area-legal:cargar-excel
         {archivo : Ruta del Excel «Leg. Ase. Ingreso Egreso» del año}
         {--anio= : Año del libro (por defecto, el de la mayoría de sus fechas)}
         {--dry-run : Lee y coteja sin guardar nada}';
 
     protected $description = 'Carga en la caja del Área Legal el Excel anual del área (renglones por mes, arqueo y cuentas por cobrar)';
-
-    /** @var array<string, ?int> */
-    private array $usuarios = [];
 
     /** @var list<string> */
     private array $avisos = [];
@@ -177,35 +174,6 @@ class AreaLegalCargarExcel extends Command
     }
 
     /**
-     * Cliente y préstamo del sistema a los que apunta el renglón, solo cuando lo que dice el libro
-     * coincide: el código es un préstamo cuyo cliente tiene ese expediente (un código se reutiliza
-     * cuando su préstamo se elimina, y sin el expediente podría ser el de otra persona).
-     *
-     * @param  array<string, mixed>  $renglon
-     * @return array{0: ?int, 1: ?int}
-     */
-    private function enlace(array $renglon): array
-    {
-        $codigo = $renglon['codigo'];
-        $expediente = $renglon['expediente'];
-
-        if ($codigo !== null && ctype_digit($codigo)) {
-            $credito = Credit::query()->with('client:id,expediente')->find((int) $codigo, ['id', 'client_id']);
-            if ($credito !== null && ($expediente === null || (string) $credito->client?->expediente === $expediente)) {
-                return [(int) $credito->client_id, (int) $credito->id];
-            }
-        }
-        if ($expediente !== null && ctype_digit($expediente)) {
-            $clientes = Client::query()->titulares()->where('expediente', (int) $expediente)->limit(2)->pluck('id');
-            if ($clientes->count() === 1) {
-                return [(int) $clientes->first(), null];
-            }
-        }
-
-        return [null, null];
-    }
-
-    /**
      * El registro SIGM del sistema (pestaña Documentos) al que corresponde una constitución del libro,
      * para que no vuelva a salir como pendiente de cobrar: el del mismo N° de formulario y, si ese
      * número no está o ya lo tiene otro renglón (en el libro hay números repetidos por error), el
@@ -240,21 +208,6 @@ class AreaLegalCargarExcel extends Command
         }
 
         return null;
-    }
-
-    /** Usuario del sistema que corresponde a la columna USUA. («Ana P.»), si hay uno solo con ese nombre. */
-    private function usuario(?string $texto): ?int
-    {
-        if ($texto === null) {
-            return null;
-        }
-        if (! array_key_exists($texto, $this->usuarios)) {
-            $nombre = trim((string) preg_replace('/\s+\S\.?$/u', '', $texto));
-            $hallados = $nombre === '' ? collect() : User::query()->where('name', 'like', "%{$nombre}%")->limit(2)->pluck('id');
-            $this->usuarios[$texto] = $hallados->count() === 1 ? (int) $hallados->first() : null;
-        }
-
-        return $this->usuarios[$texto];
     }
 
     /**

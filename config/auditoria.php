@@ -4,6 +4,12 @@ use App\Models\ActuacionJudicial;
 use App\Models\AreaLegalArqueo;
 use App\Models\AreaLegalCuentaPorCobrar;
 use App\Models\AreaLegalMovimiento;
+use App\Models\CajaGpsArqueo;
+use App\Models\CajaGpsCuentaPorCobrar;
+use App\Models\CajaGpsEntrega;
+use App\Models\CajaGpsEquipo;
+use App\Models\CajaGpsMovimiento;
+use App\Models\CajaGpsRecarga;
 use App\Models\CashOpening;
 use App\Models\ChatConversacion;
 use App\Models\ClaveSeguridad;
@@ -89,6 +95,12 @@ return [
         AreaLegalMovimiento::class => 'Caja Área Legal',
         AreaLegalArqueo::class => 'Arqueo Área Legal',
         AreaLegalCuentaPorCobrar::class => 'Cuenta por cobrar Área Legal',
+        CajaGpsMovimiento::class => 'Caja GPS',
+        CajaGpsEquipo::class => 'Equipo GPS (recargas)',
+        CajaGpsRecarga::class => 'Recarga de SIM (GPS)',
+        CajaGpsArqueo::class => 'Arqueo GPS',
+        CajaGpsEntrega::class => 'Entrega de efectivo GPS',
+        CajaGpsCuentaPorCobrar::class => 'Cuenta por cobrar GPS',
         // Adjuntos
         ClientAttachment::class => 'Adjunto de cliente',
         IncomeAttachment::class => 'Adjunto de ingreso',

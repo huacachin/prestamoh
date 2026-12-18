@@ -30,6 +30,7 @@ class PermisosVista
         'legal.apertura', 'legal.ingresos', 'legal.egresos',
         'legal.garantias', 'legal.contratos', 'legal.notaria',
         'legal.judicial', 'legal.papeletas', 'legal.caja', 'legal.configuracion',
+        'gps.apertura', 'gps.ingresos', 'gps.egresos',
     ];
 
     /**

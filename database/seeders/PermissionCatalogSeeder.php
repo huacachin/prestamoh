@@ -85,6 +85,12 @@ class PermissionCatalogSeeder extends Seeder
             ['name' => 'legal.caja',          'label' => 'Caja Legal',        'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Movimientos de caja del área legal'],
             ['name' => 'legal.configuracion', 'label' => 'Config. Legal',     'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Constantes del área legal (acreedor, apoderada, cuentas)'],
 
+            // ─── GPS ───
+            // 18/12: la caja propia del GPS (Apertura, Ingreso y Egreso), aparte de la del sistema.
+            ['name' => 'gps.apertura', 'label' => 'Apertura Caja', 'module' => 'gps', 'module_label' => 'GPS', 'description' => 'Apertura (balance) de la caja del GPS'],
+            ['name' => 'gps.ingresos', 'label' => 'Ingreso',       'module' => 'gps', 'module_label' => 'GPS', 'description' => 'Ingresos de la caja del GPS'],
+            ['name' => 'gps.egresos',  'label' => 'Egreso',        'module' => 'gps', 'module_label' => 'GPS', 'description' => 'Egresos de la caja del GPS y recargas de SIM'],
+
             // ─── Permisos finos transversales ───
             ['name' => 'usuarios.gestionar-permisos', 'label' => 'Gestionar permisos',      'module' => 'configuracion', 'module_label' => 'Configuración',  'description' => 'Modificar la matriz de permisos de otros usuarios'],
             ['name' => 'transacciones.autorizar',     'label' => 'Autorizar transacciones', 'module' => 'transacciones', 'module_label' => 'Transacciones', 'description' => 'Autorizar acciones que requieren visto bueno gerencial (anulaciones, ajustes, etc.)'],

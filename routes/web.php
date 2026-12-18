@@ -3,6 +3,7 @@
 use App\Http\Controllers\AreaLegalController;
 use App\Http\Controllers\AuditCapturaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CajaGpsController;
 use App\Http\Controllers\CashController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ConceptController;
@@ -147,6 +148,12 @@ Route::middleware('auth')->group(function () {
     Route::get('legal/ingresos', [AreaLegalController::class, 'ingresos'])->name('legal.ingresos')->middleware('permission:legal.ingresos');
     Route::get('legal/egresos', [AreaLegalController::class, 'egresos'])->name('legal.egresos')->middleware('permission:legal.egresos');
     Route::get('legal/excel', [AreaLegalController::class, 'excel'])->name('legal.excel')->middleware('permission:legal.ingresos|legal.egresos|legal.apertura');
+
+    // GPS (18/12/2026): su caja propia —Apertura, Ingreso y Egreso—, aparte de la del sistema y de la legal.
+    Route::get('gps/apertura', [CajaGpsController::class, 'apertura'])->name('gps.apertura')->middleware('permission:gps.apertura');
+    Route::get('gps/ingresos', [CajaGpsController::class, 'ingresos'])->name('gps.ingresos')->middleware('permission:gps.ingresos');
+    Route::get('gps/egresos', [CajaGpsController::class, 'egresos'])->name('gps.egresos')->middleware('permission:gps.egresos');
+    Route::get('gps/excel', [CajaGpsController::class, 'excel'])->name('gps.excel')->middleware('permission:gps.ingresos|gps.egresos|gps.apertura');
 
     // Área Legal anterior (11/10: oculta con config legal.activo = false → 404; ver config/legal.php)
     Route::middleware('legal.activo')->group(function () {

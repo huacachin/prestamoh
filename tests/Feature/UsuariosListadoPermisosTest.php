@@ -57,9 +57,10 @@ class UsuariosListadoPermisosTest extends TestCase
     {
         config(['legal.activo' => false]);
         $this->assertNotContains('legal.garantias', PermisosVista::visibles());
-        // 18/12: la caja del Área Legal (apertura, ingresos, egresos) sí se ofrece: 29 + 3.
+        // 18/12: la caja del Área Legal y la del GPS (apertura, ingresos, egresos de cada una) sí se ofrecen: 29 + 3 + 3.
         $this->assertContains('legal.apertura', PermisosVista::visibles());
-        $this->assertSame(32, count(PermisosVista::visibles()));
+        $this->assertContains('gps.apertura', PermisosVista::visibles());
+        $this->assertSame(35, count(PermisosVista::visibles()));
 
         config(['legal.activo' => true]);
         $this->assertContains('legal.garantias', PermisosVista::visibles());

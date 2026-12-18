@@ -140,6 +140,20 @@ class MenuLateral
                 'children' => $legal,
             ],
 
+            // 18/12 (Antony): «un módulo que no diga legal sino GPS, con lo mismo»: la caja propia del
+            // GPS —Apertura, Ingreso y Egreso—, aparte de la del sistema y de la del Área Legal.
+            [
+                'id' => 'gps',
+                'title' => 'GPS',
+                'icon' => 'ti ti-map-pin',
+                'canAny' => ['gps.apertura', 'gps.ingresos', 'gps.egresos'],
+                'children' => [
+                    ['title' => 'Apertura Caja',  'route' => 'gps.apertura', 'can' => 'gps.apertura'],
+                    ['title' => 'Ingreso',        'route' => 'gps.ingresos', 'can' => 'gps.ingresos'],
+                    ['title' => 'Egreso',         'route' => 'gps.egresos',  'can' => 'gps.egresos'],
+                ],
+            ],
+
             [
                 'id' => 'auditoria',
                 'title' => 'Auditoría',

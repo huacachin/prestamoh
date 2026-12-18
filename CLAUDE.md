@@ -124,6 +124,35 @@ clients/credits/installments/payments; reglas de `caja=4`), el comando
 orquestador `legal:poblar {carpeta} --dry-run`, las claves de idempotencia,
 los números de referencia de la corrida validada y el runbook completo.
 
+## Módulo GPS (caja propia)
+
+**Caja del GPS (18/12/2026, pedido de Antony: «un módulo que no diga legal sino GPS, con lo mismo»):**
+menú «GPS» con Apertura de Caja (el balance), Ingreso y Egreso (`gps/apertura`, `gps/ingresos`,
+`gps/egresos`; permisos `gps.apertura`, `gps.ingresos`, `gps.egresos`). Reemplaza al Excel anual «GPS.
+Ingreso Egreso». Es hermana de la caja del Área Legal y aparte de ella y de la del sistema: código en
+`App\Livewire\CajaGps`, `App\Support\CajaGps`, `CajaGpsController`, `resources/views/caja-gps` y
+`resources/views/livewire/caja-gps`; pruebas en `tests/Feature/CajaGps`. Nunca escribe en
+`incomes`/`expenses`/`cash_openings`, clientes, préstamos ni `vehiculo_gps_cuentas`.
+- Tablas: `caja_gps_movimientos` (un renglón puede traer un cobro y egresos en dos rubros: Ruhavik y
+  Penalidad), `caja_gps_equipos` + `caja_gps_recargas` (el control de recargas de SIM: cada equipo con
+  su lista —quincenal, fin de mes, semanal— y lo recargado por mes; es el tercer rubro del egreso),
+  `caja_gps_arqueos` (uno por año), `caja_gps_entregas` (entregas de efectivo) y
+  `caja_gps_cuentas_por_cobrar`.
+- `periodo` funciona igual que en la caja legal. El egreso del mes = Ruhavik + Penalidad + recargas de
+  equipos con `cuenta_en_caja` (un equipo puede no pagarse de esta caja: se ve, pero no suma).
+- **Egreso** trae debajo de los renglones la lista de equipos del mes con su recarga editable y, por
+  lista, «Anotar S/ 5.00 a los que faltan» (no en la semanal). Un equipo con recargas no se elimina:
+  se da de baja (`activo`). **Apertura** resta las entregas de efectivo para dar el saldo disponible.
+- Carga del Excel: `php artisan caja-gps:cargar-excel {archivo} [--anio=] [--dry-run]`
+  (`LibroDeCajaGps` lee el libro). Las hojas mensuales ARRASTRAN los equipos de meses anteriores: solo
+  es renglón la fila con monto. Las recargas salen de las hojas «Recarga» y «Semanal», no de las
+  columnas de las hojas mensuales. Repetible por `excel_ref`; de un equipo ya cargado solo entran las
+  recargas de los meses que no tiene. Coteja contra la hoja Balance.
+- Lo común a las dos cargas está en `App\Support\Excel\LeeCeldas` y
+  `App\Console\Commands\Concerns\EnlazaLibroDeCaja`; el buscador de clientes es
+  `App\Support\AreaLegal\DatosDeClientes`.
+- Excel del mes: `gps/excel?anio=&mes=` (`CajaGpsMesExport`), con cualquiera de los tres permisos.
+
 ## Auditoría
 
 Dos vías, ambas en `activity_log` con `log_name = 'auditoria'` (spatie/activitylog v5):

@@ -139,6 +139,17 @@ class Perms extends Component
                     ['perm' => 'legal.configuracion', 'label' => 'Config. Legal'],
                 ],
             ],
+            // 18/12: la caja propia del GPS.
+            [
+                'type' => 'group',
+                'key' => 'gps',
+                'title' => 'GPS',
+                'permissions' => [
+                    ['perm' => 'gps.apertura', 'label' => 'Apertura Caja'],
+                    ['perm' => 'gps.ingresos', 'label' => 'Ingreso'],
+                    ['perm' => 'gps.egresos',  'label' => 'Egreso'],
+                ],
+            ],
         ];
 
         // Sólo incluir items cuyo permiso EXISTA en BD (defensa contra cambios de schema)
