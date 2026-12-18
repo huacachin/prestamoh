@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Credits\Index;
 use App\Models\User;
 use Database\Seeders\PermissionCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
@@ -32,11 +34,11 @@ class BotonIrAbajoRecuadroTest extends TestCase
         $this->assertStringContainsString("window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });", $html);
         $this->assertStringContainsString("el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });", $html);
         $this->assertStringContainsString("document.addEventListener('scrollend', una);\n        setTimeout(una, 700);", $html);
-        $this->assertStringContainsString("if (el.scrollTop < el.scrollHeight - el.clientHeight - 2) el.scrollTop = el.scrollHeight;", $html);
-        $this->assertStringContainsString("if (window.scrollY < fin - 2) window.scrollTo(0, fin);", $html);
+        $this->assertStringContainsString('if (el.scrollTop < el.scrollHeight - el.clientHeight - 2) el.scrollTop = el.scrollHeight;', $html);
+        $this->assertStringContainsString('if (window.scrollY < fin - 2) window.scrollTo(0, fin);', $html);
         // Si el recuadro ya cabe a la vista (pantalla grande), solo se mueve por dentro.
-        $this->assertStringContainsString("var cabia = el.getBoundingClientRect().bottom <= window.innerHeight + 1;", $html);
-        $this->assertStringContainsString("if (cabia) { dentro(); return; }", $html);
+        $this->assertStringContainsString('var cabia = el.getBoundingClientRect().bottom <= window.innerHeight + 1;', $html);
+        $this->assertStringContainsString('if (cabia) { dentro(); return; }', $html);
         // Subir: la página al inicio del recuadro, bajo la cabecera fija, y luego el scroll interno al inicio.
         $this->assertStringContainsString("// 90 px: la cabecera fija (mismo margen que [data-lista] en app.css).\n        var destino = el.getBoundingClientRect().top + window.scrollY - 90;", $html);
         $this->assertStringContainsString("window.scrollTo({ top: destino, behavior: 'smooth' });", $html);
@@ -81,5 +83,39 @@ class BotonIrAbajoRecuadroTest extends TestCase
         // Ya no hay estado propio del clic.
         $this->assertStringNotContainsString('var nearBottom = ', $html);
         $this->assertStringNotContainsString("setDir('up');", $html);
+    }
+
+    /**
+     * 18/12 (Antony, Préstamos en el celular: «al dar clic de ir abajo en la
+     * flecha, no baja»): en el celular la lista va en tarjetas y el recuadro
+     * de la tabla no se pinta, así que el botón apuntaba a algo que no está y
+     * el clic no hacía nada. Sin recuadro a la vista, lo que se mueve —y lo
+     * que decide el ícono— es la página.
+     */
+    public function test_sin_recuadro_a_la_vista_el_boton_mueve_la_pagina(): void
+    {
+        $user = User::factory()->create(['username' => 'scroll-movil']);
+        $this->seed(PermissionCatalogSeeder::class);
+        $user->givePermissionTo('creditos');
+        $this->actingAs($user);
+
+        // El caso que lo destapó: en el celular el botón sigue a la vista, pero su recuadro no se pinta.
+        Livewire::test(Index::class)
+            ->set('movil', true)
+            ->assertSeeHtml('data-scroll-sel="#tabla-creditos"')
+            ->assertDontSeeHtml('id="tabla-creditos"');
+
+        $html = $this->get(route('credits.index'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('var recuadroALaVista = function (el) { return !!el && el.getClientRects().length > 0; };', $html);
+        // La posición —y con ella el ícono— se lee de la página cuando el recuadro no está.
+        $this->assertStringContainsString('if (isCont && recuadroALaVista(el)) {', $html);
+        $this->assertStringContainsString('if (!el && !isCont) return;', $html);
+        // El clic: sin recuadro pasa a mover la página, hasta el final del documento.
+        $this->assertStringContainsString('var sinRecuadro = isCont && !recuadroALaVista(el);', $html);
+        $this->assertStringContainsString('if (sinRecuadro) isCont = false;', $html);
+        $this->assertSame(2, substr_count($html, 'bajarLaPagina();'), 'las dos ramas: dirección fija y toggle');
+        // Ya no se rinde cuando el recuadro no existe.
+        $this->assertStringNotContainsString("if (!el) { console.warn('[scroll-bottom-btn] no se encontró', sel); return; }", $html);
     }
 }

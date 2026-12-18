@@ -34,8 +34,13 @@
 // quedaba en "subir" después de volver arriba por otro camino —el botón fijo de la
 // plantilla (.go-top), la rueda o un re-render de Livewire—. Ahora la dirección se
 // lee de la POSICIÓN real y se re-pinta en cada scroll (de la página o del recuadro).
+// 18/12 (Antony, Préstamos en el celular: «al dar clic de ir abajo en la flecha, no baja»): en el
+// celular la lista va en tarjetas y el recuadro de la tabla no se pinta (o queda oculto), así que el
+// botón apuntaba a algo que no está y no hacía nada. Sin recuadro a la vista, lo que se mueve —y lo
+// que decide el ícono— es la PÁGINA.
+var recuadroALaVista = function (el) { return !!el && el.getClientRects().length > 0; };
 var estaAbajoDe = function (el, isCont) {
-    if (isCont) {
+    if (isCont && recuadroALaVista(el)) {
         var dentroAbajo = (el.scrollTop + el.clientHeight) >= (el.scrollHeight - 8);
         // Si el recuadro no cabe en la ventana, "estar abajo" exige además que su borde
         // inferior esté a la vista: con la página arriba, el próximo clic debe BAJAR
@@ -65,8 +70,9 @@ var sincronizarBotones = function () {
         sincronizando = false;
         document.querySelectorAll('[data-scroll-sel]:not([data-scroll-dir])').forEach(function (btn) {
             var el = document.querySelector(btn.getAttribute('data-scroll-sel'));
-            if (!el) return;
-            pintarDireccion(btn, estaAbajoDe(el, btn.getAttribute('data-scroll-cont') === '1') ? 'up' : 'down');
+            var isCont = btn.getAttribute('data-scroll-cont') === '1';
+            if (!el && !isCont) return;
+            pintarDireccion(btn, estaAbajoDe(el, isCont) ? 'up' : 'down');
         });
     });
 };
@@ -83,7 +89,19 @@ document.addEventListener('click', function (e) {
     var sel = btn.getAttribute('data-scroll-sel');
     var isCont = btn.getAttribute('data-scroll-cont') === '1';
     var el = document.querySelector(sel);
-    if (!el) { console.warn('[scroll-bottom-btn] no se encontró', sel); return; }
+    // Sin recuadro a la vista (ver recuadroALaVista) el botón mueve la página entera.
+    var sinRecuadro = isCont && !recuadroALaVista(el);
+    if (sinRecuadro) isCont = false;
+    if (!el && !sinRecuadro) { console.warn('[scroll-bottom-btn] no se encontró', sel); return; }
+    var bajarLaPagina = function () {
+        if (!sinRecuadro) { el.scrollIntoView({ behavior: 'smooth', block: 'end' }); return; }
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        // Como en los recuadros: si algo cortó la animación, se remata sin ella.
+        setTimeout(function () {
+            var fin = document.documentElement.scrollHeight - window.innerHeight;
+            if (window.scrollY < fin - 2) window.scrollTo(0, fin);
+        }, 900);
+    };
 
     // 18/09: con data-scroll-dir el botón hace SIEMPRE lo mismo (bajar o
     // subir) y su ícono no cambia. Sin el atributo sigue el toggle de antes.
@@ -142,7 +160,7 @@ document.addEventListener('click', function (e) {
         } else if (fija === 'up') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-            el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            bajarLaPagina();
         }
         return;
     }
@@ -156,7 +174,7 @@ document.addEventListener('click', function (e) {
     } else if (abajo) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        bajarLaPagina();
     }
     pintarDireccion(btn, abajo ? 'down' : 'up');
     // Al terminar la animación se vuelve a leer la posición real por si algo la cortó.
