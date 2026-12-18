@@ -5,7 +5,7 @@
 
      En el celular el caso va entero en la primera columna (las de Garantía y Vehículos se ocultan) y los
      «Ver» le siguen, para que queden a la vista sin deslizar la tabla; «Contratos» va al final.
-     Quién firma, garantía y vehículos van como etiquetas, con un color por opción (documentacion._opcion).
+     Quién firma, garantía y vehículos llevan delante un punto de color, uno por opción (documentacion._opcion).
      Recibe: $textos (los textos que lleva la tabla, una columna de «Ver» por cada uno). --}}
 @php
     $porTexto = [];
@@ -35,7 +35,7 @@
             @foreach ($casos as $clave => $caso)
                 <tr>
                     <td>
-                        <div class="d-flex flex-wrap gap-1">
+                        <div class="d-flex flex-column gap-1">
                             @include('documentacion._opcion', ['opcion' => $caso['quien']])
                             @foreach (array_filter([$caso['garantia'], $caso['vehiculos']]) as $opcion)
                                 <span class="d-md-none">@include('documentacion._opcion', ['opcion' => $opcion])</span>

@@ -7,7 +7,7 @@
      modelos con un visualizador, pero solo lectura»): el visor de la página (documentacion._visor-modelo)
      muestra el documento de muestra que arma App\Support\Documentacion\ModeloDeContrato.
 
-     Cada decisión va como etiqueta, con un color por opción (documentacion._opcion). --}}
+     Cada decisión lleva delante un punto de color, uno por opción (documentacion._opcion). --}}
 <div class="table-responsive" x-data>
     <table class="table table-sm table-bordered table-striped doc-tabla doc-tabla-ancha">
         <thead>

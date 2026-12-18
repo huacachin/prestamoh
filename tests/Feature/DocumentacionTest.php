@@ -242,16 +242,16 @@ class DocumentacionTest extends TestCase
     }
 
     /**
-     * Quién firma, garantía, vehículos y depósito van como etiquetas de un
-     * color por opción. Una opción sin color propio saldría en el gris de la
-     * base, igual que cualquier otra sin color: dejaría de distinguirse.
+     * Quién firma, garantía, vehículos y depósito llevan un punto de color,
+     * uno por opción. Una opción sin color propio saldría con el punto gris
+     * de la base, igual que cualquier otra sin color: dejaría de distinguirse.
      */
-    public function test_cada_opcion_de_las_tablas_de_modelos_lleva_su_etiqueta_con_color_propio(): void
+    public function test_cada_opcion_de_las_tablas_de_modelos_lleva_su_punto_de_color_propio(): void
     {
         $botones = Manual::capitulo('documentos')['botones'];
         $estilos = $this->estilosDeLasVistas('documentacion');
 
-        preg_match_all('/class="badge doc-opcion doc-opcion-([a-z0-9-]+)">([^<]+)</', $botones['generar-contrato']['html'].$botones['sigm']['html'], $etiquetas, PREG_SET_ORDER);
+        preg_match_all('/class="doc-opcion doc-opcion-([a-z0-9-]+)">([^<]+)</', $botones['generar-contrato']['html'].$botones['sigm']['html'], $etiquetas, PREG_SET_ORDER);
         $opciones = array_column($etiquetas, 2, 1);
 
         // Las de la lista de contratos (4 de quién firma, 3 de garantía, 5 de vehículos y 3 de depósito) y las
@@ -262,7 +262,7 @@ class DocumentacionTest extends TestCase
 
         $colores = [];
         foreach (array_keys($opciones) as $clave) {
-            $this->assertSame(1, preg_match('/\.doc-opcion-'.preg_quote($clave, '/').'\s*\{\s*(background-(?:color|image):[^;]+);/', $estilos, $regla), "la opción «{$clave}» no tiene color");
+            $this->assertSame(1, preg_match('/\.doc-opcion-'.preg_quote($clave, '/').'::before\s*\{\s*(background-(?:color|image):[^;]+);/', $estilos, $regla), "la opción «{$clave}» no tiene color");
             $colores[Str::before($clave, '-')][] = $regla[1];
         }
         foreach ($colores as $columna => $deLaColumna) {

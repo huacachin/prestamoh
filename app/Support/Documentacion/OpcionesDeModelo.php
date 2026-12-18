@@ -5,13 +5,14 @@ namespace App\Support\Documentacion;
 /**
  * Las decisiones que definen a un modelo de contrato, como las muestran las
  * tablas de la Documentación: cada opción con su texto y con una clave, que
- * es la que le da el color a su etiqueta (18/12/2026, Antony: «las columnas
- * quién firma, garantía, vehículos hay que diferenciarlos por badges de
- * distintos colores por opción»).
+ * es la que le da su color (18/12/2026, Antony: «las columnas quién firma,
+ * garantía, vehículos hay que diferenciarlos por badges de distintos colores
+ * por opción»; ese mismo día, al verlas llenas, «se ve muy cargado»: quedó un
+ * punto de color delante del texto).
  *
  * Los colores están en `app/vistas/_documentacion.scss` (`.doc-opcion-…`).
- * Una opción nueva sin color propio sale en gris: se lee, pero no se
- * distingue; una prueba avisa.
+ * Una opción nueva sin color propio sale con el punto gris: se lee, pero no
+ * se distingue; una prueba avisa.
  */
 final class OpcionesDeModelo
 {
