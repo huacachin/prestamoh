@@ -53,6 +53,7 @@ Route::middleware('auth')->group(function () {
     Route::get('perfil', [PerfilController::class, 'index'])->name('perfil');
 
     // Documentación (18/12): qué significa cada cosa del sistema. Cualquier usuario logueado, sin permiso propio.
+    Route::get('documentacion/modelo-de-contrato/{modelo}', [DocumentacionController::class, 'modeloContrato'])->name('documentacion.modelo-contrato');
     Route::get('documentacion/{capitulo?}', [DocumentacionController::class, 'index'])->name('documentacion.index');
 
     // Aterrizaje de respaldo: usuario autenticado SIN ningún módulo accesible

@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Support\Documentacion\Manual;
+use App\Support\Documentacion\ModeloDeContrato;
 use App\Support\Documentos\ModelosContrato;
 use App\Support\TiposCredito;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Js;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Tests\TestCase;
@@ -97,6 +100,76 @@ class DocumentacionTest extends TestCase
 
         foreach (ModelosContrato::nombres() as $nombre) {
             $this->assertStringContainsString('<strong>'.Str::before($nombre, ' ').'</strong>', $html);
+        }
+    }
+
+    /** 18/12/2026 (Antony): «un botón que levante los modelos con un visualizador, pero solo lectura». */
+    public function test_cada_modelo_de_la_lista_lleva_su_boton_para_verlo(): void
+    {
+        $html = Manual::capitulo('contratos')['html'];
+
+        foreach (array_keys(ModelosContrato::todos()) as $clave) {
+            $this->assertStringContainsString(
+                'direccion = '.Js::from(route('documentacion.modelo-contrato', $clave)),
+                $html,
+                "el modelo «{$clave}» no tiene su botón «Ver»",
+            );
+        }
+    }
+
+    public function test_ver_un_modelo_lo_abre_cualquier_usuario_con_el_texto_de_ese_modelo(): void
+    {
+        $this->actingAs($this->usuarioSinModulos())
+            ->get(route('documentacion.modelo-contrato', 'a151'))
+            ->assertOk()
+            ->assertSee('CONSTITUCIÓN DE GARANTÍA MOBILIARIA SOBRE BIEN FUTURO Y BIEN PRESENTE')
+            ->assertSee('A NOMBRE DE <span class="variable">[NOMBRES Y APELLIDOS DEL TERCERO]</span>', false)
+            ->assertSee('<span class="variable">[PLACA]</span>', false);
+    }
+
+    public function test_un_modelo_sin_iniciar_sesion_manda_al_login(): void
+    {
+        $this->get(route('documentacion.modelo-contrato', 'a1'))->assertRedirect(route('login'));
+    }
+
+    public function test_un_modelo_que_no_existe_da_404(): void
+    {
+        $this->actingAs($this->usuarioSinModulos())
+            ->get(route('documentacion.modelo-contrato', 'z9'))
+            ->assertNotFound();
+    }
+
+    /**
+     * La Documentación la abre cualquier usuario: el modelo no puede traer los
+     * nombres, documentos ni domicilios que el contrato lleva fijos (acreedor,
+     * apoderada, usuaria del SIGM, representantes), ni un importe, una fecha o
+     * un número de cuotas inventado que parezca de un contrato de verdad.
+     */
+    public function test_ningun_modelo_trae_datos_de_personas_ni_cifras_inventadas(): void
+    {
+        $deNadie = collect(Arr::dot(Arr::only(config('documentos'), ['acreedor', 'apoderada', 'usuaria_sigm', 'representantes_ejecucion', 'whatsapp_gps'])))
+            ->filter(fn ($valor, string $clave) => filled($valor) && preg_match('/(^whatsapp_gps|nombre|dni|domicilio|correo|celular|partida_poder)$/', $clave))
+            ->all();
+        $this->assertNotEmpty($deNadie);
+
+        foreach (array_keys(ModelosContrato::todos()) as $clave) {
+            $html = ModeloDeContrato::html($clave);
+
+            foreach ($deNadie as $dato => $valor) {
+                $this->assertStringNotContainsStringIgnoringCase((string) $valor, $html, "el modelo «{$clave}» muestra el dato «{$dato}» de la empresa");
+            }
+            $this->assertDoesNotMatchRegularExpression('/\d+ CON \d\d\/100|\bDEL (?:19|20)\d\d\b|<span class="variable">\d+<\/span>/', $html, "el modelo «{$clave}» dejó una cifra o una fecha inventada");
+        }
+    }
+
+    public function test_el_modelo_es_un_documento_para_leer_sin_nada_que_editar(): void
+    {
+        foreach (['a1', 'a36', 'a451', 'b31'] as $clave) {
+            $this->assertDoesNotMatchRegularExpression(
+                '/<(?:form|input|textarea|select|button|script)\b|contenteditable/i',
+                ModeloDeContrato::html($clave),
+                "el modelo «{$clave}» trae algo con lo que se puede escribir o enviar",
+            );
         }
     }
 

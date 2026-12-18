@@ -82,6 +82,8 @@ Así, **a.2.4.1** es: con GPS, una deudora, un bien futuro, depósito a un terce
 
 ### Lista de modelos
 
+El botón **Ver**, al costado de cada modelo, lo abre para leerlo. Es solo lectura: muestra el texto del contrato con el nombre de cada dato en el lugar donde va (por ejemplo, [PLACA]).
+
 [[tabla:modelos-contrato]]
 
 Los modelos de un deudor y de una deudora dicen lo mismo y solo cambian el género: por eso van en pares (a.1 con a.2, a.1.1 con a.2.1, y así).

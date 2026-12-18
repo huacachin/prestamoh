@@ -129,7 +129,10 @@
 
     // Tabla de muchas columnas (los modelos de contrato): en el celular se desliza de lado con sus
     // renglones de una línea, en lugar de apretarse hasta que cada celda ocupe tres.
-    .doc-tabla-ancha { min-width: 640px; }
+    .doc-tabla-ancha { min-width: 700px; }
+
+    // «Ver» al costado de cada modelo: chico, para que el renglón no crezca.
+    .doc-ver-modelo { padding: 1px 7px; line-height: 1.4; }
 
     .doc-pasar {
         display: flex; gap: 12px; margin-top: 12px;
@@ -142,6 +145,7 @@
         .doc-contenido { padding: 16px 14px 22px; }
         .doc-titulo { font-size: 21px; }
         .doc-buscar { font-size: 16px !important; }   // con menos, el iPhone acerca la página al tocar el campo
+        .doc-ver-modelo { padding: 4px 9px; }         // para acertarle con el dedo
     }
 
     // En papel sale solo el capítulo.
@@ -163,6 +167,45 @@
         .app-content:has(.vista-documentacion) .doc-indice {
             position: sticky; top: 96px;                      // la cabecera fija mide 80px
             max-height: calc(100vh - 96px - 76px); overflow-y: auto;   // hasta el pie fijo
+        }
+    }
+}
+
+
+// ─── El visor de un modelo de contrato (documentacion/tablas/modelos-contrato.blade.php) ─────────
+// Fuera de .vista-documentacion: la ventana se cuelga del <body>. Ocupa el alto de la pantalla y lo
+// único que se desplaza es el documento (dentro de su marco), no la ventana.
+.doc-visor {
+    .modal-dialog { height: calc(100% - var(--bs-modal-margin) * 2); }
+    .modal-content { height: 100%; }
+    .modal-title { font-size: 15px; font-weight: 700; }
+
+    .modal-body {
+        display: flex; flex-direction: column; gap: 10px;
+        min-height: 0; padding: 12px; overflow: hidden;
+        background: #eef1f5;
+    }
+
+    .doc-visor-leyenda {
+        margin: 0 auto; width: 100%; max-width: 26cm;
+        font-size: 13px; line-height: 1.45; color: #5f6472;
+
+        b { color: #ff0000; }
+    }
+
+    // La hoja: un A4 parado (21 cm) agrandado a 26 para leerlo —el documento se agranda en la misma
+    // proporción, ver documentos/pdf/estilos-modelo.blade.php—; en pantallas más angostas, el ancho que haya.
+    .doc-visor-hoja {
+        display: block; flex: 1 1 auto; min-height: 0;
+        width: 26cm; max-width: 100%; margin: 0 auto;
+        border: 1px solid #d5d9e0; background: #fff;
+    }
+
+    // A pantalla completa (celular) no hay margen que descontar.
+    &:has(.modal-fullscreen-md-down) {
+        @media (max-width: 767.98px) {
+            .modal-dialog { height: 100%; }
+            .modal-body { padding: 8px; }
         }
     }
 }

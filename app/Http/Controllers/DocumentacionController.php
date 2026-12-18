@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Support\Documentacion\Manual;
+use App\Support\Documentacion\ModeloDeContrato;
+use App\Support\Documentos\ModelosContrato;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 
 /** Documentación (18/12/2026): qué significa cada cosa del sistema. La abre cualquier usuario. */
 class DocumentacionController extends Controller
@@ -27,5 +30,16 @@ class DocumentacionController extends Controller
             'anterior' => $indice[$posicion - 1] ?? null,
             'siguiente' => $indice[$posicion + 1] ?? null,
         ]);
+    }
+
+    /**
+     * Un modelo de contrato para leer: el documento que abre el botón «Ver» de
+     * la lista de modelos. Es de muestra (sin datos de nadie) y de solo lectura.
+     */
+    public function modeloContrato(string $modelo): Response
+    {
+        abort_unless(array_key_exists($modelo, ModelosContrato::todos()), 404);
+
+        return response(ModeloDeContrato::html($modelo));
     }
 }
