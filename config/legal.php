@@ -19,6 +19,11 @@ return [
     | módulo: la pestaña Documentos del cliente (contratos y anexos), los
     | vehículos y las garantías de la ficha.
     |
+    | 18/12/2026: tampoco cubre el Área Legal nueva (Apertura de Caja, Ingreso
+    | y Egreso: legal/apertura, legal/ingresos, legal/egresos), que está
+    | siempre en el menú para quien tenga su permiso. Este interruptor esconde
+    | solo el módulo anterior.
+    |
     */
 
     'activo' => (bool) env('AREA_LEGAL_ACTIVO', false),

@@ -127,6 +127,9 @@ class Perms extends Component
                 'key' => 'legal',
                 'title' => 'Área Legal',
                 'permissions' => [
+                    ['perm' => 'legal.apertura',      'label' => 'Apertura Caja'],
+                    ['perm' => 'legal.ingresos',      'label' => 'Ingreso'],
+                    ['perm' => 'legal.egresos',       'label' => 'Egreso'],
                     ['perm' => 'legal.garantias',     'label' => 'Garantías SIGM'],
                     ['perm' => 'legal.contratos',     'label' => 'Contratos'],
                     ['perm' => 'legal.notaria',       'label' => 'Notaría'],
@@ -142,13 +145,16 @@ class Perms extends Component
         $permsExistentes = Permission::where('guard_name', 'web')->pluck('name')->all();
         $groups = [];
 
+        // 11/10: con el Área Legal anterior oculta, sus permisos no se exponen (siguen en BD).
+        // 18/12: los de la caja del Área Legal (apertura, ingresos, egresos) se ofrecen siempre.
+        $ofrecidos = PermisosVista::visibles();
+
         foreach ($sidebarStructure as $g) {
-            // 11/10: con el Área Legal oculta, sus permisos no se exponen (siguen en BD).
-            if ($g['key'] === 'legal' && ! config('legal.activo')) {
-                continue;
-            }
             $items = [];
             foreach ($g['permissions'] as $p) {
+                if ($g['key'] === 'legal' && ! in_array($p['perm'], $ofrecidos, true)) {
+                    continue;
+                }
                 if (in_array($p['perm'], $permsExistentes, true)) {
                     $items[] = ['key' => $p['perm'], 'label' => $p['label']];
                 }

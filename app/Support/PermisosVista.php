@@ -27,19 +27,31 @@ class PermisosVista
         'reportes.credito-estadistica', 'reportes.caja-general-1', 'reportes.caja-general-2',
         'reportes.caja-general-3', 'reportes.cartera', 'reportes.morosidad',
         'reportes.cancelados', 'reportes.simulador',
+        'legal.apertura', 'legal.ingresos', 'legal.egresos',
+        'legal.garantias', 'legal.contratos', 'legal.notaria',
+        'legal.judicial', 'legal.papeletas', 'legal.caja', 'legal.configuracion',
+    ];
+
+    /**
+     * El Área Legal anterior (garantías, notaría, expedientes, papeletas, su
+     * caja y su configuración): oculta desde el 11/10 con config legal.activo.
+     * El Área Legal de ahora (18/12) son solo legal.apertura, legal.ingresos y
+     * legal.egresos, y esas se ofrecen siempre.
+     */
+    public const LEGAL_ANTERIOR = [
         'legal.garantias', 'legal.contratos', 'legal.notaria',
         'legal.judicial', 'legal.papeletas', 'legal.caja', 'legal.configuracion',
     ];
 
     /**
      * Los módulos que hoy se ofrecen en la matriz: la LISTA sin el Área Legal
-     * mientras esté oculta (config legal.activo).
+     * anterior mientras esté oculta (config legal.activo).
      *
      * @return list<string>
      */
     public static function visibles(): array
     {
-        return array_values(array_filter(self::LISTA, fn (string $p) => config('legal.activo') || ! str_starts_with($p, 'legal.')));
+        return array_values(array_filter(self::LISTA, fn (string $p) => config('legal.activo') || ! in_array($p, self::LEGAL_ANTERIOR, true)));
     }
 
     /**

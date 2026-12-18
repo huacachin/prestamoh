@@ -21,7 +21,7 @@ class AclLegalTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** Los 7 permisos del módulo legal (PermissionCatalogSeeder) */
+    /** Los 7 permisos del módulo legal ANTERIOR (PermissionCatalogSeeder); los de la caja nueva, en tests/Feature/AreaLegal */
     private const PERMISOS_LEGAL = [
         'legal.garantias', 'legal.contratos', 'legal.notaria', 'legal.judicial',
         'legal.papeletas', 'legal.caja', 'legal.configuracion',
@@ -60,7 +60,7 @@ class AclLegalTest extends TestCase
     public function test_los_siete_permisos_legal_existen_en_bd(): void
     {
         $enBd = Permission::where('guard_name', 'web')
-            ->where('name', 'like', 'legal.%')
+            ->whereIn('name', self::PERMISOS_LEGAL)
             ->pluck('name')->sort()->values()->all();
 
         $esperados = self::PERMISOS_LEGAL;

@@ -73,6 +73,10 @@ class PermissionCatalogSeeder extends Seeder
             // Los 7 entran juntos desde la fase 1 aunque algunas pantallas
             // lleguen en fases posteriores: este seeder BORRA todo permiso
             // fuera del catálogo, y las matrices de rol ya los referencian.
+            // 18/12: la caja propia del Área Legal (el módulo vuelve vacío con estas tres pantallas).
+            ['name' => 'legal.apertura',      'label' => 'Apertura Caja',     'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Apertura de la caja del Área Legal'],
+            ['name' => 'legal.ingresos',      'label' => 'Ingreso',           'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Ingresos de la caja del Área Legal'],
+            ['name' => 'legal.egresos',       'label' => 'Egreso',            'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Egresos de la caja del Área Legal'],
             ['name' => 'legal.garantias',     'label' => 'Garantías SIGM',    'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Garantías mobiliarias, vehículos y avisos SIGM'],
             ['name' => 'legal.contratos',     'label' => 'Contratos',         'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Generación de contratos y anexos en PDF'],
             ['name' => 'legal.notaria',       'label' => 'Notaría',           'module' => 'legal', 'module_label' => 'Área Legal', 'description' => 'Seguimiento de trámites notariales'],

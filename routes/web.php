@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AreaLegalController;
 use App\Http\Controllers\AuditCapturaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CashController;
@@ -140,7 +141,13 @@ Route::middleware('auth')->group(function () {
     Route::get('reports/cancelled', [ReportController::class, 'cancelled'])->name('reports.cancelled')->middleware('permission:reportes.cancelados');
     Route::get('reports/simulator', [ReportController::class, 'simulator'])->name('reports.simulator')->middleware('permission:reportes.simulador');
 
-    // Área Legal (11/10: oculto con config legal.activo = false → 404; ver config/legal.php)
+    // Área Legal (18/12): vuelve vacía, con su propia caja —Apertura, Ingreso y Egreso—, independiente de la del
+    // sistema. Van fuera de legal.activo: ese interruptor solo esconde el módulo anterior (el grupo de abajo).
+    Route::get('legal/apertura', [AreaLegalController::class, 'apertura'])->name('legal.apertura')->middleware('permission:legal.apertura');
+    Route::get('legal/ingresos', [AreaLegalController::class, 'ingresos'])->name('legal.ingresos')->middleware('permission:legal.ingresos');
+    Route::get('legal/egresos', [AreaLegalController::class, 'egresos'])->name('legal.egresos')->middleware('permission:legal.egresos');
+
+    // Área Legal anterior (11/10: oculta con config legal.activo = false → 404; ver config/legal.php)
     Route::middleware('legal.activo')->group(function () {
         Route::middleware('permission:legal.garantias')->group(function () {
             Route::get('legal/vehiculos', [LegalController::class, 'vehiculos'])->name('legal.vehiculos');

@@ -35,6 +35,26 @@ class MenuLateral
 
     public static function items(): array
     {
+        // 18/12 (Antony): el Área Legal vuelve al menú, vacía, con su propia caja —Apertura, Ingreso y
+        // Egreso—, independiente de la del sistema. Lo anterior (garantías, notaría, expedientes,
+        // papeletas, su caja y su configuración) sigue oculto mientras config legal.activo sea false.
+        $legal = [
+            ['title' => 'Apertura Caja',  'route' => 'legal.apertura', 'can' => 'legal.apertura'],
+            ['title' => 'Ingreso',        'route' => 'legal.ingresos', 'can' => 'legal.ingresos'],
+            ['title' => 'Egreso',         'route' => 'legal.egresos',  'can' => 'legal.egresos'],
+        ];
+        if (config('legal.activo')) {
+            $legal = array_merge($legal, [
+                ['title' => 'Garantías SIGM',  'route' => 'legal.garantias.index',   'can' => 'legal.garantias'],
+                ['title' => 'Vehículos',       'route' => 'legal.vehiculos',         'can' => 'legal.garantias'],
+                ['title' => 'Notaría',         'route' => 'legal.notaria',           'can' => 'legal.notaria'],
+                ['title' => 'Expedientes Jud.', 'route' => 'legal.expedientes.index', 'can' => 'legal.judicial'],
+                ['title' => 'Papeletas',       'route' => 'legal.papeletas',         'can' => 'legal.papeletas'],
+                ['title' => 'Caja Legal',      'route' => 'legal.caja',              'can' => 'legal.caja'],
+                ['title' => 'Config. Legal',   'route' => 'legal.settings',          'can' => 'legal.configuracion'],
+            ]);
+        }
+
         $items = [
             ['type' => 'title', 'title' => ''],
 
@@ -116,16 +136,8 @@ class MenuLateral
                 'id' => 'legal',
                 'title' => 'Área Legal',
                 'icon' => 'ti ti-gavel',
-                'canAny' => ['legal.garantias', 'legal.notaria', 'legal.judicial', 'legal.papeletas', 'legal.caja', 'legal.configuracion'],
-                'children' => [
-                    ['title' => 'Garantías SIGM',  'route' => 'legal.garantias.index',   'can' => 'legal.garantias'],
-                    ['title' => 'Vehículos',       'route' => 'legal.vehiculos',         'can' => 'legal.garantias'],
-                    ['title' => 'Notaría',         'route' => 'legal.notaria',           'can' => 'legal.notaria'],
-                    ['title' => 'Expedientes Jud.', 'route' => 'legal.expedientes.index', 'can' => 'legal.judicial'],
-                    ['title' => 'Papeletas',       'route' => 'legal.papeletas',         'can' => 'legal.papeletas'],
-                    ['title' => 'Caja Legal',      'route' => 'legal.caja',              'can' => 'legal.caja'],
-                    ['title' => 'Config. Legal',   'route' => 'legal.settings',          'can' => 'legal.configuracion'],
-                ],
+                'canAny' => array_values(array_unique(array_column($legal, 'can'))),
+                'children' => $legal,
             ],
 
             [
@@ -153,11 +165,6 @@ class MenuLateral
                 'aterriza' => false,
             ],
         ];
-
-        // 11/10 (Antony): el Área Legal se oculta mientras config legal.activo sea false.
-        if (! config('legal.activo')) {
-            $items = array_values(array_filter($items, fn (array $item) => ($item['id'] ?? null) !== 'legal'));
-        }
 
         return $items;
     }

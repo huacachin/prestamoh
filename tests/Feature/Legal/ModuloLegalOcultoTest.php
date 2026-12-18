@@ -20,6 +20,10 @@ use Tests\TestCase;
  * false (valor por defecto; phpunit.xml lo enciende para el resto de tests del
  * módulo) desaparecen el menú, la campana, el grupo de permisos y el rol de
  * los selectores, y las rutas legal/* dan 404. Nada se borra: con true vuelve.
+ *
+ * 18/12/2026: el Área Legal vuelve al menú, vacía, con su caja (Apertura,
+ * Ingreso, Egreso: tests/Feature/AreaLegal). Lo que sigue oculto con el
+ * interruptor es el módulo ANTERIOR: sus siete pantallas, permisos y campana.
  */
 class ModuloLegalOcultoTest extends TestCase
 {
@@ -50,8 +54,10 @@ class ModuloLegalOcultoTest extends TestCase
     {
         config(['legal.activo' => false]);
 
-        // Menú lateral: sin el ítem "Área Legal", y quien solo tenía eso ya no aterriza ahí.
-        $this->assertNotContains('legal', array_column(MenuLateral::items(), 'id'));
+        // Menú lateral: el ítem "Área Legal" trae solo su caja nueva, nada del módulo anterior,
+        // y quien solo tenía los permisos anteriores ya no aterriza ahí.
+        $menu = collect(MenuLateral::items())->firstWhere('id', 'legal');
+        $this->assertSame(['legal.apertura', 'legal.ingresos', 'legal.egresos'], array_column($menu['children'], 'route'));
         $this->assertStringStartsNotWith('legal.', MenuLateral::rutaInicio($this->legal));
 
         // Rutas: 404 aunque el usuario conserve los permisos legal.*.
@@ -65,11 +71,11 @@ class ModuloLegalOcultoTest extends TestCase
         $this->actingAs($this->director);
         $html = $this->get(route('dashboard.index'))->assertOk()->getContent();
         $this->assertStringNotContainsString('legal-bell', $html);
-        $this->assertStringNotContainsString('Área Legal', $html);
+        $this->assertStringNotContainsString('Garantías SIGM', $html);
 
-        // Permisos: el grupo "Área Legal" no se expone en /users/{id}/perms.
+        // Permisos: el grupo "Área Legal" de /users/{id}/perms ofrece solo los de la caja nueva.
         $perms = Livewire::test(Perms::class, ['id' => $this->legal->id]);
-        $this->assertArrayNotHasKey('legal', $perms->get('aclGroups'));
+        $this->assertSame(['legal.apertura', 'legal.ingresos', 'legal.egresos'], array_column($perms->get('aclGroups')['legal']['items'], 'key'));
         $this->assertArrayHasKey('reportes', $perms->get('aclGroups'));
 
         // Rol: no se ofrece en los selectores, salvo que sea el rol actual del usuario editado.

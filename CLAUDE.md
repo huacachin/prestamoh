@@ -86,9 +86,18 @@ legal (`incomes`/`expenses` con `caja=4`, aislada de la operativa) y campana de
 alertas. Rol `area-legal` con permisos `legal.*`.
 
 **Oculto desde el 11/10/2026** (pedido de Antony): `config('legal.activo')` (env
-`AREA_LEGAL_ACTIVO`, por defecto `false`) quita el menú, la campana, el grupo de permisos,
-el rol `area-legal` de los selectores y responde 404 en `legal/*`. Datos y permisos
-asignados quedan intactos; `phpunit.xml` lo enciende para los tests del módulo.
+`AREA_LEGAL_ACTIVO`, por defecto `false`) quita sus pantallas del menú, la campana, sus siete
+permisos de la matriz, el rol `area-legal` de los selectores y responde 404 en sus rutas
+`legal/*`. Datos y permisos asignados quedan intactos; `phpunit.xml` lo enciende para los tests
+del módulo.
+
+**Área Legal nueva (18/12/2026, pedido de Antony):** ese módulo anterior se va a descartar y en su
+lugar el menú «Área Legal» trae tres pantallas propias —Apertura de Caja, Ingreso y Egreso
+(`legal/apertura`, `legal/ingresos`, `legal/egresos`; permisos `legal.apertura`, `legal.ingresos`,
+`legal.egresos`)—, una caja independiente de la del sistema que solo LEE datos de clientes. Hoy
+están vacías. Código nuevo en `App\Livewire\AreaLegal`, `AreaLegalController`,
+`resources/views/area-legal` y `resources/views/livewire/area-legal`; no depende de
+`legal.activo` ni del código del módulo anterior. Pruebas en `tests/Feature/AreaLegal`.
 
 **Antes de tocar migraciones/poblado del módulo o re-migrar sus datos, leer
 `docs/AREA-LEGAL.md`** — documenta qué tablas escribe cada importador, las
