@@ -143,6 +143,15 @@ class MenuLateral
                 'route' => 'monitoreo.index',
                 'role' => 'director',
             ],
+            // 18/12 (Antony): qué significa cada cosa del sistema. La ve cualquier usuario, y por eso
+            // no cuenta como módulo al aterrizar: quien no tiene ninguno sigue yendo a «sin-accesos».
+            [
+                'id' => 'documentacion',
+                'title' => 'Documentación',
+                'icon' => 'ti ti-book',
+                'route' => 'documentacion.index',
+                'aterriza' => false,
+            ],
         ];
 
         // 11/10 (Antony): el Área Legal se oculta mientras config legal.activo sea false.
@@ -171,6 +180,9 @@ class MenuLateral
         }
 
         foreach (self::items() as $item) {
+            if (($item['aterriza'] ?? true) === false) {
+                continue;
+            }
             foreach (self::rutasDe($item) as $ruta => $permiso) {
                 if (self::puede($user, $item, $permiso) && Route::has($ruta)) {
                     return $ruta;

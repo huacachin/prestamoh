@@ -7,6 +7,7 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ConceptController;
 use App\Http\Controllers\CreditController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DocumentacionController;
 use App\Http\Controllers\DocumentoClienteController;
 use App\Http\Controllers\ExchangeRateController;
 use App\Http\Controllers\HeadquarterController;
@@ -50,6 +51,9 @@ Route::middleware('auth')->group(function () {
 
     // Mi perfil (16/10): cualquier usuario logueado, sin permiso propio (sus datos, su contraseña, sus sesiones).
     Route::get('perfil', [PerfilController::class, 'index'])->name('perfil');
+
+    // Documentación (18/12): qué significa cada cosa del sistema. Cualquier usuario logueado, sin permiso propio.
+    Route::get('documentacion/{capitulo?}', [DocumentacionController::class, 'index'])->name('documentacion.index');
 
     // Aterrizaje de respaldo: usuario autenticado SIN ningún módulo accesible
     // (ver App\Support\MenuLateral::rutaInicio). Sin permiso propio a

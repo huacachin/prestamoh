@@ -1,0 +1,168 @@
+// =============================================================================
+// DOCUMENTACIÓN — estilos propios de sus pantallas
+// =============================================================================
+// La opción «Documentación» del menú (18/12/2026): qué significa cada cosa del sistema.
+// Es una página para LEER: letra más grande y renglones más cortos que el resto del
+// sistema, que está pensado para tablas apretadas.
+
+
+// ─── resources/views/documentacion/index.blade.php ─────────────────────────────────────────
+.vista-documentacion {
+    --doc-acento: #009bdc;          // el celeste de la cabecera
+    --doc-tinta: #22242c;
+    --doc-tinta-suave: #5f6472;
+    --doc-linea: #e3e6ec;
+    --doc-bajo-cabecera: 96px;      // la cabecera fija mide 80px
+
+    // ── Índice y buscador ──
+    .doc-indice .card-body { padding: 14px; }
+
+    // El globo de sistema baja los campos a 10px; aquí se escribe para buscar.
+    .doc-buscar { font-size: 14px !important; padding: 6px 10px; }
+
+    .doc-capitulos { margin-top: 12px; }
+
+    .doc-capitulo {
+        display: flex; align-items: center; gap: 8px;
+        padding: 7px 10px; border-radius: 6px;
+        font-size: 14px; font-weight: 600; color: var(--doc-tinta); text-decoration: none;
+
+        &:hover { background: #f2f6fa; }
+        &.activo { background: #e6f5fc; color: #00668f; }
+        i { font-size: 17px; }
+    }
+
+    .doc-secciones {
+        margin: 2px 0 8px 18px; padding-left: 10px; border-left: 2px solid var(--doc-linea);
+
+        a {
+            display: block; padding: 4px 8px; border-radius: 4px;
+            font-size: 13px; color: var(--doc-tinta-suave); text-decoration: none;
+
+            &:hover { background: #f2f6fa; color: var(--doc-tinta); }
+        }
+    }
+
+    .doc-resultados {
+        margin-top: 10px;
+
+        a {
+            display: block; padding: 6px 10px; border-radius: 6px;
+            font-size: 14px; font-weight: 600; color: var(--doc-tinta); text-decoration: none;
+
+            &:hover { background: #e6f5fc; }
+        }
+        small { display: block; font-size: 12px; font-weight: 400; color: var(--doc-tinta-suave); }
+    }
+
+    .doc-sin-resultados { padding: 6px 10px; font-size: 13px; color: var(--doc-tinta-suave); }
+
+    // ── El capítulo ──
+    .doc-contenido {
+        padding: 22px 26px 30px;
+        font-size: 14.5px; line-height: 1.65; color: var(--doc-tinta);
+
+        // Renglones de lectura: ni la tabla ni el aviso se estiran a todo el ancho de la pantalla.
+        > * { max-width: 74ch; }
+        > .table-responsive { max-width: 92ch; }
+
+        p, li { font-size: inherit; }
+        p { margin-bottom: 10px; }
+        ul, ol { margin-bottom: 12px; padding-left: 22px; }
+        ul { list-style: disc; }
+        ol { list-style: decimal; }
+        li { margin-bottom: 4px; }
+        strong { font-weight: 700; }
+        a { color: #00668f; text-decoration: underline; }
+
+        // Al llegar por un enlace, el título no queda debajo de la cabecera fija.
+        h2, h3 { scroll-margin-top: var(--doc-bajo-cabecera); }
+
+        h2 {
+            margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid var(--doc-linea);
+            font-size: 19px; font-weight: 700; color: #00668f;
+        }
+
+        h3 { margin: 18px 0 4px; font-size: 15px; font-weight: 700; color: var(--doc-tinta); }
+
+        // El término al que se llegó desde el índice o el buscador.
+        h3:target { background: #fff3bf; box-shadow: -6px 0 0 #fff3bf, 6px 0 0 #fff3bf; }
+
+        blockquote {
+            margin: 12px 0; padding: 10px 14px;
+            border-left: 3px solid var(--doc-acento); border-radius: 0 6px 6px 0;
+            background: #f2f9fd; font-size: 14px;
+
+            p:last-child { margin-bottom: 0; }
+        }
+
+        // Punto que el área todavía no confirma (ver App\Support\Documentacion\Manual).
+        blockquote.doc-por-confirmar { border-left-color: #e0a800; background: #fff9db; }
+    }
+
+    .doc-titulo {
+        display: flex; align-items: center; gap: 10px;
+        margin: 0 0 4px; font-size: 24px; font-weight: 700; color: var(--doc-tinta);
+
+        i { color: var(--doc-acento); }
+    }
+
+    .doc-resumen { margin-bottom: 14px; font-size: 15px; color: var(--doc-tinta-suave); }
+
+    .doc-borrador {
+        display: flex; align-items: center; gap: 8px;
+        padding: 8px 12px; border: 1px solid #e0a800; border-radius: 6px;
+        background: #fff9db; font-size: 13.5px; font-weight: 600;
+    }
+
+    // Las celdas del sistema van a 10px, centradas y sin relleno (app/_custom.scss, con !important).
+    .doc-tabla {
+        margin-bottom: 14px;
+
+        th, td {
+            padding: 6px 10px !important; font-size: 13.5px !important;
+            text-align: left !important; vertical-align: top;
+            white-space: normal;      // aquí las celdas llevan frases: que partan renglón y la tabla entre en el celular
+        }
+        th { background: #f2f6fa; font-weight: 700; }
+    }
+
+    // Tabla de muchas columnas (los modelos de contrato): en el celular se desliza de lado con sus
+    // renglones de una línea, en lugar de apretarse hasta que cada celda ocupe tres.
+    .doc-tabla-ancha { min-width: 640px; }
+
+    .doc-pasar {
+        display: flex; gap: 12px; margin-top: 12px;
+
+        a { font-size: 14px; font-weight: 600; color: #00668f; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    }
+
+    @media (max-width: 575.98px) {
+        .doc-contenido { padding: 16px 14px 22px; }
+        .doc-titulo { font-size: 21px; }
+        .doc-buscar { font-size: 16px !important; }   // con menos, el iPhone acerca la página al tocar el campo
+    }
+
+    // En papel sale solo el capítulo.
+    @media print {
+        .doc-columna-indice, .doc-pasar { display: none; }
+        .doc-columna-contenido { width: 100%; }
+    }
+}
+
+// En escritorio el índice acompaña mientras se baja por el capítulo. El contenedor de la plantilla
+// (.app-content) recorta con overflow: hidden, y dentro de eso nada se queda pegado a la pantalla;
+// en esta página recorta igual pero con clip, que no crea una zona de desplazamiento propia.
+// Las dos reglas dependen de :has(): donde el navegador no lo entiende (o no entiende clip) se
+// descartan juntas y el índice simplemente no acompaña.
+@supports (overflow: clip) {
+    @media (min-width: 992px) {
+        .app-content:has(.vista-documentacion) { overflow: clip; }
+
+        .app-content:has(.vista-documentacion) .doc-indice {
+            position: sticky; top: 96px;                      // la cabecera fija mide 80px
+            max-height: calc(100vh - 96px - 76px); overflow-y: auto;   // hasta el pie fijo
+        }
+    }
+}
